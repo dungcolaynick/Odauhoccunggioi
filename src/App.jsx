@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { loadAllExamData, SUBJECTS, TERMS } from './utils/examLoader';
 import QuestionCard from './components/QuestionCard';
+import MieuOngAn from './components/MieuOngAn';
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
 
@@ -467,6 +468,9 @@ export default function App() {
               );
             })}
           </div>
+
+          {/* Easter egg góc phải dưới */}
+          <MieuOngAn />
         </main>
       ) : (
         /* MÀN HÌNH CHI TIẾT MÔN HỌC */

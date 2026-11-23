@@ -21,3 +21,33 @@
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
+
+/* Miếu ông Ân Easter Egg */
+.cursor-pray,
+.cursor-pray * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><text x='2' y='28' font-size='26'>🙏</text></svg>") 18 18, pointer !important;
+}
+
+@keyframes floatFireBubble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(var(--sway-1, -10px), -28px, 0) scale(1.15) rotate(-8deg);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate3d(var(--sway-2, 14px), -110px, 0) scale(1.05) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sway-3, -6px), -200px, 0) scale(0.7) rotate(-6deg);
+  }
+}
+
+.animate-fire-bubble {
+  animation: floatFireBubble var(--dur, 1.5s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
