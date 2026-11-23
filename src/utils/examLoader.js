@@ -42,7 +42,11 @@ function formatFileGroupLabel(fileName) {
   if (match) {
     return `Đề ${match[1]}.${match[2]}`;
   }
-  const simple = base.replace(/^de_/i, '').replace(/_/g, '.');
+  const chMatch = base.match(/^de_on_tap_chuong_(.+)$/i);
+  if (chMatch) {
+    return `Ôn tập Chương ${chMatch[1].replace(/_/g, ', ')}`;
+  }
+  const simple = base.replace(/^de_/i, '').replace(/_/g, ' ');
   return `Đề ${simple}`;
 }
 

@@ -1,0 +1,399 @@
+[
+  {
+    "exam_id": "DE_ND01",
+    "exam_title": "Đề kiểm tra Vật lý 1 – Nhiệt học & Điện học (30 câu)",
+    "duration": 60,
+    "questions": [
+      {
+        "id": "DEND01_Q01",
+        "type": "trac_nghiem",
+        "question": "Một bình cách nhiệt kém chứa $200\\text{ g}$ nước ở $80^\\circ\\text{C}$ đặt trong phòng có nhiệt độ $25^\\circ\\text{C}$. Khi nước nguội tới nhiệt độ phòng, độ biến thiên entropy của phòng là bao nhiêu? Biết nhiệt dung riêng của nước là $4,186\\text{ J/gK}$. Bỏ qua nhiệt dung của bình và sự thay đổi nhiệt độ của phòng.",
+        "options": [
+          "A. $\\Delta S = -141,8\\text{ J/K}$.",
+          "B. $\\Delta S = +154,5\\text{ J/K}$.",
+          "C. $\\Delta S = -154,5\\text{ J/K}$.",
+          "D. $\\Delta S = +141,8\\text{ J/K}$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tính nhiệt lượng phòng nhận được từ nước khi nước nguội từ $80^\\circ\\text{C}$ xuống $25^\\circ\\text{C}$:\n$$Q_{\\text{phòng}} = m c \\Delta T = 200 \\cdot 4,186 \\cdot (80 - 25) = 46046\\text{ J}$$\n**Bước 2:** Nhiệt độ tuyệt đối của phòng không đổi là $T = 25 + 273 = 298\\text{ K}$. Độ biến thiên entropy của phòng:\n$$\\Delta S = \\frac{Q_{\\text{phòng}}}{T} = \\frac{46046}{298} \\approx +154,5\\text{ J/K}$$"
+      },
+      {
+        "id": "DEND01_Q02",
+        "type": "trac_nghiem",
+        "question": "Một quả bóng bay có khối lượng vỏ $m = 10\\text{ g}$ được bơm khí Heli ($M = 4\\text{ g/mol}$) thành hình cầu ở $27^\\circ\\text{C}$ và $1\\text{ atm}$. Phải bơm bao nhiêu khí Heli để quả bóng lơ lửng trong không khí? Biết khối lượng mol của không khí là $29\\text{ g/mol}$.",
+        "options": [
+          "A. $1,6\\text{ g}$.",
+          "B. $1,2\\text{ g}$.",
+          "C. $0,8\\text{ g}$.",
+          "D. $2,0\\text{ g}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Điều kiện để quả bóng lơ lửng là lực đẩy Archimedes cân bằng với tổng trọng lượng vỏ và khí Heli: $\\rho_{\\text{kk}} V = m_{\\text{vỏ}} + m_{\\text{He}}$.\n**Bước 2:** Thay $V = \\frac{m_{\\text{He}}}{M_{\\text{He}}}\\frac{RT}{p}$ và $\\rho_{\\text{kk}} = \\frac{p M_{\\text{kk}}}{RT}$, ta được:\n$$m_{\\text{He}} \\frac{M_{\\text{kk}}}{M_{\\text{He}}} = m_{\\text{vỏ}} + m_{\\text{He}} \\Rightarrow m_{\\text{He}} = \\frac{m_{\\text{vỏ}}}{\\frac{M_{\\text{kk}}}{M_{\\text{He}}} - 1} = \\frac{10}{\\frac{29}{4} - 1} = 1,6\\text{ g}$$"
+      },
+      {
+        "id": "DEND01_Q03",
+        "type": "trac_nghiem",
+        "question": "Một kilomol khí Oxy ở nhiệt độ $300\\text{ K}$ giãn đoạn nhiệt sao cho thể tích tăng $4$ lần. Công do khí thực hiện bằng:",
+        "options": [
+          "A. $2,65 \\cdot 10^{4}\\text{ J}$.",
+          "B. $2,65 \\cdot 10^{5}\\text{ J}$.",
+          "C. $2,65 \\cdot 10^{6}\\text{ J}$.",
+          "D. $2,65 \\cdot 10^{7}\\text{ J}$."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Khí $\\text{O}_2$ là khí lưỡng nguyên tử ($i = 5, \\gamma = 1,4$), số mol $n = 1000\\text{ mol}$.\n**Bước 2:** Áp dụng phương trình Poisson cho quá trình giãn đoạn nhiệt ($V_2 = 4V_1$):\n$$T_2 = T_1 \\left(\\frac{V_1}{V_2}\\right)^{\\gamma - 1} = 300 \\cdot \\left(\\frac{1}{4}\\right)^{0,4} \\approx 172,3\\text{ K}$$\n**Bước 3:** Công do khí thực hiện trong quá trình đoạn nhiệt:\n$$A = -\\Delta U = n \\frac{i}{2} R (T_1 - T_2) = 1000 \\cdot 2,5 \\cdot 8,31 \\cdot (300 - 172,3) \\approx 2,65 \\cdot 10^{6}\\text{ J}$$"
+      },
+      {
+        "id": "DEND01_Q04",
+        "type": "trac_nghiem",
+        "question": "Hai quả cầu kim loại bán kính khác nhau, đặt rất xa nhau và nhiễm điện, được nối với nhau bằng một sợi dây dẫn mảnh. Sau khi ổn định, phát biểu nào sau đây đúng?",
+        "options": [
+          "A. Mật độ điện mặt trên hai quả cầu bằng nhau.",
+          "B. Điện tích trên mỗi quả cầu tỉ lệ thuận với bán kính của nó.",
+          "C. Năng lượng điện trường của hệ trước và sau khi nối không đổi.",
+          "D. Các điện tích dương di chuyển từ quả cầu này sang quả cầu kia qua dây nối."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Khi nối hai quả cầu đặt rất xa nhau bằng dây dẫn, hệ đạt cân bằng tĩnh điện khi điện thế trên hai quả cầu bằng nhau: $V_1 = V_2$.\n**Bước 2:** Do đặt rất xa nhau nên $V_1 = \\frac{k q_1}{R_1}$ và $V_2 = \\frac{k q_2}{R_2}$. Suy ra $\\frac{q_1}{R_1} = \\frac{q_2}{R_2}$, tức điện tích trên mỗi quả cầu tỉ lệ thuận với bán kính của nó."
+      },
+      {
+        "id": "DEND01_Q05",
+        "type": "trac_nghiem",
+        "question": "Một mol khí lý tưởng thực hiện chu trình $1\\text{--}2\\text{--}3\\text{--}4$ gồm: $1\\to 2$ đẳng áp, $2\\to 3$ đẳng tích, $3\\to 4$ đẳng áp, $4\\to 1$ đẳng tích. Cho $T_1 = 100\\text{ K}, T_2 = 200\\text{ K}, T_3 = 600\\text{ K}, T_4 = 300\\text{ K}$. Đây là chu trình của máy nhiệt nào và công mà khí nhận được trong cả chu trình là bao nhiêu?",
+        "options": [
+          "A. Động cơ nhiệt, khí sinh công $1662\\text{ J}$.",
+          "B. Máy lạnh, khí nhận công $1662\\text{ J}$.",
+          "C. Máy lạnh, khí nhận công $831\\text{ J}$.",
+          "D. Động cơ nhiệt, khí sinh công $831\\text{ J}$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Xác định chiều chu trình trên đồ thị $p\\text{--}V$: $1\\to 2$ giãn nở đẳng áp ở áp suất thấp $p_1$ ($V_2 = 2V_1$); $2\\to 3$ tăng áp đẳng tích lên $p_3 = 3p_1$; $3\\to 4$ nén đẳng áp ở áp suất cao $p_3$ về $V_4 = V_1$. Chu trình đi ngược chiều kim đồng hồ nên đây là **máy lạnh**.\n**Bước 2:** Tính công khí thực hiện trong cả chu trình ($A_{23} = A_{41} = 0$):\n$$A = A_{12} + A_{34} = R(T_2 - T_1) + R(T_4 - T_3) = 8,31 \\cdot [(200 - 100) + (300 - 600)] = -1662\\text{ J}$$\n**Bước 3:** Dấu âm chứng tỏ khí nhận công $1662\\text{ J}$."
+      },
+      {
+        "id": "DEND01_Q06",
+        "type": "trac_nghiem",
+        "question": "Một xilanh đóng kín bởi một piston di chuyển không ma sát, chứa $1\\text{ kg}$ khí Heli. Ở trạng thái đầu $(1)$, $V_1 = 0,2\\text{ m}^3$ và $T_1 = 500\\text{ K}$. Hệ thực hiện quá trình $(1)\\to(3)$ giãn đoạn nhiệt đến $V_3 = V_2 = 8V_1$, sau đó $(3)\\to(2)$ đun nóng đẳng tích. Công do khí thực hiện trong quá trình $(1)\\to(3)\\to(2)$ là:",
+        "options": [
+          "A. $1169\\text{ kJ}$.",
+          "B. $-584\\text{ kJ}$.",
+          "C. $-1169\\text{ kJ}$.",
+          "D. $584\\text{ kJ}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Khí Heli ($M = 4\\text{ g/mol}$) là khí đơn nguyên tử ($i = 3, \\gamma = \\frac{5}{3}$), số mol $n = \\frac{1000}{4} = 250\\text{ mol}$.\n**Bước 2:** Quá trình $(3)\\to(2)$ đẳng tích nên $A_{32} = 0$. Công toàn quá trình bằng công đoạn nhiệt $A_{13}$. Tính nhiệt độ $T_3$:\n$$T_3 = T_1 \\left(\\frac{V_1}{V_3}\\right)^{\\gamma - 1} = 500 \\cdot \\left(\\frac{1}{8}\\right)^{2/3} = 125\\text{ K}$$\n**Bước 3:** Tính công do khí thực hiện:\n$$A = n \\frac{3}{2} R (T_1 - T_3) = 250 \\cdot 1,5 \\cdot 8,314 \\cdot (500 - 125) \\approx 1169\\text{ kJ}$$"
+      },
+      {
+        "id": "DEND01_Q07",
+        "type": "trac_nghiem",
+        "question": "Quá trình nào sau đây gần với quá trình đoạn nhiệt nhất?",
+        "options": [
+          "A. Đun nóng nước trong một nồi kim loại trên bếp.",
+          "B. Nén rất chậm khí trong một xilanh có thành dẫn nhiệt tốt.",
+          "C. Nén thật nhanh không khí trong ống bơm xe đạp.",
+          "D. Để một bình khí kín ngoài nắng trong nhiều giờ."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Quá trình đoạn nhiệt là quá trình không có sự trao đổi nhiệt giữa hệ và môi trường ngoài ($Q = 0$).\n**Bước 2:** Khi nén thật nhanh không khí trong ống bơm xe đạp, thời gian diễn ra quá trình rất ngắn nên nhiệt lượng không kịp truyền qua thành ống, gần với quá trình đoạn nhiệt nhất."
+      },
+      {
+        "id": "DEND01_Q08",
+        "type": "trac_nghiem",
+        "question": "Phát biểu nào sau đây là đúng?",
+        "options": [
+          "A. Nhiệt dung và entropy có đơn vị khác nhau.",
+          "B. Trong đồ thị $p\\text{--}V$, chu trình của động cơ nhiệt có chiều ngược kim đồng hồ.",
+          "C. Trong quá trình đẳng nhiệt thuận nghịch, entropy của khí không thay đổi.",
+          "D. Trên đồ thị $p\\text{--}V$, diện tích giới hạn bởi đường biểu diễn chu trình bằng độ lớn công khí trao đổi trong một chu trình."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Kiểm tra từng phương án:\n- A sai: cả nhiệt dung ($C = dQ/dT$) và entropy ($dS = dQ/T$) đều có đơn vị $\\text{J/K}$.\n- B sai: chu trình động cơ nhiệt có chiều cùng chiều kim đồng hồ.\n- C sai: trong quá trình đẳng nhiệt thuận nghịch, $\\Delta S = nR\\ln(V_2/V_1) \\neq 0$ nếu $V_2 \\neq V_1$.\n- D đúng: theo ý nghĩa hình học của tích phân $A = \\oint p\\,dV$, diện tích hình phẳng giới hạn bởi chu trình trên đồ thị $p\\text{--}V$ bằng độ lớn công trao đổi."
+      },
+      {
+        "id": "DEND01_Q09",
+        "type": "trac_nghiem",
+        "question": "Phát biểu nào sau đây là sai?",
+        "options": [
+          "A. Nguyên lý 1 nhiệt động lực học chỉ áp dụng cho các quá trình thuận nghịch.",
+          "B. Phân tử $\\text{CO}_2$ (thẳng hàng) có số bậc tự do là $5$ (không kể dao động).",
+          "C. Hiệu suất của chu trình Carnot thuận nghịch chỉ phụ thuộc vào nhiệt độ của hai nguồn nhiệt.",
+          "D. Không thể chế tạo được động cơ vĩnh cửu loại hai."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Nguyên lý 1 nhiệt động lực học ($\\Delta U = Q - A$) là định luật bảo toàn năng lượng, đúng cho mọi quá trình (cả thuận nghịch lẫn bất thuận nghịch).\n**Bước 2:** Do đó phát biểu A là sai."
+      },
+      {
+        "id": "DEND01_Q10",
+        "type": "trac_nghiem",
+        "question": "Ở kỳ nén của một động cơ đốt trong, nhiệt độ hỗn hợp khí tăng từ $47^\\circ\\text{C}$ đến $527^\\circ\\text{C}$, thể tích giảm từ $2\\text{ l}$ xuống $0,4\\text{ l}$. Áp suất khí lúc bắt đầu nén là $120\\text{ kPa}$. Coi hỗn hợp khí là khí lý tưởng thuần nhất. Độ tăng áp suất là:",
+        "options": [
+          "A. $1,50 \\cdot 10^{6}\\text{ Pa}$.",
+          "B. $1,20 \\cdot 10^{6}\\text{ Pa}$.",
+          "C. $0,98 \\cdot 10^{6}\\text{ Pa}$.",
+          "D. $1,38 \\cdot 10^{6}\\text{ Pa}$."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Đổi nhiệt độ sang Kelvin: $T_1 = 47 + 273 = 320\\text{ K}$, $T_2 = 527 + 273 = 800\\text{ K}$.\n**Bước 2:** Áp dụng phương trình trạng thái khí lý tưởng $\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}$:\n$$p_2 = p_1 \\frac{V_1}{V_2} \\frac{T_2}{T_1} = 120 \\cdot 10^3 \\cdot \\frac{2}{0,4} \\cdot \\frac{800}{320} = 1,50 \\cdot 10^{6}\\text{ Pa}$$\n**Bước 3:** Độ tăng áp suất là $\\Delta p = p_2 - p_1 = 1,50 \\cdot 10^6 - 0,12 \\cdot 10^6 = 1,38 \\cdot 10^{6}\\text{ Pa}$."
+      },
+      {
+        "id": "DEND01_Q11",
+        "type": "trac_nghiem",
+        "question": "Phát biểu nào sau đây là sai?",
+        "options": [
+          "A. Entropy là hàm trạng thái.",
+          "B. Nguyên lý 2 có thể được suy ra trực tiếp từ nguyên lý 1.",
+          "C. Nguyên lý 1 là định luật bảo toàn và chuyển hóa năng lượng áp dụng cho các quá trình nhiệt.",
+          "D. Trong hệ cô lập, entropy không bao giờ giảm."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Nguyên lý 2 nhiệt động lực học là một định luật thực nghiệm độc lập xác định chiều diễn biến tự nhiên của các quá trình nhiệt, không thể suy ra từ Nguyên lý 1.\n**Bước 2:** Do đó phát biểu sai là B."
+      },
+      {
+        "id": "DEND01_Q12",
+        "type": "trac_nghiem",
+        "question": "Chọn đáp án đúng về vật dẫn ở trạng thái cân bằng tĩnh điện:",
+        "options": [
+          "A. Điện tích luôn phân bố đều trên bề mặt vật dẫn, không phụ thuộc hình dạng.",
+          "B. Điện thế tại mọi điểm bên trong và trên bề mặt vật dẫn đều bằng nhau.",
+          "C. Điện thế bên trong vật dẫn luôn bằng $0$.",
+          "D. Điện trường bên trong vật dẫn bằng $0$ kể cả khi có dòng điện chạy qua nó."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Khi vật dẫn ở trạng thái cân bằng tĩnh điện, cường độ điện trường bên trong vật dẫn $\\vec{E} = \\vec{0}$ và trên bề mặt vuông góc với mặt vật dẫn.\n**Bước 2:** Suy ra hiệu điện thế giữa hai điểm bất kỳ thuộc vật dẫn bằng $0$, tức vật dẫn là một vật đẳng thế (điện thế tại mọi điểm bên trong và trên bề mặt bằng nhau)."
+      },
+      {
+        "id": "DEND01_Q13",
+        "type": "trac_nghiem",
+        "question": "Một đoạn dây mảnh tích điện đều với mật độ điện dài $\\lambda$ được uốn thành cung tròn bán kính $R$, góc ở tâm $\\alpha = 90^\\circ$, đặt trong không khí. Cường độ điện trường tại tâm cung tròn là ($\\epsilon_0$ là hằng số điện):",
+        "options": [
+          "A. $E = \\frac{\\lambda \\sqrt{2}}{4\\pi\\epsilon_0 R}$.",
+          "B. $E = \\frac{\\lambda}{4\\pi\\epsilon_0 R}$.",
+          "C. $E = \\frac{\\lambda \\sqrt{2}}{2\\pi\\epsilon_0 R}$.",
+          "D. $E = \\frac{\\lambda}{8\\epsilon_0 R}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Công thức cường độ điện trường tại tâm một cung tròn bán kính $R$, góc ở tâm $\\alpha$, tích điện đều mật độ dài $\\lambda$:\n$$E = \\frac{2\\lambda \\sin(\\alpha/2)}{4\\pi\\epsilon_0 R}$$\n**Bước 2:** Thay $\\alpha = 90^\\circ \\Rightarrow \\sin(45^\\circ) = \\frac{\\sqrt{2}}{2}$:\n$$E = \\frac{2\\lambda (\\sqrt{2}/2)}{4\\pi\\epsilon_0 R} = \\frac{\\lambda \\sqrt{2}}{4\\pi\\epsilon_0 R}$$"
+      },
+      {
+        "id": "DEND01_Q14",
+        "type": "trac_nghiem",
+        "question": "Phát biểu nào sau đây là đúng?",
+        "options": [
+          "A. Nếu bỏ qua ma sát, hiệu suất của động cơ nhiệt thực có thể đạt $100\\%$.",
+          "B. Nhiệt có thể tự truyền từ vật lạnh sang vật nóng hơn.",
+          "C. Không thể chế tạo động cơ chỉ trao đổi nhiệt với một nguồn duy nhất mà biến toàn bộ nhiệt nhận được thành công.",
+          "D. Hệ số làm lạnh của máy lạnh luôn nhỏ hơn $1$."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Theo phát biểu Kelvin–Planck của Nguyên lý 2 nhiệt động lực học, không thể chế tạo một động cơ hoạt động tuần hoàn chỉ nhận nhiệt từ một nguồn duy nhất và biến toàn bộ nhiệt lượng đó thành công mà không gây ra biến đổi nào khác.\n**Bước 2:** Vậy đáp án đúng là C."
+      },
+      {
+        "id": "DEND01_Q15",
+        "type": "trac_nghiem",
+        "question": "Hai bình thông nhau bằng ống có khóa, chứa cùng một khí lưỡng nguyên tử. Ban đầu khóa đóng. Bình I có thể tích $V_1$, nhiệt độ $T_1 = 300\\text{ K}$, áp suất $p_1 = 2 \\cdot 10^5\\text{ Pa}$. Bình II có thể tích $V_2 = 3V_1$, nhiệt độ $T_2 = 450\\text{ K}$, áp suất $p_2 = p_1/2$. Mở khóa cho khí trộn lẫn (hệ cô lập nhiệt). Áp suất cuối cùng là:",
+        "options": [
+          "A. $1,25 \\cdot 10^{5}\\text{ Pa}$.",
+          "B. $1,0 \\cdot 10^{5}\\text{ Pa}$.",
+          "C. $1,5 \\cdot 10^{5}\\text{ Pa}$.",
+          "D. $0,75 \\cdot 10^{5}\\text{ Pa}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Vì hệ cô lập nhiệt và không thực hiện công ngoài nên tổng nội năng của khí bảo toàn: $U = U_1 + U_2$.\n**Bước 2:** Với cùng loại khí (cùng bậc tự do $i$), nội năng $U = \\frac{i}{2} nRT = \\frac{i}{2} pV$, suy ra:\n$$p(V_1 + V_2) = p_1 V_1 + p_2 V_2 \\Rightarrow p = \\frac{2\\cdot 10^5 \\cdot V_1 + 1\\cdot 10^5 \\cdot 3V_1}{V_1 + 3V_1} = 1,25 \\cdot 10^{5}\\text{ Pa}$$"
+      },
+      {
+        "id": "DEND01_Q16",
+        "type": "trac_nghiem",
+        "question": "Số phân tử khí Oxy chứa trong $1\\text{ m}^3$ ở áp suất $300\\text{ mmHg}$, có vận tốc căn quân phương $500\\text{ m/s}$ là:",
+        "options": [
+          "A. $4,52 \\cdot 10^{24}$ phân tử.",
+          "B. $9,03 \\cdot 10^{24}$ phân tử.",
+          "C. $9,03 \\cdot 10^{21}$ phân tử.",
+          "D. $3,01 \\cdot 10^{24}$ phân tử."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Đổi áp suất sang Pascal: $p = \\frac{300}{760} \\cdot 101325 \\approx 39997\\text{ Pa}$. Khối lượng một phân tử $\\text{O}_2$ là $m_0 = \\frac{0,032}{6,022 \\cdot 10^{23}}\\text{ kg}$.\n**Bước 2:** Từ phương trình cơ bản thuyết động học phân tử $p = \\frac{1}{3} n_0 m_0 v_{\\text{rms}}^2$, số phân tử trong $V = 1\\text{ m}^3$ là:\n$$N = n_0 V = \\frac{3 p V}{m_0 v_{\\text{rms}}^2} = \\frac{3 \\cdot 39997 \\cdot 1}{\\frac{0,032}{6,022 \\cdot 10^{23}} \\cdot 500^2} \\approx 9,03 \\cdot 10^{24}\\text{ phân tử}$$"
+      },
+      {
+        "id": "DEND01_Q17",
+        "type": "trac_nghiem",
+        "question": "Tỉ số giữa lực tĩnh điện và lực hấp dẫn giữa electron và proton trong nguyên tử hydro có bậc độ lớn khoảng:",
+        "options": [
+          "A. $10^{39}$.",
+          "B. $10^{19}$.",
+          "C. $10^{9}$.",
+          "D. $10^{-39}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Lập tỉ số lực tĩnh điện và lực hấp dẫn:\n$$\\frac{F_e}{F_g} = \\frac{k e^2}{G m_e m_p} = \\frac{9\\cdot 10^9 \\cdot (1,6\\cdot 10^{-19})^2}{6,67\\cdot 10^{-11} \\cdot 9,11\\cdot 10^{-31} \\cdot 1,67\\cdot 10^{-27}} \\approx 2,27 \\cdot 10^{39}$$\n**Bước 2:** Bậc độ lớn là $10^{39}$."
+      },
+      {
+        "id": "DEND01_Q18",
+        "type": "trac_nghiem",
+        "question": "Giữa hai sợi dây dẫn hình trụ thẳng, song song, dài vô hạn, có tâm cách nhau $a = 10\\text{ cm}$, đặt một hiệu điện thế $U = 900\\text{ V}$. Bán kính mỗi sợi dây là $r = 1\\text{ mm}$. Cường độ điện trường tại trung điểm khoảng cách giữa hai dây xấp xỉ:",
+        "options": [
+          "A. $1960\\text{ V/m}$.",
+          "B. $7800\\text{ V/m}$.",
+          "C. $3900\\text{ V/m}$.",
+          "D. $2600\\text{ V/m}$."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Với hai dây trụ song song mang mật độ điện dài $+\\lambda$ và $-\\lambda$ ($r \\ll a$), hiệu điện thế giữa hai dây là:\n$$U = \\frac{\\lambda}{\\pi\\epsilon_0}\\ln\\left(\\frac{a}{r}\\right)$$\n**Bước 2:** Cường độ điện trường tại trung điểm (cách mỗi dây $a/2$) là tổng hai điện trường cùng chiều:\n$$E = 2 \\cdot \\frac{\\lambda}{2\\pi\\epsilon_0 (a/2)} = \\frac{2\\lambda}{\\pi\\epsilon_0 a} = \\frac{2U}{a\\ln(a/r)} = \\frac{2 \\cdot 900}{0,1 \\cdot \\ln(100)} \\approx 3909\\text{ V/m} \\approx 3900\\text{ V/m}$$"
+      },
+      {
+        "id": "DEND01_Q19",
+        "type": "trac_nghiem",
+        "question": "Giá trị $1,5\\text{ V}$ ghi trên một viên pin có nghĩa là:",
+        "options": [
+          "A. Cực âm của pin có điện thế $0\\text{ V}$, cực dương có điện thế $1,5\\text{ V}$.",
+          "B. Hiệu điện thế giữa hai cực pin luôn bằng $1,5\\text{ V}$ khi mắc vào mạch.",
+          "C. Công lực lạ dịch chuyển điện tích $+1\\text{ C}$ từ cực dương sang cực âm là $1,5\\text{ J}$.",
+          "D. Công lực lạ dịch chuyển điện tích $+1\\text{ C}$ bên trong pin từ cực âm sang cực dương là $1,5\\text{ J}$."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Giá trị $1,5\\text{ V}$ là suất điện động $\\mathcal{E}$ của pin.\n**Bước 2:** Theo định nghĩa $\\mathcal{E} = \\frac{A_{\\text{lạ}}}{q}$, suất điện động bằng công của lực lạ dịch chuyển một đơn vị điện tích dương ($+1\\text{ C}$) bên trong nguồn điện từ cực âm sang cực dương."
+      },
+      {
+        "id": "DEND01_Q20",
+        "type": "trac_nghiem",
+        "question": "Chọn câu đúng. Lưu số của vectơ cường độ điện trường tĩnh trên một đường cong kín:",
+        "options": [
+          "A. Luôn bằng $0$.",
+          "B. Phụ thuộc vào tổng điện tích nằm bên trong đường cong.",
+          "C. Có thể dương hoặc âm tùy chiều lấy tích phân.",
+          "D. Bằng tổng điện tích bên trong chia cho $\\epsilon_0$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Trường tĩnh điện là một trường thế (công của lực tĩnh điện không phụ thuộc dạng đường đi).\n**Bước 2:** Do đó lưu số của vectơ cường độ điện trường tĩnh dọc theo một đường cong kín bất kỳ luôn bằng $0$: $\\oint \\vec{E} \\cdot d\\vec{l} = 0$."
+      },
+      {
+        "id": "DEND01_Q21",
+        "type": "trac_nghiem",
+        "question": "Thể tích của $16\\text{ g}$ khí Oxy ở áp suất $2\\text{ atm}$ và nhiệt độ $27^\\circ\\text{C}$ là:",
+        "options": [
+          "A. $0,615\\text{ l}$.",
+          "B. Đáp án khác.",
+          "C. $61,5\\text{ l}$.",
+          "D. $6,15\\text{ l}$."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Số mol khí Oxy là $n = \\frac{16}{32} = 0,5\\text{ mol}$, nhiệt độ $T = 27 + 273 = 300\\text{ K}$.\n**Bước 2:** Áp dụng phương trình Clapeyron–Mendeleev với $R = 0,082\\text{ atm}\\cdot\\text{l/(mol}\\cdot\\text{K)}$:\n$$V = \\frac{nRT}{p} = \\frac{0,5 \\cdot 0,082 \\cdot 300}{2} = 6,15\\text{ l}$$"
+      },
+      {
+        "id": "DEND01_Q22",
+        "type": "trac_nghiem",
+        "question": "Một lưỡng cực điện có moment $p = 2 \\cdot 10^{-9}\\text{ C}\\cdot\\text{m}$ đặt trong điện trường đều $E = 500\\text{ N/C}$, ban đầu hợp với điện trường góc $60^\\circ$ sau đó quay về cùng hướng với điện trường. Công do điện trường thực hiện là:",
+        "options": [
+          "A. $-5 \\cdot 10^{-7}\\text{ J}$.",
+          "B. $5 \\cdot 10^{-7}\\text{ J}$.",
+          "C. $1 \\cdot 10^{-6}\\text{ J}$.",
+          "D. $3,7 \\cdot 10^{-7}\\text{ J}$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Thế năng của lưỡng cực trong điện trường đều là $W = -pE\\cos\\theta$.\n**Bước 2:** Công do điện trường thực hiện bằng độ giảm thế năng:\n$$A = W_1 - W_2 = (-pE\\cos 60^\\circ) - (-pE\\cos 0^\\circ) = pE(1 - 0,5) = 2 \\cdot 10^{-9} \\cdot 500 \\cdot 0,5 = 5 \\cdot 10^{-7}\\text{ J}$$"
+      },
+      {
+        "id": "DEND01_Q23",
+        "type": "trac_nghiem",
+        "question": "Hai vòng tròn cùng bán kính $R = 20\\text{ cm}$ đặt song song, đồng trục, cách nhau $a = 15\\text{ cm}$ trong không khí. Một vòng có điện tích $q_1 = 2 \\cdot 10^{-9}\\text{ C}$, vòng kia $q_2 = -2 \\cdot 10^{-9}\\text{ C}$, phân bố đều. Hiệu điện thế giữa hai tâm vòng là:",
+        "options": [
+          "A. $18\\text{ V}$.",
+          "B. $36\\text{ V}$.",
+          "C. $0\\text{ V}$.",
+          "D. $72\\text{ V}$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Khoảng cách từ tâm vòng này đến mọi điểm trên vòng kia là $d = \\sqrt{R^2 + a^2} = \\sqrt{0,2^2 + 0,15^2} = 0,25\\text{ m}$.\n**Bước 2:** Điện thế tại tâm hai vòng:\n$$V_1 = \\frac{k q_1}{R} + \\frac{k q_2}{d}, \\quad V_2 = \\frac{k q_2}{R} + \\frac{k q_1}{d}$$\n**Bước 3:** Với $q_2 = -q_1$, hiệu điện thế giữa hai tâm là:\n$$U = V_1 - V_2 = 2 k q_1 \\left(\\frac{1}{R} - \\frac{1}{d}\\right) = 2 \\cdot 9 \\cdot 10^9 \\cdot 2 \\cdot 10^{-9} \\left(\\frac{1}{0,2} - \\frac{1}{0,25}\\right) = 36\\text{ V}$$"
+      },
+      {
+        "id": "DEND01_Q24",
+        "type": "trac_nghiem",
+        "question": "Phát biểu nào sau đây là sai?",
+        "options": [
+          "A. Nguyên lý 1 nhiệt động lực học cho biết chiều diễn ra của quá trình truyền nhiệt.",
+          "B. Entropy là đại lượng đặc trưng cho mức độ hỗn loạn của hệ.",
+          "C. Nhiệt không thể tự truyền từ vật lạnh sang vật nóng hơn.",
+          "D. Hệ số làm lạnh của máy lạnh có thể lớn hơn $1$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Nguyên lý 1 chỉ nói lên sự bảo toàn năng lượng, không cho biết chiều diễn biến của quá trình nhiệt (đó là vai trò của Nguyên lý 2).\n**Bước 2:** Vậy phát biểu sai là A."
+      },
+      {
+        "id": "DEND01_Q25",
+        "type": "trac_nghiem",
+        "question": "Chọn phát biểu sai:",
+        "options": [
+          "A. Nội năng của khí lý tưởng chỉ phụ thuộc vào nhiệt độ.",
+          "B. Với khí lý tưởng, nén đoạn nhiệt làm nhiệt độ khí giảm.",
+          "C. Các phân tử khí lý tưởng chỉ tương tác với nhau khi va chạm.",
+          "D. Động năng tịnh tiến trung bình của một phân tử khí lý tưởng bằng $3kT/2$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Khi nén đoạn nhiệt ($Q = 0$, khí nhận công $A < 0$), theo Nguyên lý 1 ta có $\\Delta U = -A > 0$.\n**Bước 2:** Nội năng tăng nên nhiệt độ của khí lý tưởng phải tăng lên. Do đó phát biểu sai là B."
+      },
+      {
+        "id": "DEND01_Q26",
+        "type": "trac_nghiem",
+        "question": "Chọn phát biểu đúng:",
+        "options": [
+          "A. Nhiệt dung riêng mol của khí lý tưởng trong quá trình đoạn nhiệt bằng $0$.",
+          "B. Nhiệt dung mol đẳng áp nhỏ hơn nhiệt dung mol đẳng tích.",
+          "C. Vận tốc căn quân phương là vận tốc lớn nhất mà phân tử khí có thể đạt được.",
+          "D. Động năng trung bình của phân tử khí lý tưởng tỉ lệ với căn bậc hai nhiệt độ."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Theo định nghĩa nhiệt dung mol $C = \\frac{\\delta Q}{n\\,dT}$.\n**Bước 2:** Trong quá trình đoạn nhiệt, $\\delta Q = 0$ trong khi $dT \\neq 0$, suy ra $C = 0$. Đáp án đúng là A."
+      },
+      {
+        "id": "DEND01_Q27",
+        "type": "trac_nghiem",
+        "question": "Chọn phát biểu đúng:",
+        "options": [
+          "A. Thông lượng điện trường qua một mặt kín chỉ phụ thuộc vào tổng điện tích nằm bên trong mặt kín đó.",
+          "B. Mặt Gauss có thể là một mặt hở.",
+          "C. Điện trường tại mỗi điểm trên mặt Gauss chỉ do các điện tích bên trong mặt gây ra.",
+          "D. Thông lượng điện trường qua mặt kín khác $0$ nếu có điện tích đặt bên ngoài mặt."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Theo định lý Ostrogradsky–Gauss: $\\Phi_E = \\oint_S \\vec{E} \\cdot d\\vec{S} = \\frac{\\sum q_{\\text{trong}}}{\\epsilon_0}$.\n**Bước 2:** Thông lượng điện trường qua một mặt kín chỉ phụ thuộc vào tổng đại số các điện tích nằm bên trong mặt kín đó."
+      },
+      {
+        "id": "DEND01_Q28",
+        "type": "trac_nghiem",
+        "question": "Tủ lạnh theo chu trình Carnot hoạt động với nhiệt độ phòng $27^\\circ\\text{C}$ và nhiệt độ ngăn lạnh $-13^\\circ\\text{C}$. Mỗi phút tủ chuyển $60\\text{ g}$ nước ở $27^\\circ\\text{C}$ thành nước đá ở $-13^\\circ\\text{C}$. Biết nhiệt dung riêng của nước $4,186\\text{ kJ/kgK}$, của nước đá $2,090\\text{ kJ/kgK}$, nhiệt nóng chảy của nước đá $333\\text{ kJ/kg}$. Công suất cung cấp cho tủ lạnh là:",
+        "options": [
+          "A. $P = 473\\text{ W}$.",
+          "B. $P = 7,3\\text{ W}$.",
+          "C. $P = 72,8\\text{ W}$.",
+          "D. $P = 112\\text{ W}$."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính nhiệt lượng cần lấy ra từ $m = 0,06\\text{ kg}$ nước trong $t = 60\\text{ s}$ (làm lạnh nước từ $27^\\circ\\text{C} \\to 0^\\circ\\text{C}$, đông đặc ở $0^\\circ\\text{C}$, làm lạnh đá từ $0^\\circ\\text{C} \\to -13^\\circ\\text{C}$):\n$$Q_2 = 0,06 \\cdot (4186 \\cdot 27 + 333000 + 2090 \\cdot 13) = 28391,52\\text{ J}$$\n**Bước 2:** Với $T_1 = 300\\text{ K}, T_2 = 260\\text{ K}$, hệ số làm lạnh Carnot là $\\varepsilon = \\frac{T_2}{T_1 - T_2} = \\frac{Q_2}{A}$. Suy ra công cung cấp mỗi phút:\n$$A = Q_2 \\frac{T_1 - T_2}{T_2} = 28391,52 \\cdot \\frac{40}{260} \\approx 4367,93\\text{ J}$$\n**Bước 3:** Công suất cung cấp cho tủ lạnh: $P = \\frac{A}{60} \\approx 72,8\\text{ W}$."
+      },
+      {
+        "id": "DEND01_Q29",
+        "type": "trac_nghiem",
+        "question": "Một điện tích điểm $q$ đặt cách một tấm kim loại phẳng rộng, nối đất, một đoạn $a$. Mật độ điện mặt cảm ứng tại điểm trên tấm cách chân đường vuông góc hạ từ $q$ một khoảng bằng $a$ là:",
+        "options": [
+          "A. $\\sigma = -\\frac{q}{4\\sqrt{2}\\pi a^2}$.",
+          "B. $\\sigma = -\\frac{q}{2\\pi a^2}$.",
+          "C. $\\sigma = -\\frac{q}{8\\pi a^2}$.",
+          "D. $\\sigma = -\\frac{q}{4\\pi a^2}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Áp dụng phương pháp ảnh điện: thay tấm kim loại nối đất bằng điện tích ảnh $q' = -q$ đặt đối xứng với $q$ qua mặt phẳng tấm.\n**Bước 2:** Tại điểm $M$ trên mặt tấm cách chân đường vuông góc một khoảng $a$, khoảng cách từ $q$ và $q'$ đến $M$ là $r = a\\sqrt{2}$, góc hợp bởi phương bán kính và pháp tuyến là $\\theta = 45^\\circ$ ($\\cos\\theta = \\frac{1}{\\sqrt{2}}$).\n**Bước 3:** Cường độ điện trường tổng hợp vuông góc với mặt tấm:\n$$E = 2 \\cdot \\frac{q}{4\\pi\\epsilon_0 r^2}\\cos\\theta = \\frac{2q}{4\\pi\\epsilon_0 (2a^2)} \\cdot \\frac{1}{\\sqrt{2}} = \\frac{q}{4\\sqrt{2}\\pi\\epsilon_0 a^2}$$\n**Bước 4:** Mật độ điện mặt cảm ứng là $\\sigma = -\\epsilon_0 E = -\\frac{q}{4\\sqrt{2}\\pi a^2}$."
+      },
+      {
+        "id": "DEND01_Q30",
+        "type": "trac_nghiem",
+        "question": "Hai điện tích điểm tự do $q$ và $4q$ ($q > 0$) đặt cách nhau một khoảng $d$. Phải đặt điện tích thứ ba $q_0$ như thế nào để cả hệ ba điện tích cân bằng?",
+        "options": [
+          "A. $q_0 = +\\frac{4q}{9}$, đặt cách $q$ một khoảng $\\frac{d}{3}$, nằm giữa hai điện tích.",
+          "B. $q_0 = -\\frac{4q}{9}$, đặt cách $q$ một khoảng $\\frac{2d}{3}$, nằm giữa hai điện tích.",
+          "C. Hệ không thể cân bằng với bất kỳ $q_0$ nào.",
+          "D. $q_0 = -\\frac{4q}{9}$, đặt cách $q$ một khoảng $\\frac{d}{3}$, nằm giữa hai điện tích."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Để $q_0$ cân bằng trong điện trường của hai điện tích cùng dấu $q$ và $4q$, $q_0$ phải nằm trên đoạn thẳng nối hai điện tích và cách $q$ một khoảng $x$ thỏa mãn:\n$$\\frac{q}{x^2} = \\frac{4q}{(d - x)^2} \\Rightarrow d - x = 2x \\Rightarrow x = \\frac{d}{3}$$\n**Bước 2:** Để $q$ cân bằng, lực hút của $q_0$ phải cân bằng lực đẩy của $4q$, suy ra $q_0 < 0$ và:\n$$\\frac{|q_0| q}{(d/3)^2} = \\frac{4q^2}{d^2} \\Rightarrow |q_0| = \\frac{4q}{9} \\Rightarrow q_0 = -\\frac{4q}{9}$$"
+      }
+    ]
+  }
+]
