@@ -1,0 +1,562 @@
+[
+  {
+    "exam_id": "DE_11",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK221 - Ca 3 (Mã đề 2211)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE11_Q01",
+        "type": "trac_nghiem",
+        "question": "Một hàm số $f$ liên tục trên $[3, 5.4]$ có giá trị được cho trong bảng bên dưới. Dùng tổng Riemann trung tâm với $4$ đoạn chia để tính diện tích miền phẳng giới hạn bởi đồ thị hàm số này với trục hoành (bỏ qua đơn vị tính), ta được kết quả là",
+        "table": {
+          "headers": [
+            "$x$",
+            "$3$",
+            "$3.3$",
+            "$3.6$",
+            "$3.9$",
+            "$4.2$",
+            "$4.5$",
+            "$4.8$",
+            "$5.1$",
+            "$5.4$"
+          ],
+          "rows": [
+            [
+              "$f(x)$",
+              "$3.1$",
+              "$3.11$",
+              "$2.4$",
+              "$2.5$",
+              "$2.62$",
+              "$2.81$",
+              "$2.93$",
+              "$3.12$",
+              "$3.27$"
+            ]
+          ]
+        },
+        "options": [
+          "A. $3.462$",
+          "B. $6.63$",
+          "C. $6.924$",
+          "D. $6.732$",
+          "E. $3.315$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Độ dài mỗi đoạn chia: $\\Delta x = \\frac{5.4 - 3}{4} = 0.6$.\n**Bước 2:** Các điểm trung tâm của 4 đoạn là $3.3, 3.9, 4.5, 5.1$.\n**Bước 3:** $M_4 = 0.6(3.11 + 2.5 + 2.81 + 3.12) = 0.6 \\times 11.54 = 6.924$."
+      },
+      {
+        "id": "DE11_Q02",
+        "type": "trac_nghiem",
+        "question": "Nếu dùng tổng Riemann trái với $10$ đoạn chia bằng nhau để tính gần đúng $\\int_{4}^{8} \\sqrt{x^2 + 8x}\\,dx$, ta được kết quả là",
+        "options": [
+          "A. $36.2248$",
+          "B. $36.0248$",
+          "C. $35.4248$",
+          "D. $35.4248$",
+          "E. $35.7248$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Độ dài mỗi đoạn chia: $\\Delta x = \\frac{8 - 4}{10} = 0.4$. Các mốc bên trái là $x_i = 4 + 0.4i$ với $i = 0, 1, \\dots, 9$.\n**Bước 2:** Tính tổng Riemann trái:\n$$L_{10} = 0.4 \\sum_{i=0}^{9} \\sqrt{(4 + 0.4i)^2 + 8(4 + 0.4i)} \\approx 0.4 \\times 89.3120 = 35.7248$$"
+      },
+      {
+        "id": "DE11_Q03",
+        "type": "trac_nghiem",
+        "question": "Xét phương trình vi phân $y'' - 3y' + by = 0$. Với giá trị nào của $b$ thì phương trình có một nghiệm riêng $y_r = 7e^{-x} + 9e^{4x}$?",
+        "options": [
+          "A. $-9$",
+          "B. $-3$",
+          "C. $-6$",
+          "D. $0$",
+          "E. $-4$"
+        ],
+        "answer": "E",
+        "solution": "Vì $e^{-x}$ và $e^{4x}$ đều là nghiệm của phương trình thuần nhất nên $\\lambda_1 = -1$ và $\\lambda_2 = 4$ là hai nghiệm của phương trình đặc trưng:\n$$(\\lambda + 1)(\\lambda - 4) = \\lambda^2 - 3\\lambda - 4 = 0 \\Rightarrow b = -4$$"
+      },
+      {
+        "id": "DE11_Q04",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f$ có đạo hàm tại mọi điểm thỏa $f'(x) = \\frac{1}{\\cosh^2(5x)}$ và $f(0) = 3$. Giá trị của $f(0.1)$ là",
+        "options": [
+          "A. $3.1093$",
+          "B. $3.0924$",
+          "C. $0.1093$",
+          "D. $3.4621$",
+          "E. $0.0924$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Lấy nguyên hàm: $f(x) = \\int \\frac{dx}{\\cosh^2(5x)} = \\frac{1}{5}\\tanh(5x) + C$.\n**Bước 2:** Từ $f(0) = 3 \\Rightarrow C = 3$.\n**Bước 3:** Tính $f(0.1) = 3 + 0.2\\tanh(0.5) \\approx 3 + 0.2(0.46212) = 3.0924$."
+      },
+      {
+        "id": "DE11_Q05",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x) = \\int_{5}^{x^2} \\frac{\\sin(t)}{t^2}\\,dt$. Tính $f'(8)$.",
+        "options": [
+          "A. $0.3036$",
+          "B. $0.0015$",
+          "C. $0.0036$",
+          "D. $0.2002$",
+          "E. $0.0002$"
+        ],
+        "answer": "C",
+        "solution": "Theo định lý cơ bản của giải tích: $f'(x) = \\frac{\\sin(x^2)}{x^4} \\cdot 2x = \\frac{2\\sin(x^2)}{x^3}$.\nThay $x = 8$: $f'(8) = \\frac{2\\sin(64)}{512} = \\frac{\\sin(64)}{256} \\approx \\frac{0.92003}{256} \\approx 0.0036$ (radian)."
+      },
+      {
+        "id": "DE11_Q06",
+        "type": "trac_nghiem",
+        "question": "Xét một mạch điện RL đơn giản. Kể từ lúc đóng mạch ($t = 0$), cường độ dòng điện thỏa $I(t) = 5 - 5e^{-3t}\\;(\\text{A})$. Tính cường độ dòng điện trung bình trong $3.8$ giây đầu tiên.",
+        "options": [
+          "A. $4.5814$",
+          "B. $4.5594$",
+          "C. $4.5614$",
+          "D. $4.5514$",
+          "E. $4.5714$"
+        ],
+        "answer": "C",
+        "solution": "Cường độ dòng điện trung bình trên $[0, 3.8]$:\n$$I_{\\text{tb}} = \\frac{1}{3.8}\\int_{0}^{3.8} (5 - 5e^{-3t})\\,dt = \\frac{1}{3.8}\\left[ 5t + \\frac{5}{3}e^{-3t} \\right]_0^{3.8} = 5 + \\frac{5}{11.4}(e^{-11.4} - 1) \\approx 4.5614\\text{ A}$$"
+      },
+      {
+        "id": "DE11_Q07",
+        "type": "trac_nghiem",
+        "question": "Xét phương trình vi phân $y^4(1 + 16x^2)\\,dy - 8\\arctan(4x)\\,dx = 0$ với điều kiện đầu $y(0) = 1$. Giá trị của $y(3.5)$ là",
+        "options": [
+          "A. $2.1503$",
+          "B. $2.4503$",
+          "C. $2.1503$",
+          "D. $1.6503$",
+          "E. $0.6403$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tách biến và lấy nguyên hàm hai vế:\n$$\\int y^4\\,dy = \\int \\frac{8\\arctan(4x)}{1 + 16x^2}\\,dx = 2\\int \\arctan(4x)\\,d(\\arctan(4x)) \\Rightarrow \\frac{y^5}{5} = \\arctan^2(4x) + C$$\n**Bước 2:** Từ $y(0) = 1 \\Rightarrow C = \\frac{1}{5} \\Rightarrow y^5 = 1 + 5\\arctan^2(4x)$.\n**Bước 3:** Thay $x = 3.5$: $y(3.5) = \\sqrt[5]{1 + 5\\arctan^2(14)} \\approx \\sqrt[5]{12.2423} \\approx 1.6503$."
+      },
+      {
+        "id": "DE11_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình vi phân $y'(x) + \\frac{y}{x} = 15x$ với $x > 0$. Nếu biết $y(1) = 0$ thì $y(4)$ là",
+        "options": [
+          "A. $78.75$",
+          "B. $77.75$",
+          "C. $80.75$",
+          "D. $79.25$",
+          "E. $78.5$"
+        ],
+        "answer": "A",
+        "solution": "Nhân hai vế với $x$: $(xy)' = 15x^2 \\Rightarrow xy = 5x^3 + C \\Rightarrow y = 5x^2 + \\frac{C}{x}$.\nTừ $y(1) = 0 \\Rightarrow C = -5$. Suy ra $y(4) = 5(16) - \\frac{5}{4} = 78.75$."
+      },
+      {
+        "id": "DE11_Q09",
+        "type": "trac_nghiem",
+        "question": "Xét phương trình vi phân $(x^2 + y^2)y' = 4xy$. Nếu đặt $u = \\frac{y}{x}$ thì phương trình trên có thể được đưa về dạng nào sau đây?",
+        "options": [
+          "A. $\\frac{(1 + u^2)\\,du}{3u - u^3} = \\frac{dx}{x}$",
+          "B. $\\frac{du}{3u - u^3} = \\frac{dx}{x}$",
+          "C. $\\frac{du}{4u + u^3} = \\frac{dx}{2x}$",
+          "D. $\\frac{(1 + u^2)\\,du}{3u - u^3} = \\frac{dx}{2x}$",
+          "E. $\\frac{(1 + u^2)\\,du}{4u - u^3} = \\frac{dx}{x}$"
+        ],
+        "answer": "A",
+        "solution": "Với $y = ux \\Rightarrow y' = u'x + u$. Thay vào phương trình đã chia cho $x^2$:\n$$u'x + u = \\frac{4u}{1 + u^2} \\Leftrightarrow u'x = \\frac{3u - u^3}{1 + u^2} \\Leftrightarrow \\frac{(1 + u^2)\\,du}{3u - u^3} = \\frac{dx}{x}$$"
+      },
+      {
+        "id": "DE11_Q10",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình vi phân $y'' - 10y' + (25 + a)y = 41x^2 - 20x + 2$. Biết phương trình có một nghiệm riêng dạng $x^2 + bx$ ($b$ là hằng số). Tìm nghiệm tổng quát của phương trình.",
+        "options": [
+          "A. $C_1 e^{5x}\\cos(4x) + C_2 e^{5x}\\sin(4x) + x^2 - 2$",
+          "B. $C_1 e^{4x}\\cos(4x) + C_2 e^{4x}\\sin(5x) + x^2$",
+          "C. $C_1 e^{5x}\\cos(4x) + C_2 e^{5x}\\sin(4x) + x^2 - 25$",
+          "D. $C_1 e^{5x}\\cos(4x) + C_2 e^{5x}\\sin(4x) + x^2$",
+          "E. $C_1 e^{4x}\\cos(4x) + C_2 e^{4x}\\sin(4x) + x^2 - 20$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Thay $y_r = x^2 + bx$ vào phương trình: $2 - 10(2x + b) + (25 + a)(x^2 + bx) = 41x^2 - 20x + 2$.\nĐồng nhất hệ số: $25 + a = 41 \\Rightarrow a = 16$; $-20 + 41b = -20 \\Rightarrow b = 0$, nên $y_r = x^2$.\n**Bước 2:** Phương trình đặc trưng $\\lambda^2 - 10\\lambda + 41 = 0 \\Leftrightarrow \\lambda = 5 \\pm 4i$.\nVậy nghiệm tổng quát là $C_1 e^{5x}\\cos(4x) + C_2 e^{5x}\\sin(4x) + x^2$."
+      },
+      {
+        "id": "DE11_Q11",
+        "type": "trac_nghiem",
+        "question": "Tính diện tích mặt tròn xoay tạo ra khi phần đường cong $y = x^2 - 2x$ nằm dưới đường thẳng $y = 3x - 6$ quay quanh trục $Ox$ (bỏ qua đơn vị tính).",
+        "options": [
+          "A. $14.7561$",
+          "B. $15.9174$",
+          "C. $7.9587$",
+          "D. $50.7506$",
+          "E. $29.5121$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Tìm giao điểm: $x^2 - 2x = 3x - 6 \\Leftrightarrow x = 2$ hoặc $x = 3$. Trên $[2, 3]$, $y = x^2 - 2x \\ge 0$ và $y' = 2x - 2$.\n**Bước 2:** Diện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{2}^{3} (x^2 - 2x)\\sqrt{1 + (2x - 2)^2}\\,dx \\approx 29.5121$$"
+      },
+      {
+        "id": "DE11_Q12",
+        "type": "trac_nghiem",
+        "question": "Cho $D$ là miền được tô đậm trong hình vẽ (giới hạn bởi trục $Oy$, đường cong $y = a\\sqrt{x}$ và cung tròn $x^2 + y^2 = R^2$ ở góc phần tư thứ nhất). Tính thể tích vật thể tròn xoay tạo ra khi quay miền $D$ quanh trục $Ox$, với $a = 2$ và $R = 2$.",
+        "svg": "<svg viewBox='0 0 240 200' xmlns='http://www.w3.org/2000/svg' style='max-width:240px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><path d='M 45,165 L 45,55 A 110,110 0 0 1 91,65 Q 60,105 45,165 Z' fill='#bae6fd'/><line x1='20' y1='165' x2='210' y2='165' stroke='#0f172a' stroke-width='1.5'/><line x1='45' y1='185' x2='45' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='210,165 202,161 202,169' fill='#0f172a'/><polygon points='45,18 41,26 49,26' fill='#0f172a'/><path d='M 45,55 A 110,110 0 0 1 155,165' fill='none' stroke='#1d4ed8' stroke-dasharray='5 4' stroke-width='1.8'/><path d='M 45,165 Q 58,95 118,38' fill='none' stroke='#1d4ed8' stroke-width='2'/><g font-family='serif' font-size='13' fill='#0f172a'><text x='214' y='169' font-style='italic'>x</text><text x='30' y='24' font-style='italic'>y</text><text x='124' y='44' font-style='italic' fill='#1d4ed8'>y = a√x</text><text x='145' y='105' font-style='italic'>x² + y² = R²</text></g></svg>",
+        "options": [
+          "A. $11.2057$",
+          "B. $5.3028$",
+          "C. $11.0057$",
+          "D. $5.7028$",
+          "E. $5.5028$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Với $a = 2, R = 2$, tìm giao điểm của $y = 2\\sqrt{x}$ và $x^2 + y^2 = 4$:\n$$x^2 + 4x = 4 \\Leftrightarrow x = 2\\sqrt{2} - 2 \\approx 0.8284$$\n**Bước 2:** Dùng phương pháp vòng đệm (washer) quay quanh trục $Ox$:\n$$V = \\pi \\int_{0}^{2\\sqrt{2}-2} \\left[(4 - x^2) - 4x\\right]dx = \\pi \\left[ 4x - 2x^2 - \\frac{x^3}{3} \\right]_0^{2\\sqrt{2}-2} \\approx 5.5028$$"
+      },
+      {
+        "id": "DE11_Q13",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f$ có đạo hàm tại mọi điểm và thỏa mãn $f(-2) = f(1) = 0$. Nếu biết $\\int_{-2}^{1} x f'(x)\\,dx = 4$ thì giá trị của $\\int_{-2}^{1} f(x)\\,dx$ là",
+        "options": [
+          "A. $-3$",
+          "B. $3$",
+          "C. $0$",
+          "D. $-4$",
+          "E. $4$"
+        ],
+        "answer": "D",
+        "solution": "Tích phân từng phần với $u = x, dv = f'(x)dx$:\n$$4 = \\left. x f(x) \\right|_{-2}^{1} - \\int_{-2}^{1} f(x)\\,dx = 0 - \\int_{-2}^{1} f(x)\\,dx \\Rightarrow \\int_{-2}^{1} f(x)\\,dx = -4$$"
+      },
+      {
+        "id": "DE11_Q14",
+        "type": "trac_nghiem",
+        "question": "Cho $I = \\int_{-4}^{+\\infty} \\frac{dx}{x^2(x^2 + 16)}$. Khẳng định nào sau đây đúng?",
+        "options": [
+          "A. $I$ phân kỳ",
+          "B. $I = \\frac{1}{64}\\left(1 + \\frac{3\\pi}{4}\\right)$",
+          "C. $I = \\frac{1}{64}\\left(1 - \\frac{3\\pi}{4}\\right)$",
+          "D. $I = -\\frac{1}{64}\\left(1 + \\frac{3\\pi}{4}\\right)$",
+          "E. $I = -\\frac{1}{64}\\left(1 - \\frac{3\\pi}{4}\\right)$"
+        ],
+        "answer": "A",
+        "solution": "Hàm dưới dấu tích phân có điểm kỳ dị tại $x = 0 \\in (-4, +\\infty)$. Khi $x \\to 0$, $\\frac{1}{x^2(x^2+16)} \\sim \\frac{1}{16x^2}$. Vì $\\int_0^1 \\frac{dx}{x^2}$ phân kỳ ($p = 2 \\ge 1$) nên $I$ **phân kỳ**."
+      },
+      {
+        "id": "DE11_Q15",
+        "type": "trac_nghiem",
+        "question": "Xét hệ phương trình vi phân $\\begin{cases} x'(t) = -x(t) - 2y(t) - 6t^2 \\\\ y'(t) = 6x(t) + 2y(t) + t \\end{cases}$. Nếu viết $y(t) = y$ thì hệ trên có thể được biến đổi để thu được phương trình nào dưới đây?",
+        "options": [
+          "A. $y'' + y' + 10y = -36t^2 - t + 1$",
+          "B. $y'' - y' + 10y = -36t^2 + t + 1$",
+          "C. $y'' - y' - 10y = -36t^2 + t + 1$",
+          "D. $y'' - y' - 10y = -36t^2 - t + 1$",
+          "E. $y'' + y' + 10y = -36t^2 + t + 1$"
+        ],
+        "answer": "B",
+        "solution": "Từ phương trình (2) rút $6x = y' - 2y - t$. Đạo hàm (2) rồi thế (1) vào:\n$$y'' = 6(-x - 2y - 6t^2) + 2y' + 1 = -(y' - 2y - t) - 12y - 36t^2 + 2y' + 1$$\nRút gọn ta được $y'' - y' + 10y = -36t^2 + t + 1$."
+      },
+      {
+        "id": "DE11_Q16",
+        "type": "trac_nghiem",
+        "question": "Số cá thể $P(t)$ của một loài sau $t$ tháng thỏa phương trình Logistic $P'(t) = 0.08P(t)\\left(1 - \\frac{P(t)}{1000}\\right)$. Nếu ban đầu số cá thể là $300$, số cá thể sau $20$ tháng gần với số nào nhất?",
+        "options": [
+          "A. $780$",
+          "B. $760$",
+          "C. $580$",
+          "D. $700$",
+          "E. $680$"
+        ],
+        "answer": "E",
+        "solution": "Công thức nghiệm Logistic với $M = 1000, k = 0.08, P(0) = 300$:\n$$P(t) = \\frac{1000}{1 + \\frac{1000 - 300}{300}e^{-0.08t}} = \\frac{1000}{1 + \\frac{7}{3}e^{-0.08t}}$$\nThay $t = 20$: $P(20) = \\frac{1000}{1 + \\frac{7}{3}e^{-1.6}} \\approx 679.77 \\approx 680$."
+      },
+      {
+        "id": "DE11_Q17",
+        "type": "tu_luan",
+        "question": "[Tự luận] Cho $f(x)$ là một hàm số liên tục tại mọi điểm và diện tích miền phẳng giới hạn bởi đồ thị của $f$ và trục hoành trên miền $5 \\le x \\le t$ với $t \\ge 5$ là $S(t) = 6t^3 - 30t^2$. Hãy xác định hàm số $f(x)$ (trên $[5, +\\infty)$).",
+        "answer": "$f(x) = 18x^2 - 60x$ hoặc $f(x) = -18x^2 + 60x$ (với $x \\ge 5$)",
+        "solution": "**Bước 1:** Theo định nghĩa diện tích hình phẳng: $S(t) = \\int_{5}^{t} |f(x)|\\,dx = 6t^3 - 30t^2$.\n**Bước 2:** Đạo hàm hai vế theo $t$: $|f(t)| = S'(t) = 18t^2 - 60t = 6t(3t - 10) > 0$ với mọi $t \\ge 5$.\n**Bước 3:** Vì $f$ liên tục và $|f(x)| > 0$ trên $[5, +\\infty)$ nên $f(x)$ không đổi dấu trên miền này. Do đó có 2 hàm số thỏa mãn trên $[5, +\\infty)$:\n$$f(x) = 18x^2 - 60x \\quad \\text{hoặc} \\quad f(x) = 60x - 18x^2$$"
+      },
+      {
+        "id": "DE11_Q18",
+        "type": "tu_luan",
+        "question": "[Tự luận] Giả sử đường cong trong hình bên (dạng chuông đối xứng qua trục $Oy$, tiệm cận $Ox$ khi $x \\to \\pm\\infty$) là đồ thị của nghiệm $y(x)$ của một trong các phương trình vi phân sau:\na) $y' = xy$\nb) $y' = 4 - xy$\nc) $y' = -4xy$\nHãy chọn phương trình vi phân thích hợp cho đồ thị đã cho và giải thích.",
+        "svg": "<svg viewBox='0 0 240 160' xmlns='http://www.w3.org/2000/svg' style='max-width:240px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><line x1='15' y1='130' x2='225' y2='130' stroke='#0f172a' stroke-width='1.5'/><line x1='120' y1='150' x2='120' y2='15' stroke='#0f172a' stroke-width='1.5'/><polygon points='225,130 217,126 217,134' fill='#0f172a'/><polygon points='120,15 116,23 124,23' fill='#0f172a'/><path d='M 25,128 C 70,127 90,40 120,40 C 150,40 170,127 215,128' fill='none' stroke='#1d4ed8' stroke-width='2.2'/><g font-family='serif' font-size='13' fill='#0f172a'><text x='228' y='134' font-style='italic'>x</text><text x='106' y='22' font-style='italic'>y</text></g></svg>",
+        "answer": "Phương trình c) $y' = -4xy$",
+        "solution": "**Phân tích 3 phương trình:**\n- **a) $y' = xy$:** Giải tách biến được $y = Ce^{x^2/2}$. Nếu $C > 0$, hàm đồng biến khi $x > 0$ và tiến ra $+\\infty$ khi $x \\to \\pm\\infty$ (dạng chữ U).\n- **b) $y' = 4 - xy$:** Tại $x = 0$, $y'(0) = 4 > 0$ nên tiếp tuyến tại giao điểm với trục $Oy$ dốc lên, không nằm ngang (không đối xứng qua $Oy$).\n- **c) $y' = -4xy$:** Giải tách biến được $y = Ce^{-2x^2}$ ($C > 0$). Đồ thị luôn dương, đối xứng qua $Oy$, đạt cực đại tại $x = 0$ ($y'(0) = 0$), đồng biến khi $x < 0$, nghịch biến khi $x > 0$ và tiến về $0$ khi $x \\to \\pm\\infty$.\nVậy phương trình phù hợp là **c) $y' = -4xy$**."
+      }
+    ]
+  },
+  {
+    "exam_id": "DE_13",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK201 - Ca 1 (Mã đề 7611)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE13_Q01",
+        "type": "trac_nghiem",
+        "question": "Tìm nghiệm phương trình $3y'' + y' - 2y = 0$ thỏa điều kiện $y(0) = 0$, $y'(0) = \\frac{5}{3}$.",
+        "options": [
+          "A. $y = e^{3x/2} + e^{-x}$",
+          "B. $y = e^{2x/3} - e^{-x}$",
+          "C. Các câu khác sai",
+          "D. $y = e^{2x/3} + e^{-x}$",
+          "E. $y = e^{3x/2} - e^{-x}$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Phương trình đặc trưng $3\\lambda^2 + \\lambda - 2 = 0 \\Leftrightarrow \\lambda = \\frac{2}{3}$ hoặc $\\lambda = -1$, nên $y = C_1 e^{2x/3} + C_2 e^{-x}$.\n**Bước 2:** Giải hệ $C_1 + C_2 = 0$ và $\\frac{2}{3}C_1 - C_2 = \\frac{5}{3}$ thu được $C_1 = 1, C_2 = -1$.\nVậy $y = e^{2x/3} - e^{-x}$."
+      },
+      {
+        "id": "DE13_Q02",
+        "type": "trac_nghiem",
+        "question": "Nghiệm riêng của phương trình $(x + 2y)\\,dx = x\\,dy$ thỏa điều kiện $y(1) = 1$ là:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $y = 2x^2 - 2x + 1$",
+          "C. $y = 2x^2 - x$",
+          "D. $y = x^2 - x + 1$",
+          "E. $y = 2x^2 + x - 1$"
+        ],
+        "answer": "C",
+        "solution": "Viết lại phương trình tuyến tính cấp 1: $y' - \\frac{2}{x}y = 1$. Thừa số tích phân $\\mu(x) = x^{-2}$.\n$$\\left(\\frac{y}{x^2}\\right)' = \\frac{1}{x^2} \\Rightarrow \\frac{y}{x^2} = -\\frac{1}{x} + C \\Rightarrow y = Cx^2 - x$$\nThay $y(1) = 1 \\Rightarrow C = 2$, suy ra $y = 2x^2 - x$."
+      },
+      {
+        "id": "DE13_Q03",
+        "type": "trac_nghiem",
+        "question": "Trong hình bên dưới, cho biết diện tích $S_2$ gấp $3$ lần diện tích $S_1$. Tìm mối liên hệ giữa hoành độ $a$ của điểm $A$ và hoành độ $b$ của điểm $B$.",
+        "svg": "<svg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg' style='max-width:220px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><path d='M 30,185 Q 85,180 115,120 L 115,185 Z' fill='#fed7aa'/><path d='M 115,120 Q 145,80 165,35 L 165,185 L 115,185 Z' fill='#fecaca'/><line x1='15' y1='185' x2='195' y2='185' stroke='#0f172a' stroke-width='1.5'/><line x1='30' y1='200' x2='30' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='195,185 187,181 187,189' fill='#0f172a'/><polygon points='30,18 26,26 34,26' fill='#0f172a'/><path d='M 30,185 Q 115,180 172,22' fill='none' stroke='#991b1b' stroke-width='2'/><line x1='115' y1='120' x2='115' y2='185' stroke='#0f172a' stroke-dasharray='4 3'/><line x1='165' y1='35' x2='165' y2='185' stroke='#0f172a' stroke-dasharray='4 3'/><circle cx='115' cy='185' r='3' fill='#1d4ed8'/><circle cx='165' cy='185' r='3' fill='#1d4ed8'/><g font-family='serif' font-size='13' fill='#0f172a'><text x='199' y='189' font-style='italic'>x</text><text x='16' y='24' font-style='italic'>y</text><text x='44' y='118' font-style='italic'>y = x²</text><text x='86' y='172' font-style='italic'>S₁</text><text x='134' y='135' font-style='italic'>S₂</text><text x='110' y='204' font-style='italic' fill='#1d4ed8'>A</text><text x='160' y='204' font-style='italic' fill='#1d4ed8'>B</text></g></svg>",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $b = a\\sqrt[3]{4}$.",
+          "C. $b = a\\sqrt{3}$.",
+          "D. $b = 3a$.",
+          "E. $b = 4a$."
+        ],
+        "answer": "B",
+        "solution": "Vì $S_2 = 3S_1$ nên tổng diện tích $S_1 + S_2 = 4S_1$:\n$$\\int_{0}^{b} x^2\\,dx = 4\\int_{0}^{a} x^2\\,dx \\Leftrightarrow \\frac{b^3}{3} = 4\\frac{a^3}{3} \\Leftrightarrow b = a\\sqrt[3]{4}$$"
+      },
+      {
+        "id": "DE13_Q04",
+        "type": "trac_nghiem",
+        "question": "Tính tích phân $I = \\int_{2}^{a} \\frac{x\\,dx}{\\sqrt{x^2 - 4}},\\; \\forall a \\ge 2$.",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $-\\sqrt{a^2 - 4}$",
+          "C. $\\sqrt{a^2 - 4}$",
+          "D. $\\sqrt{a^2 - 4} - 2$",
+          "E. $-\\sqrt{a^2 - 4} - 2$"
+        ],
+        "answer": "C",
+        "solution": "Đặt $u = x^2 - 4 \\Rightarrow x\\,dx = \\frac{1}{2}du$:\n$$I = \\lim_{c \\to 2^+} \\left[ \\sqrt{x^2 - 4} \\right]_c^a = \\sqrt{a^2 - 4} - 0 = \\sqrt{a^2 - 4}$$"
+      },
+      {
+        "id": "DE13_Q05",
+        "type": "trac_nghiem",
+        "question": "Thân nhiệt của một bệnh nhân khi bắt đầu uống thuốc hạ sốt là $40^\\circ\\text{C}$ và đang thay đổi với tốc độ $t^2 - 2.6t\\;(\\text{độ/giờ})$ ($0 \\le t \\le 3$). Tìm công thức cho thân nhiệt $T(t)$ sau $t$ giờ và thân nhiệt sau khi uống thuốc $3$ giờ.",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $T(t) = \\frac{t^3}{3} - \\frac{13}{10}t^2 + 37,\\; 37^\\circ\\text{C}$",
+          "C. $T(t) = \\frac{t^3}{3} - \\frac{13}{10}t^2 + 40,\\; 37^\\circ\\text{C}$",
+          "D. $T(t) = \\frac{t^3}{3} - \\frac{13}{10}t^2 + 40,\\; 37.3^\\circ\\text{C}$",
+          "E. $T(t) = \\frac{t^3}{3} - \\frac{13}{10}t^2 + 37,\\; 37.3^\\circ\\text{C}$"
+        ],
+        "answer": "D",
+        "solution": "Lấy nguyên hàm: $T(t) = \\int (t^2 - 2.6t)\\,dt = \\frac{t^3}{3} - \\frac{13}{10}t^2 + C$.\nTừ $T(0) = 40 \\Rightarrow C = 40$. Sau 3 giờ: $T(3) = \\frac{27}{3} - \\frac{13}{10}(9) + 40 = 9 - 11.7 + 40 = 37.3^\\circ\\text{C}$."
+      },
+      {
+        "id": "DE13_Q06",
+        "type": "trac_nghiem",
+        "question": "Từ 16h30 đến 17h30, mỗi phút có $R(t) = 100(1 - 0.0001t^2)$ ô tô đi vào đoạn đường (với $t$ tính bằng phút kể từ 16h30). Tìm lượng ô tô trung bình mỗi phút đi vào đường này trong nửa giờ đầu tiên.",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $291$ (ô tô mỗi phút)",
+          "C. $97$ (ô tô mỗi phút)",
+          "D. $103$ (ô tô mỗi phút)",
+          "E. $309$ (ô tô mỗi phút)"
+        ],
+        "answer": "C",
+        "solution": "Lượng ô tô trung bình trong 30 phút đầu ($t \\in [0, 30]$):\n$$R_{\\text{tb}} = \\frac{1}{30}\\int_{0}^{30} 100(1 - 0.0001t^2)\\,dt = \\frac{10}{3}\\left[ t - \\frac{0.0001}{3}t^3 \\right]_0^{30} = \\frac{10}{3}(30 - 0.9) = 97$$"
+      },
+      {
+        "id": "DE13_Q07",
+        "type": "trac_nghiem",
+        "question": "Cho phần đường parabol $x = y^2$ bị cắt bởi đường thẳng $x = 1$ quay quanh trục $Ox$ ta được mặt tròn xoay có diện tích được tính bởi",
+        "options": [
+          "A. $S_x = \\pi \\int_{0}^{1} \\sqrt{1 + x}\\,dx$",
+          "B. $S_x = 2\\pi \\int_{0}^{1} \\sqrt{1 + x}\\,dx$",
+          "C. Các câu khác đều sai",
+          "D. $S_x = 2\\pi \\int_{0}^{1} \\sqrt{1 + 4x}\\,dx$",
+          "E. $S_x = \\pi \\int_{0}^{1} \\sqrt{1 + 4x}\\,dx$"
+        ],
+        "answer": "E",
+        "solution": "Parabol $x = y^2$ đối xứng qua $Ox$, nên chỉ cần quay nhánh trên $y = \\sqrt{x}$ ($x \\in [0, 1]$) quanh $Ox$. Với $y' = \\frac{1}{2\\sqrt{x}}$:\n$$S_x = 2\\pi \\int_{0}^{1} \\sqrt{x}\\sqrt{1 + \\frac{1}{4x}}\\,dx = 2\\pi \\int_{0}^{1} \\frac{\\sqrt{4x + 1}}{2}\\,dx = \\pi \\int_{0}^{1} \\sqrt{1 + 4x}\\,dx$$"
+      },
+      {
+        "id": "DE13_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình $y'' - 2y' + 5y = \\cos x$. Với $C_1, C_2$ là các hằng số tùy ý và $A, B \\in \\mathbb{R}$, nghiệm của phương trình có dạng:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $y = C_1 e^x\\cos 2x + C_2 e^x\\sin 2x + A\\cos x + B\\sin x$",
+          "C. $y = C_1 e^{2x}\\cos x + C_2 e^{2x}\\sin x + Ax\\cos 2x + Bx\\sin 2x$",
+          "D. $y = C_1 e^x\\cos 2x + C_2 e^x\\sin 2x + Ax\\cos x + Bx\\sin x$",
+          "E. $y = C_1 e^{2x}\\cos x + C_2 e^{2x}\\sin x + A\\cos x + B\\sin x$"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng $\\lambda^2 - 2\\lambda + 5 = 0 \\Leftrightarrow \\lambda = 1 \\pm 2i$, nên $y_{tn} = C_1 e^x\\cos 2x + C_2 e^x\\sin 2x$. Vì $\\pm i$ không trùng nghiệm đặc trưng, nghiệm riêng có dạng $A\\cos x + B\\sin x$."
+      },
+      {
+        "id": "DE13_Q09",
+        "type": "trac_nghiem",
+        "question": "Khi một ly nước lạnh được lấy ra từ tủ lạnh, nhiệt độ của nó là $5^\\circ\\text{C}$, đặt trong phòng nhiệt độ không đổi $25^\\circ\\text{C}$. Gọi $T(t)$ là nhiệt độ ly nước sau $t$ phút, tìm câu trả lời đúng ($k > 0$).",
+        "options": [
+          "A. $T = 25 + 15e^{-kt}$",
+          "B. $T = 25 - 20e^{-kt}$",
+          "C. Các câu khác đều sai",
+          "D. $T = 25 + 20e^{-kt}$",
+          "E. $T = 25 - 15e^{-kt}$"
+        ],
+        "answer": "B",
+        "solution": "Theo định luật làm nguội Newton: $T'(t) = -k(T - 25) \\Rightarrow T(t) = 25 + Ce^{-kt}$. Từ $T(0) = 5 \\Rightarrow C = -20$. Vậy $T = 25 - 20e^{-kt}$."
+      },
+      {
+        "id": "DE13_Q10",
+        "type": "trac_nghiem",
+        "question": "Lượng thuốc được cơ thể hấp thu bằng liều lượng thuốc trừ đi tổng lượng bài tiết $R = \\int_{0}^{+\\infty} r(t)\\,dt$. Tính lượng thuốc được cơ thể hấp thu biết liều lượng thuốc là $200\\text{ mg}$ và $r(t) = 40e^{-0.5t}\\;(\\text{mg/giờ})$.",
+        "options": [
+          "A. $60\\text{ mg}$",
+          "B. $120\\text{ mg}$",
+          "C. $160\\text{ mg}$",
+          "D. $80\\text{ mg}$",
+          "E. Một đáp án khác."
+        ],
+        "answer": "B",
+        "solution": "Tổng lượng bài tiết: $R = \\int_{0}^{+\\infty} 40e^{-0.5t}\\,dt = \\left[ -80e^{-0.5t} \\right]_0^{+\\infty} = 80\\text{ mg}$.\nLượng thuốc cơ thể hấp thu: $200 - 80 = 120\\text{ mg}$."
+      },
+      {
+        "id": "DE13_Q11",
+        "type": "trac_nghiem",
+        "question": "Cho hàm $g(x) = \\int_{0}^{x} f(t)\\,dt$, $0 \\le x \\le 4.2$ với $f$ có đồ thị như hình vẽ (cắt trục hoành tại $x = 1, 2, 3, 4$). Tìm câu trả lời **sai**.",
+        "svg": "<svg viewBox='0 0 340 165' xmlns='http://www.w3.org/2000/svg' style='max-width:340px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><line x1='20' y1='100' x2='310' y2='100' stroke='#0f172a' stroke-width='1.5'/><line x1='40' y1='155' x2='40' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='310,100 302,96 302,104' fill='#0f172a'/><polygon points='40,18 36,26 44,26' fill='#0f172a'/><path d='M 40,95 C 52,30 68,30 100,100 C 122,135 140,135 160,100 C 180,68 200,68 220,100 C 245,155 268,160 280,100 L 292,28' fill='none' stroke='#0f172a' stroke-width='1.8'/><line x1='292' y1='28' x2='292' y2='100' stroke='#64748b' stroke-dasharray='4 3'/><g font-family='serif' font-size='12' fill='#0f172a'><text x='314' y='104' font-style='italic'>x</text><text x='26' y='24' font-style='italic'>y</text><text x='96' y='115'>1</text><text x='156' y='115'>2</text><text x='216' y='115'>3</text><text x='275' y='115'>4</text><text x='295' y='115'>4.2</text></g></svg>",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. Hàm $g(x)$ đồng biến trong các khoảng $(0; 1), (2; 3), (4; 4.2)$",
+          "C. Hàm $g(x)$ nghịch biến trong các khoảng $(1; 2), (3; 4)$",
+          "D. Hàm $g(x)$ đạt cực tiểu tại $x = 0, x = 2, x = 4$",
+          "E. Hàm $g(x)$ đạt cực đại tại $x = 1, x = 3$"
+        ],
+        "answer": "D",
+        "solution": "Ta có $g'(x) = f(x)$. Các câu B, C, E đều đúng vì $f(x) > 0$ trên $(0;1), (2;3), (4;4.2)$ và $f(x) < 0$ trên $(1;2), (3;4)$. Câu **D sai** vì $x = 0$ là điểm đầu mút (không phải điểm trong làm $g'(x)$ đổi dấu từ âm sang dương nên không phải điểm cực tiểu địa phương)."
+      },
+      {
+        "id": "DE13_Q12",
+        "type": "trac_nghiem",
+        "question": "Đo đường kính một bóng đèn nhỏ tại $10$ điểm cách đều nhau trên chiều dài $5\\text{ cm}$ như hình bên dưới (đường kính từ trái sang phải: $2.00, 2.45, 2.45, 2.00, 1.46, 1.26, 1.25, 1.25, 1.25, 1.25\\text{ cm}$). Dùng tổng Riemann phải để tính xấp xỉ thể tích phần bao bởi thủy tinh của bóng đèn, ta được:",
+        "svg": "<svg viewBox='0 0 380 185' xmlns='http://www.w3.org/2000/svg' style='max-width:380px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><line x1='20' y1='88' x2='360' y2='88' stroke='#475569' stroke-dasharray='5 4' stroke-width='1.2'/><line x1='20' y1='155' x2='20' y2='18' stroke='#0f172a' stroke-width='1.4'/><polygon points='360,88 353,85 353,91' fill='#475569'/><polygon points='20,18 17,25 23,25' fill='#0f172a'/><path d='M 20,88 C 20,40 60,26 88,28 C 122,30 142,58 175,58 L 325,58 L 325,118 L 175,118 C 142,118 122,146 88,148 C 60,150 20,136 20,88 Z' fill='none' stroke='#334155' stroke-width='1.6'/><g stroke='#94a3b8' stroke-width='1'><line x1='47' y1='38' x2='47' y2='138'/><line x1='74' y1='29' x2='74' y2='147'/><line x1='101' y1='29' x2='101' y2='147'/><line x1='128' y1='42' x2='128' y2='134'/><line x1='155' y1='53' x2='155' y2='123'/><line x1='182' y1='58' x2='182' y2='118'/><line x1='209' y1='58' x2='209' y2='118'/><line x1='236' y1='58' x2='236' y2='118'/><line x1='263' y1='58' x2='263' y2='118'/><line x1='290' y1='58' x2='290' y2='118'/></g><line x1='20' y1='165' x2='290' y2='165' stroke='#0f172a' stroke-width='1.2'/><g font-family='serif' font-size='9.5' fill='#0f172a' text-anchor='middle'><text x='47' y='92' transform='rotate(-90 47,92)'>2.00</text><text x='74' y='92' transform='rotate(-90 74,92)'>2.45</text><text x='101' y='92' transform='rotate(-90 101,92)'>2.45</text><text x='128' y='92' transform='rotate(-90 128,92)'>2.00</text><text x='155' y='92' transform='rotate(-90 155,92)'>1.46</text><text x='182' y='92' transform='rotate(-90 182,92)'>1.26</text><text x='209' y='92' transform='rotate(-90 209,92)'>1.25</text><text x='236' y='92' transform='rotate(-90 236,92)'>1.25</text><text x='263' y='92' transform='rotate(-90 263,92)'>1.25</text><text x='290' y='92' transform='rotate(-90 290,92)'>1.25</text><text x='155' y='179' font-size='12'>5 cm</text><text x='368' y='92' font-size='12' font-style='italic'>x</text><text x='12' y='24' font-size='12' font-style='italic'>y</text></g></svg>",
+        "options": [
+          "A. $3.8\\pi\\text{ cm}^3$.",
+          "B. $4.49\\pi\\text{ cm}^2$.",
+          "C. $4.49\\pi\\text{ cm}^3$.",
+          "D. $3.8\\pi\\text{ cm}^2$.",
+          "E. Các câu khác đều sai"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Độ rộng mỗi khoảng chia là $\\Delta x = \\frac{5}{10} = 0.5\\text{ cm}$. Diện tích mặt cắt ngang có đường kính $d_i$ là $A_i = \\pi\\left(\\frac{d_i}{2}\\right)^2 = \\frac{\\pi}{4}d_i^2$.\n**Bước 2:** Tổng Riemann phải:\n$$V \\approx 0.5 \\cdot \\frac{\\pi}{4}\\left(2^2 + 2.45^2 + 2.45^2 + 2^2 + 1.46^2 + 1.26^2 + 4 \\times 1.25^2\\right) = \\frac{29.9742}{8}\\pi \\approx 3.75\\pi \\approx 3.8\\pi\\text{ cm}^3$$"
+      },
+      {
+        "id": "DE13_Q13",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình $y'' + 4y = 2xe^{2x}$. Dạng nghiệm riêng của phương trình khi dùng phương pháp hệ số bất định là:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $y = (ax + b)e^{2x};\\; a, b \\in \\mathbb{R}$",
+          "C. $y = x(ax + b)e^{2x};\\; a, b \\in \\mathbb{R}$",
+          "D. $y = x^2(ax + b)e^{2x};\\; a, b \\in \\mathbb{R}$",
+          "E. $y = axe^{2x};\\; a \\in \\mathbb{R}$"
+        ],
+        "answer": "B",
+        "solution": "Nghiệm phương trình đặc trưng là $\\lambda = \\pm 2i$. Vì $\\alpha = 2$ không trùng nghiệm đặc trưng và vế phải nhân với đa thức bậc 1, nghiệm riêng có dạng $y = (ax + b)e^{2x}$."
+      },
+      {
+        "id": "DE13_Q14",
+        "type": "trac_nghiem",
+        "question": "Khi quay miền $D$ giới hạn bởi các đường cong $x = 0$, $x + y = 2$, $x = \\sqrt{y}$ quanh trục $Ox$ ta được vật thể tròn xoay có thể tích được tính bởi tích phân nào dưới đây?",
+        "options": [
+          "A. $V_x = \\pi \\int_{0}^{1} x^2\\,dx + \\pi \\int_{1}^{2} (2 - x)^2\\,dx$",
+          "B. $V_x = \\pi \\int_{0}^{1} ((2 - x)^2 - x^2)\\,dx$",
+          "C. $V_x = \\pi \\int_{0}^{1} ((2 - x)^2 - x^4)\\,dx$",
+          "D. $V_x = \\pi \\int_{0}^{1} x^4\\,dx + \\pi \\int_{1}^{2} (2 - x)^2\\,dx$",
+          "E. Các câu khác đều sai"
+        ],
+        "answer": "C",
+        "solution": "Từ $x = \\sqrt{y} \\Rightarrow y = x^2$ ($x \\ge 0$). Giao điểm của $y = 2 - x$ và $y = x^2$ với $x \\ge 0$ là $x = 1$.\nQuay quanh trục $Ox$ theo phương pháp vòng đệm trên $[0, 1]$: $V_x = \\pi \\int_{0}^{1} [(2 - x)^2 - (x^2)^2]\\,dx = \\pi \\int_{0}^{1} ((2 - x)^2 - x^4)\\,dx$."
+      },
+      {
+        "id": "DE13_Q15",
+        "type": "trac_nghiem",
+        "question": "Một bể chứa $1000\\text{ L}$ nước và $4\\text{ kg}$ muối. Nước có nồng độ $\\gamma(t) = 0.05(1 + 0.5\\sin t)\\;(\\text{kg/L})$ chảy vào bể với tốc độ $7\\text{ L/phút}$, khuấy đều và chảy ra cùng tốc độ. Gọi $y(t)$ là số kg muối sau $t$ phút. Phương trình nào dưới đây mô tả quá trình này?",
+        "options": [
+          "A. $y' = 0.05(1 + 0.5\\sin t) - 0.007(y + 4),\\; y(0) = 4$",
+          "B. Các câu khác đều sai",
+          "C. $y' = 0.35(1 + 0.5\\sin t) - 0.007y,\\; y(0) = 4$",
+          "D. $y' = 0.05(1 + 0.5\\sin t) - 0.007y,\\; y(0) = 4$",
+          "E. $y' = 0.35(1 + 0.5\\sin t) - 0.007(y + 4),\\; y(0) = 4$"
+        ],
+        "answer": "C",
+        "solution": "- Tốc độ muối vào: $7 \\times 0.05(1 + 0.5\\sin t) = 0.35(1 + 0.5\\sin t)$.\n- Tốc độ muối ra: $7 \\times \\frac{y}{1000} = 0.007y$.\nVậy $y' = 0.35(1 + 0.5\\sin t) - 0.007y$ với $y(0) = 4$."
+      },
+      {
+        "id": "DE13_Q16",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình $y' = -\\frac{4x + 4y}{3x + 3y - 1}$. Bằng cách đặt $z(x) = x + y$, ta đưa được phương trình này về thành phương trình tách biến nào dưới đây?",
+        "options": [
+          "A. $\\frac{(1 - 3z)\\,dz}{1 - 7z} = dx$",
+          "B. $\\frac{(1 - 3z)\\,dz}{1 + z} = dx$",
+          "C. $\\frac{(3z - 1)\\,dz}{1 + z} = dx$",
+          "D. Các câu khác đều sai",
+          "E. $\\frac{(3z - 1)\\,dz}{1 - 7z} = dx$"
+        ],
+        "answer": "B",
+        "solution": "Đặt $z = x + y \\Rightarrow y' = z' - 1$. Thay vào phương trình:\n$$z' - 1 = -\\frac{4z}{3z - 1} \\Leftrightarrow z' = \\frac{-z - 1}{3z - 1} = \\frac{1 + z}{1 - 3z} \\Leftrightarrow \\frac{(1 - 3z)\\,dz}{1 + z} = dx$$"
+      },
+      {
+        "id": "DE13_Q17",
+        "type": "trac_nghiem",
+        "question": "Để đưa phương trình $y' = y(y^3\\cos x + \\tan x)$ về thành phương trình tuyến tính, ta nên đặt:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. Hàm $z(x) = (y(x))^{-3}$",
+          "C. Hàm $z(x) = (y(x))^{-2}$",
+          "D. Hàm $z(x) = (y(x))^3$",
+          "E. Hàm $z(x) = (y(x))^2$"
+        ],
+        "answer": "B",
+        "solution": "Đây là phương trình Bernoulli $y' - (\\tan x)y = (\\cos x)y^4$ với số mũ $\\alpha = 4$. Phép đặt chuẩn là $z = y^{1 - \\alpha} = y^{-3}$."
+      },
+      {
+        "id": "DE13_Q18",
+        "type": "trac_nghiem",
+        "question": "Bà A đi bộ vòng quanh công viên (xem hình, đơn vị tính trên mỗi trục là trăm mét) hết khoảng $1$ giờ. Hỏi tốc độ trung bình của bà gần với đáp án nào dưới đây nhất?",
+        "svg": "<svg viewBox='0 0 260 200' xmlns='http://www.w3.org/2000/svg' style='max-width:260px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><line x1='15' y1='105' x2='240' y2='105' stroke='#0f172a' stroke-width='1.5'/><line x1='95' y1='190' x2='95' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='240,105 232,101 232,109' fill='#0f172a'/><polygon points='95,18 91,26 99,26' fill='#0f172a'/><path d='M 40,50 L 150,50 Q 205,78 205,105 Q 205,132 150,160 L 40,160 Z' fill='none' stroke='#0f172a' stroke-width='2'/><g font-family='serif' font-size='13' fill='#0f172a'><text x='244' y='109' font-style='italic'>x</text><text x='80' y='24' font-style='italic'>y</text><text x='80' y='46'>2</text><text x='74' y='175'>-2</text><text x='18' y='98'>-2</text><text x='208' y='98'>4</text><text x='108' y='88' font-style='italic'>x = 4 - 0.5y²</text></g></svg>",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $2.2\\text{ km/giờ}$",
+          "C. $2\\text{ km/giờ}$",
+          "D. $1.8\\text{ km/giờ}$",
+          "E. $2.1\\text{ km/giờ}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tính chu vi công viên theo đơn vị trục (trăm mét): 3 đoạn thẳng ($x = -2$, $y = 2$, $y = -2$ từ $x=-2$ đến $x=2$) có tổng độ dài $4 + 4 + 4 = 12$.\n**Bước 2:** Độ dài cung parabol $x = 4 - 0.5y^2$ với $y \\in [-2, 2]$ ($x'(y) = -y$):\n$$L_{\\text{cong}} = \\int_{-2}^{2} \\sqrt{1 + y^2}\\,dy = 2\\sqrt{5} + \\ln(2 + \\sqrt{5}) \\approx 5.9158$$\n**Bước 3:** Tổng chu vi $\\approx 17.92$ (trăm mét) $\\approx 1.79\\text{ km}$. Trong 1 giờ, tốc độ trung bình gần nhất là **$1.8\\text{ km/giờ}$**."
+      },
+      {
+        "id": "DE13_TL01",
+        "type": "tu_luan",
+        "question": "[Trả lời ngắn - Câu 1] Một vết dầu loang dài $350\\text{ m}$ trên mặt biển có dạng như hình bên và dày khoảng $0.01\\text{ m}$. Các bề rộng đo được tại các mốc cách nhau $50\\text{ m}$ lần lượt là $0, 130, 120, 130, 440, 140, 80, 0\\text{ (m)}$.\n(a) Viết biểu thức ước tính diện tích vệt dầu theo tổng Riemann trái với các khoảng chia $50\\text{ m}$ và tính giá trị.\n(b) Ước tính thể tích của phần dầu loang.",
+        "svg": "<svg viewBox='0 0 360 210' xmlns='http://www.w3.org/2000/svg' style='max-width:360px;background:#e0f2fe;border-radius:8px;border:1px solid #bae6fd'><path d='M 20,58 Q 40,35 70,35 Q 180,28 285,38 L 340,55 L 250,90 Q 225,85 215,95 L 204,200 L 195,95 Q 180,82 120,82 Q 80,80 65,92 Q 45,95 20,58 Z' fill='#7c859e'/><g stroke='#fff' stroke-width='1.2'><line x1='66' y1='35' x2='66' y2='90'/><line x1='112' y1='32' x2='112' y2='82'/><line x1='158' y1='30' x2='158' y2='83'/><line x1='204' y1='30' x2='204' y2='196'/><line x1='250' y1='35' x2='250' y2='88'/><line x1='296' y1='42' x2='296' y2='72'/></g><line x1='20' y1='14' x2='340' y2='14' stroke='#0f172a' stroke-width='1'/><line x1='66' y1='125' x2='112' y2='125' stroke='#0f172a' stroke-width='1'/><g font-family='serif' font-size='11' fill='#0f172a' text-anchor='middle'><text x='180' y='18' fill='#0f172a'>350 m</text><text x='89' y='140'>50 m</text><text x='66' y='66' fill='#fff' font-weight='bold'>130</text><text x='112' y='60' fill='#fff' font-weight='bold'>120</text><text x='158' y='60' fill='#fff' font-weight='bold'>130</text><text x='204' y='118' fill='#fff' font-weight='bold'>440</text><text x='250' y='66' fill='#fff' font-weight='bold'>140</text><text x='296' y='61' fill='#fff' font-weight='bold'>80</text></g></svg>",
+        "answer": "(a) $S \\approx 52000\\text{ m}^2$; (b) $V \\approx 520\\text{ m}^3$",
+        "solution": "**(a)** Với $7$ đoạn chia đều $\\Delta x = 50\\text{ m}$, áp dụng tổng Riemann trái lấy 7 mốc đầu tiên ($x = 0, 50, \\dots, 300$):\n$$S \\approx 50 \\cdot (0 + 130 + 120 + 130 + 440 + 140 + 80) = 50 \\times 1040 = 52000\\text{ m}^2$$\n**(b)** Thể tích lớp dầu loang:\n$$V \\approx S \\times 0.01 = 52000 \\times 0.01 = 520\\text{ m}^3$$"
+      },
+      {
+        "id": "DE13_TL02",
+        "type": "tu_luan",
+        "question": "[Trả lời ngắn - Câu 2] Một khu dân cư có $10000$ dân. Ban đầu không ai biết tin ($t = 0$), sau $5$ phút có $3000$ người biết tin. Tốc độ lan truyền thông tin tỷ lệ thuận với số người chưa nhận được tin. Gọi $y(t)$ là số người biết tin sau $t$ phút.\n(a) Xác định phương trình tốc độ lan truyền.\n(b) Xác định $y(0)$ và $y(5)$.\n(c) Công thức nghiệm tổng quát.\n(d) Tìm $y(t)$ cụ thể.\n(e) Sau khoảng bao nhiêu phút thì có $90\\%$ số người nhận được tin?",
+        "answer": "(a) $y'(t) = k(10000 - y)$; (b) $y(0)=0, y(5)=3000$; (c) $y(t) = 10000 - Ce^{-kt}$; (d) $y(t) = 10000(1 - 0.7^{t/5})$; (e) $\\approx 32.28$ phút",
+        "solution": "**(a)** $y'(t) = k(10000 - y(t))$ với $k > 0$.\n**(b)** $y(0) = 0$; $y(5) = 3000$.\n**(c)** Tách biến $\\frac{dy}{10000 - y} = k\\,dt \\Rightarrow y(t) = 10000 - Ce^{-kt}$.\n**(d)** Từ $y(0) = 0 \\Rightarrow C = 10000$. Từ $y(5) = 3000 \\Rightarrow 10000(1 - e^{-5k}) = 3000 \\Rightarrow e^{-5k} = 0.7 \\Rightarrow k = -\\frac{1}{5}\\ln(0.7) \\approx 0.07133$. Vậy $y(t) = 10000(1 - 0.7^{t/5})$.\n**(e)** Để đạt $90\\%$ ($9000$ người): $1 - 0.7^{t/5} = 0.9 \\Leftrightarrow 0.7^{t/5} = 0.1 \\Leftrightarrow t = 5\\frac{\\ln(0.1)}{\\ln(0.7)} \\approx 32.28\\text{ phút}$."
+      },
+      {
+        "id": "DE13_TL03",
+        "type": "tu_luan",
+        "question": "[Trả lời ngắn - Câu 3] Cho $f(x) = \\int_{0}^{x} (t^2 - 3t + 2)e^{-t^2}\\,dt$.\n(a) Tính $f'(x)$, $x \\in \\mathbb{R}$.\n(b) Tính $f'(1), f'(2)$.\n(c) Xác định tọa độ điểm cực trị của $f(x)$ (nếu có).",
+        "answer": "(a) $f'(x) = (x^2 - 3x + 2)e^{-x^2}$; (b) $f'(1) = 0, f'(2) = 0$; (c) Cực đại $(1, 0.7349)$, Cực tiểu $(2, 0.7144)$",
+        "solution": "**(a)** Theo định lý cơ bản của giải tích: $f'(x) = (x^2 - 3x + 2)e^{-x^2}$.\n**(b)** $f'(1) = (1 - 3 + 2)e^{-1} = 0$; $f'(2) = (4 - 6 + 2)e^{-4} = 0$.\n**(c)** Vì $e^{-x^2} > 0$, dấu của $f'(x)$ là dấu của $(x - 1)(x - 2)$:\n- Qua $x = 1$, $f'(x)$ đổi dấu từ dương sang âm $\\Rightarrow$ đạt **cực đại** tại $x = 1$, $f(1) = \\int_0^1 (t^2 - 3t + 2)e^{-t^2}\\,dt \\approx 0.7349$.\n- Qua $x = 2$, $f'(x)$ đổi dấu từ âm sang dương $\\Rightarrow$ đạt **cực tiểu** tại $x = 2$, $f(2) = \\int_0^2 (t^2 - 3t + 2)e^{-t^2}\\,dt \\approx 0.7144$."
+      }
+    ]
+  }
+]
