@@ -267,6 +267,268 @@
         ],
         "answer": "A",
         "solution": "**CẢNH BÁO 2 BẪY KINH ĐIỂN TRONG CÂU NÀY:**\n1. **Bẫy 1 (Đánh lạc hướng dữ kiện):** Đề hỏi **electron** nhưng lại cố tình ghi nhiễu $m_p$ (khối lượng proton). Bạn BẮT BUỘC dùng khối lượng electron $m_e = 9,11 \\times 10^{-31}\\text{ kg}$!\n2. **Bẫy 2 (Dấu điện tích âm của electron):** Khi dùng tích có hướng hoặc quy tắc bàn tay trái, nhớ **đảo ngược chiều lực** vì $q = -e < 0$!\n\n**Bước 1 – Tính độ lớn và chiều lực từ $\\vec{F} = q(\\vec{v} \\times \\vec{B})$:**\n- Độ lớn (vì trục $Oz \\perp Ox$):\n$$F = |q| v B = (1,6 \\times 10^{-19}) \\times (9 \\times 10^5) \\times 0,9 = 1,296 \\times 10^{-13}\\text{ N} \\approx 1,3 \\times 10^{-13}\\text{ N}$$\n- Xác định chiều bằng tích có hướng hệ tọa độ thuận ($\\vec{k} \\times \\vec{i} = \\vec{j}$):\n  - $\\vec{v} = +v\\vec{k}$, $\\vec{B} = -B\\vec{i} \\Rightarrow \\vec{v} \\times \\vec{B} = -vB(\\vec{k} \\times \\vec{i}) = -vB\\vec{j}$ (hướng $y$ âm).\n  - Vì electron mang điện **ÂM** ($q = -e < 0$), nhân thêm dấu trừ vào vectơ: $\\vec{F} = +evB\\vec{j}$ $\\Rightarrow$ hướng theo **trục $y$ dương**!\n\n**Bước 2 – Tính bán kính quỹ đạo tròn bằng khối lượng electron $m_e$:**\n$$R = \\frac{m_e v}{|q| B} = \\frac{(9,11 \\times 10^{-31}) \\times (9 \\times 10^5)}{(1,6 \\times 10^{-19}) \\times 0,9} = 5,69 \\times 10^{-6}\\text{ m} = 5,69\\,\\mu\\text{m}$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q21",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Chọn phát biểu **sai**:",
+        "options": [
+          "A. Động năng trung bình của phân tử khí phụ thuộc nhiệt độ, áp suất và thể tích khối khí.",
+          "B. Ở cục nóng của máy lạnh dân dụng xảy ra quá trình nén đoạn nhiệt.",
+          "C. Phân tử khí lý tưởng không tương tác với nhau ngoại trừ khi va chạm.",
+          "D. Nội năng khí lý tưởng là hàm trạng thái."
+        ],
+        "answer": "A",
+        "solution": "**Bản chất động năng trung bình của phân tử khí lý tưởng:**\nCông thức động năng trung bình của 1 phân tử khí là:\n$$\\overline{W_d} = \\frac{i}{2} k_B T$$\nNhìn vào công thức thấy ngay: động năng trung bình **CHỈ phụ thuộc vào nhiệt độ tuyệt đối $T$** (và bậc tự do $i$ của loại khí), hoàn toàn **không phụ thuộc trực tiếp vào áp suất hay thể tích** $\\Rightarrow$ phát biểu **A SAI**.\n\n**Kiểm tra các đáp án đúng:**\n- **B đúng:** Máy nén (block) nằm bên trong cục nóng máy lạnh thực hiện nén nhanh môi chất (gần đúng là nén đoạn nhiệt) để tăng áp suất và nhiệt độ trước khi xả nhiệt ra ngoài trời.\n- **C, D đúng:** Đây là hai giả thiết/tính chất cơ bản nhất của mô hình khí lý tưởng.\n**Chốt đáp án sai: A.**"
+      },
+      {
+        "id": "VL2002_Q22",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Chọn đáp án **đúng** cho khí lý tưởng:",
+        "options": [
+          "A. Khí giãn nở thì luôn sinh công.",
+          "B. Entropy là giá trị không có đơn vị.",
+          "C. Khối khí không đổi khi giãn nở mà không trao đổi nhiệt lượng với bên ngoài sẽ luôn giữ nguyên nhiệt độ của mình.",
+          "D. Khi cấp nhiệt lượng cho một khối khí, nó sẽ luôn sinh công và tăng nhiệt độ."
+        ],
+        "answer": "A",
+        "solution": "**Phân tích từng phát biểu theo Nguyên lý I và II:**\n- **A ĐÚNG (trong các quá trình chuẩn tĩnh):** Công khối khí sinh ra là $A = \\int_{V_1}^{V_2} p\\,dV$. Khi khí giãn nở ($V_2 > V_1$, tức $dV > 0$) với áp suất $p > 0$ thì $A > 0$, nghĩa là khối khí **sinh công dương** đẩy ngoại vật.\n- **B sai:** Entropy có đơn vị đo chuẩn trong hệ SI là $\\text{J/K}$ (hoặc $\\text{cal/K}$).\n- **C sai:** Giãn nở không trao đổi nhiệt là **giãn nở đoạn nhiệt** ($Q = 0$). Khi khí tự giãn nở sinh công ($A > 0$), nó phải rút nội năng của chính mình ra để sinh công ($\\Delta U = -A < 0$), nên **nhiệt độ giảm mạnh** chứ không giữ nguyên.\n- **D sai:** Có nhiều phản ví dụ: trong quá trình **đẳng tích** nhận nhiệt, khí tăng nhiệt độ nhưng **không sinh công** ($A = 0$); trong quá trình **đẳng nhiệt** nhận nhiệt, khí sinh công nhưng **nhiệt độ không tăng** ($\\Delta T = 0$).\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q23",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Phát biểu nào sau đây là **đúng**:",
+        "options": [
+          "A. Nguyên lý 1 nhiệt động lực học đúng với mọi quá trình và mọi vật.",
+          "B. Khối khí có áp suất và thể tích không đổi sẽ có entropy không đổi.",
+          "C. Phân tử khí lý tưởng không thay đổi động lượng khi va chạm với thành bình.",
+          "D. Không thể làm gì để lấy nhiệt từ nguồn lạnh xả vào nguồn nóng."
+        ],
+        "answer": "A",
+        "solution": "**Phân tích kỹ 4 phương án:**\n- **A ĐÚNG:** Nguyên lý I Nhiệt động lực học chính là **Định luật bảo toàn và chuyển hóa năng lượng** áp dụng cho các hiện tượng nhiệt — đây là định luật phổ quát của tự nhiên, đúng với **mọi quá trình** (thuận nghịch hay bất thuận nghịch) và **mọi vật** (rắn, lỏng, khí lý tưởng hay khí thực).\n- **B sai:** Nếu là hệ mở (thay đổi số mol khí) hoặc có phản ứng hóa học / pha trộn dù $p, V$ giữ nguyên thì entropy vẫn thay đổi.\n- **C sai:** Khi va chạm đàn hồi vuông góc vào thành bình, vận tốc phân tử đổi chiều ($v_x \\to -v_x$), nên **vectơ động lượng thay đổi** một lượng $\\Delta p_x = -2mv_x \\neq 0$ (chính sự thay đổi động lượng này tạo ra áp suất lên thành bình).\n- **D sai:** Nhiệt không thể *tự truyền* từ lạnh sang nóng, nhưng ta hoàn toàn **có thể lấy nhiệt từ nguồn lạnh xả vào nguồn nóng** nếu cấp thêm công từ bên ngoài (đó chính là nguyên lý hoạt động của tủ lạnh và máy điều hòa!).\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q24",
+        "type": "trac_nghiem",
+        "question": "(L.O.1, L.O.3) Cho $04\\text{ mol}$ khí lý tưởng ở $27^\\circ\\text{C}$ giãn nở đẳng nhiệt đến khi thể tích tăng gấp $5$ lần, sau đó đun nóng đẳng tích về áp suất ban đầu. Tổng nhiệt lượng cả quá trình bằng $135\\text{ kJ}$. Xác định chỉ số đoạn nhiệt của khí.",
+        "options": [
+          "A. $\\gamma = 1,5$.",
+          "B. $\\gamma = 1,4$.",
+          "C. $\\gamma = 1,67$.",
+          "D. $\\gamma = 1,33$."
+        ],
+        "answer": "D",
+        "solution": "**Tóm tắt trạng thái:** $n = 4\\text{ mol}$, $T_1 = 27 + 273 = 300\\text{ K}$, $R = 8,31\\text{ J/(mol}\\cdot\\text{K)}$.\n\n**Bước 1 – Tính nhiệt lượng giai đoạn 1 (Giãn nở đẳng nhiệt $1 \\to 2$ với $V_2 = 5V_1$):**\nVì đẳng nhiệt ($T_2 = T_1 = 300\\text{ K}$) nên $\\Delta U_1 = 0$ và áp suất giảm 5 lần ($p_2 = \\frac{p_1}{5}$):\n$$Q_1 = A_1 = n R T_1 \\ln\\left(\\frac{V_2}{V_1}\\right) = 4 \\times 8,31 \\times 300 \\times \\ln(5) \\approx 16049\\text{ J} \\approx 16,05\\text{ kJ}$$\n\n**Bước 2 – Tính nhiệt lượng giai đoạn 2 (Đun nóng đẳng tích $2 \\to 3$ về lại $p_3 = p_1$):**\nÁp suất tăng 5 lần (từ $p_1/5$ lên $p_1$) trong khi thể tích không đổi $\\Rightarrow$ nhiệt độ tuyệt đối cũng tăng 5 lần:\n$$T_3 = 5 T_2 = 5 \\times 300 = 1500\\text{ K} \\Rightarrow \\Delta T = T_3 - T_2 = 1200\\text{ K}$$\nNhiệt lượng nhận vào trong quá trình đẳng tích (gọi $i$ là bậc tự do):\n$$Q_2 = n C_V \\Delta T = n \\cdot \\frac{i}{2}R \\cdot \\Delta T = 4 \\times \\frac{i}{2} \\times 8,31 \\times 1200 = 19944\\,i\\text{ (J)} = 19,944\\,i\\text{ (kJ)}$$\n\n**Bước 3 – Tìm bậc tự do $i$ và chỉ số đoạn nhiệt $\\gamma$:**\n$$Q_{\\text{tổng}} = Q_1 + Q_2 = 135 \\Leftrightarrow 16,05 + 19,944\\,i = 135 \\Leftrightarrow i \\approx 5,96 \\approx 6$$\nSuy ra chỉ số đoạn nhiệt (hệ số Poisson):\n$$\\gamma = \\frac{i + 2}{i} = \\frac{6 + 2}{6} = \\frac{4}{3} \\approx 1,33$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL2002_Q25",
+        "type": "trac_nghiem",
+        "question": "(L.O.1, L.O.3) $1\\text{ mol}$ khí lưỡng nguyên tử có thể tích $15\\text{ lít}$ ở $27^\\circ\\text{C}$ biến đổi qua hai quá trình: quá trình đẳng tích với áp suất tăng gấp $3$ lần; quá trình đẳng áp với thể tích sau cùng là $10\\text{ lít}$. Nội năng của khối khí ở trạng thái cuối cùng là:",
+        "options": [
+          "A. $12,5\\text{ kJ}$.",
+          "B. $15\\text{ kJ}$.",
+          "C. $25\\text{ kJ}$.",
+          "D. $7,5\\text{ kJ}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1 – Ghi chú các thông số đầu:**\nKhí **lưỡng nguyên tử** $\\Rightarrow i = 5$; $n = 1\\text{ mol}$; $V_1 = 15\\text{ lít}$; $T_1 = 27 + 273 = 300\\text{ K}$.\n\n**Bước 2 – Lần theo nhiệt độ qua từng quá trình để tìm $T_3$:**\n- **Quá trình 1 (Đẳng tích $V_2 = 15\\text{ lít}$, áp suất tăng 3 lần $p_2 = 3p_1$):**\n  Vì $p \\propto T$ nên $T_2 = 3T_1 = 3 \\times 300 = 900\\text{ K}$.\n- **Quá trình 2 (Đẳng áp $p_3 = p_2$, thể tích giảm về $V_3 = 10\\text{ lít}$):**\n  Vì $V \\propto T$ nên:\n  $$T_3 = T_2 \\cdot \\frac{V_3}{V_2} = 900 \\times \\frac{10}{15} = 600\\text{ K}$$\n\n**Bước 3 – Tính nội năng ở trạng thái cuối:**\n$$U_3 = n \\frac{i}{2} R T_3 = 1 \\times \\frac{5}{2} \\times 8,31 \\times 600 = 12465\\text{ J} \\approx 12,5\\text{ kJ}$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q26",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Phát biểu nào sau đây là **đúng**:",
+        "options": [
+          "A. Entropy là hàm trạng thái.",
+          "B. Chu trình Carnot trong đồ thị $T-S$ là một hình tròn.",
+          "C. Khí lý tưởng luôn tăng nội năng khi nhận nhiệt.",
+          "D. Hiệu suất của động cơ nhiệt lý tưởng hoạt động bằng chu trình Carnot sẽ tăng khi tăng lượng khí sử dụng trong động cơ."
+        ],
+        "answer": "A",
+        "solution": "**Phân tích nhanh từng câu:**\n- **A ĐÚNG:** Độ biến thiên Entropy $\\Delta S = S_2 - S_1$ chỉ phụ thuộc vào trạng thái đầu và trạng thái cuối, không phụ thuộc quá trình trung gian.\n- **B sai:** Chu trình Carnot gồm 2 đường đẳng nhiệt ($T = \\text{const}$) và 2 đường đoạn nhiệt ($S = \\text{const}$) nên trên đồ thị $T-S$ nó là một **hình chữ nhật**.\n- **C sai:** Trong giãn nở đẳng nhiệt, khí nhận nhiệt nhưng nội năng không tăng ($\\Delta U = 0$).\n- **D sai:** Hiệu suất Carnot $\\eta = 1 - \\frac{T_2}{T_1}$ **chỉ phụ thuộc nhiệt độ hai nguồn nhiệt**, hoàn toàn không phụ thuộc vào số mol khí hay bản chất khí.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q27",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Phát biểu nào sau đây là **sai**:",
+        "options": [
+          "A. Nguyên lý 2 và nguyên lý 1 là hai cách phát biểu khác nhau của nguyên lý tổng quan nhiệt động lực học.",
+          "B. Nguyên lý 2 đúng với tất cả những quá trình truyền nhiệt tự nhiên của vật rắn, lỏng hay khí.",
+          "C. Nguyên lý 1 cho thấy năng lượng có thể chuyển đổi giữa các dạng khác nhau, nhưng phải đảm bảo sự bảo toàn năng lượng.",
+          "D. Entropy của một hệ khí có thể tăng những giá trị khác nhau kể cả khi chúng nhận những lượng nhiệt như nhau."
+        ],
+        "answer": "A",
+        "solution": "**Tại sao A sai?**\nNguyên lý I và Nguyên lý II là **hai nguyên lý hoàn toàn độc lập nhau**, không thể suy ra từ nhau:\n- **Nguyên lý I** nói về **lượng** (bảo toàn năng lượng: năng lượng không tự sinh ra hay mất đi).\n- **Nguyên lý II** nói về **chiều diễn biến** và giới hạn chuyển hóa nhiệt thành công (nhiều quá trình thỏa mãn tuyệt đối Nguyên lý I nhưng vẫn bị cấm bởi Nguyên lý II, ví dụ: nước đá tự lạnh thêm để tỏa nhiệt đun sôi nước nóng bên cạnh).\n\n**Kiểm tra D (rất dễ nhầm tưởng sai):** Theo $\\Delta S = \\frac{\\delta Q}{T}$, nếu hai khối khí nhận cùng nhiệt lượng $Q$ nhưng ở hai nhiệt độ $T$ khác nhau (hoặc theo quá trình thuận nghịch vs bất thuận nghịch), độ tăng Entropy sẽ khác nhau $\\Rightarrow$ D đúng.\n**Chốt đáp án sai: A.**"
+      },
+      {
+        "id": "VL2002_Q28",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Nếu cho rằng lực tương tác giữa hạt nhân và electron trong mô hình nguyên tử hành tinh chỉ có thể là 2 lực chính: lực hấp dẫn và lực tĩnh điện, bán kính hạt nhân khoảng $10^{-15}\\text{ m}$ và bán kính nguyên tử khoảng $10^{-10}\\text{ m}$, phát biểu nào sau đây **đúng**:",
+        "options": [
+          "A. Hạt nhân không thể tồn tại vì lực đẩy giữa các proton rất lớn so với lực hút.",
+          "B. Lực hút giữa các electron và proton sẽ cân bằng với lực đẩy giữa các proton.",
+          "C. Lực hấp dẫn giữa các hạt nuclon là rất lớn so với lực đẩy giữa các proton.",
+          "D. Hai lực đó là hai mặt khác nhau của lực hạt nhân mạnh."
+        ],
+        "answer": "A",
+        "solution": "**So sánh độ lớn hai lực giữa 2 proton nằm sát nhau trong hạt nhân:**\n- Lực đẩy tĩnh điện Coulomb: $F_{\\text{đ}} = k \\frac{e^2}{r^2}$.\n- Lực hút hấp dẫn Newton: $F_{\\text{hd}} = G \\frac{m_p^2}{r^2}$.\nLập tỉ số (khoảng cách $r^2$ tự triệt tiêu):\n$$\\frac{F_{\\text{đ}}}{F_{\\text{hd}}} = \\frac{k e^2}{G m_p^2} = \\frac{(9 \\cdot 10^9)(1,6 \\cdot 10^{-19})^2}{(6,67 \\cdot 10^{-11})(1,67 \\cdot 10^{-27})^2} \\approx 1,24 \\times 10^{36}\\text{ lần!}$$\n\nLực đẩy tĩnh điện giữa các proton lớn gấp $10^{36}$ lần lực hút hấp dẫn! Vì vậy, nếu trong tự nhiên chỉ có lực hấp dẫn và lực tĩnh điện thì **hạt nhân nguyên tử không thể tồn tại** mà sẽ vỡ tung ngay lập tức. (Trong thực tế, phải có **lực hạt nhân mạnh** thắng được lực đẩy Coulomb để giữ các nuclon dính chặt với nhau).\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q29",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Cho ba điện tích điểm $q_1 = q_2 = q_3 = q = 5\\,\\mu\\text{C}$ đặt tại ba đỉnh của tam giác đều $ABC$, cạnh $a = 8\\text{ cm}$ (trong chân không). Tính lực tác dụng lên điện tích $q_3$.",
+        "options": [
+          "A. $F = 70,3\\text{ (N)}$.",
+          "B. $F = 60,9\\text{ (N)}$.",
+          "C. $F = 15,2\\text{ (N)}$.",
+          "D. $F = 35,2\\text{ (N)}$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1 – Tính độ lớn lực đẩy từng điện tích tác dụng lên $q_3$:**\nĐổi đơn vị: $q = 5\\,\\mu\\text{C} = 5 \\cdot 10^{-6}\\text{ C}$; $a = 8\\text{ cm} = 0,08\\text{ m}$.\nVì $q_1 = q_2 = q_3$ và nằm trên 3 đỉnh tam giác đều:\n$$F_1 = F_2 = k \\frac{q^2}{a^2} = (9 \\cdot 10^9) \\times \\frac{(5 \\cdot 10^{-6})^2}{(0,08)^2} = \\frac{0,225}{0,0064} \\approx 35,16\\text{ N}$$\n\n**Bước 2 – Tổng hợp hai vectơ lực (góc xen giữa bằng $60^\\circ$):**\nHai lực $\\vec{F}_1$ và $\\vec{F}_2$ đều là lực đẩy hướng dọc theo hai cạnh $AC$ và $BC$ kéo dài, hợp với nhau một góc $\\alpha = 60^\\circ$:\n$$F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos 60^\\circ} = F_1 \\sqrt{3} = 35,16 \\times \\sqrt{3} \\approx 60,9\\text{ N}$$\n*(Bẫy: nếu quên tổng hợp lực mà lấy 1 lực ra D = $35,2\\text{ N}$; nếu cộng đại số $F_1 + F_2$ ra bẫy A = $70,3\\text{ N}$)*.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL2002_Q30",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Tấm kim loại $(P)$ phẳng rất rộng, tích điện dương, đều. So sánh cường độ điện trường $E$ do $(P)$ gây ra tại các điểm $A, B, C$ có khoảng cách lần lượt cách $(P)$ là $3, 6, 9\\text{ cm}$?",
+        "options": [
+          "A. $E_A > E_B > E_C$.",
+          "B. $E_A < E_B < E_C$.",
+          "C. $E_A = E_B = E_C$.",
+          "D. $E_A + E_B = 2E_C$."
+        ],
+        "answer": "C",
+        "solution": "**Tính chất cực kỳ quan trọng của mặt phẳng rộng vô hạn tích điện đều:**\nĐiện trường do một tấm phẳng rất rộng tích điện đều tạo ra là **ĐIỆN TRƯỜNG ĐỀU**: các đường sức song song cách đều nhau, có độ lớn:\n$$E = \\frac{\\sigma}{\\varepsilon_0} \\quad (\\text{tấm kim loại}) \\quad \\text{hoặc} \\quad E = \\frac{\\sigma}{2\\varepsilon_0} \\quad (\\text{mặt phẳng mỏng})$$\nTrong công thức **hoàn toàn không có mặt khoảng cách $d$**! Do đó tại mọi điểm gần tấm phẳng (3 cm, 6 cm hay 9 cm), cường độ điện trường đều bằng nhau: $E_A = E_B = E_C$.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL2002_Q31",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một hệ $3$ điện tích điểm tự do có khối lượng bằng nhau đặt trong không gian. Phát biểu nào sau đây **đúng**:",
+        "options": [
+          "A. Hệ này không thể cân bằng tĩnh (3 điện tích đứng yên trong không gian).",
+          "B. Thế năng điện trường của hệ là số lẻ.",
+          "C. Nếu ba điện tích dịch chuyển ra xa hay lại gần nhau, thế năng điện trường của hệ luôn không đổi.",
+          "D. Nếu ba điện tích di chuyển, tổng động năng và tổng thế năng điện trường của hệ luôn tăng."
+        ],
+        "answer": "A",
+        "solution": "**Giải thích theo Định lý Earnshaw (hệ quả Định luật Gauss):**\n- **A ĐÚNG:** Một hệ các điện tích điểm tự do chỉ tương tác với nhau bằng lực tĩnh điện **không bao giờ có thể đạt trạng thái cân bằng bền tĩnh** trong không gian (luôn bị lực đẩy/hút làm dịch chuyển).\n- **Loại trừ nhanh 3 câu còn lại:**\n  - **B vô lý:** Thế năng là một số thực liên tục, phụ thuộc đơn vị đo, không có khái niệm luôn là \"số lẻ\".\n  - **C sai:** Thế năng tương tác tỉ lệ nghịch với khoảng cách ($W_t = \\sum k\\frac{q_i q_j}{r_{ij}}$) nên khoảng cách đổi thì thế năng đổi.\n  - **D sai:** Lực tĩnh điện là lực thế nên tổng cơ năng ($W_d + W_t$) phải **bảo toàn (không đổi)**, không thể tự tăng.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q32",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Chọn đáp án **đúng** dựa vào Hình 1 và Hình 2 biểu diễn sự phụ thuộc của độ lớn cường độ điện trường $E$ theo khoảng cách $r$ tính từ tâm:",
+        "svg": "<svg viewBox='0 0 360 140' xmlns='http://www.w3.org/2000/svg' style='max-width:360px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><g transform='translate(10,5)'><line x1='20' y1='100' x2='155' y2='100' stroke='#0f172a' stroke-width='1.4'/><line x1='25' y1='105' x2='25' y2='18' stroke='#0f172a' stroke-width='1.4'/><polygon points='155,100 148,97 148,103' fill='#0f172a'/><polygon points='25,18 22,25 28,25' fill='#0f172a'/><line x1='78' y1='32' x2='78' y2='100' stroke='#94a3b8' stroke-dasharray='4 3'/><line x1='25' y1='100' x2='78' y2='100' stroke='#1d4ed8' stroke-width='2.6'/><path d='M 78,32 Q 95,84 148,94' fill='none' stroke='#1d4ed8' stroke-width='2.2'/><g font-family='serif' font-size='11' fill='#0f172a'><text x='2' y='15'>Điện trường E</text><text x='150' y='114' font-style='italic'>r</text><text x='74' y='114' font-style='italic'>r'</text><text x='100' y='52'>~ 1/r²</text><text x='62' y='130' font-weight='bold'>Hình 1.</text></g></g><g transform='translate(190,5)'><line x1='20' y1='100' x2='155' y2='100' stroke='#0f172a' stroke-width='1.4'/><line x1='25' y1='105' x2='25' y2='18' stroke='#0f172a' stroke-width='1.4'/><polygon points='155,100 148,97 148,103' fill='#0f172a'/><polygon points='25,18 22,25 28,25' fill='#0f172a'/><line x1='78' y1='32' x2='78' y2='100' stroke='#94a3b8' stroke-dasharray='4 3'/><line x1='25' y1='100' x2='78' y2='32' stroke='#1d4ed8' stroke-width='2.2'/><path d='M 78,32 Q 95,84 148,94' fill='none' stroke='#1d4ed8' stroke-width='2.2'/><g font-family='serif' font-size='11' fill='#0f172a'><text x='2' y='15'>Điện trường E</text><text x='150' y='114' font-style='italic'>r</text><text x='74' y='114' font-style='italic'>r'</text><text x='100' y='52'>~ 1/r²</text><text x='62' y='130' font-weight='bold'>Hình 2.</text></g></g></svg>",
+        "options": [
+          "A. Hình 1 thể hiện sự phụ thuộc của độ lớn cường độ điện trường $E$ vào khoảng cách tính từ tâm $r$ của quả cầu bán kính $r'$ tích điện đều trên bề mặt.",
+          "B. Hình 1 thể hiện sự phụ thuộc của độ lớn cường độ điện trường $E$ vào khoảng cách tính từ tâm $r$ của đĩa tròn bán kính $r'$ tích điện đều trên toàn bộ diện tích.",
+          "C. Hình 2 thể hiện sự phụ thuộc của độ lớn cường độ điện trường $E$ vào khoảng cách tính từ tâm $r$ của quả cầu cách điện bán kính $r'$ tích điện không đều trên toàn bộ thể tích.",
+          "D. Hình 2 thể hiện sự phụ thuộc của độ lớn cường độ điện trường $E$ vào khoảng cách tính từ tâm $r$ của quả cầu cách điện bán kính $r'$ tích điện đều chỉ trên bề mặt."
+        ],
+        "answer": "A",
+        "solution": "**Mẹo thuộc lòng 2 đồ thị $E(r)$ kinh điển của chương Tĩnh điện:**\n1. **Hình 1 ($E = 0$ khi $r < r'$, nhảy vọt tại $r = r'$ rồi giảm theo $1/r^2$):**\n   Đây là đồ thị của **quả cầu tích điện đều trên bề mặt** (hoặc quả cầu kim loại / vỏ cầu rỗng). Vì bên trong không có điện tích ($q_{\\text{trong}} = 0$) nên theo Định luật Gauss $E_{\\text{trong}} = 0$ $\\Rightarrow$ **A ĐÚNG**.\n2. **Hình 2 ($E$ tăng tuyến tính bậc nhất $E = \\frac{\\rho}{3\\varepsilon_0}r$ khi $r < r'$, rồi giảm theo $1/r^2$):**\n   Đây là đồ thị của **quả cầu cách điện đặc tích điện ĐỀU trong toàn bộ thể tích** ($\\rho = \\text{const}$). C sai vì nói \"không đều\", D sai vì nói \"chỉ trên bề mặt\".\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q33",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Chọn phát biểu **sai**:",
+        "options": [
+          "A. Kí hiệu đơn vị của từ trường là $B$.",
+          "B. Hai dây dẫn song song mang dòng điện cùng chiều thì hút nhau.",
+          "C. Hai dây dẫn có dòng điện chạy qua khi đặt gần nhau sẽ có tương tác từ với nhau.",
+          "D. Một vật nhiễm điện quay quanh một trục nào đó sẽ sinh ra từ trường trong không gian xung quanh."
+        ],
+        "answer": "A",
+        "solution": "**Cẩn thận bẫy câu chữ cực tinh vi:**\n- **$B$** là kí hiệu của **đại lượng vật lý** (cảm ứng từ), KHÔNG phải là kí hiệu **đơn vị**! Đơn vị chuẩn của cảm ứng từ $B$ là **Tesla (kí hiệu: $\\text{T}$)** $\\Rightarrow$ **A SAI**.\n- **Kiểm tra B, C, D:** Hai dòng song song cùng chiều hút nhau (B đúng); dây có dòng điện tạo ra từ trường nên đặt gần nhau sẽ tương tác từ (C đúng); vật nhiễm điện quay quanh trục tạo ra các điện tích chuyển động tròn giống như các vòng dòng điện, nên sinh ra từ trường (D đúng).\n**Chốt đáp án sai: A.**"
+      },
+      {
+        "id": "VL2002_Q34",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Cho hai dây dẫn hình trụ song song cách nhau $15\\text{ cm}$ tích điện đều với độ lớn mật độ điện tích bằng nhau, một sợi mang điện âm, một sợi mang điện dương. Hiệu điện thế giữa hai dây là $1500\\text{ V}$. Bán kính tiết diện mỗi dây là $0,1\\text{ cm}$. Mật độ điện tích dài trên sợi dây nhiễm điện dương là:",
+        "options": [
+          "A. $8,3 \\times 10^{-7}\\text{ C/m}$.",
+          "B. $8,3 \\times 10^{-9}\\text{ C/m}$.",
+          "C. $3,3 \\times 10^{-8}\\text{ C/m}$.",
+          "D. Không đủ dữ kiện để tính."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1 – Lập công thức hiệu điện thế giữa 2 dây trụ song song mang điện trái dấu ($+\\lambda$ và $-\\lambda$):**\nXét một điểm trên đoạn thẳng nối tâm hai dây, cách tâm dây dương một đoạn $r$ (và cách tâm dây âm một đoạn $d - r$). Điện trường do hai dây gây ra tại điểm này **cùng hướng từ dây dương sang dây âm**:\n$$E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} + \\frac{\\lambda}{2\\pi\\varepsilon_0 (d - r)}$$\nLấy tích phân đi từ bề mặt dây dương ($r = R$) đến bề mặt dây âm ($r = d - R$):\n$$U = \\int_{R}^{d - R} E(r)\\,dr = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left[\\ln\\frac{d - R}{R} + \\ln\\frac{d - R}{R}\\right] = \\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\left(\\frac{d - R}{R}\\right)$$\n*(Mẹo nhớ nhanh: hai dây song song có hệ số là $\\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\frac{d}{R}$, gấp đôi so với tụ điện trụ đồng trục!)*\n\n**Bước 2 – Thay số ($d = 15\\text{ cm}$, $R = 0,1\\text{ cm}$, $U = 1500\\text{ V}$, $\\varepsilon_0 = 8,854 \\cdot 10^{-12}$):**\n$$\\lambda = \\frac{\\pi \\varepsilon_0 U}{\\ln\\left(\\frac{d - R}{R}\\right)} = \\frac{\\pi \\times (8,854 \\cdot 10^{-12}) \\times 1500}{\\ln\\left(\\frac{15 - 0,1}{0,1}\\right)} = \\frac{4,172 \\cdot 10^{-8}}{\\ln(149)} = \\frac{4,172 \\cdot 10^{-8}}{5,004} \\approx 8,34 \\cdot 10^{-9}\\text{ C/m}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL2002_Q35",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Hai quả cầu dẫn điện bán kính $R_1$ và $R_2$ ở xa nhau, được nối với nhau bằng một sợi dây dẫn mảnh. Ở trạng thái cân bằng tĩnh điện, chúng có điện tích $Q_1$ và $Q_2 = 2Q_1$. Phát biểu nào sau đây là chính xác?",
+        "options": [
+          "A. $R_2 = R_1$.",
+          "B. $R_2 = \\sqrt{2} R_1$.",
+          "C. $R_2 = 2 R_1$.",
+          "D. $R_2 = R_1 / 2$."
+        ],
+        "answer": "C",
+        "solution": "**Nguyên tắc cân bằng tĩnh điện khi nối hai quả cầu dẫn điện bằng dây dẫn:**\nKhi nối bằng dây dẫn, điện tích sẽ dịch chuyển qua lại cho đến khi **điện thế trên hai quả cầu bằng nhau** ($V_1 = V_2$). Vì hai quả cầu ở xa nhau (không gây ảnh hưởng điện trường lên nhau):\n$$V_1 = V_2 \\Leftrightarrow \\frac{k Q_1}{R_1} = \\frac{k Q_2}{R_2} \\Rightarrow \\frac{R_2}{R_1} = \\frac{Q_2}{Q_1}$$\nThay $Q_2 = 2Q_1$ ta suy ra ngay $R_2 = 2R_1$. *(Nhớ mẹo: quả cầu nào to hơn thì \"chứa\" được nhiều điện tích hơn theo tỉ lệ thuận với bán kính $R$)*.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL2002_Q36",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Trong chân không có một từ trường hướng vào trong mặt phẳng trang giấy với độ lớn giảm dần theo hướng của đường sức từ như hình vẽ. Một điện tích bắn vào từ trường, quỹ đạo của hạt nhìn theo hướng vuông góc với tờ giấy sẽ có dạng đường xoắn ốc có bán kính giảm dần, theo chiều kim đồng hồ. Chọn đáp án **đúng**:",
+        "svg": "<svg viewBox='0 0 260 165' xmlns='http://www.w3.org/2000/svg' style='max-width:260px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><g stroke='#64748b' stroke-width='1.2' fill='none'><circle cx='35' cy='35' r='7'/><line x1='30' y1='30' x2='40' y2='40'/><line x1='40' y1='30' x2='30' y2='40'/><circle cx='130' cy='35' r='7'/><line x1='125' y1='30' x2='135' y2='40'/><line x1='135' y1='30' x2='125' y2='40'/><circle cx='225' cy='35' r='7'/><line x1='220' y1='30' x2='230' y2='40'/><line x1='230' y1='30' x2='220' y2='40'/><circle cx='35' cy='130' r='7'/><line x1='30' y1='125' x2='40' y2='135'/><line x1='40' y1='125' x2='30' y2='135'/><circle cx='225' cy='130' r='7'/><line x1='220' y1='125' x2='230' y2='135'/><line x1='230' y1='125' x2='220' y2='135'/></g><path d='M 65,88 C 65,38 195,38 195,88 C 195,134 84,134 84,90 C 84,54 176,54 176,88 C 176,118 104,118 104,90 C 104,70 156,70 156,88' fill='none' stroke='#1d4ed8' stroke-width='2'/><polygon points='136,51 127,47 127,55' fill='#1d4ed8'/><polygon points='136,68 127,64 127,72' fill='#1d4ed8'/><g font-family='serif' font-size='12' fill='#0f172a'><text x='198' y='25' font-weight='bold'>B (vào trong)</text></g></svg>",
+        "options": [
+          "A. Điện tích hạt là âm và quỹ đạo là đường trôn ốc hướng lên khỏi mặt giấy.",
+          "B. Điện tích dương, độ lớn vận tốc hạt tăng dần.",
+          "C. Điện tích hạt là dương và quỹ đạo là đường trôn ốc hướng xuống dưới mặt giấy.",
+          "D. Điện tích hạt là âm và độ lớn vận tốc đang tăng dần."
+        ],
+        "answer": "A",
+        "solution": "**Câu hỏi tư duy cực hay — tách ra 3 bước suy luận không thể sai:**\n\n**Bước 1 – Loại ngay B và D bằng nguyên lý bất biến:**\nLực từ Lorentz luôn vuông góc với vận tốc $\\vec{v}$ nên **không sinh công** $\\Rightarrow$ **độ lớn vận tốc hạt luôn KHÔNG ĐỔI** (loại lập tức B và D!).\n\n**Bước 2 – Xác định dấu điện tích ($+$ hay $-$):**\n- Xét điểm trên cùng của vòng quay **cùng chiều kim đồng hồ**: vectơ vận tốc $\\vec{v}$ hướng **sang phải**, còn lực hướng tâm (lực Lorentz $\\vec{F}_L$) phải hướng **xuống dưới** về tâm.\n- Đặt tay trái hứng đường sức $\\vec{B}$ đâm vào lòng bàn tay (lòng bàn tay hướng ra ngoài mắt ta), 4 ngón tay chỉ chiều $\\vec{v}$ sang phải $\\Rightarrow$ ngón cái choãi ra chỉ **lên trên** (đây là chiều lực nếu $q > 0$).\n- Vì lực thực tế hướng **xuống dưới** (ngược chiều ngón cái), hạt bắt buộc phải mang **điện tích ÂM ($q < 0$)**!\n\n**Bước 3 – Xác định chiều tiến của đường trôn ốc:**\n- Bán kính vòng xoắn là $R = \\frac{m v_\\perp}{|q| B}$. Thấy bán kính $R$ đang **giảm dần** $\\Rightarrow$ hạt đang chui vào vùng có từ trường $B$ **TĂNG DẦN**.\n- Đề bài cho biết $B$ **giảm dần** theo chiều đường sức (tức đi sâu xuống mặt giấy thì $B$ yếu đi) $\\Rightarrow$ đi ngược lên khỏi mặt giấy thì $B$ **mạnh lên**.\n- Do đó quỹ đạo trôn ốc phải **hướng lên khỏi mặt giấy**.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q37",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Chọn câu **sai**: Lưu số của từ trường trên một đường cong:",
+        "options": [
+          "A. Phụ thuộc vào hướng và độ lớn các dòng điện xuyên qua phần diện tích giới hạn bởi đường cong.",
+          "B. Có thể bằng $0$ hoặc khác $0$.",
+          "C. Có giá trị trái dấu khi khảo sát theo hai hướng ngược nhau trên đường cong.",
+          "D. Nếu đường cong là kín, giá trị lưu số vẫn có thể khác $0$."
+        ],
+        "answer": "A",
+        "solution": "**Điểm bẫy định lý Ampère cực kỳ sắc sảo:**\nĐịnh lý Ampère $\\oint_{(C)} \\vec{B}\\cdot d\\vec{l} = \\mu_0 \\sum I_{\\text{xuyên qua}}$ **CHỈ ĐÚNG KHI ĐƯỜNG CONG $(C)$ LÀ ĐƯỜNG CONG KÍN**!\n- Đề bài chỉ nói chung là \"trên một đường cong\" (có thể là **đường cong hở** từ điểm $M$ đến điểm $N$). Một đường cong hở không bao bọc một diện tích khép kín nào nên câu **A** phát biểu thiếu điều kiện \"kín\" là **SAI**.\n- Các câu B, C, D đều hoàn toàn đúng cho mọi đường cong (khi đảo chiều tích phân đường $\\int_B^A = -\\int_A^B$ nên đổi dấu; vì từ trường là trường xoáy nên lưu số trên đường cong kín vẫn có thể khác $0$).\n**Chốt đáp án sai: A.**"
+      },
+      {
+        "id": "VL2002_Q38",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Chọn câu **đúng**:",
+        "options": [
+          "A. Từ trường do nam châm điện sinh ra không đều.",
+          "B. Từ trường trong ống solenoid luôn tĩnh.",
+          "C. Từ trường không tồn tại bên trong nam châm tự nhiên.",
+          "D. Trong máy gia tốc hạt, từ trường dùng để tăng tốc các hạt mang điện."
+        ],
+        "answer": "A",
+        "solution": "**Kiểm tra kỹ 4 phát biểu:**\n- **A ĐÚNG:** Nam châm điện có chiều dài hữu hạn và các đường sức từ tỏa ra cong ở hai đầu cực nên từ trường trong không gian xung quanh nó là **không đều**.\n- **B sai:** Nếu cho dòng điện xoay chiều (hoặc biến thiên) chạy qua ống solenoid thì từ trường bên trong sẽ biến thiên theo thời gian, không còn là từ trường tĩnh.\n- **C sai:** Đường sức từ luôn là những đường cong **khép kín**; bên trong thanh nam châm tự nhiên vẫn có từ trường mạnh (hướng từ cực Nam sang cực Bắc).\n- **D sai (câu bẫy cực hay gặp):** Từ trường **KHÔNG BAO GIỜ** làm tăng tốc (tăng độ lớn vận tốc) hạt mang điện vì lực từ luôn vuông góc với vận tốc. Trong máy gia tốc, **điện trường** mới là thứ tăng tốc hạt, còn từ trường chỉ dùng để **bẻ cong dẫn hướng** quỹ đạo hạt!\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL2002_Q39",
+        "type": "trac_nghiem",
+        "question": "(L.O.1, L.O.2) Cho một vòng dây điện tròn bán kính $10\\text{ cm}$, momen từ của cuộn dây là $20\\text{ mA}\\cdot\\text{m}^2$, cảm ứng từ tại tâm là?",
+        "options": [
+          "A. $4\\text{ T}$.",
+          "B. $4\\,\\mu\\text{T}$.",
+          "C. $2\\text{ T}$.",
+          "D. $2\\,\\mu\\text{T}$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1 – Liên hệ giữa momen từ $p_m$ và cảm ứng từ tại tâm $B$:**\n- Momen từ của vòng dây tròn (kể cả có $N$ vòng): $p_m = N I S = N I \\pi R^2 \\Rightarrow N I = \\frac{p_m}{\\pi R^2}$.\n- Cảm ứng từ tại tâm vòng tròn: $B = \\frac{\\mu_0 N I}{2R}$.\nThay $NI$ vào $B$, ta được công thức cực gọn (không cần biết dòng $I$ hay số vòng $N$):\n$$B = \\frac{\\mu_0 p_m}{2\\pi R^3}$$\n\n**Bước 2 – Đổi đơn vị sang hệ SI và thay số:**\n- $R = 10\\text{ cm} = 0,1\\text{ m} \\Rightarrow R^3 = 10^{-3}\\text{ m}^3$.\n- $p_m = 20\\text{ mA}\\cdot\\text{m}^2 = 20 \\cdot 10^{-3}\\text{ A}\\cdot\\text{m}^2 = 0,02\\text{ A}\\cdot\\text{m}^2$.\n- Nhớ $\\frac{\\mu_0}{2\\pi} = 2 \\cdot 10^{-7}$:\n$$B = \\frac{(2 \\cdot 10^{-7}) \\times 0,02}{10^{-3}} = 4 \\cdot 10^{-6}\\text{ T} = 4\\,\\mu\\text{T}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL2002_Q40",
+        "type": "trac_nghiem",
+        "question": "(L.O.1, L.O.2) Hai dây điện song song, cách nhau $6\\text{ cm}$, có dòng điện $3\\text{ A}$ và $6\\text{ A}$ cùng chiều. Lực tác dụng lên một đơn vị chiều dài ($\\text{N/m}$) của dây này tác dụng lên dây kia là:",
+        "options": [
+          "A. $6 \\cdot 10^{-3}$, lực đẩy.",
+          "B. $6 \\cdot 10^{-3}$, lực hút.",
+          "C. $6 \\cdot 10^{-5}$, lực hút.",
+          "D. $6 \\cdot 10^{-5}$, lực đẩy."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1 – Chiều lực:** Hai dòng điện **cùng chiều** $\\Rightarrow$ **HÚT nhau** (loại ngay A và D).\n\n**Bước 2 – Tính độ lớn lực trên một đơn vị chiều dài ($d = 6\\text{ cm} = 0,06\\text{ m}$):**\n$$\\frac{F}{l} = \\frac{\\mu_0 I_1 I_2}{2\\pi d} = 2 \\cdot 10^{-7} \\times \\frac{3 \\times 6}{0,06} = 2 \\cdot 10^{-7} \\times 300 = 6 \\cdot 10^{-5}\\text{ N/m}$$\n**Chốt đáp án: C.**"
       }
     ]
   }
