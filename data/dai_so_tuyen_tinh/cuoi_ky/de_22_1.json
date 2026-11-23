@@ -2,18 +2,38 @@
   {
     "exam_id": "DE_08",
     "exam_title": "Đề cuối kỳ Đại số tuyến tính HK222 (Mã đề 2211 – Đề số 08)",
-    "duration": 100,
+    "duration": 70,
     "questions": [
       {
         "id": "DE08_Q01",
         "type": "trac_nghiem",
         "question": "Mô hình 1 (Dùng cho Câu 1–10): Cho mô hình cân đối của 3 ngành Than, Điện và Thép của một quốc gia có đầu ra của mỗi ngành được mô tả như trong bảng, trong đó mỗi hàng thể hiện % giá trị sản phẩm mà ngành tương ứng cung cấp cho mỗi ngành khác. Biết tổng giá trị sản phẩm của 3 ngành lần lượt là $2, 2, 3$ tỉ USD. Đặt $A = \\begin{bmatrix}0.05 & 0.1 & 0.2 \\\\ 0.1 & 0.05 & 0.2 \\\\ 0.2 & 0.2 & 0.35\\end{bmatrix}$ và $B = 20A + 2I$.\n\nCầu cuối của ngành thép là bao nhiêu tỉ USD?",
         "table": {
-          "headers": ["Ngành", "Than", "Điện", "Thép"],
+          "headers": [
+            "Ngành",
+            "Than",
+            "Điện",
+            "Thép"
+          ],
           "rows": [
-            ["Than", "$0.05$", "$0.1$", "$0.2$"],
-            ["Điện", "$0.1$", "$0.05$", "$0.2$"],
-            ["Thép", "$0.2$", "$0.2$", "$0.35$"]
+            [
+              "Than",
+              "$0.05$",
+              "$0.1$",
+              "$0.2$"
+            ],
+            [
+              "Điện",
+              "$0.1$",
+              "$0.05$",
+              "$0.2$"
+            ],
+            [
+              "Thép",
+              "$0.2$",
+              "$0.2$",
+              "$0.35$"
+            ]
           ]
         },
         "options": [
@@ -150,11 +170,31 @@
         "type": "trac_nghiem",
         "question": "Mô hình 2 (Dùng cho Câu 11–16): Lực lượng cứu hộ ở một thành phố gồm $440$ chiếc xe phân bố ở 3 khu vực: Sân bay, VPĐông và VPTây. Bảng chuyển đổi xác suất mỗi ngày được cho như sau (cột là nơi xuất phát, hàng là nơi quay về). Gọi $P$ là ma trận Markov của mô hình.\n\nXác suất để 1 xe rời khỏi sân bay và quay về văn phòng phía đông là bao nhiêu phần trăm?",
         "table": {
-          "headers": ["Về \\ Từ", "Sân bay", "VPĐông", "VPTây"],
+          "headers": [
+            "Về \\ Từ",
+            "Sân bay",
+            "VPĐông",
+            "VPTây"
+          ],
           "rows": [
-            ["Sân bay", "$0.9$", "$0.05$", "$0.1$"],
-            ["VPĐông", "$0$", "$0.9$", "$0.05$"],
-            ["VPTây", "$0.1$", "$0.05$", "$0.85$"]
+            [
+              "Sân bay",
+              "$0.9$",
+              "$0.05$",
+              "$0.1$"
+            ],
+            [
+              "VPĐông",
+              "$0$",
+              "$0.9$",
+              "$0.05$"
+            ],
+            [
+              "VPTây",
+              "$0.1$",
+              "$0.05$",
+              "$0.85$"
+            ]
           ]
         },
         "options": [
@@ -403,7 +443,7 @@
   {
     "exam_id": "DE_09",
     "exam_title": "Đề cuối kỳ Đại số tuyến tính HK221 – Ca 1 (Mã đề 2912 – Đề số 09)",
-    "duration": 100,
+    "duration": 70,
     "questions": [
       {
         "id": "DE09_Q01",

@@ -124,7 +124,12 @@ export function loadAllExamData() {
           })
         : [];
 
-      const defaultDuration = subjectId === 'giai_tich_1' && termId === 'cuoi_ky' ? 70 : 60;
+      const defaultDuration =
+        subjectId === 'vat_ly_1' && termId === 'cuoi_ky'
+          ? 90
+          : (subjectId === 'giai_tich_1' || subjectId === 'dai_so_tuyen_tinh') && termId === 'cuoi_ky'
+          ? 70
+          : 60;
 
       return {
         uid,
