@@ -232,7 +232,7 @@ export default function QuestionCard({
                 >
                   {key}
                 </span>
-                <span className="min-w-0 flex-1 overflow-x-auto leading-relaxed">
+                <span className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden py-1 leading-relaxed">
                   <MathText text={label} />
                 </span>
               </button>
