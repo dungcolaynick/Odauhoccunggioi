@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Axes -->
+  <line x1="55" y1="225" x2="385" y2="225" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="392" y="229" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">V</text>
+  <line x1="55" y1="225" x2="55" y2="26" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="38" y="34" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">P</text>
+  <text x="39" y="238" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#0f172a">O</text>
+
+  <!-- Dashed projections -->
+  <line x1="130" y1="132" x2="130" y2="225" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="305" y1="196" x2="305" y2="225" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="130" y="244" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#334155">V₁</text>
+  <text x="305" y="244" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#334155">V₂</text>
+
+  <!-- Shaded Otto cycle area -->
+  <path d="M 130 132 L 130 50 Q 198 118 305 144 L 305 196 Q 202 180 130 132 Z" fill="#dbeafe" fill-opacity="0.45"/>
+
+  <!-- D -> A: isochoric heating (up) -->
+  <line x1="130" y1="132" x2="130" y2="90" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="130" y1="90" x2="130" y2="50" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- A -> B: adiabatic expansion (Q = 0) -->
+  <path d="M 130 50 Q 168 88 214 114" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <path d="M 214 114 Q 256 134 305 144" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- B -> C: isochoric cooling (down) -->
+  <line x1="305" y1="144" x2="305" y2="172" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="305" y1="172" x2="305" y2="196" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- C -> D: adiabatic compression (Q = 0) -->
+  <path d="M 305 196 Q 255 186 212 170" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <path d="M 212 170 Q 168 154 130 132" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- State dots -->
+  <circle cx="130" cy="50" r="4" fill="#1e40af"/>
+  <circle cx="305" cy="144" r="4" fill="#1e40af"/>
+  <circle cx="305" cy="196" r="4" fill="#1e40af"/>
+  <circle cx="130" cy="132" r="4" fill="#1e40af"/>
+
+  <!-- State labels -->
+  <text x="110" y="54" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="700" font-size="14" fill="#0f172a">A</text>
+  <text x="315" y="148" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="700" font-size="14" fill="#0f172a">B</text>
+  <text x="315" y="201" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="700" font-size="14" fill="#0f172a">C</text>
+  <text x="110" y="136" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="700" font-size="14" fill="#0f172a">D</text>
+
+  <!-- Adiabatic labels -->
+  <text x="234" y="96" font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">Q = 0</text>
+  <text x="195" y="198" font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="12" font-weight="600" fill="#475569">Q = 0</text>
+</svg>
