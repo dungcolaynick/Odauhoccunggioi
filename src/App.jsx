@@ -402,9 +402,9 @@ export default function App() {
         <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="mb-10 text-center">
             <h1 className="text-xl font-extrabold leading-relaxed tracking-tight text-slate-900 sm:text-3xl">
-              Thương cha mẹ nên em cố gắng học
+              “Thương cha mẹ nên em cố gắng học
               <br />
-              Quyết nên người không phụ nghĩa mẹ cha
+              Quyết nên người không phụ nghĩa mẹ cha”
             </h1>
           </div>
 
