@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 215" width="380" height="215">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+    </marker>
+    <pattern id="greenHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#16a34a" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Origin O=(280, 118), -5 at x=75, -2 at x=198 -->
+  <!-- Region S1 below Ox on [-5, -2] -->
+  <path d="M 75 118 L 75 178 C 88 158, 108 156, 134 156 C 158 156, 178 140, 198 118 Z" fill="url(#greenHatch)" stroke="none"/>
+  <!-- Region S2 above Ox on [-2, 0] -->
+  <path d="M 198 118 C 218 86, 248 64, 280 64 L 280 118 Z" fill="url(#greenHatch)" stroke="none"/>
+
+  <!-- Vertical boundary at x = -5 -->
+  <line x1="75" y1="90" x2="75" y2="195" stroke="#1d4ed8" stroke-width="1.5"/>
+
+  <!-- Curve y = f(x) -->
+  <path d="M 75 178 C 88 158, 108 156, 134 156 C 158 156, 178 140, 198 118 C 218 86, 248 64, 280 64" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Axes -->
+  <line x1="45" y1="118" x2="340" y2="118" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="345" y="132" font-family="Georgia, serif" font-size="14" fill="#0f172a">x</text>
+  <line x1="280" y1="196" x2="280" y2="30" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="265" y="38" font-family="Georgia, serif" font-size="14" fill="#0f172a">y</text>
+
+  <!-- Dots & labels -->
+  <circle cx="198" cy="118" r="3" fill="#16a34a"/>
+  <circle cx="280" cy="118" r="3" fill="#16a34a"/>
+  <text x="79" y="112" font-family="Georgia, serif" font-size="13" fill="#0f172a">−5</text>
+  <text x="180" y="112" font-family="Georgia, serif" font-size="13" fill="#0f172a">−2</text>
+
+  <rect x="98" y="128" width="24" height="20" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+  <text x="110" y="143" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#0f172a">S₁</text>
+
+  <rect x="240" y="84" width="24" height="20" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+  <text x="252" y="99" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" fill="#0f172a">S₂</text>
+</svg>

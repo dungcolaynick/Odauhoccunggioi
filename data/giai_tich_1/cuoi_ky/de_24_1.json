@@ -1,0 +1,651 @@
+[
+  {
+    "exam_id": "DE_03",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK241 - Ca 1",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE03_Q01",
+        "type": "trac_nghiem",
+        "question": "Nếu dùng tổng Riemann trái với $4$ đoạn chia bằng nhau để tính gần đúng $\\int_{4}^{8} \\sqrt{x^2 + 7x}\\,dx$, ta được kết quả là",
+        "options": [
+          "A. $32.8152$",
+          "B. $33.1105$",
+          "C. Các câu khác sai.",
+          "D. $33.4105$",
+          "E. $33.6104$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Độ dài mỗi đoạn chia: $\\Delta x = \\frac{8 - 4}{4} = 1$. Các điểm chia trái là $x_0 = 4, x_1 = 5, x_2 = 6, x_3 = 7$.\n**Bước 2:** Tính tổng Riemann trái với $f(x) = \\sqrt{x^2 + 7x}$:\n$$L_4 = 1 \\cdot \\left(\\sqrt{16+28} + \\sqrt{25+35} + \\sqrt{36+42} + \\sqrt{49+49}\\right) = \\sqrt{44} + \\sqrt{60} + \\sqrt{78} + \\sqrt{98} \\approx 33.1105$$"
+      },
+      {
+        "id": "DE03_Q02",
+        "type": "trac_nghiem",
+        "question": "Diện tích mặt tròn xoay được tạo khi đường cong $x = 12\\sqrt{y}$, với $0 < x \\le 2$, quay quanh trục $Ox$ bằng",
+        "options": [
+          "A. $0.0270$",
+          "B. $0.1264$",
+          "C. $0.1164$",
+          "D. Các câu khác sai.",
+          "E. $1.0071$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Từ $x = 12\\sqrt{y} \\Rightarrow y = \\frac{x^2}{144}$ với $x \\in (0, 2]$, suy ra $y' = \\frac{x}{72}$.\n**Bước 2:** Áp dụng công thức diện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_0^2 y\\sqrt{1 + (y')^2}\\,dx = 2\\pi \\int_0^2 \\frac{x^2}{144}\\sqrt{1 + \\frac{x^2}{72^2}}\\,dx \\approx 0.1164$$"
+      },
+      {
+        "id": "DE03_Q03",
+        "type": "trac_nghiem",
+        "question": "Cho $f(x) = x + \\arctan\\left(\\frac{x}{5}\\right)$. Dùng xấp xỉ tuyến tính của $f(x)$ tại $x_0 = 0$ để tính gần đúng $f(-0.085)$ ta được kết quả là",
+        "options": [
+          "A. $-0.1020$",
+          "B. Các câu khác sai.",
+          "C. $-0.0650$",
+          "D. $-0.1157$",
+          "E. $-0.1257$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tính $f(0) = 0$ và $f'(x) = 1 + \\frac{1/5}{1 + (x/5)^2} \\Rightarrow f'(0) = 1 + \\frac{1}{5} = 1.2$.\n**Bước 2:** Xấp xỉ tuyến tính tại $x_0 = 0$:\n$$f(-0.085) \\approx f(0) + f'(0)(-0.085 - 0) = 1.2 \\times (-0.085) = -0.1020$$"
+      },
+      {
+        "id": "DE03_Q04",
+        "type": "trac_nghiem",
+        "question": "Cho $f$ là hàm số khả vi tại mọi điểm và thỏa $f(3) = -8$, $f'(3) = -9$. Đặt $g(x) = (x + 1)f(-6x^2 + 2x + 3)$, $g'(0)$ bằng giá trị nào dưới đây?",
+        "options": [
+          "A. $28$",
+          "B. $82$",
+          "C. $10$",
+          "D. Các câu khác sai.",
+          "E. $-26$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Áp dụng quy tắc đạo hàm tích và hàm hợp:\n$$g'(x) = f(-6x^2 + 2x + 3) + (x + 1)(-12x + 2)f'(-6x^2 + 2x + 3)$$\n**Bước 2:** Thay $x = 0$:\n$$g'(0) = f(3) + 1 \\cdot 2 \\cdot f'(3) = -8 + 2(-9) = -26$$"
+      },
+      {
+        "id": "DE03_Q05",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = y(x)$ xác định bởi phương trình tham số:\n$$x(t) = \\ln(t - 1) + 4t + 7, \\quad y(t) = 7t - \\sqrt{t^2 - 1}.$$\nKết luận nào đúng về cực trị của $y$ theo $x$?",
+        "options": [
+          "A. Chỉ có 1 cực tiểu và không có cực đại",
+          "B. Các câu khác sai.",
+          "C. Chỉ có 1 cực đại và không có cực tiểu",
+          "D. Không có cực trị",
+          "E. Chỉ có 1 cực đại và 1 cực tiểu"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tập xác định $t > 1$. Ta có $x'(t) = \\frac{1}{t - 1} + 4 > 0$ với mọi $t > 1$, nên $x(t)$ đồng biến.\n**Bước 2:** Xét $y'(t) = 7 - \\frac{t}{\\sqrt{t^2 - 1}}$. Giải $y'(t) = 0 \\Leftrightarrow 7\\sqrt{t^2 - 1} = t \\Leftrightarrow 49(t^2 - 1) = t^2 \\Leftrightarrow t^2 = \\frac{49}{48} \\Rightarrow t_0 = \\frac{7}{4\\sqrt{3}} > 1$.\n**Bước 3:** Khi $t \\in (1, t_0)$ thì $\\frac{t}{\\sqrt{t^2 - 1}} > 7 \\Rightarrow y'_x < 0$; khi $t > t_0$ thì $y'_x > 0$. Do đó hàm số chỉ có **1 cực tiểu** và không có cực đại."
+      },
+      {
+        "id": "DE03_Q06",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số\n$$f(x) = \\int_{0}^{x^2 - 2x + 4} t e^{t^3}\\,dt.$$\nPhát biểu nào đúng về cực trị của $f$ trên $\\mathbb{R}$?",
+        "options": [
+          "A. $f$ đạt cực tiểu tại $x = 1$.",
+          "B. $f$ đạt cực đại tại $x = 0$.",
+          "C. $f$ đạt cực đại tại $x = 1$.",
+          "D. Các câu khác sai",
+          "E. $f$ không có cực trị."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Đặt $u(x) = x^2 - 2x + 4 = (x - 1)^2 + 3 \\ge 3 > 0$ với mọi $x \\in \\mathbb{R}$.\n**Bước 2:** Đạo hàm $f'(x) = u(x)e^{[u(x)]^3} \\cdot (2x - 2)$. Vì $u(x)e^{[u(x)]^3} > 0$, dấu của $f'(x)$ cùng dấu với $(2x - 2)$.\n**Bước 3:** $f'(x) = 0 \\Leftrightarrow x = 1$, đổi dấu từ âm sang dương qua $x = 1$, nên $f$ đạt **cực tiểu tại $x = 1$**."
+      },
+      {
+        "id": "DE03_Q07",
+        "type": "trac_nghiem",
+        "question": "Cho $f(x) = \\frac{7x - 4}{x^2 - 4x + 5}$. Phân tích nào dưới đây đúng cho $f(x)$?",
+        "options": [
+          "A. $f(x) = 7\\frac{2x - 4}{x^2 - 4x + 5} + \\frac{10}{x^2 - 4x + 5}$",
+          "B. $f(x) = \\frac{7}{2} \\cdot \\frac{2x - 4}{x^2 - 4x + 5} + \\frac{10}{x^2 - 4x + 5}$",
+          "C. $f(x) = 7\\frac{2x - 4}{x^2 - 4x + 5} + \\frac{3}{x^2 - 4x + 5}$",
+          "D. Các câu khác sai.",
+          "E. $f(x) = \\frac{7}{2} \\cdot \\frac{2x - 4}{x^2 - 4x + 5} + \\frac{3}{x^2 - 4x + 5}$"
+        ],
+        "answer": "B",
+        "solution": "Tách tử số theo đạo hàm của mẫu $(x^2 - 4x + 5)' = 2x - 4$:\n$$7x - 4 = \\frac{7}{2}(2x - 4) + 14 - 4 = \\frac{7}{2}(2x - 4) + 10$$\nSuy ra $f(x) = \\frac{7}{2} \\cdot \\frac{2x - 4}{x^2 - 4x + 5} + \\frac{10}{x^2 - 4x + 5}$."
+      },
+      {
+        "id": "DE03_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho $f(x) = \\frac{7x - 4}{x^2 - 4x + 5}$. Hàm số nào dưới đây là nguyên hàm của $f$?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $7\\ln(x^2 - 4x + 5) - \\frac{10}{(x^2 - 4x + 5)^2}$",
+          "C. $\\frac{7}{2}\\ln(x^2 - 4x + 5) + 10\\arctan(x - 2)$",
+          "D. $\\frac{7}{2}\\ln(x^2 - 4x + 5) - 3\\arctan(x - 2)$",
+          "E. $\\frac{7}{2}\\ln(x^2 - 4x + 5) + 10\\arctan(x^2 - 4x + 5)$"
+        ],
+        "answer": "C",
+        "solution": "Từ phân tích ở Câu 7 và $x^2 - 4x + 5 = (x - 2)^2 + 1$:\n$$\\int f(x)\\,dx = \\frac{7}{2}\\int \\frac{2x - 4}{x^2 - 4x + 5}\\,dx + 10\\int \\frac{dx}{(x - 2)^2 + 1} = \\frac{7}{2}\\ln(x^2 - 4x + 5) + 10\\arctan(x - 2) + C$$"
+      },
+      {
+        "id": "DE03_Q09",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị như Hình 1. Giá trị trung bình $f_{tb}$ của $f$ trên $[-2, 3]$ là",
+        "image": "/images/de24_1/de03_q09.svg",
+        "imageCaption": "Hình 1",
+        "options": [
+          "A. $0.4$",
+          "B. Các câu khác sai.",
+          "C. $0.6$",
+          "D. $0.5$",
+          "E. $0.7$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính tích phân $\\int_{-2}^{3} f(x)\\,dx$ bằng tổng diện tích có dấu của các hình tam giác và hình chữ nhật:\n- Trên $[-2, -1]$: đường thẳng qua $(-2, -1)$ và $(-1, 1)$ cắt $Ox$ tại $x = -1.5$, tổng diện tích có dấu $= -\\frac{1}{2}(0.5)(1) + \\frac{1}{2}(0.5)(1) = 0$.\n- Trên $[-1, 1]$: hình chữ nhật diện tích $2 \\times 1 = 2$.\n- Trên $[1, 3]$: tam giác diện tích $\\frac{1}{2} \\times 2 \\times 1 = 1$.\n**Bước 2:** $f_{tb} = \\frac{1}{3 - (-2)}(0 + 2 + 1) = \\frac{3}{5} = 0.6$."
+      },
+      {
+        "id": "DE03_Q10",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị như Hình 1 (từ Câu 9). Biết rằng tồn tại $x_0 \\in [-2, 3]$ sao cho $f(x_0) = f_{tb}$, $x_0$ có thể thuộc đoạn nào dưới đây?",
+        "image": "/images/de24_1/de03_q09.svg",
+        "imageCaption": "Hình 1",
+        "options": [
+          "A. $[-1, 0]$",
+          "B. Các câu khác sai.",
+          "C. $[0, 1]$",
+          "D. $[2, 3]$",
+          "E. $[1, 2]$"
+        ],
+        "answer": "E",
+        "solution": "Từ Câu 9, $f_{tb} = 0.6$. Trên $[1, 3]$, phương trình đường thẳng là $f(x) = \\frac{3 - x}{2}$.\nGiải $f(x_0) = 0.6 \\Rightarrow \\frac{3 - x_0}{2} = 0.6 \\Rightarrow x_0 = 1.8 \\in [1, 2]$."
+      },
+      {
+        "id": "DE03_Q11",
+        "type": "trac_nghiem",
+        "question": "Cho $a$ là hằng số dương tùy ý. Diện tích miền giới hạn bởi đường cong $y = \\frac{1}{x\\sqrt{x - a}}$, trục $Ox$ với $a < x < +\\infty$, bằng giá trị nào dưới đây?",
+        "options": [
+          "A. $\\frac{\\pi}{2}$",
+          "B. $\\frac{\\pi}{\\sqrt{a}}$",
+          "C. Các câu khác sai.",
+          "D. $\\frac{\\pi}{2\\sqrt{a}}$",
+          "E. $\\frac{2\\pi}{\\sqrt{a}}$"
+        ],
+        "answer": "B",
+        "solution": "Đặt $u = \\sqrt{x - a} \\Rightarrow x = u^2 + a$, $dx = 2u\\,du$. Khi $x \\to a^+$ thì $u \\to 0^+$; khi $x \\to +\\infty$ thì $u \\to +\\infty$:\n$$S = \\int_a^{+\\infty} \\frac{dx}{x\\sqrt{x - a}} = \\int_0^{+\\infty} \\frac{2u\\,du}{(u^2 + a)u} = \\left. \\frac{2}{\\sqrt{a}}\\arctan\\left(\\frac{u}{\\sqrt{a}}\\right) \\right|_0^{+\\infty} = \\frac{2}{\\sqrt{a}} \\cdot \\frac{\\pi}{2} = \\frac{\\pi}{\\sqrt{a}}$$"
+      },
+      {
+        "id": "DE03_Q12",
+        "type": "trac_nghiem",
+        "question": "Cho hình phẳng $(H)$ giới hạn bởi các đường $y = x$, $x = \\frac{8}{y^2}$ và $y = 4$ như Hình 2 (bỏ qua đơn vị tính). Diện tích hình phẳng $(H)$ bằng",
+        "image": "/images/de24_1/de03_q12.svg",
+        "imageCaption": "Hình 2",
+        "options": [
+          "A. $4$",
+          "B. $3$",
+          "C. $7$",
+          "D. Các câu khác sai.",
+          "E. $5$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tìm giao điểm của $x = y$ và $x = \\frac{8}{y^2}$: $y^3 = 8 \\Rightarrow y = 2$.\n**Bước 2:** Với $y \\in [2, 4]$, ta có $\\frac{8}{y^2} \\le y$. Tính diện tích theo biến $y$:\n$$S = \\int_2^4 \\left(y - \\frac{8}{y^2}\\right)dy = \\left. \\left(\\frac{y^2}{2} + \\frac{8}{y}\\right) \\right|_2^4 = (8 + 2) - (2 + 4) = 4$$"
+      },
+      {
+        "id": "DE03_Q13",
+        "type": "trac_nghiem",
+        "question": "Với hình phẳng $(H)$ ở Hình 2 (giới hạn bởi $y = x$, $x = \\frac{8}{y^2}$ và $y = 4$), thể tích khối tròn xoay tạo ra khi hình phẳng $(H)$ quay quanh trục $Ox$ được tính bằng tích phân nào dưới đây?",
+        "image": "/images/de24_1/de03_q12.svg",
+        "imageCaption": "Hình 2",
+        "options": [
+          "A. $2\\pi \\int_2^4 y\\left(y - \\frac{8}{y^2}\\right)dy$",
+          "B. $\\pi \\int_2^4 y\\left(y - \\frac{8}{y^2}\\right)^2 dy$",
+          "C. $2\\pi \\int_{1/2}^4 \\left(\\frac{x^2}{2} - \\frac{8}{x^2}\\right)dx$",
+          "D. $\\pi \\int_{1/2}^4 \\left(4 - \\frac{8}{x^2}\\right)^2 dx$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Áp dụng phương pháp ống trụ quay quanh trục $Ox$ với biến $y \\in [2, 4]$: bán kính quay $r = y$, chiều cao ống trụ $h(y) = y - \\frac{8}{y^2}$:\n$$V = 2\\pi \\int_2^4 y\\left(y - \\frac{8}{y^2}\\right)dy$$"
+      },
+      {
+        "id": "DE03_Q14",
+        "type": "trac_nghiem",
+        "question": "Giá trị thể tích trong Câu 13 bằng giá trị nào dưới đây?",
+        "options": [
+          "A. $41.5524$",
+          "B. $56.4655$",
+          "C. $39.6271$",
+          "D. $82.4447$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "D",
+        "solution": "Tính tích phân từ Câu 13:\n$$V = 2\\pi \\int_2^4 \\left(y^2 - \\frac{8}{y}\\right)dy = 2\\pi \\left. \\left(\\frac{y^3}{3} - 8\\ln y\\right) \\right|_2^4 = 2\\pi\\left(\\frac{56}{3} - 8\\ln 2\\right) \\approx 82.4447$$"
+      },
+      {
+        "id": "DE03_Q15",
+        "type": "trac_nghiem",
+        "question": "Hình nào dưới đây có thể là đồ thị nghiệm của phương trình vi phân $y'(x) = 2y^2(x)$?",
+        "image": "/images/de24_1/de03_q15.svg",
+        "options": [
+          "A. Không có hình nào.",
+          "B. Hình (B)",
+          "C. Hình (A)",
+          "D. Hình (D)",
+          "E. Hình (C)"
+        ],
+        "answer": "B",
+        "solution": "Giải phương trình tách biến: $\\frac{dy}{y^2} = 2\\,dx \\Rightarrow -\\frac{1}{y} = 2x + C \\Rightarrow y = -\\frac{1}{2x + C}$. Ngoài ra $y'(x) = 2y^2(x) \\ge 0$ nên đồ thị luôn đồng biến trên mỗi khoảng xác định và có dạng hyperbol như **Hình (B)**."
+      },
+      {
+        "id": "DE03_Q16",
+        "type": "trac_nghiem",
+        "question": "Cho hệ phương trình vi phân\n$$\\begin{cases} x'(t) = 2x(t) - 30y(t) + t \\\\ y'(t) = x(t) - 9y(t) + 2t \\end{cases} \\quad (1).$$\nPhương trình vi phân nào dưới đây dùng để tìm $x = x(t)$ sau khi khử $y(t)$ từ hệ $(1)$?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $x'' + 4x' - 12x = -1 + 51t$",
+          "C. $x'' + 7x' - 9x = 2 - 51t$",
+          "D. $x'' + 7x' + 12x = 1 - 51t$",
+          "E. $x'' - 4x' + 12x = 0$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Từ phương trình đầu: $30y = 2x - x' + t$.\n**Bước 2:** Đạo hàm hai vế phương trình đầu: $x'' = 2x' - 30y' + 1 = 2x' - 30(x - 9y + 2t) + 1 = 2x' - 30x + 9(30y) - 60t + 1$.\n**Bước 3:** Thay $30y = 2x - x' + t$ vào:\n$$x'' = 2x' - 30x + 9(2x - x' + t) - 60t + 1 = -7x' - 12x - 51t + 1 \\Leftrightarrow x'' + 7x' + 12x = 1 - 51t$$"
+      },
+      {
+        "id": "DE03_Q17",
+        "type": "trac_nghiem",
+        "question": "Với phương trình tìm được trong Câu 16 ($x'' + 7x' + 12x = 1 - 51t$), nghiệm tổng quát $x_0 = x_0(t)$ của phương trình thuần nhất là",
+        "options": [
+          "A. $C_1 e^{-4t} + C_2 e^{3t}$",
+          "B. $C_1 e^{2t} + C_2 e^{-3t}$",
+          "C. $C_1 e^{-4t} + C_2 e^{-3t}$",
+          "D. $C_1 e^{4t} + C_2 e^{-3t}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng $\\lambda^2 + 7\\lambda + 12 = 0 \\Leftrightarrow (\\lambda + 3)(\\lambda + 4) = 0 \\Rightarrow \\lambda_1 = -4, \\lambda_2 = -3$.\nVậy $x_0(t) = C_1 e^{-4t} + C_2 e^{-3t}$."
+      },
+      {
+        "id": "DE03_Q18",
+        "type": "trac_nghiem",
+        "question": "Với phương trình tìm được trong Câu 16 ($x'' + 7x' + 12x = 1 - 51t$), một nghiệm riêng $x_r = x_r(t)$ là",
+        "options": [
+          "A. $\\frac{17t}{16} + \\frac{41}{8}$",
+          "B. $\\frac{17t}{8} - \\frac{41}{16}$",
+          "C. $\\frac{17t}{4} + \\frac{127}{48}$",
+          "D. $-\\frac{17t}{4} + \\frac{41}{16}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "D",
+        "solution": "Đặt $x_r(t) = At + B \\Rightarrow x_r' = A, x_r'' = 0$. Thay vào phương trình:\n$$7A + 12(At + B) = 1 - 51t \\Rightarrow \\begin{cases} 12A = -51 \\Rightarrow A = -\\frac{17}{4} \\\\ 7A + 12B = 1 \\Rightarrow 12B = 1 + \\frac{119}{4} = \\frac{123}{4} \\Rightarrow B = \\frac{41}{16} \\end{cases}$$\nVậy $x_r(t) = -\\frac{17t}{4} + \\frac{41}{16}$."
+      },
+      {
+        "id": "DE03_Q19",
+        "type": "trac_nghiem",
+        "question": "Một mạch điện đơn giản gồm một điện trở $R = 10\\,\\Omega$, một cuộn cảm $L = 4\\,\\text{H}$ và một suất điện động làm sản sinh một hiệu điện thế $E(t) = 13t\\,(\\text{V})$ và dòng điện $I(t)\\,(\\text{A})$ tại thời điểm $t$ giây. Biết rằng sự sụt áp do điện trở và cuộn cảm gây ra lần lượt là $R \\times I$ và $L \\times \\frac{dI}{dt}$; điện áp giảm bằng điện áp được cung cấp $E(t)$. Phương trình dòng điện trong mạch điện nói trên là:",
+        "options": [
+          "A. $4\\frac{dI}{dt} + 13I = 10t$",
+          "B. $4\\frac{dI}{dt} + 10I = 13t$",
+          "C. $\\frac{dI}{dt} - 10I = 13t$",
+          "D. Các câu khác sai.",
+          "E. $4\\frac{dI}{dt} - 10I = 13t$"
+        ],
+        "answer": "B",
+        "solution": "Theo định luật Kirchhoff về điện áp: $L\\frac{dI}{dt} + RI = E(t)$. Thay $L = 4, R = 10, E(t) = 13t$ ta được:\n$$4\\frac{dI}{dt} + 10I = 13t$$"
+      },
+      {
+        "id": "DE03_Q20",
+        "type": "trac_nghiem",
+        "question": "Với $I(0) = 0$, nghiệm riêng của phương trình mạch điện ở Câu 19 ($4\\frac{dI}{dt} + 10I = 13t$) là",
+        "options": [
+          "A. $I(t) = \\frac{13}{10}t + \\frac{13}{25} + \\frac{13}{25}e^{-5t/2}$",
+          "B. $I(t) = \\frac{13}{10}t + \\frac{13}{25} - \\frac{13}{25}e^{-5t/2}$",
+          "C. Các câu khác sai.",
+          "D. $I(t) = \\frac{13}{10}t - \\frac{13}{25} + \\frac{13}{25}e^{-5t/2}$",
+          "E. $I(t) = \\frac{13}{10}t - \\frac{3}{25} - \\frac{13}{25}e^{-5t/2}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Nghiệm thuần nhất $I_0(t) = Ce^{-5t/2}$.\n**Bước 2:** Nghiệm riêng dạng $I_r(t) = At + B$: $4A + 10(At + B) = 13t \\Rightarrow A = \\frac{13}{10}$, $B = -\\frac{4A}{10} = -\\frac{13}{25}$.\n**Bước 3:** Từ $I(0) = 0 \\Rightarrow -\\frac{13}{25} + C = 0 \\Rightarrow C = \\frac{13}{25}$. Vậy $I(t) = \\frac{13}{10}t - \\frac{13}{25} + \\frac{13}{25}e^{-5t/2}$."
+      },
+      {
+        "id": "DE03_Q21",
+        "type": "trac_nghiem",
+        "question": "Với mạch điện ở Câu 19–20, sau $4$ giây, cường độ dòng điện trong mạch là",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $5.55\\,(\\text{A})$",
+          "C. $4.55\\,(\\text{A})$",
+          "D. $5.48\\,(\\text{A})$",
+          "E. $4.68\\,(\\text{A})$"
+        ],
+        "answer": "E",
+        "solution": "Thay $t = 4$ vào $I(t)$:\n$$I(4) = \\frac{13}{10}(4) - \\frac{13}{25} + \\frac{13}{25}e^{-10} = 5.2 - 0.52 + 0.52 e^{-10} \\approx 4.68\\,(\\text{A})$$"
+      },
+      {
+        "id": "DE03_Q22",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình $2xyy' = x^2 + 4xy + y^2$. Bằng cách đặt $u(x) = \\frac{y}{x}$, phương trình đã cho trở thành phương trình nào dưới đây?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $2u'x = \\frac{1 + 4u + u^2}{u}$",
+          "C. $2u'x = \\frac{1 + 4u}{u}$",
+          "D. $2u'x = \\frac{1 + 2u + u^2}{u}$",
+          "E. $2u'x = \\frac{1 + 4u - u^2}{u}$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Đặt $y = ux \\Rightarrow y' = u'x + u$. Chia hai vế cho $x^2$:\n$$2u(u'x + u) = 1 + 4u + u^2 \\Leftrightarrow 2u u' x + 2u^2 = 1 + 4u + u^2$$\n**Bước 2:** Rút gọn: $2u u' x = 1 + 4u - u^2 \\Leftrightarrow 2u'x = \\frac{1 + 4u - u^2}{u}$."
+      }
+    ]
+  },
+  {
+    "exam_id": "DE_04",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK241 - Ca 2 (Mã đề 0701)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE04_Q01",
+        "type": "trac_nghiem",
+        "question": "Cho $f(x) = \\frac{1}{\\sqrt{1 - 6x}}$. Dùng xấp xỉ tuyến tính của $f(x)$ tại $x_0 = 0$ để tính gần đúng $f(-0.027)$ ta được kết quả là",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $0.9190$",
+          "C. $0.9561$",
+          "D. $0.9053$",
+          "E. $0.8953$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** $f(0) = 1$ và $f'(x) = \\frac{3}{(1 - 6x)^{3/2}} \\Rightarrow f'(0) = 3$.\n**Bước 2:** $f(-0.027) \\approx f(0) + f'(0)(-0.027) = 1 + 3(-0.027) = 1 - 0.081 = 0.9190$."
+      },
+      {
+        "id": "DE04_Q02",
+        "type": "trac_nghiem",
+        "question": "Cho hằng số $a > 1$ tùy ý. Giá trị của $\\int_{a}^{+\\infty} \\frac{1}{x\\ln^5 x}\\,dx$, tính theo $a$, bằng biểu thức nào dưới đây?",
+        "options": [
+          "A. $-\\frac{6}{\\ln^4(a)}$",
+          "B. Các câu khác sai.",
+          "C. $\\frac{6}{\\ln^4(a)}$",
+          "D. $\\frac{1}{4\\ln^4(a)}$",
+          "E. $\\ln(\\ln^5(a))$"
+        ],
+        "answer": "D",
+        "solution": "Đặt $u = \\ln x \\Rightarrow du = \\frac{dx}{x}$. Khi $x = a \\Rightarrow u = \\ln a > 0$; khi $x \\to +\\infty \\Rightarrow u \\to +\\infty$:\n$$\\int_{\\ln a}^{+\\infty} u^{-5}\\,du = \\left. -\\frac{1}{4u^4} \\right|_{\\ln a}^{+\\infty} = 0 - \\left(-\\frac{1}{4\\ln^4(a)}\\right) = \\frac{1}{4\\ln^4(a)}$$"
+      },
+      {
+        "id": "DE04_Q03",
+        "type": "trac_nghiem",
+        "question": "Cho $f$ là hàm số khả vi tại mọi điểm và thỏa $f(11) = -2$, $f'(11) = 1$. Đặt $g(x) = x f(3x + 8)$, $g'(1)$ bằng giá trị nào dưới đây?",
+        "options": [
+          "A. $1$",
+          "B. $11$",
+          "C. Các câu khác sai.",
+          "D. $3$",
+          "E. $6$"
+        ],
+        "answer": "A",
+        "solution": "Ta có $g'(x) = f(3x + 8) + 3x f'(3x + 8)$. Thay $x = 1$:\n$$g'(1) = f(11) + 3(1)f'(11) = -2 + 3(1) = 1$$"
+      },
+      {
+        "id": "DE04_Q04",
+        "type": "trac_nghiem",
+        "question": "Một người có chiều cao $1.55\\,\\text{m}$ đi trên một đường thẳng hướng đến cột đèn đường cao $6\\,\\text{m}$ (như Hình 1). Mối liên hệ giữa góc nhìn $\\alpha$ và khoảng cách $x$ từ người này đến đèn là",
+        "image": "/images/de24_1/de04_q04.svg",
+        "imageCaption": "Hình 1",
+        "options": [
+          "A. $\\tan\\alpha = \\frac{4.45}{\\sqrt{x^2 + 4.45^2}}$",
+          "B. $\\tan\\alpha = 4.45x$",
+          "C. Các câu khác sai.",
+          "D. $\\tan\\alpha = \\frac{4.45}{x}$",
+          "E. $\\tan\\alpha = \\frac{x}{4.45}$"
+        ],
+        "answer": "D",
+        "solution": "Chênh lệch chiều cao giữa ngọn đèn và tầm mắt là $6 - 1.55 = 4.45\\,(\\text{m})$. Trong tam giác vuông có cạnh đối $4.45$ và cạnh kề $x$, ta có:\n$$\\tan\\alpha = \\frac{4.45}{x}$$"
+      },
+      {
+        "id": "DE04_Q05",
+        "type": "trac_nghiem",
+        "question": "Với tình huống ở Hình 1 (Câu 4), giả sử người này đi với tốc độ không đổi là $1.2\\,\\text{m/s}$. Khi người này cách đèn $11.5\\,\\text{m}$ thì tốc độ thay đổi góc nhìn $\\alpha$ là bao nhiêu rad/s?",
+        "image": "/images/de24_1/de04_q04.svg",
+        "imageCaption": "Hình 1",
+        "options": [
+          "A. $0.0483$",
+          "B. $0.0336$",
+          "C. Các câu khác sai.",
+          "D. $0.0230$",
+          "E. $0.0351$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Ta có $\\alpha = \\arctan\\left(\\frac{4.45}{x}\\right)$ và $\\frac{dx}{dt} = -1.2\\,\\text{m/s}$ (đi lại gần đèn).\n**Bước 2:** Đạo hàm theo thời gian $t$:\n$$\\frac{d\\alpha}{dt} = \\frac{1}{1 + (4.45/x)^2} \\cdot \\left(-\\frac{4.45}{x^2}\\right)\\frac{dx}{dt} = \\frac{-4.45}{x^2 + 4.45^2} \\cdot (-1.2)$$\nThay $x = 11.5$: $\\frac{d\\alpha}{dt} = \\frac{5.34}{11.5^2 + 4.45^2} = \\frac{5.34}{152.0525} \\approx 0.0351\\,\\text{rad/s}$."
+      },
+      {
+        "id": "DE04_Q06",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = y(x)$ xác định bởi phương trình tham số\n$$x(t) = 9t + 7\\sqrt[3]{t + 1}, \\quad y(t) = -9t + \\ln(t^2 - 1).$$\nKết luận nào đúng về cực trị của $y$ theo $x$?",
+        "options": [
+          "A. Các câu khác sai",
+          "B. Không có cực trị",
+          "C. Chỉ có 1 cực đại và không có cực tiểu",
+          "D. Chỉ có 1 cực tiểu và không có cực đại",
+          "E. Chỉ có 1 cực đại và 1 cực tiểu"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tập xác định $t^2 - 1 > 0 \\Leftrightarrow t < -1$ hoặc $t > 1$. Ta có $x'(t) = 9 + \\frac{7}{3(t+1)^{2/3}} > 0$ trên toàn bộ tập xác định.\n**Bước 2:** $y'(t) = -9 + \\frac{2t}{t^2 - 1} = 0 \\Leftrightarrow 9t^2 - 2t - 9 = 0 \\Rightarrow t = \\frac{1 \\pm \\sqrt{82}}{9}$.\nChỉ có nghiệm $t_1 = \\frac{1 + \\sqrt{82}}{9} \\approx 1.117 > 1$ thuộc tập xác định (nghiệm kia $\\approx -0.895 \\notin (-\\infty, -1) \\cup (1, +\\infty)$).\n**Bước 3:** Qua $t_1$, $y'(t)$ đổi dấu từ dương sang âm, nên hàm số chỉ có **1 cực đại** và không có cực tiểu."
+      },
+      {
+        "id": "DE04_Q07",
+        "type": "trac_nghiem",
+        "question": "Cho $I = \\int \\frac{1}{\\sqrt[3]{x^2} + 36}\\,dx$. Khi thực hiện đổi biến $x = t^3$, $I$ được chuyển về tích phân nào dưới đây?",
+        "options": [
+          "A. $\\int \\frac{3t^2}{t^2 + 36}\\,dt$",
+          "B. $\\int \\frac{1}{t^2 + 36}\\,dt$",
+          "C. $\\int \\frac{1}{t + 36}\\,dt$",
+          "D. $\\int \\frac{3t^2}{t + 36}\\,dt$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Với $x = t^3 \\Rightarrow dx = 3t^2\\,dt$ và $\\sqrt[3]{x^2} = t^2$, ta được:\n$$I = \\int \\frac{3t^2}{t^2 + 36}\\,dt$$"
+      },
+      {
+        "id": "DE04_Q08",
+        "type": "trac_nghiem",
+        "question": "Với tích phân $I = \\int \\frac{3t^2}{t^2 + 36}\\,dt$ ở Câu 7, kết quả khi tính $I$ theo $t$ là?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $3\\left[t + 36\\ln(t^2 + 36)\\right] + C$",
+          "C. $3t - \\arctan\\frac{t}{6} + C$",
+          "D. $3\\left(t - 6\\arctan\\frac{t}{6}\\right) + C$",
+          "E. $3t - 36\\ln(t^2 + 36) + C$"
+        ],
+        "answer": "D",
+        "solution": "Chia đa thức: $\\frac{3t^2}{t^2 + 36} = 3\\left(1 - \\frac{36}{t^2 + 6^2}\\right)$. Lấy nguyên hàm:\n$$I = 3\\left(t - 36 \\cdot \\frac{1}{6}\\arctan\\frac{t}{6}\\right) + C = 3\\left(t - 6\\arctan\\frac{t}{6}\\right) + C$$"
+      },
+      {
+        "id": "DE04_Q09",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị của hàm số $y = f'(x)$ như Hình 2 và $f(-2) = -6.05$. Giá trị $f(3)$ là",
+        "image": "/images/de24_1/de04_q09.svg",
+        "imageCaption": "Hình 2",
+        "options": [
+          "A. $-4.55$",
+          "B. $-2.55$",
+          "C. $-3.55$",
+          "D. $-3.05$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tính $\\int_{-2}^{3} f'(x)\\,dx$ bằng diện tích có dấu dưới đồ thị $y = f'(x)$:\n- Trên $[-2, -1]$: $-\\frac{1}{2}(1)(1) = -0.5$.\n- Trên $[-1, 0]$: $+\\frac{1}{2}(1)(1) = +0.5$.\n- Trên $[0, 2]$: $2 \\times 1 = 2$.\n- Trên $[2, 3]$: hình thang $\\frac{1 + 2}{2} \\times 1 = 1.5$.\nTổng tích phân $= -0.5 + 0.5 + 2 + 1.5 = 3.5$.\n**Bước 2:** $f(3) = f(-2) + 3.5 = -6.05 + 3.5 = -2.55$."
+      },
+      {
+        "id": "DE04_Q10",
+        "type": "trac_nghiem",
+        "question": "Với hàm số $y = f(x)$ có đồ thị $y = f'(x)$ như Hình 2 và $f(-2) = -6.05$ (Câu 9), giá trị nhỏ nhất của $f(x)$ trên $[-2, 3]$ là",
+        "image": "/images/de24_1/de04_q09.svg",
+        "imageCaption": "Hình 2",
+        "options": [
+          "A. $-6.55$",
+          "B. $-5.8$",
+          "C. $-9.55$",
+          "D. Các câu khác sai.",
+          "E. $-5.55$"
+        ],
+        "answer": "A",
+        "solution": "Vì $f'(x) < 0$ trên $[-2, -1)$ và $f'(x) > 0$ trên $(-1, 3]$, nên $f(x)$ đạt giá trị nhỏ nhất tại $x = -1$:\n$$f(-1) = f(-2) + \\int_{-2}^{-1} f'(x)\\,dx = -6.05 - 0.5 = -6.55$$"
+      },
+      {
+        "id": "DE04_Q11",
+        "type": "trac_nghiem",
+        "question": "Cho hình phẳng $(H)$ giới hạn bởi đường cong $y = \\frac{x}{\\sqrt{x - 4}}$ và trục hoành, với $4 < x \\le 8$ (bỏ qua đơn vị tính). Diện tích hình phẳng $(H)$ bằng",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $330.6667$",
+          "C. $+\\infty$",
+          "D. $21.3333$",
+          "E. $10.6667$"
+        ],
+        "answer": "D",
+        "solution": "Đặt $u = \\sqrt{x - 4} \\Rightarrow x = u^2 + 4, dx = 2u\\,du$. Khi $x \\to 4^+ \\Rightarrow u \\to 0^+$; khi $x = 8 \\Rightarrow u = 2$:\n$$S = \\int_4^8 \\frac{x}{\\sqrt{x - 4}}\\,dx = \\int_0^2 \\frac{u^2 + 4}{u} \\cdot 2u\\,du = 2\\left. \\left(\\frac{u^3}{3} + 4u\\right) \\right|_0^2 = 2\\left(\\frac{8}{3} + 8\\right) = \\frac{64}{3} \\approx 21.3333$$"
+      },
+      {
+        "id": "DE04_Q12",
+        "type": "trac_nghiem",
+        "question": "Với hình phẳng $(H)$ ở Câu 11 (giới hạn bởi $y = \\frac{x}{\\sqrt{x - 4}}$ và trục hoành, $4 < x \\le 8$), chọn phương án đúng để tính thể tích khối tròn xoay tạo ra khi hình phẳng $(H)$ quay quanh trục $Oy$.",
+        "options": [
+          "A. $2\\pi \\int_4^8 \\frac{x^2}{\\sqrt{x - 4}}\\,dx$",
+          "B. $2\\pi \\int_4^8 \\frac{x^2}{x - 4}\\,dx$",
+          "C. $\\pi \\int_4^8 \\frac{x^2}{x - 4}\\,dx$",
+          "D. $\\pi \\int_4^8 \\frac{x^2}{\\sqrt{x - 4}}\\,dx$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Áp dụng phương pháp ống trụ quay quanh trục $Oy$:\n$$V = 2\\pi \\int_4^8 x \\cdot y\\,dx = 2\\pi \\int_4^8 x \\cdot \\frac{x}{\\sqrt{x - 4}}\\,dx = 2\\pi \\int_4^8 \\frac{x^2}{\\sqrt{x - 4}}\\,dx$$"
+      },
+      {
+        "id": "DE04_Q13",
+        "type": "trac_nghiem",
+        "question": "Giá trị thể tích trong Câu 12 bằng giá trị nào dưới đây?",
+        "options": [
+          "A. $750.6312$",
+          "B. $750.6552$",
+          "C. $750.6432$",
+          "D. Các câu khác sai",
+          "E. $+\\infty$"
+        ],
+        "answer": "A",
+        "solution": "Đặt $u = \\sqrt{x - 4} \\Rightarrow x = u^2 + 4, dx = 2u\\,du$:\n$$V = 2\\pi \\int_0^2 2(u^2 + 4)^2\\,du = 4\\pi \\int_0^2 (u^4 + 8u^2 + 16)\\,du = 4\\pi\\left(\\frac{32}{5} + \\frac{64}{3} + 32\\right) = \\frac{3584\\pi}{15} \\approx 750.6312$$"
+      },
+      {
+        "id": "DE04_Q14",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x) = \\begin{cases} 2x + 4, & \\text{nếu } x \\le -1 \\\\ 2, & \\text{nếu } x > -1 \\end{cases}$. Giá trị của $\\int_{-3}^{1} f(x)\\,dx$ là",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $3$",
+          "C. $-6$",
+          "D. $-3$",
+          "E. $2$"
+        ],
+        "answer": "A",
+        "solution": "Tách cận tại $x = -1$:\n$$\\int_{-3}^{1} f(x)\\,dx = \\int_{-3}^{-1} (2x + 4)\\,dx + \\int_{-1}^{1} 2\\,dx = \\left. (x^2 + 4x) \\right|_{-3}^{-1} + 2(1 - (-1)) = (-3 - (-3)) + 4 = 4$$\nVì $4$ không có trong các phương án số, chọn **A. Các câu khác sai**."
+      },
+      {
+        "id": "DE04_Q15",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình vi phân $y'' + y' - 30y = 14e^{-5x}$ $(1)$. Hàm số $y = y(x)$ với $y(x)$ là biểu thức nào dưới đây **không** là nghiệm phương trình thuần nhất $y'' + y' - 30y = 0$?",
+        "options": [
+          "A. $29e^{5x}$",
+          "B. Các phương án khác đều thỏa mãn phương trình.",
+          "C. $3e^{-6x}$",
+          "D. $14e^{5x} - 9e^{-6x}$",
+          "E. $29e^{5x} - 9xe^{5x}$"
+        ],
+        "answer": "E",
+        "solution": "Phương trình đặc trưng $\\lambda^2 + \\lambda - 30 = 0 \\Leftrightarrow (\\lambda - 5)(\\lambda + 6) = 0 \\Rightarrow \\lambda_1 = 5, \\lambda_2 = -6$ (hai nghiệm phân biệt).\nNghiệm tổng quát thuần nhất là $C_1 e^{5x} + C_2 e^{-6x}$, nên $29e^{5x} - 9xe^{5x}$ **không** phải là nghiệm."
+      },
+      {
+        "id": "DE04_Q16",
+        "type": "trac_nghiem",
+        "question": "Với phương trình $y'' + y' - 30y = 14e^{-5x}$ $(1)$ và $A, B$ là các hằng số nào đó, nghiệm riêng của phương trình $(1)$ tìm bằng phương pháp hệ số bất định có dạng",
+        "options": [
+          "A. $Axe^{-5x}$",
+          "B. $Ae^{-5x}$",
+          "C. $Ae^{5x}$",
+          "D. $(Ax + B)e^{-5x}$",
+          "E. $Axe^{5x}$"
+        ],
+        "answer": "B",
+        "solution": "Vì $\\alpha = -5$ không là nghiệm của phương trình đặc trưng ($\\lambda_1 = 5, \\lambda_2 = -6$), nghiệm riêng có dạng $y_r = Ae^{-5x}$."
+      },
+      {
+        "id": "DE04_Q17",
+        "type": "trac_nghiem",
+        "question": "Giá trị $A$ trong Câu 16 là",
+        "options": [
+          "A. $-3/10$",
+          "B. $-7/5$",
+          "C. $9/10$",
+          "D. Các câu khác sai.",
+          "E. $-29/10$"
+        ],
+        "answer": "B",
+        "solution": "Thay $y_r = Ae^{-5x}$ vào $y'' + y' - 30y = 14e^{-5x}$:\n$$(25 - 5 - 30)Ae^{-5x} = 14e^{-5x} \\Rightarrow -10A = 14 \\Rightarrow A = -\\frac{7}{5}$$"
+      },
+      {
+        "id": "DE04_Q18",
+        "type": "trac_nghiem",
+        "question": "Đồ thị nào trong Hình 3 là đồ thị nghiệm của phương trình vi phân $y'(x) = 2\\sqrt{y(x)}$?",
+        "image": "/images/de24_1/de04_q18.svg",
+        "imageCaption": "Hình 3",
+        "options": [
+          "A. Hình (B)",
+          "B. Không có hình nào.",
+          "C. Hình (D)",
+          "D. Hình (A)",
+          "E. Hình (C)"
+        ],
+        "answer": "E",
+        "solution": "Ta có $y'(x) = 2\\sqrt{y(x)} \\ge 0$ nên hàm số phải không giảm (loại Hình A vì có nhánh giảm khi $x < 7$). Giải $\\frac{dy}{2\\sqrt{y}} = dx \\Rightarrow \\sqrt{y} = x + C \\Rightarrow y = (x - 7)^2$ với điều kiện $x - 7 \\ge 0 \\Leftrightarrow x \\ge 7$, ứng với **Hình (C)**."
+      },
+      {
+        "id": "DE04_Q19",
+        "type": "trac_nghiem",
+        "question": "Người ta mang một ly trà nóng nhiệt độ $96^\\circ\\text{C}$ vào phòng có nhiệt độ không đổi là $28^\\circ\\text{C}$. Cho biết tốc độ giảm nhiệt của ly trà tỉ lệ thuận với sự chênh lệch nhiệt độ của nó và nhiệt độ phòng. Đặt $T = T(t)$ là nhiệt độ ($^\\circ\\text{C}$) của ly trà sau $t$ phút đem vào phòng. Quá trình thay đổi nhiệt của ly trà thỏa phương trình và điều kiện đầu nào dưới đây ($k$ là hệ số tỉ lệ)?",
+        "options": [
+          "A. $T' = k(96 - T) + 96, \\, T(0) = 28$",
+          "B. $T' = k(T - 28), \\, T(0) = 96$",
+          "C. $T' = k(96 - T), \\, T(0) = 28$",
+          "D. Một đáp án khác.",
+          "E. $T' = k(T - 28) - 28, \\, T(0) = 96$"
+        ],
+        "answer": "B",
+        "solution": "Theo định luật làm nguội Newton: $T'(t) = k(T - T_{\\text{phòng}}) = k(T - 28)$ với nhiệt độ ban đầu $T(0) = 96$."
+      },
+      {
+        "id": "DE04_Q20",
+        "type": "trac_nghiem",
+        "question": "Với bài toán ly trà ở Câu 19, biết rằng khi mới đưa vào phòng, tốc độ giảm nhiệt của ly trà là $20.4^\\circ\\text{C/phút}$. Nghiệm tổng quát của phương trình mà bạn chọn ở Câu 19 là",
+        "options": [
+          "A. $T(t) = 28 + Ce^{0.3t}$",
+          "B. $T(t) = 96 + Ce^{0.3t}$",
+          "C. $T(t) = 28 + Ce^{-0.3t}$",
+          "D. Một đáp án khác.",
+          "E. $T(t) = 96 + Ce^{-0.3t}$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tại $t = 0$, $T'(0) = -20.4$ và $T(0) = 96$, suy ra $-20.4 = k(96 - 28) = 68k \\Rightarrow k = -0.3$.\n**Bước 2:** Giải $T' = -0.3(T - 28) \\Rightarrow T(t) = 28 + Ce^{-0.3t}$."
+      },
+      {
+        "id": "DE04_Q21",
+        "type": "trac_nghiem",
+        "question": "Nhiệt độ ly trà sau $5$ phút mang vào phòng (từ Câu 19–20) gần với kết quả nào nhất dưới đây?",
+        "options": [
+          "A. Một đáp án khác.",
+          "B. $35.17^\\circ\\text{C}$",
+          "C. $40.65^\\circ\\text{C}$",
+          "D. $35.65^\\circ\\text{C}$",
+          "E. $43.17^\\circ\\text{C}$"
+        ],
+        "answer": "E",
+        "solution": "Từ $T(0) = 96 \\Rightarrow 28 + C = 96 \\Rightarrow C = 68$. Vậy $T(t) = 28 + 68e^{-0.3t}$.\nThay $t = 5$: $T(5) = 28 + 68e^{-1.5} \\approx 43.17^\\circ\\text{C}$."
+      },
+      {
+        "id": "DE04_Q22",
+        "type": "trac_nghiem",
+        "question": "Nghiệm của phương trình $xy' - 2y = 5x^3 e^{1 - x}$ thỏa điều kiện $y(1) = 1$ là",
+        "options": [
+          "A. Một đáp án khác.",
+          "B. $y = x^2(6 - 5e^{1 - x})$",
+          "C. $y = x^2(5 - 4e^{1 - x})$",
+          "D. $y = x^2(5 - 5e^{1 - x})$",
+          "E. $y = x^2(-4 + 5e^{1 - x})$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Chia hai vế cho $x^3$: $\\frac{xy' - 2y}{x^3} = 5e^{1 - x} \\Leftrightarrow \\left(\\frac{y}{x^2}\\right)' = 5e^{1 - x}$.\n**Bước 2:** Lấy nguyên hàm hai vế: $\\frac{y}{x^2} = -5e^{1 - x} + C \\Rightarrow y = x^2(C - 5e^{1 - x})$.\n**Bước 3:** Thay $y(1) = 1 \\Rightarrow 1 = C - 5 \\Rightarrow C = 6$. Vậy $y = x^2(6 - 5e^{1 - x})$."
+      }
+    ]
+  }
+]

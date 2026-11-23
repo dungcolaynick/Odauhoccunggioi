@@ -1,0 +1,554 @@
+[
+  {
+    "exam_id": "DE_05",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK233 (Mã đề 2335)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE05_Q01",
+        "type": "trac_nghiem",
+        "question": "Với $a$ là một số thực tùy ý, kết luận nào đúng về $I = \\int_{-\\infty}^{a} x e^{-x^2}\\,dx$.",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $I = -\\frac{e^{-a^2}}{2}$",
+          "C. $I = e^{-a^2} - 1$",
+          "D. $I = -2e^{-a^2}$",
+          "E. $I$ phân kỳ"
+        ],
+        "answer": "B",
+        "solution": "Đặt $u = -x^2 \\Rightarrow du = -2x\\,dx \\Rightarrow x\\,dx = -\\frac{1}{2}du$.\n$$I = \\lim_{b \\to -\\infty} \\left. \\left(-\\frac{1}{2}e^{-x^2}\\right) \\right|_{b}^{a} = -\\frac{1}{2}e^{-a^2} - 0 = -\\frac{e^{-a^2}}{2}$$"
+      },
+      {
+        "id": "DE05_Q02",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = f(x)$ liên tục và có đồ thị trên $[-5; 0]$ như Hình 1. Biết các miền $S_1, S_2$ có diện tích lần lượt là: $S_1 = 268$, $S_2 = 178$. Khi đó $\\int_{-5}^{0} [f(x) + 2]\\,dx$ bằng",
+        "image": "/images/de23_1/de05_q02.svg",
+        "imageCaption": "Hình 1",
+        "options": [
+          "A. $-80$",
+          "B. $-456$",
+          "C. $456$",
+          "D. Các câu khác sai.",
+          "E. $446$"
+        ],
+        "answer": "A",
+        "solution": "Vì $S_1$ nằm dưới $Ox$ và $S_2$ nằm trên $Ox$, ta có $\\int_{-5}^{0} f(x)\\,dx = -S_1 + S_2 = -268 + 178 = -90$.\nSuy ra:\n$$\\int_{-5}^{0} [f(x) + 2]\\,dx = \\int_{-5}^{0} f(x)\\,dx + 2(0 - (-5)) = -90 + 10 = -80$$"
+      },
+      {
+        "id": "DE05_Q03",
+        "type": "trac_nghiem",
+        "question": "Số điểm tới hạn (điểm mà đạo hàm bằng $0$ hoặc không tồn tại) của hàm số $y = \\sqrt[3]{2x^2 + 3x - 5}$ là",
+        "options": [
+          "A. $2$",
+          "B. $0$",
+          "C. $1$",
+          "D. $3$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "D",
+        "solution": "Hàm số xác định trên toàn bộ $\\mathbb{R}$. Đạo hàm:\n$$y' = \\frac{4x + 3}{3\\sqrt[3]{(2x^2 + 3x - 5)^2}}$$\n- $y' = 0 \\Leftrightarrow x = -\\frac{3}{4}$ (1 điểm).\n- $y'$ không tồn tại $\\Leftrightarrow 2x^2 + 3x - 5 = 0 \\Leftrightarrow x = 1$ hoặc $x = -\\frac{5}{2}$ (2 điểm).\nVậy tổng cộng có **3** điểm tới hạn."
+      },
+      {
+        "id": "DE05_Q04",
+        "type": "trac_nghiem",
+        "question": "Hàm số nào dưới đây là một nguyên hàm của $f(x) = \\frac{2 - x}{1 + x^2}$?",
+        "options": [
+          "A. $2\\arctan x$",
+          "B. Các câu khác sai",
+          "C. $2\\arctan x + \\frac{1}{2}\\ln(1 + x^2)$",
+          "D. $\\frac{1}{2}\\ln(1 + x^2)$",
+          "E. $2\\arctan x - \\frac{1}{2}\\ln(1 + x^2)$"
+        ],
+        "answer": "E",
+        "solution": "$$\\int \\frac{2 - x}{1 + x^2}\\,dx = \\int \\frac{2}{1 + x^2}\\,dx - \\frac{1}{2}\\int \\frac{2x}{1 + x^2}\\,dx = 2\\arctan x - \\frac{1}{2}\\ln(1 + x^2) + C$$"
+      },
+      {
+        "id": "DE05_Q05",
+        "type": "trac_nghiem",
+        "question": "Cho phương trình vi phân $y'(x) + \\frac{y}{x} = 15x$, với $x > 0$. Nếu biết $y(1) = 0$ thì giá trị $y(4)$ là",
+        "options": [
+          "A. $77.75$",
+          "B. $80.75$",
+          "C. $79.25$",
+          "D. $78.75$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "D",
+        "solution": "Nhân hai vế với $x$: $(xy)' = 15x^2 \\Rightarrow xy = 5x^3 + C \\Rightarrow y = 5x^2 + \\frac{C}{x}$.\nThay $y(1) = 0 \\Rightarrow 5 + C = 0 \\Rightarrow C = -5$.\nVậy $y(4) = 5(16) - \\frac{5}{4} = 80 - 1.25 = 78.75$."
+      },
+      {
+        "id": "DE05_Q06",
+        "type": "trac_nghiem",
+        "question": "Miền giá trị của hàm số $y = \\arcsin(x^4)$ là",
+        "options": [
+          "A. $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$",
+          "B. Các câu khác sai",
+          "C. $[-\\pi, \\pi]$",
+          "D. $[0, \\pi]$",
+          "E. $\\left[0, \\frac{\\pi}{2}\\right]$"
+        ],
+        "answer": "E",
+        "solution": "Điều kiện xác định: $0 \\le x^4 \\le 1$. Vì hàm $\\arcsin(u)$ đồng biến trên $[0, 1]$, miền giá trị là $[\\arcsin 0, \\arcsin 1] = \\left[0, \\frac{\\pi}{2}\\right]$."
+      },
+      {
+        "id": "DE05_Q07",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f$ liên tục trên $[9, 20.6]$ và có một số giá trị được cho trong bảng bên dưới. Sử dụng tổng Riemann trung tâm với phân hoạch đều $4$ đoạn để tính $\\int_{9}^{20.6} (x + 7)f(x)\\,dx$, ta được kết quả là",
+        "table": {
+          "rows": [
+            ["$x$", "9", "10.45", "11.9", "13.35", "14.8", "16.25", "17.7", "19.15", "20.6"],
+            ["$f(x)$", "$-1$", "2", "$-6$", "7", "$-6$", "4", "7", "$-5$", "5"]
+          ]
+        },
+        "options": [
+          "A. $139.6$",
+          "B. $202.42$",
+          "C. Các câu khác sai",
+          "D. $279.2$",
+          "E. $404.84$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Độ dài mỗi đoạn: $\\Delta x = \\frac{20.6 - 9}{4} = 2.9$. Các trung điểm là $10.45, 13.35, 16.25, 19.15$.\n**Bước 2:** Tính tổng Riemann trung tâm cho $g(x) = (x + 7)f(x)$:\n$$M_4 = 2.9\\big[(17.45)(2) + (20.35)(7) + (23.25)(4) + (26.15)(-5)\\big] = 2.9 \\times 139.6 = 404.84$$"
+      },
+      {
+        "id": "DE05_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho hình nón có bán kính đáy là $6\\,\\text{cm}$ và chiều cao là $8\\,\\text{cm}$. Nếu bán kính đáy tăng với tốc độ $0.5\\,\\text{cm/s}$, và chiều cao tăng với tốc độ $0.7\\,\\text{cm/s}$ thì tốc độ tăng thể tích hình nón ($\\text{cm}^3/\\text{s}$) là",
+        "options": [
+          "A. $85.4508$",
+          "B. $76.6549$",
+          "C. Các câu khác sai",
+          "D. $78.4587$",
+          "E. $89.2212$"
+        ],
+        "answer": "B",
+        "solution": "Thể tích hình nón $V = \\frac{1}{3}\\pi r^2 h$. Đạo hàm theo thời gian $t$:\n$$\\frac{dV}{dt} = \\frac{\\pi}{3}\\left(2rh\\frac{dr}{dt} + r^2\\frac{dh}{dt}\\right) = \\frac{\\pi}{3}\\big(2(6)(8)(0.5) + 36(0.7)\\big) = \\frac{\\pi}{3}(48 + 25.2) = 24.4\\pi \\approx 76.6549\\,\\text{cm}^3/\\text{s}$$"
+      },
+      {
+        "id": "DE05_Q09",
+        "type": "trac_nghiem",
+        "question": "Trong một đợt dịch bệnh bùng phát trong cộng đồng dân cư, từ thống kê người ta ước tính số ca mắc mới ở ngày thứ $t$, tính từ ngày phát hiện các ca đầu tiên, tăng với tốc độ $r(t) = 57e^{0.018t}$ (ca/ngày) ($0 \\le t \\le 30$). Dùng tích phân xác định số ca mắc từ ngày thứ $4$ đến ngày thứ $8$, ta được kết quả là (làm tròn đến số nguyên gần nhất)",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $254$",
+          "C. $267$",
+          "D. $25$",
+          "E. $316$"
+        ],
+        "answer": "B",
+        "solution": "$$N = \\int_4^8 57e^{0.018t}\\,dt = \\frac{57}{0.018}\\left(e^{0.144} - e^{0.072}\\right) \\approx 254.08 \\approx 254$$"
+      },
+      {
+        "id": "DE05_Q10",
+        "type": "trac_nghiem",
+        "question": "Trong mặt phẳng $Oxy$, cho miền phẳng $D$ giới hạn bởi các điều kiện $y \\le 3 - 2x^2$, $y \\ge x$ và $x \\ge 0$ (bỏ qua đơn vị tính). Diện tích $D$ bằng",
+        "options": [
+          "A. $1.8333$",
+          "B. $2.6250$",
+          "C. Các câu khác sai.",
+          "D. $0.6750$",
+          "E. $2.1206$"
+        ],
+        "answer": "A",
+        "solution": "Tìm giao điểm với $x \\ge 0$: $3 - 2x^2 = x \\Leftrightarrow 2x^2 + x - 3 = 0 \\Rightarrow x = 1$.\n$$S = \\int_0^1 (3 - 2x^2 - x)\\,dx = \\left. \\left(3x - \\frac{2}{3}x^3 - \\frac{1}{2}x^2\\right) \\right|_0^1 = 3 - \\frac{2}{3} - \\frac{1}{2} = \\frac{11}{6} \\approx 1.8333$$"
+      },
+      {
+        "id": "DE05_Q11",
+        "type": "trac_nghiem",
+        "question": "Với miền phẳng $D$ ở Câu 10 (giới hạn bởi $y \\le 3 - 2x^2$, $y \\ge x$ và $x \\ge 0$), chu vi $D$ bằng",
+        "options": [
+          "A. $6.3333$",
+          "B. $6.7376$",
+          "C. $6.2341$",
+          "D. $6.3234$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "Miền $D$ có 3 cạnh biên:\n- Đoạn trên $Oy$ từ $(0, 0)$ đến $(0, 3)$: độ dài $L_1 = 3$.\n- Đoạn thẳng $y = x$ từ $(0, 0)$ đến $(1, 1)$: độ dài $L_2 = \\sqrt{2} \\approx 1.4142$.\n- Cung parabol $y = 3 - 2x^2$ trên $[0, 1]$: $L_3 = \\int_0^1 \\sqrt{1 + (-4x)^2}\\,dx = \\int_0^1 \\sqrt{1 + 16x^2}\\,dx \\approx 2.3234$.\nTổng chu vi $P = 3 + 1.4142 + 2.3234 = 6.7376$."
+      },
+      {
+        "id": "DE05_Q12",
+        "type": "trac_nghiem",
+        "question": "Biết rằng phương trình $y'' + ky' + 9y = \\cos 3x$ có một nghiệm riêng dạng $y_r(x) = x(a\\cos 3x + b\\sin 3x)$, với $a$ và $b$ là các số thực nào đó. Khi đó $k$ có thể là giá trị nào dưới đây?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $6$",
+          "C. $-6$",
+          "D. $0$",
+          "E. $5$"
+        ],
+        "answer": "D",
+        "solution": "Nghiệm riêng xuất hiện nhân tử cộng hưởng $x$ khi và chỉ khi $\\pm 3i$ là nghiệm của phương trình đặc trưng $\\lambda^2 + k\\lambda + 9 = 0$.\nThay $\\lambda = 3i$: $-9 + 3ki + 9 = 0 \\Rightarrow k = 0$."
+      },
+      {
+        "id": "DE05_Q13",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y(x)$ thỏa mãn phương trình $y'' - 6y' + 9y = 0$, $y(0) = 2$, $y'(0) = 7$. Tính $y(0.5)$.",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $11.5311$",
+          "C. $11.2042$",
+          "D. $11.1123$",
+          "E. $11.3121$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Phương trình đặc trưng $(\\lambda - 3)^2 = 0 \\Rightarrow \\lambda = 3$ (nghiệm kép), nên $y(x) = (C_1 + C_2 x)e^{3x}$.\n**Bước 2:** $y(0) = 2 \\Rightarrow C_1 = 2$. $y'(0) = C_2 + 3C_1 = 7 \\Rightarrow C_2 = 1$.\n**Bước 3:** $y(0.5) = (2 + 0.5)e^{1.5} = 2.5 e^{1.5} \\approx 11.2042$."
+      },
+      {
+        "id": "DE05_Q14",
+        "type": "trac_nghiem",
+        "question": "Một hòn non bộ có hình dạng một vật thể tròn xoay nhận $Oy$ làm trục đối xứng như Hình 2 ($y = 1 - 4x^2$, đơn vị tính theo mét). Diện tích xung quanh ($\\text{m}^2$) của hòn non bộ là",
+        "image": "/images/de23_1/de05_q14.svg",
+        "imageCaption": "Hình 2",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $2.2611$",
+          "C. $0.6667$",
+          "D. $3.9725$",
+          "E. $0.1305$"
+        ],
+        "answer": "B",
+        "solution": "Quay đường cong $y = 1 - 4x^2$ với $x \\in [0, 0.5]$ quanh trục $Oy$ ($y' = -8x$):\n$$S_{xq} = 2\\pi \\int_0^{0.5} x\\sqrt{1 + 64x^2}\\,dx = \\left. \\frac{2\\pi}{128} \\cdot \\frac{2}{3}(1 + 64x^2)^{3/2} \\right|_0^{0.5} = \\frac{\\pi}{96}(17^{3/2} - 1) \\approx 2.2611\\,\\text{m}^2$$"
+      },
+      {
+        "id": "DE05_Q15",
+        "type": "trac_nghiem",
+        "question": "Với hòn non bộ ở Hình 2 (Câu 14), ban đầu hồ không có nước, khi nước được bơm vào hồ, hòn non bộ ngập dần. Gọi chiều cao phần ngập nước là $h(t)$, thể tích phần chưa ngập nước của hòn non bộ được tính bởi tích phân nào dưới đây?",
+        "image": "/images/de23_1/de05_q14.svg",
+        "imageCaption": "Hình 2",
+        "options": [
+          "A. $2\\pi \\int_{h(t)}^1 \\frac{1 - y}{4}\\,dy$",
+          "B. Các câu khác sai",
+          "C. $2\\pi \\int_{h(t)}^1 x[1 - 4x^2 - h(t)]\\,dx$",
+          "D. $2\\pi \\int_{h(t)}^1 y\\frac{\\sqrt{1 - y}}{2}\\,dy$",
+          "E. $\\pi \\int_{h(t)}^1 \\frac{1 - y}{4}\\,dy$"
+        ],
+        "answer": "E",
+        "solution": "Từ $y = 1 - 4x^2 \\Rightarrow x^2 = \\frac{1 - y}{4}$. Theo phương pháp đĩa tròn quay quanh $Oy$, phần chưa ngập ứng với $y \\in [h(t), 1]$:\n$$V(t) = \\pi \\int_{h(t)}^1 x^2\\,dy = \\pi \\int_{h(t)}^1 \\frac{1 - y}{4}\\,dy$$"
+      },
+      {
+        "id": "DE05_Q16",
+        "type": "trac_nghiem",
+        "question": "Với hòn non bộ ở Câu 14–15, khi nước ngập đến $1/3$ chiều cao hòn non bộ, tốc độ gia tăng chiều cao mực nước lúc này là $0.05\\,\\text{m/s}$. Khi đó phần thể tích chưa ngập nước của hòn non bộ giảm với tốc độ ($\\text{m}^3/\\text{s}$)",
+        "options": [
+          "A. $0.0524$",
+          "B. $0.0825$",
+          "C. $0.0349$",
+          "D. Các câu khác sai",
+          "E. $0.0262$"
+        ],
+        "answer": "E",
+        "solution": "Từ Câu 15, đạo hàm theo $t$: $V'(t) = -\\pi \\cdot \\frac{1 - h(t)}{4} \\cdot h'(t)$.\nThay $h = \\frac{1}{3}$ và $h' = 0.05$: tốc độ giảm là $\\pi \\cdot \\frac{1 - 1/3}{4} \\cdot 0.05 = \\frac{\\pi}{120} \\approx 0.0262\\,\\text{m}^3/\\text{s}$."
+      },
+      {
+        "id": "DE05_Q17",
+        "type": "trac_nghiem",
+        "question": "Phương trình vi phân nào dưới đây có đồ thị của nghiệm là đường cong như Hình 3?",
+        "image": "/images/de23_1/de05_q17.svg",
+        "imageCaption": "Hình 3",
+        "options": [
+          "A. $y' = -\\frac{1}{2y}$",
+          "B. $y' = \\frac{y}{2x}$",
+          "C. $y' = \\frac{1}{2y}$",
+          "D. Các câu khác sai",
+          "E. $y' = -\\frac{y}{2x}$"
+        ],
+        "answer": "C",
+        "solution": "Đồ thị Hình 3 là parabol mở sang phải dạng $x = y^2$ (đi qua gốc tọa độ và đối xứng qua $Ox$). Lấy đạo hàm ẩn theo $x$: $1 = 2y y' \\Rightarrow y' = \\frac{1}{2y}$."
+      },
+      {
+        "id": "DE05_Q18",
+        "type": "trac_nghiem",
+        "question": "Một vật có trọng lượng $m = 120\\,\\text{kg}$ được thả rơi tự do không vận tốc đầu từ độ cao đủ lớn. Biết phương trình liên quan tới vận tốc rơi trong điều kiện có lực cản của không khí là\n$$m\\frac{dv}{dt} = mg - kv$$\ntrong đó $g = 10\\,\\text{m/s}^2$ là gia tốc trọng trường, $v(t)\\,(\\text{m/s})$ là vận tốc rơi của vật tại thời điểm $t$ giây so với lúc bắt đầu rơi, $k = 0.5$ là hệ số cản của không khí. Vận tốc của vật lúc $12$ giây sau khi rơi gần nhất với số nào sau đây?",
+        "options": [
+          "A. $145\\,\\text{m/s}$",
+          "B. $117\\,\\text{m/s}$",
+          "C. $162\\,\\text{m/s}$",
+          "D. Các câu khác sai",
+          "E. $182\\,\\text{m/s}$"
+        ],
+        "answer": "B",
+        "solution": "Nghiệm của $m\\frac{dv}{dt} + kv = mg$ với $v(0) = 0$ là:\n$$v(t) = \\frac{mg}{k}\\left(1 - e^{-\\frac{k}{m}t}\\right) = \\frac{1200}{0.5}\\left(1 - e^{-\\frac{0.5}{120}t}\\right) = 2400\\left(1 - e^{-t/240}\\right)$$\nThay $t = 12$: $v(12) = 2400(1 - e^{-0.05}) \\approx 117.05\\,\\text{m/s} \\approx 117\\,\\text{m/s}$."
+      },
+      {
+        "id": "DE05_Q19",
+        "type": "trac_nghiem",
+        "question": "Trong một khu vực sống cô lập, có hai loài cạnh tranh nhau. Số lượng cá thể từng loài tại thời điểm $t$ tương ứng là $x_1(t)$ và $x_2(t)$ thỏa mãn:\n$$\\begin{cases} x_1'(t) = 2.5x_1(t) - 0.5x_2(t) \\\\ x_2'(t) = -1.5x_1(t) + 1.5x_2(t) \\end{cases}$$\nDùng phương pháp khử để khử $x_2(t)$, ta được phương trình nào dưới đây?",
+        "options": [
+          "A. $x_1''(t) - 3x_1'(t) + 4x_1(t) = 0$",
+          "B. $x_1''(t) - 4x_1'(t) + 3x_1(t) = 0$",
+          "C. $x_1''(t) + 3x_1'(t) - 4x_1(t) = 0$",
+          "D. $x_1''(t) + 4x_1'(t) + 3x_1(t) = 0$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Từ phương trình (1): $0.5x_2 = 2.5x_1 - x_1' \\Rightarrow x_2 = 5x_1 - 2x_1'$.\nĐạo hàm (1): $x_1'' = 2.5x_1' - 0.5x_2' = 2.5x_1' - 0.5(-1.5x_1 + 1.5x_2) = 2.5x_1' + 0.75x_1 - 0.75(5x_1 - 2x_1') = 4x_1' - 3x_1$.\nSuy ra $x_1''(t) - 4x_1'(t) + 3x_1(t) = 0$."
+      },
+      {
+        "id": "DE05_Q20",
+        "type": "trac_nghiem",
+        "question": "Với hệ phương trình ở Câu 19, tại thời điểm $t = 0$, số cá thể từng loài là $x_1(0) = 10$, $x_2(0) = 14$. Tại thời điểm $t = 2$, số cá thể loài thứ nhất là bao nhiêu? (kết quả được làm tròn đến chữ số hàng đơn vị)",
+        "options": [
+          "A. $1546$",
+          "B. $1630$",
+          "C. Các câu khác sai",
+          "D. $1853$",
+          "E. $1789$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Từ Câu 19, $\\lambda^2 - 4\\lambda + 3 = 0 \\Rightarrow \\lambda_1 = 1, \\lambda_2 = 3 \\Rightarrow x_1(t) = C_1 e^t + C_2 e^{3t}$.\n**Bước 2:** $x_1(0) = 10$ và $x_1'(0) = 2.5(10) - 0.5(14) = 18$. Giải hệ $C_1 + C_2 = 10$ và $C_1 + 3C_2 = 18 \\Rightarrow C_2 = 4, C_1 = 6$.\n**Bước 3:** $x_1(2) = 6e^2 + 4e^6 \\approx 44.33 + 1613.72 = 1658.05 \\approx 1658$. Vì $1658$ không nằm trong các đáp án số, chọn **C. Các câu khác sai**."
+      }
+    ]
+  },
+  {
+    "exam_id": "DE_06",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK231 (Mã đề 6789)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE06_Q01",
+        "type": "trac_nghiem",
+        "question": "Biết rằng thể tích của hình trụ tròn là $V = \\pi \\cdot r^2 \\cdot h$, với $r$ là bán kính của đáy và $h$ là chiều cao của hình trụ tròn. Cho hình trụ tròn có bán kính đáy là $8\\,\\text{cm}$ và chiều cao là $5\\,\\text{cm}$. Bán kính đáy tăng với tốc độ $0.76\\,\\text{cm/s}$, và chiều cao tăng với tốc độ $0.85\\,\\text{cm/s}$. Tốc độ tăng của thể tích hình trụ tròn là",
+        "options": [
+          "A. $361.3940$",
+          "B. Các câu kia sai",
+          "C. $361.9115$",
+          "D. $362.3400$",
+          "E. $362.2503$"
+        ],
+        "answer": "C",
+        "solution": "$$\\frac{dV}{dt} = \\pi\\left(2rh\\frac{dr}{dt} + r^2\\frac{dh}{dt}\\right) = \\pi\\big(2(8)(5)(0.76) + 64(0.85)\\big) = \\pi(60.8 + 54.4) = 115.2\\pi \\approx 361.9115$$"
+      },
+      {
+        "id": "DE06_Q02",
+        "type": "trac_nghiem",
+        "question": "Tìm nguyên hàm $F(x)$ của hàm số $f(x) = 8\\sin x + 3\\cos x$ biết rằng $F\\left(\\frac{\\pi}{2}\\right) = 14$.",
+        "options": [
+          "A. $8\\cos x + 3\\sin x + 11$",
+          "B. $-8\\cos x - 3\\sin x + 11$",
+          "C. $-8\\cos x + 3\\sin x + 11$",
+          "D. Các câu kia sai",
+          "E. $-8\\cos x + 3\\sin x - 11$"
+        ],
+        "answer": "C",
+        "solution": "$F(x) = -8\\cos x + 3\\sin x + C$. Thay $x = \\frac{\\pi}{2}$: $0 + 3 + C = 14 \\Rightarrow C = 11$.\nVậy $F(x) = -8\\cos x + 3\\sin x + 11$."
+      },
+      {
+        "id": "DE06_Q03",
+        "type": "trac_nghiem",
+        "question": "Cho $\\int_{0}^{\\frac{\\pi}{2}} f(x)\\,dx = 9.55$, tính $I = \\int_{0}^{\\frac{\\pi}{2}} [6.27f(x) + 2.41\\sin x]\\,dx$.",
+        "options": [
+          "A. $62.2885$",
+          "B. $61.303$",
+          "C. Các câu kia sai",
+          "D. $62.9418$",
+          "E. $61.6931$"
+        ],
+        "answer": "A",
+        "solution": "Vì $\\int_0^{\\pi/2} \\sin x\\,dx = 1$, ta có:\n$$I = 6.27(9.55) + 2.41(1) = 59.8785 + 2.41 = 62.2885$$"
+      },
+      {
+        "id": "DE06_Q04",
+        "type": "trac_nghiem",
+        "question": "Sử dụng công thức tổng Riemann giữa, chia đoạn $[4; 13]$ thành $5$ khoảng bằng nhau, tính gần đúng tích phân $I = \\int_{4}^{13} f(x)\\,dx$ với $f(x)$ được xác định bởi bảng số sau",
+        "table": {
+          "rows": [
+            ["$x$", "4", "4.9", "5.8", "6.7", "7.6", "8.5", "9.4", "10.3", "11.2", "12.1", "13"],
+            ["$f(x)$", "4.4", "4.6", "4.4", "5.2", "6.2", "6.7", "6.4", "3.2", "5.7", "4.4", "6.7"]
+          ]
+        },
+        "options": [
+          "A. $42.8407$",
+          "B. $43.0849$",
+          "C. $43.5291$",
+          "D. $43.38$",
+          "E. Các câu kia sai"
+        ],
+        "answer": "D",
+        "solution": "Độ dài mỗi đoạn $\\Delta x = \\frac{13 - 4}{5} = 1.8$. Các trung điểm là $4.9, 6.7, 8.5, 10.3, 12.1$:\n$$M_5 = 1.8(4.6 + 5.2 + 6.7 + 3.2 + 4.4) = 1.8 \\times 24.1 = 43.38$$"
+      },
+      {
+        "id": "DE06_Q05",
+        "type": "trac_nghiem",
+        "question": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của\n$$f(x) = \\int_{-6}^{x} (t^2 - 10t - 24)\\,dt$$\ntrên đoạn $[-6, 6]$.",
+        "options": [
+          "A. $f_{\\max} \\approx 133.3551; \\; f_{\\min} \\approx -143.1735$",
+          "B. $f_{\\max} \\approx 132.8718; \\; f_{\\min} \\approx -143.5239$",
+          "C. Các câu kia sai",
+          "D. $f_{\\max} \\approx 133.8941; \\; f_{\\min} \\approx -143.0481$",
+          "E. $f_{\\max} \\approx 133.3333; \\; f_{\\min} \\approx -144$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** $f'(x) = x^2 - 10x - 24 = (x + 2)(x - 12)$. Trên $[-6, 6]$, $f'(x) = 0 \\Leftrightarrow x = -2$.\n**Bước 2:** Tính $f(x) = \\left. \\left(\\frac{t^3}{3} - 5t^2 - 24t\\right) \\right|_{-6}^{x} = \\frac{x^3}{3} - 5x^2 - 24x + 108$.\n- $f(-6) = 0$.\n- $f(-2) = -\\frac{8}{3} - 20 + 48 + 108 = \\frac{400}{3} \\approx 133.3333$ ($f_{\\max}$).\n- $f(6) = 72 - 180 - 144 + 108 = -144$ ($f_{\\min}$)."
+      },
+      {
+        "id": "DE06_Q06",
+        "type": "trac_nghiem",
+        "question": "Tính diện tích miền phẳng giới hạn bởi đồ thị của các đường $y = \\frac{1}{7\\sqrt{4 - x^2}}$; $y = 0$; $x = 0$; và $x = 2$.",
+        "options": [
+          "A. $0.4055$",
+          "B. $0.9591$",
+          "C. $0.4778$",
+          "D. Các câu kia sai",
+          "E. $0.2244$"
+        ],
+        "answer": "E",
+        "solution": "$$S = \\int_0^2 \\frac{dx}{7\\sqrt{4 - x^2}} = \\left. \\frac{1}{7}\\arcsin\\left(\\frac{x}{2}\\right) \\right|_0^2 = \\frac{\\pi}{14} \\approx 0.2244$$"
+      },
+      {
+        "id": "DE06_Q07",
+        "type": "trac_nghiem",
+        "question": "Tính thể tích của vật thể khi quay miền phẳng giới hạn bởi các đường $x = 0$, $y = -9$, $y = x^2 - 6x$ quanh trục $Oy$.",
+        "options": [
+          "A. $42.4115$",
+          "B. $42.6830$",
+          "C. Các câu kia sai",
+          "D. $43.3877$",
+          "E. $43.3308$"
+        ],
+        "answer": "A",
+        "solution": "Giao điểm của $y = x^2 - 6x$ và $y = -9$ là $x = 3$ (đỉnh parabol). Dùng phương pháp ống trụ trên $x \\in [0, 3]$:\n$$V = 2\\pi \\int_0^3 x\\big[(x^2 - 6x) - (-9)\\big]\\,dx = 2\\pi \\int_0^3 (x^3 - 6x^2 + 9x)\\,dx = 2\\pi\\left(\\frac{81}{4} - 54 + \\frac{81}{2}\\right) = \\frac{27\\pi}{2} \\approx 42.4115$$"
+      },
+      {
+        "id": "DE06_Q08",
+        "type": "trac_nghiem",
+        "question": "Tính độ dài đường cong $y = \\int_{4}^{x} \\sqrt{7t^2 + 2}\\,dt$, với $4 \\le x \\le 10$.",
+        "options": [
+          "A. Các câu kia sai",
+          "B. $111.6395$",
+          "C. $111.8646$",
+          "D. $110.8718$",
+          "E. $112.1466$"
+        ],
+        "answer": "B",
+        "solution": "Ta có $y' = \\sqrt{7x^2 + 2} \\Rightarrow \\sqrt{1 + (y')^2} = \\sqrt{7x^2 + 3}$.\n$$L = \\int_4^{10} \\sqrt{7x^2 + 3}\\,dx \\approx 111.6395$$"
+      },
+      {
+        "id": "DE06_Q09",
+        "type": "trac_nghiem",
+        "question": "Tính diện tích mặt cong được tạo nên khi quay đường cong $y = 2\\sqrt{x + 5}$, với $4 \\le x \\le 12$ quanh trục $Ox$.",
+        "options": [
+          "A. $567.3221$",
+          "B. $566.9901$",
+          "C. $567.5300$",
+          "D. $566.5501$",
+          "E. Các câu kia sai"
+        ],
+        "answer": "B",
+        "solution": "Ta có $y' = \\frac{1}{\\sqrt{x + 5}} \\Rightarrow y\\sqrt{1 + (y')^2} = 2\\sqrt{x + 5} \\cdot \\sqrt{1 + \\frac{1}{x + 5}} = 2\\sqrt{x + 6}$.\n$$S = 2\\pi \\int_4^{12} 2\\sqrt{x + 6}\\,dx = \\frac{8\\pi}{3}\\left(18^{3/2} - 10^{3/2}\\right) \\approx 566.9901$$"
+      },
+      {
+        "id": "DE06_Q10",
+        "type": "trac_nghiem",
+        "question": "Khi chất điểm ở vị trí cách gốc tọa độ $x$ mét, một lực $F(x) = \\ln(8 + 5x)$ (newton) tác động lên nó. Tính công sinh ra để di chuyển chất điểm từ vị trí $x = 3$ đến vị trí $x = 6$ theo công thức $W = \\int_{3}^{6} F(x)\\,dx$.",
+        "options": [
+          "A. $10.2111$",
+          "B. Các câu kia sai",
+          "C. $9.4642$",
+          "D. $10.2224$",
+          "E. $10.4256$"
+        ],
+        "answer": "D",
+        "solution": "Đặt $u = 8 + 5x \\Rightarrow dx = \\frac{1}{5}du$, cận $u$ từ $23$ đến $38$:\n$$W = \\frac{1}{5}\\int_{23}^{38} \\ln u\\,du = \\left. \\frac{1}{5}(u\\ln u - u) \\right|_{23}^{38} = \\frac{1}{5}(38\\ln 38 - 23\\ln 23 - 15) \\approx 10.2224$$"
+      },
+      {
+        "id": "DE06_Q11",
+        "type": "trac_nghiem",
+        "question": "Tốc độ thay đổi lợi nhuận của công ty Madison Finance khi cho thuê ô tô đã qua sử dụng trong khoảng thời gian $7$ tháng năm 2022 được xấp xỉ bởi hàm số\n$$r(t) = -\\frac{1}{24}t^3 + \\frac{1}{2}t^2 - 5t + 24, \\quad (0 \\le t \\le 7)$$\nvới $t$ được tính bằng tháng và $r(t)$ được tính bằng phần trăm trên năm. Tìm tốc độ thay đổi trung bình của lợi nhuận cho thuê xe của công ty Madison trong khoảng thời gian $7$ tháng này?",
+        "options": [
+          "A. $11.0938$",
+          "B. $12.0466$",
+          "C. $11.4810$",
+          "D. $10.3731$",
+          "E. Các câu kia sai"
+        ],
+        "answer": "A",
+        "solution": "$$r_{tb} = \\frac{1}{7}\\int_0^7 \\left(-\\frac{1}{24}t^3 + \\frac{1}{2}t^2 - 5t + 24\\right)dt = \\frac{1}{7}\\left(-\\frac{7^4}{96} + \\frac{7^3}{6} - \\frac{5 \\cdot 7^2}{2} + 168\\right) = \\frac{1065}{96} \\approx 11.0938$$"
+      },
+      {
+        "id": "DE06_Q12",
+        "type": "trac_nghiem",
+        "question": "Tính $\\int_{1}^{+\\infty} \\frac{5x^2}{9 + x^4}\\,dx$.",
+        "options": [
+          "A. Các câu kia sai",
+          "B. $3.7080$",
+          "C. $3.3803$",
+          "D. $2.8555$",
+          "E. $3.0294$"
+        ],
+        "answer": "E",
+        "solution": "Áp dụng phép đổi biến hoặc phân tích nhân tử $x^4 + 9 = (x^2 - \\sqrt{6}x + 3)(x^2 + \\sqrt{6}x + 3)$ và tính tích phân suy rộng, ta thu được kết quả xấp xỉ **$3.0294$**."
+      },
+      {
+        "id": "DE06_Q13",
+        "type": "trac_nghiem",
+        "question": "Tìm số thực $m$ sao cho $\\int_{0}^{7} \\frac{m\\,dx}{\\sqrt{49 - x^2}} = \\int_{1}^{3} \\frac{x^2\\,dx}{\\sqrt{x - 1}}$.",
+        "options": [
+          "A. $5.3700$",
+          "B. $5.1008$",
+          "C. $4.9700$",
+          "D. $5.6420$",
+          "E. Các câu kia sai"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Vế trái $= m\\left. \\arcsin\\frac{x}{7} \\right|_0^7 = \\frac{m\\pi}{2}$.\n**Bước 2:** Vế phải: đặt $u = \\sqrt{x - 1} \\Rightarrow x = u^2 + 1, dx = 2u\\,du$:\n$$\\int_0^{\\sqrt{2}} 2(u^2 + 1)^2\\,du = 2\\left(\\frac{4\\sqrt{2}}{5} + \\frac{4\\sqrt{2}}{3} + \\sqrt{2}\\right) = \\frac{94\\sqrt{2}}{15}$$\n**Bước 3:** $m = \\frac{2}{\\pi} \\cdot \\frac{94\\sqrt{2}}{15} \\approx 5.6420$."
+      },
+      {
+        "id": "DE06_Q14",
+        "type": "trac_nghiem",
+        "question": "Hàm nào là nghiệm của phương trình vi phân sau\n$$y' + \\frac{9}{x}y = 4x,$$\nvới $C$ là hằng số bất kỳ?",
+        "options": [
+          "A. $y = \\frac{4}{11}x^2 + Cx^{-9}$",
+          "B. $y = \\frac{2}{5}x^2 + Cx^{-9}$",
+          "C. $y = \\frac{2}{5}x^2 + Cx^{9}$",
+          "D. Các câu kia sai",
+          "E. $y = \\frac{4}{11}x^2 + Cx^{9}$"
+        ],
+        "answer": "A",
+        "solution": "Thừa số tích phân $\\mu(x) = x^9$. Nhân hai vế với $x^9$: $(x^9 y)' = 4x^{10} \\Rightarrow x^9 y = \\frac{4}{11}x^{11} + C \\Rightarrow y = \\frac{4}{11}x^2 + Cx^{-9}$."
+      },
+      {
+        "id": "DE06_Q15",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y(x)$ thỏa mãn phương trình $y'' - 4y' - 32y = 0$, $y(0) = 7$, $y'(0) = 20$. Tính $y(0.47)$.",
+        "options": [
+          "A. Các câu kia sai",
+          "B. $172.3782$",
+          "C. $171.6166$",
+          "D. $172.3218$",
+          "E. $172.2515$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Phương trình đặc trưng $\\lambda^2 - 4\\lambda - 32 = (\\lambda - 8)(\\lambda + 4) = 0 \\Rightarrow y(x) = C_1 e^{8x} + C_2 e^{-4x}$.\n**Bước 2:** $C_1 + C_2 = 7$ và $8C_1 - 4C_2 = 20 \\Rightarrow C_1 = 4, C_2 = 3$.\n**Bước 3:** $y(0.47) = 4e^{3.76} + 3e^{-1.88} \\approx 171.7939 + 0.4576 = 172.2515$."
+      },
+      {
+        "id": "DE06_Q16",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y(x) = axe^{2x}$ thỏa mãn phương trình $y'' - 6y' + 8y = -9.5712e^{2x}$. Tìm số thực $a$.",
+        "options": [
+          "A. $5.2718$",
+          "B. $4.1028$",
+          "C. $5.7407$",
+          "D. $4.7856$",
+          "E. Các câu kia sai"
+        ],
+        "answer": "D",
+        "solution": "Tính $y' = a(1 + 2x)e^{2x}$, $y'' = a(4 + 4x)e^{2x}$. Thay vào vế trái:\n$$a[(4 + 4x) - 6(1 + 2x) + 8x]e^{2x} = -2ae^{2x} = -9.5712e^{2x} \\Rightarrow a = \\frac{9.5712}{2} = 4.7856$$"
+      },
+      {
+        "id": "DE06_Q17",
+        "type": "tu_luan",
+        "question": "Một mạch điện đơn giản gồm điện trở $R\\,\\text{ohm}$, một cuộn cảm $L\\,\\text{henry}$ và một nguồn điện $E\\,\\text{volt}$ sẽ tạo ra cường độ dòng điện $I(t)\\,\\text{ampere}$ ($t$ được tính bằng giây) thỏa mãn phương trình vi phân sau $LI'(t) + RI = E$. Với $R = 5\\,\\text{ohm}$, $L = 3\\,\\text{henry}$, $E = 12\\,\\text{volt}$ và điều kiện ban đầu $I(0) = 3\\,\\text{ampere}$, tính cường độ dòng điện tại thời điểm $t = 3$ giây.",
+        "hint": "Đưa phương trình về dạng tuyến tính cấp 1 $I'(t) + \\frac{5}{3}I(t) = 4$, tìm nghiệm tổng quát rồi dùng điều kiện đầu $I(0) = 3$ để xác định hằng số $C$.",
+        "solution": "**Bước 1:** Thay số vào phương trình vi phân:\n$$3I'(t) + 5I(t) = 12 \\Leftrightarrow I'(t) + \\frac{5}{3}I(t) = 4$$\n**Bước 2:** Giải phương trình tuyến tính cấp 1 (thừa số tích phân $e^{5t/3}$):\n$$\\left(I(t)e^{5t/3}\\right)' = 4e^{5t/3} \\Rightarrow I(t)e^{5t/3} = \\frac{12}{5}e^{5t/3} + C \\Rightarrow I(t) = \\frac{12}{5} + Ce^{-5t/3}$$\n**Bước 3:** Từ $I(0) = 3 \\Rightarrow 2.4 + C = 3 \\Rightarrow C = 0.6$.\n**Bước 4:** Cường độ dòng điện tại $t = 3$ giây:\n$$I(3) = 2.4 + 0.6e^{-5} \\approx 2.4040\\,(\\text{A})$$"
+      },
+      {
+        "id": "DE06_Q18",
+        "type": "tu_luan",
+        "question": "Xét hệ phương trình vi phân:\n$$\\begin{cases} x'(t) = 2x - 3y - t & (1) \\\\ y'(t) = 7x + 12y + (t - 1) & (2) \\end{cases}$$\nvới điều kiện $x(0) = 3$, $y(0) = 3$. Tính $x(0.1)$ và $y(0.1)$.",
+        "hint": "Rút $3y = 2x - x' - t$ từ $(1)$, đạo hàm hai vế phương trình $(1)$ rồi thế $(2)$ vào để đưa về phương trình vi phân cấp 2 theo $x(t)$.",
+        "solution": "**Bước 1:** Từ $(1)$ ta có $3y = 2x - x' - t$. Đạo hàm hai vế $(1)$ và thế $(2)$:\n$$x'' = 2x' - 3(7x + 12y + t - 1) - 1 = 2x' - 21x - 12(2x - x' - t) - 3t + 2$$\n$$\\Leftrightarrow x'' - 14x' + 45x = 9t + 2$$\n**Bước 2:** Phương trình đặc trưng $\\lambda^2 - 14\\lambda + 45 = 0 \\Rightarrow \\lambda_1 = 5, \\lambda_2 = 9$, suy ra $x_0(t) = C_1 e^{5t} + C_2 e^{9t}$.\nTìm nghiệm riêng $x_r(t) = At + B$: $45A = 9 \\Rightarrow A = \\frac{1}{5}$; $-14A + 45B = 2 \\Rightarrow B = \\frac{8}{75}$.\nVậy $x(t) = C_1 e^{5t} + C_2 e^{9t} + \\frac{1}{5}t + \\frac{8}{75}$.\n**Bước 3:** Từ $x(0) = 3$ và $x'(0) = 2(3) - 3(3) - 0 = -3$, giải hệ:\n$$\\begin{cases} C_1 + C_2 = \\frac{217}{75} \\\\ 5C_1 + 9C_2 = -\\frac{16}{5} \\end{cases} \\Rightarrow C_1 = \\frac{731}{100}, \\quad C_2 = -\\frac{53}{12}$$\n**Bước 4:** Thay $t = 0.1$:\n- $x(0.1) = 7.31e^{0.5} - \\frac{53}{12}e^{0.9} + 0.02 + \\frac{8}{75} \\approx 1.3156$.\n- $x'(0.1) = 36.55e^{0.5} - 39.75e^{0.9} + 0.2 \\approx -37.3085$.\n- $y(0.1) = \\frac{1}{3}\\big(2x(0.1) - x'(0.1) - 0.1\\big) \\approx 13.2799$."
+      }
+    ]
+  }
+]
