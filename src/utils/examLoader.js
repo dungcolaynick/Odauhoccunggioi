@@ -1,6 +1,32 @@
 export const SUBJECTS = [
-  { id: 'giai_tich_1', name: 'Giải tích 1' },
-  { id: 'dai_so_tuyen_tinh', name: 'Đại số tuyến tính' },
+  {
+    id: 'giai_tich_1',
+    name: 'Giải tích 1',
+    subtitle: 'Giới hạn, đạo hàm, tích phân & phương trình vi phân',
+    symbol: '∫',
+    accent: 'blue',
+  },
+  {
+    id: 'vat_ly_1',
+    name: 'Vật lý 1',
+    subtitle: 'Cơ học, nhiệt học, điện từ trường & quang học',
+    symbol: '⚛',
+    accent: 'violet',
+  },
+  {
+    id: 'dai_so_tuyen_tinh',
+    name: 'Đại số tuyến tính',
+    subtitle: 'Ma trận, định thức, hệ phương trình & không gian vectơ',
+    symbol: '[A]',
+    accent: 'emerald',
+  },
+  {
+    id: 'hoa_dai_cuong',
+    name: 'Hóa đại cương',
+    subtitle: 'Cấu tạo chất, nhiệt động hóa học, động học & cân bằng',
+    symbol: '⚗',
+    accent: 'amber',
+  },
 ];
 
 export const TERMS = [
@@ -27,6 +53,10 @@ function detectSubjectAndTerm(filePath, exam) {
   if (!subjectId) {
     if (lowerPath.includes('dai_so_tuyen_tinh') || lowerPath.includes('dstt')) {
       subjectId = 'dai_so_tuyen_tinh';
+    } else if (lowerPath.includes('vat_ly_1') || lowerPath.includes('vl1')) {
+      subjectId = 'vat_ly_1';
+    } else if (lowerPath.includes('hoa_dai_cuong') || lowerPath.includes('hdc')) {
+      subjectId = 'hoa_dai_cuong';
     } else {
       subjectId = 'giai_tich_1';
     }
