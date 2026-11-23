@@ -118,6 +118,7 @@ export function loadAllExamData() {
               hint: q.hint || null,
               image: q.image || null,
               imageCaption: q.imageCaption || null,
+              svg: q.svg || null,
               table: q.table || null,
             };
           })

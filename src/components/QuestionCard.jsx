@@ -139,7 +139,21 @@ export default function QuestionCard({
         <MathText text={question.question} multiline />
       </div>
 
-      {/* Hình vẽ minh họa (nếu có) */}
+      {/* Hình vẽ minh họa (SVG inline hoặc file ảnh) */}
+      {question.svg && (
+        <figure className="mb-5 flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/60 p-4">
+          <div
+            className="flex max-w-full justify-center overflow-x-auto [&_svg]:h-auto [&_svg]:max-h-64 [&_svg]:max-w-full"
+            dangerouslySetInnerHTML={{ __html: question.svg }}
+          />
+          {question.imageCaption && (
+            <figcaption className="mt-2 text-xs font-semibold text-slate-500">
+              {question.imageCaption}
+            </figcaption>
+          )}
+        </figure>
+      )}
+
       {question.image && (
         <figure className="mb-5 flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50/60 p-4">
           <img
@@ -156,16 +170,36 @@ export default function QuestionCard({
         </figure>
       )}
 
-      {/* Bảng dữ liệu (nếu có) */}
-      {question.table && Array.isArray(question.table.rows) && (
+      {/* Bảng dữ liệu (hỗ trợ cả { headers, rows } và { rows }) */}
+      {question.table && (Array.isArray(question.table.rows) || Array.isArray(question.table.headers)) && (
         <div className="mb-5 flex flex-col items-center">
           <div className="w-full overflow-x-auto rounded-xl border border-slate-200">
             <table className="w-full border-collapse text-center text-sm">
+              {Array.isArray(question.table.headers) && question.table.headers.length > 0 && (
+                <thead>
+                  <tr className="bg-slate-100/80 font-semibold text-slate-900">
+                    {question.table.headers.map((cell, cellIdx) => (
+                      <th
+                        key={cellIdx}
+                        className={`border border-slate-200 px-3 py-2 whitespace-nowrap ${
+                          cellIdx === 0 ? 'bg-slate-50 font-semibold text-slate-900' : ''
+                        }`}
+                      >
+                        <MathText text={String(cell)} />
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+              )}
               <tbody>
-                {question.table.rows.map((row, rowIdx) => (
+                {(question.table.rows || []).map((row, rowIdx) => (
                   <tr
                     key={rowIdx}
-                    className={rowIdx === 0 ? 'bg-slate-100/80 font-semibold text-slate-900' : 'bg-white text-slate-700'}
+                    className={
+                      !question.table.headers && rowIdx === 0
+                        ? 'bg-slate-100/80 font-semibold text-slate-900'
+                        : 'bg-white text-slate-700'
+                    }
                   >
                     {row.map((cell, cellIdx) => (
                       <td
