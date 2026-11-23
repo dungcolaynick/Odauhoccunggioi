@@ -1,0 +1,249 @@
+[
+  {
+    "exam_id": "DE_09",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK221 - Ca 1 (Mã đề 1871)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE09_Q01",
+        "type": "trac_nghiem",
+        "question": "Hàm số nào sau đây là một nguyên hàm của hàm số $f(x) = \\frac{x}{e^{12x}}$?",
+        "options": [
+          "A. $F(x) = -\\frac{1 - 12x}{12}e^{-12x}$",
+          "B. $F(x) = -\\frac{1 - 12x}{144}e^{12x}$",
+          "C. $F(x) = -\\frac{1 + 13x}{12}e^{-12x}$",
+          "D. $F(x) = -\\frac{1 + 12x}{144}e^{-12x}$",
+          "E. $F(x) = -x + \\ln(x + 12)$"
+        ],
+        "answer": "D",
+        "solution": "Tích phân từng phần đặt $u = x \\Rightarrow du = dx$, $dv = e^{-12x}dx \\Rightarrow v = -\\frac{1}{12}e^{-12x}$:\n$$F(x) = -\\frac{x}{12}e^{-12x} + \\frac{1}{12}\\int e^{-12x}\\,dx = -\\frac{x}{12}e^{-12x} - \\frac{1}{144}e^{-12x} = -\\frac{1 + 12x}{144}e^{-12x}$$"
+      },
+      {
+        "id": "DE09_Q02",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f$ có đạo hàm liên tục mọi nơi và thỏa mãn $\\int_{0}^{6} x f'(x)\\,dx = 5 - \\int_{0}^{6} f(x)\\,dx$. Tính $f(6)$.",
+        "options": [
+          "A. $\\frac{6}{5}$",
+          "B. $-\\frac{5}{6}$",
+          "C. $\\frac{5}{6}$",
+          "D. $-\\frac{1}{6}$",
+          "E. $\\frac{1}{6}$"
+        ],
+        "answer": "C",
+        "solution": "Tích phân từng phần vế trái với $u = x, dv = f'(x)dx$:\n$$\\left. x f(x) \\right|_0^6 - \\int_{0}^{6} f(x)\\,dx = 5 - \\int_{0}^{6} f(x)\\,dx \\Leftrightarrow 6f(6) = 5 \\Leftrightarrow f(6) = \\frac{5}{6}$$"
+      },
+      {
+        "id": "DE09_Q03",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số liên tục $f(t)$ thỏa mãn $\\int_{0}^{x} f(t)\\,dt = \\sin(7x^2),\\; \\forall x$. Tính $f(3)$.",
+        "options": [
+          "A. $41.4077$",
+          "B. $20.7038$",
+          "C. $7.0289$",
+          "D. $0.9859$",
+          "E. $-38.2675$"
+        ],
+        "answer": "A",
+        "solution": "Đạo hàm hai vế theo $x$: $f(x) = \\frac{d}{dx}\\sin(7x^2) = 14x\\cos(7x^2)$.\nThay $x = 3$: $f(3) = 42\\cos(63) \\approx 42 \\times 0.98590 = 41.4077$ (tính theo radian)."
+      },
+      {
+        "id": "DE09_Q04",
+        "type": "trac_nghiem",
+        "question": "Tính gần đúng tích phân $\\int_{5}^{8} \\sin(x^2)\\,dx$ bằng tổng Riemann trái khi dùng $3$ hình chữ nhật để xấp xỉ tích phân.",
+        "options": [
+          "A. $-2.1013$",
+          "B. $-2.0607$",
+          "C. $-2.0558$",
+          "D. $-2.0779$",
+          "E. $-2.0947$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Độ rộng mỗi khoảng chia $\\Delta x = \\frac{8 - 5}{3} = 1$. Các mốc bên trái là $x = 5, 6, 7$.\n**Bước 2:** $L_3 = 1 \\cdot [\\sin(25) + \\sin(36) + \\sin(49)] \\approx -0.13235 - 0.99178 - 0.95375 = -2.0779$ (radian)."
+      },
+      {
+        "id": "DE09_Q05",
+        "type": "trac_nghiem",
+        "question": "Tính giá trị trung bình của hàm số $f(x) = 8x^3$ trên đoạn $[0, 6]$.",
+        "options": [
+          "A. $432.2344$",
+          "B. $432.0$",
+          "C. $431.787$",
+          "D. $431.877$",
+          "E. $432.123$"
+        ],
+        "answer": "B",
+        "solution": "Giá trị trung bình trên $[0, 6]$ là:\n$$f_{\\text{tb}} = \\frac{1}{6 - 0}\\int_{0}^{6} 8x^3\\,dx = \\frac{1}{6}\\left[ 2x^4 \\right]_0^6 = \\frac{2 \\times 1296}{6} = 432.0$$"
+      },
+      {
+        "id": "DE09_Q06",
+        "type": "trac_nghiem",
+        "question": "Tính thể tích vật thể tạo ra bởi xoay miền bị tô quanh trục $Oy$ (bỏ qua đơn vị tính).",
+        "svg": "<svg viewBox='0 0 220 210' xmlns='http://www.w3.org/2000/svg' style='max-width:220px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><path d='M 45,130 L 45,55 L 138,55 Q 115,105 98,130 Z' fill='#e2e8f0'/><line x1='20' y1='175' x2='195' y2='175' stroke='#0f172a' stroke-width='1.5'/><line x1='45' y1='195' x2='45' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='195,175 187,171 187,179' fill='#0f172a'/><polygon points='45,18 41,26 49,26' fill='#0f172a'/><path d='M 45,175 Q 105,172 150,32' fill='none' stroke='#0f172a' stroke-width='1.8'/><line x1='41' y1='55' x2='49' y2='55' stroke='#0f172a' stroke-width='1.3'/><line x1='41' y1='130' x2='49' y2='130' stroke='#0f172a' stroke-width='1.3'/><g font-family='serif' font-size='13' fill='#0f172a'><text x='199' y='179' font-style='italic'>x</text><text x='30' y='24' font-style='italic'>y</text><text x='15' y='59'>2.4</text><text x='15' y='134'>1.0</text><text x='153' y='44' font-style='italic'>x = √y</text></g></svg>",
+        "options": [
+          "A. $7.477$",
+          "B. $10.6186$",
+          "C. $9.0478$",
+          "D. $12.1894$",
+          "E. $13.7602$"
+        ],
+        "answer": "A",
+        "solution": "Dùng phương pháp đĩa tròn quay quanh trục $Oy$ với $y \\in [1.0, 2.4]$ và bán kính $x = \\sqrt{y}$:\n$$V = \\pi \\int_{1.0}^{2.4} (\\sqrt{y})^2\\,dy = \\pi \\left[ \\frac{y^2}{2} \\right]_{1.0}^{2.4} = \\pi \\frac{5.76 - 1}{2} = 2.38\\pi \\approx 7.477$$"
+      },
+      {
+        "id": "DE09_Q07",
+        "type": "trac_nghiem",
+        "question": "Tính độ dài phần parabol $x = 0.5y^2$ nằm phía bên trái đường thẳng $x = 1.2$ (bỏ qua đơn vị tính).",
+        "svg": "<svg viewBox='0 0 220 210' xmlns='http://www.w3.org/2000/svg' style='max-width:220px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><line x1='15' y1='108' x2='195' y2='108' stroke='#0f172a' stroke-width='1.5'/><line x1='45' y1='195' x2='45' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='195,108 187,104 187,112' fill='#0f172a'/><polygon points='45,18 41,26 49,26' fill='#0f172a'/><line x1='125' y1='25' x2='125' y2='190' stroke='#475569' stroke-dasharray='3 3' stroke-width='1.3'/><path d='M 155,32 Q 45,62 45,108 Q 45,154 155,184' fill='none' stroke='#0f172a' stroke-width='1.8'/><g font-family='serif' font-size='13' fill='#0f172a'><text x='199' y='112' font-style='italic'>x</text><text x='30' y='24' font-style='italic'>y</text><text x='30' y='123'>0</text><text x='100' y='20' font-style='italic'>x = 1.2</text><text x='155' y='44' font-style='italic'>x = 0.5y²</text></g></svg>",
+        "options": [
+          "A. $3.8661$",
+          "B. $4.0783$",
+          "C. $3.9571$",
+          "D. $4.1906$",
+          "E. $4.0995$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tìm giao điểm với $x = 1.2$: $0.5y^2 = 1.2 \\Leftrightarrow y = \\pm\\sqrt{2.4}$.\n**Bước 2:** Đạo hàm $x'(y) = y$. Do tính đối xứng qua $Ox$, độ dài cung là:\n$$L = 2\\int_{0}^{\\sqrt{2.4}} \\sqrt{1 + y^2}\\,dy = \\left[ y\\sqrt{1+y^2} + \\ln(y + \\sqrt{1+y^2}) \\right]_0^{\\sqrt{2.4}} \\approx 4.0783$$"
+      },
+      {
+        "id": "DE09_Q08",
+        "type": "trac_nghiem",
+        "question": "Tính diện tích mặt của vật thể tạo ra bởi xoay đồ thị hàm số $f(x) = 1 + 4x^2$, với $x \\in [0, 5]$ quanh trục $Oy$ (bỏ qua đơn vị tính).",
+        "options": [
+          "A. $2096.3474$",
+          "B. $2096.3262$",
+          "C. $2096.205$",
+          "D. $2096.4385$",
+          "E. $2096.114$"
+        ],
+        "answer": "B",
+        "solution": "Ta có $f'(x) = 8x$. Diện tích mặt tròn xoay quanh trục $Oy$:\n$$S = 2\\pi \\int_{0}^{5} x\\sqrt{1 + (8x)^2}\\,dx = 2\\pi \\int_{0}^{5} x\\sqrt{1 + 64x^2}\\,dx$$\nĐặt $u = 1 + 64x^2 \\Rightarrow du = 128x\\,dx$: $S = \\frac{\\pi}{96}\\left(1601\\sqrt{1601} - 1\\right) \\approx 2096.3262$."
+      },
+      {
+        "id": "DE09_Q09",
+        "type": "trac_nghiem",
+        "question": "Tính giá trị tích phân $\\int_{0}^{8} x\\ln(x)\\,dx$.",
+        "options": [
+          "A. Phân kỳ",
+          "B. $50.5421$",
+          "C. $335.2528$",
+          "D. $25.2711$",
+          "E. $266.1685$"
+        ],
+        "answer": "B",
+        "solution": "Tích phân từng phần đặt $u = \\ln x, dv = x\\,dx$:\n$$\\int_{0}^{8} x\\ln x\\,dx = \\lim_{a \\to 0^+} \\left[ \\frac{x^2}{2}\\ln x - \\frac{x^2}{4} \\right]_a^8 = (32\\ln 8 - 16) - 0 = 96\\ln 2 - 16 \\approx 50.5421$$"
+      },
+      {
+        "id": "DE09_Q10",
+        "type": "trac_nghiem",
+        "question": "Tính giá trị tích phân $\\int_{6}^{\\infty} \\frac{1}{\\sqrt{x}}\\,dx$.",
+        "options": [
+          "A. $-9.798$",
+          "B. $-4.899$",
+          "C. Phân kỳ",
+          "D. $4.899$",
+          "E. $2.4495$"
+        ],
+        "answer": "C",
+        "solution": "Ta có $\\int_{6}^{\\infty} x^{-1/2}\\,dx = \\lim_{b \\to +\\infty} \\left[ 2\\sqrt{x} \\right]_6^b = +\\infty$. Vậy tích phân **phân kỳ**."
+      },
+      {
+        "id": "DE09_Q11",
+        "type": "trac_nghiem",
+        "question": "Xét phương trình vi phân cấp một $y'(x) - 2x^2 y(x) = 3x^2$ biết $y(0) = 1$. Tính giá trị $y(1)$.",
+        "options": [
+          "A. $3.5927$",
+          "B. $4.5027$",
+          "C. $3.3693$",
+          "D. $3.246$",
+          "E. $3.0358$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Thừa số tích phân $\\mu(x) = e^{-\\frac{2}{3}x^3}$. Nhân hai vế với $\\mu(x)$:\n$$\\left(y e^{-\\frac{2}{3}x^3}\\right)' = 3x^2 e^{-\\frac{2}{3}x^3} \\Rightarrow y e^{-\\frac{2}{3}x^3} = -\\frac{3}{2}e^{-\\frac{2}{3}x^3} + C \\Rightarrow y(x) = -\\frac{3}{2} + Ce^{\\frac{2}{3}x^3}$$\n**Bước 2:** Từ $y(0) = 1 \\Rightarrow C = 2.5$.\n**Bước 3:** $y(1) = -1.5 + 2.5e^{2/3} \\approx 3.3693$."
+      },
+      {
+        "id": "DE09_Q12",
+        "type": "trac_nghiem",
+        "question": "Xét phương trình vi phân cấp một $y'(x) = \\frac{8}{e^{y(x)} + 5}$, biết $y(0) = 0$. Tính giá trị $y\\left(\\frac{e+4}{8}\\right)$.",
+        "options": [
+          "A. $0.6$",
+          "B. $1.625$",
+          "C. $1.6$",
+          "D. $3.6$",
+          "E. $1.0$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Tách biến và lấy nguyên hàm: $(e^y + 5)\\,dy = 8\\,dx \\Rightarrow e^y + 5y = 8x + C$.\n**Bước 2:** Từ $y(0) = 0 \\Rightarrow e^0 + 0 = C \\Rightarrow C = 1$.\n**Bước 3:** Thay $x = \\frac{e+4}{8}$ ta có $e^y + 5y = e + 5$. Vì vế trái đồng biến nghiêm ngặt nên nghiệm duy nhất là $y = 1.0$."
+      },
+      {
+        "id": "DE09_Q13",
+        "type": "trac_nghiem",
+        "question": "Một bể chứa ban đầu không chứa nước ($V(0) = 0$). Giả sử thể tích nước $V(t)$ (L) tại thời điểm $t$ (phút) thỏa $V'(t) = 0.3(100 + V(t)),\\; \\forall t > 0$. Tính lượng nước có trong bể sau $9$ phút.",
+        "options": [
+          "A. $1387.4396\\text{ (L)}$",
+          "B. $1384.5499\\text{ (L)}$",
+          "C. $1383.8498\\text{ (L)}$",
+          "D. $1389.3165\\text{ (L)}$",
+          "E. $1387.9732\\text{ (L)}$"
+        ],
+        "answer": "E",
+        "solution": "Tách biến: $\\frac{dV}{100 + V} = 0.3\\,dt \\Rightarrow 100 + V(t) = Ce^{0.3t}$.\nTừ $V(0) = 0 \\Rightarrow C = 100$, nên $V(t) = 100(e^{0.3t} - 1)$.\nTại $t = 9$: $V(9) = 100(e^{2.7} - 1) \\approx 1387.9732\\text{ (L)}$."
+      },
+      {
+        "id": "DE09_Q14",
+        "type": "trac_nghiem",
+        "question": "Cho $k$ là một hằng số. Biết rằng phương trình $y'' + 12y' + ky = 0$ có một nghiệm riêng dạng $y_r(x) = e^{3x}$. Tìm giá trị $k$.",
+        "options": [
+          "A. $-45$",
+          "B. $-46$",
+          "C. $-49$",
+          "D. $-48$",
+          "E. $-47$"
+        ],
+        "answer": "A",
+        "solution": "Vì $y_r = e^{3x}$ là nghiệm nên $\\lambda = 3$ là nghiệm của phương trình đặc trưng: $3^2 + 12(3) + k = 0 \\Leftrightarrow k = -45$."
+      },
+      {
+        "id": "DE09_Q15",
+        "type": "trac_nghiem",
+        "question": "Giả sử $k$ là một hằng số. Biết rằng phương trình $y'' - 22y' + ky = 117x$ có một nghiệm riêng dạng $y_r(x) = x + c$ với $c$ là một hằng số nào đó. Xác định công thức nghiệm tổng quát của phương trình.",
+        "options": [
+          "A. $y = C_1 e^{13x} + C_2 xe^{9x} + x + \\frac{22}{117}$",
+          "B. $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$",
+          "C. $y = C_1 e^{13x} + C_2 e^{14x} + x + \\frac{23}{117}$",
+          "D. $y = C_1 e^{13x} + C_2 e^{8x} + x + \\frac{25}{117}$",
+          "E. $y = C_1 e^{13x} + C_2 e^{12x} + x + \\frac{21}{117}$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Thay $y_r = x + c$ ($y'_r = 1, y''_r = 0$) vào phương trình: $-22 + k(x + c) = 117x \\Rightarrow k = 117$ và $c = \\frac{22}{117}$.\n**Bước 2:** Phương trình đặc trưng $\\lambda^2 - 22\\lambda + 117 = 0 \\Leftrightarrow \\lambda = 13$ hoặc $\\lambda = 9$.\nVậy nghiệm tổng quát là $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$."
+      },
+      {
+        "id": "DE09_Q16",
+        "type": "trac_nghiem",
+        "question": "Xét hệ phương trình vi phân $\\begin{cases} x'(t) = 5x(t) - 8y(t) + 3t \\\\ y'(t) = 8x(t) + 5y(t) + 11 \\end{cases}$. Hàm số $y(t)$ thỏa mãn phương trình nào sau đây?",
+        "options": [
+          "A. $y'' - 10y' + 89y = 24t - 44$",
+          "B. $y'' + 10y' + 89y = 3t$",
+          "C. $y'' - 5y' + 89y = 24t$",
+          "D. $y'' - 10y' + 89y = 24t - 55$",
+          "E. $y'' + 10y' - 89y = 8t - 55$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Từ phương trình (2) rút $8x = y' - 5y - 11$.\n**Bước 2:** Đạo hàm (2) và thế (1) vào:\n$$y'' = 8(5x - 8y + 3t) + 5y' = 5(y' - 5y - 11) - 64y + 24t + 5y'$$\n**Bước 3:** Rút gọn ta được $y'' - 10y' + 89y = 24t - 55$."
+      },
+      {
+        "id": "DE09_QA",
+        "type": "tu_luan",
+        "question": "[Tự luận - Câu A] Tích phân sau là hội tụ hay phân kỳ? Giải thích rõ câu trả lời.\n$$\\int_{-\\infty}^{+\\infty} x e^{x^2}\\,dx$$",
+        "answer": "Phân kỳ",
+        "solution": "**Bước 1:** Tách tích phân suy rộng hai đầu vô cực tại mốc $x = 0$:\n$$\\int_{-\\infty}^{+\\infty} x e^{x^2}\\,dx = \\int_{-\\infty}^{0} x e^{x^2}\\,dx + \\int_{0}^{+\\infty} x e^{x^2}\\,dx$$\n**Bước 2:** Xét tích phân thứ hai:\n$$\\int_{0}^{+\\infty} x e^{x^2}\\,dx = \\lim_{b \\to +\\infty} \\left[ \\frac{1}{2}e^{x^2} \\right]_0^b = \\lim_{b \\to +\\infty} \\frac{1}{2}(e^{b^2} - 1) = +\\infty$$\n**Kết luận:** Vì ít nhất một tích phân thành phần phân kỳ nên tích phân đã cho **phân kỳ** (không được dùng tính chất hàm lẻ để suy ra bằng $0$ khi tích phân không hội tụ)."
+      },
+      {
+        "id": "DE09_QB",
+        "type": "tu_luan",
+        "question": "[Tự luận - Câu B] Giải phương trình vi phân $y''(x) + y(x) = \\cos(x)$.",
+        "answer": "$y(x) = C_1\\cos x + C_2\\sin x + \\frac{1}{2}x\\sin x$",
+        "solution": "**Bước 1:** Giải phương trình thuần nhất $y'' + y = 0$: phương trình đặc trưng $\\lambda^2 + 1 = 0 \\Leftrightarrow \\lambda = \\pm i$, nên $y_{tn} = C_1\\cos x + C_2\\sin x$.\n**Bước 2:** Tìm nghiệm riêng: vì $\\pm i$ trùng với nghiệm đặc trưng (cộng hưởng bậc 1), đặt $y_r = x(A\\cos x + B\\sin x)$.\nTính đạo hàm: $y'_r = A\\cos x + B\\sin x + x(-A\\sin x + B\\cos x)$, $y''_r = -2A\\sin x + 2B\\cos x - x(A\\cos x + B\\sin x)$.\nThay vào phương trình: $y''_r + y_r = -2A\\sin x + 2B\\cos x = \\cos x \\Rightarrow A = 0,\\; B = \\frac{1}{2}$.\n**Bước 3:** Nghiệm tổng quát là $y(x) = C_1\\cos x + C_2\\sin x + \\frac{1}{2}x\\sin x$."
+      }
+    ]
+  }
+]
