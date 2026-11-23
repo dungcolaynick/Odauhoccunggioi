@@ -1,0 +1,478 @@
+[
+  {
+    "exam_id": "DSTT_DE_05",
+    "exam_title": "Đề cuối kỳ Đại số tuyến tính HK233 (Mã đề 1111)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DSTT05_Q01",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 1 đến Câu 3) Trong không gian véc tơ $\\mathbb{R}_3$ cho tích vô hướng $(x,y) = x_1y_1 + 2x_2y_2 + 3x_3y_3$ và hai véc tơ $u = (-1, 3, 2)$, $v = (-2, 0, 1)$. Tính khoảng cách giữa 2 véc tơ $u$ và $v$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $\\sqrt{22}$.",
+          "C. $\\sqrt{17}$.",
+          "D. $\\sqrt{11}$.",
+          "E. $15$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tính hiệu $u - v = (-1 - (-2),\\; 3 - 0,\\; 2 - 1) = (1, 3, 1)$.\n**Bước 2:** Tính khoảng cách theo tích vô hướng đã cho:\n$$d(u,v) = \\|u - v\\| = \\sqrt{1^2 + 2(3^2) + 3(1^2)} = \\sqrt{1 + 18 + 3} = \\sqrt{22}$$"
+      },
+      {
+        "id": "DSTT05_Q02",
+        "type": "trac_nghiem",
+        "question": "Cho không gian con $F = \\langle u, v \\rangle$ (từ Câu 1). Tìm tất cả các giá trị của $m$ để véc tơ $x = (m, -3, 4) \\in F^\\perp$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $m = 6$.",
+          "C. $m = -2$.",
+          "D. $m = 9$.",
+          "E. Không tồn tại $m$."
+        ],
+        "answer": "B",
+        "solution": "Điều kiện $x \\in F^\\perp \\Leftrightarrow \\begin{cases} (x, u) = 0 \\\\ (x, v) = 0 \\end{cases}$:\n- $(x, u) = m(-1) + 2(-3)(3) + 3(4)(2) = -m - 18 + 24 = 0 \\Leftrightarrow m = 6$.\n- Kiểm tra $(x, v) = 6(-2) + 2(-3)(0) + 3(4)(1) = -12 + 12 = 0$ (thỏa mãn).\nVậy $m = 6$."
+      },
+      {
+        "id": "DSTT05_Q03",
+        "type": "trac_nghiem",
+        "question": "Tìm hình chiếu vuông góc của véc tơ $z = (-6, 9, -1)$ xuống không gian con $F = \\langle u, v \\rangle$ (từ Câu 1).",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $(0, 6, 3)$.",
+          "C. $(7, 0, 5)$.",
+          "D. $(9, 0, 4)$.",
+          "E. $(-5, 3, 4)$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Từ Câu 2, không gian phần bù vuông góc $F^\\perp$ có cơ sở gồm 1 véc tơ $w = (6, -3, 4)$.\n**Bước 2:** Tính hình chiếu lên $F$ nhanh bằng công thức $p = z - \\text{proj}_{F^\\perp}(z) = z - \\frac{(z, w)}{(w, w)}w$:\n- $(z, w) = (-6)(6) + 2(9)(-3) + 3(-1)(4) = -36 - 54 - 12 = -102$.\n- $(w, w) = 6^2 + 2(-3)^2 + 3(4)^2 = 36 + 18 + 48 = 102$.\n**Bước 3:** Suy ra $p = z - (-1)w = (-6, 9, -1) + (6, -3, 4) = (0, 6, 3)$."
+      },
+      {
+        "id": "DSTT05_Q04",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $P_2[x]$ cho tích vô hướng $(f, g) = \\int_{0}^{2} f(x)g(x)\\,dx$. Tính độ dài véc tơ $p(x) = 3x^2 + 6x + 9$.",
+        "options": [
+          "A. $\\frac{\\sqrt{20990}}{5}$.",
+          "B. $\\frac{\\sqrt{20265}}{5}$.",
+          "C. $\\frac{\\sqrt{20490}}{5}$.",
+          "D. Đáp án khác.",
+          "E. $\\frac{3\\sqrt{2310}}{5}$."
+        ],
+        "answer": "C",
+        "solution": "Tính bình phương độ dài của $p(x) = 3(x^2 + 2x + 3)$:\n$$\\|p\\|^2 = 9\\int_{0}^{2} (x^4 + 4x^3 + 10x^2 + 12x + 9)\\,dx = 9\\left[\\frac{x^5}{5} + x^4 + \\frac{10}{3}x^3 + 6x^2 + 9x\\right]_0^2$$\n$$\\|p\\|^2 = 9\\left(\\frac{32}{5} + 16 + \\frac{80}{3} + 24 + 18\\right) = \\frac{4098}{5} = \\frac{20490}{25} \\Rightarrow \\|p\\| = \\frac{\\sqrt{20490}}{5}$$"
+      },
+      {
+        "id": "DSTT05_Q05",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 5 đến Câu 9) Cho ánh xạ tuyến tính $f: \\mathbb{R}_3 \\to \\mathbb{R}_3$, $f(x_1, x_2, x_3) = (3x_1 + x_2 + 2x_3,\\; 2x_1 + 2x_2 + 2x_3,\\; -x_1 - 3x_2 - 2x_3)$. Ma trận của $f$ trong cơ sở chính tắc là",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $\\begin{bmatrix} 2 & -1 & 3 \\\\ 1 & -1 & 3 \\\\ 2 & 1 & 2 \\end{bmatrix}$.",
+          "C. $\\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 2 & 2 \\\\ -1 & -3 & -2 \\end{bmatrix}$.",
+          "D. $\\begin{bmatrix} 3 & 4 & 2 \\\\ 1 & 1 & 1 \\\\ -1 & 2 & 2 \\end{bmatrix}$.",
+          "E. $\\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & -1 & 1 \\\\ 2 & 1 & 2 \\end{bmatrix}$."
+        ],
+        "answer": "C",
+        "solution": "Xếp các hệ số của từng thành phần $f(x_1, x_2, x_3)$ theo từng hàng ta thu được ma trận chính tắc:\n$$A = \\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 2 & 2 \\\\ -1 & -3 & -2 \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT05_Q06",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị của $m$ để véc tơ $x = (-2, -2, m) \\in \\ker(f)$ (từ Câu 5).",
+        "options": [
+          "A. $m = 3$.",
+          "B. Đáp án khác.",
+          "C. $m = 5$.",
+          "D. $m = 4$.",
+          "E. $m = 2$."
+        ],
+        "answer": "D",
+        "solution": "Điều kiện $x \\in \\ker(f) \\Leftrightarrow Ax = 0$. Xét phương trình hàng 1:\n$$3(-2) + 1(-2) + 2m = 0 \\Leftrightarrow 2m = 8 \\Leftrightarrow m = 4$$\nThử lại hàng 2: $2(-2) + 2(-2) + 2(4) = 0$ và hàng 3: $-(-2) - 3(-2) - 2(4) = 0$ (thỏa mãn)."
+      },
+      {
+        "id": "DSTT05_Q07",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị của $m$ để véc tơ $y = (11, m, -13) \\in \\text{Im}(f)$ (từ Câu 5).",
+        "options": [
+          "A. $m = 14$.",
+          "B. $m = 9$.",
+          "C. $m = 13$.",
+          "D. $m = 12$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "D",
+        "solution": "Nhận xét các hàng của ma trận $A$ thỏa hệ thức tuyến tính $h_1 - 2h_2 - h_3 = 0$. Do đó mọi véc tơ $y = (y_1, y_2, y_3) \\in \\text{Im}(f)$ đều phải thỏa:\n$$y_1 - 2y_2 - y_3 = 0 \\Leftrightarrow 11 - 2m - (-13) = 0 \\Leftrightarrow 2m = 24 \\Leftrightarrow m = 12$$"
+      },
+      {
+        "id": "DSTT05_Q08",
+        "type": "trac_nghiem",
+        "question": "Tìm ma trận của $f$ (từ Câu 5) trong cặp cơ sở $E = \\{(1,1,3), (1,2,5), (1,1,4)\\}$ và $F = \\{(1,1,1), (1,1,0), (1,0,0)\\}$.",
+        "options": [
+          "A. $\\begin{bmatrix} -2 & -3 & -6 \\\\ 77 & 111 & 325 \\\\ -117 & -167 & -485 \\end{bmatrix}$.",
+          "B. $\\begin{bmatrix} -10 & -17 & -12 \\\\ 20 & 33 & 24 \\\\ 0 & -1 & 0 \\end{bmatrix}$.",
+          "C. $\\begin{bmatrix} -1 & -2 & -5 \\\\ 78 & 112 & 326 \\\\ -116 & -166 & -484 \\end{bmatrix}$.",
+          "D. $\\begin{bmatrix} -9 & -16 & -11 \\\\ 21 & 34 & 25 \\\\ 1 & 0 & 1 \\end{bmatrix}$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tính ảnh của các véc tơ trong cơ sở $E$:\n- $f(1,1,3) = (10, 10, -10)$.\n- $f(1,2,5) = (15, 16, -17)$.\n- $f(1,1,4) = (12, 12, -12)$.\n**Bước 2:** Tọa độ của một véc tơ $(a,b,c)$ trong cơ sở $F$ là $(c,\\; b - c,\\; a - b)^T$. Suy ra các cột của $[f]_{E,F}$ lần lượt là $(-10, 20, 0)^T$, $(-17, 33, -1)^T$, $(-12, 24, 0)^T$, khớp với **B**."
+      },
+      {
+        "id": "DSTT05_Q09",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $g: \\mathbb{R}_3 \\to \\mathbb{R}_2$ có ma trận trong cơ sở chính tắc là $B = \\begin{bmatrix} 1 & 2 & 3 \\\\ 3 & 2 & 1 \\end{bmatrix}$. Tìm ma trận của ánh xạ $g \\circ f$ trong cơ sở chính tắc ($f$ từ Câu 5).",
+        "options": [
+          "A. $\\begin{bmatrix} -80 & -76 \\\\ 158 & 150 \\\\ -2 & -2 \\end{bmatrix}$.",
+          "B. Đáp án khác.",
+          "C. $\\begin{bmatrix} 4 & -4 & 0 \\\\ 12 & 4 & 8 \\end{bmatrix}$.",
+          "D. $\\begin{bmatrix} 4 & 12 \\\\ -4 & 4 \\\\ 0 & 8 \\end{bmatrix}$.",
+          "E. $\\begin{bmatrix} 11 & 12 & -13 \\\\ 13 & 12 & -11 \\end{bmatrix}$."
+        ],
+        "answer": "C",
+        "solution": "Ma trận của $g \\circ f$ bằng tích ma trận $B \\cdot A$:\n$$BA = \\begin{bmatrix} 1 & 2 & 3 \\\\ 3 & 2 & 1 \\end{bmatrix} \\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 2 & 2 \\\\ -1 & -3 & -2 \\end{bmatrix} = \\begin{bmatrix} 4 & -4 & 0 \\\\ 12 & 4 & 8 \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT05_Q10",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 10 đến Câu 13) Cho ánh xạ tuyến tính $f: \\mathbb{R}_3 \\to \\mathbb{R}_3$ thỏa mãn $f(1,2,-2) = (1,0,1)$, $f(3,5,-1) = (2,-1,-2)$, $f(1,1,4) = (3,-2,-5)$, và $g: \\mathbb{R}_3 \\to \\mathbb{R}_3$ là phép chiếu vuông góc xuống mặt phẳng $(P): x_1 + x_2 + x_3 = 0$ (theo tích vô hướng chính tắc). Tính $f(1, 0, 0)$.",
+        "options": [
+          "A. $(-40, 9, -4)$.",
+          "B. $(-25, 6, -1)$.",
+          "C. Đáp án khác.",
+          "D. $(-15, 4, 1)$.",
+          "E. $(16, -5, -4)$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Biểu diễn $(1,0,0) = c_1(1,2,-2) + c_2(3,5,-1) + c_3(1,1,4)$. Giải hệ 3 ẩn thu được $c_1 = -21, c_2 = 10, c_3 = -8$.\n**Bước 2:** Dùng tính tuyến tính:\n$$f(1,0,0) = -21(1,0,1) + 10(2,-1,-2) - 8(3,-2,-5) = (-25, 6, -1)$$"
+      },
+      {
+        "id": "DSTT05_Q11",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị của $m$ để $u = (-4, 3, m) \\in \\text{Im}(f)$ (từ Câu 10).",
+        "options": [
+          "A. $m = 8$.",
+          "B. $m = 9$.",
+          "C. $m = 10$.",
+          "D. Đáp án khác.",
+          "E. $m = 7$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Vì $\\{(1,2,-2), (3,5,-1), (1,1,4)\\}$ là cơ sở của $\\mathbb{R}_3$ nên $\\text{Im}(f) = \\langle (1,0,1), (2,-1,-2), (3,-2,-5) \\rangle$.\n**Bước 2:** Nhận thấy $(3,-2,-5) = 2(2,-1,-2) - (1,0,1)$ nên $\\text{Im}(f)$ là mặt phẳng có véc tơ pháp tuyến $n = (1,0,1) \\times (2,-1,-2) = (1, 4, -1)$.\n**Bước 3:** $u = (-4, 3, m) \\in \\text{Im}(f) \\Leftrightarrow -4 + 4(3) - m = 0 \\Leftrightarrow m = 8$."
+      },
+      {
+        "id": "DSTT05_Q12",
+        "type": "trac_nghiem",
+        "question": "Tìm ma trận của phép chiếu vuông góc $g$ (từ Câu 10) trong cơ sở chính tắc.",
+        "options": [
+          "A. $\\begin{bmatrix} -\\frac{1}{3} & -\\frac{4}{3} & -\\frac{4}{3} \\\\ -\\frac{4}{3} & -\\frac{1}{3} & -\\frac{4}{3} \\\\ -\\frac{4}{3} & -\\frac{4}{3} & -\\frac{1}{3} \\end{bmatrix}$.",
+          "B. Đáp án khác.",
+          "C. $\\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$.",
+          "D. (Phương án nhiễu bị mờ trong file gốc).",
+          "E. $\\begin{bmatrix} \\frac{2}{3} & -\\frac{1}{3} & -\\frac{1}{3} \\\\ -\\frac{1}{3} & \\frac{2}{3} & -\\frac{1}{3} \\\\ -\\frac{1}{3} & -\\frac{1}{3} & \\frac{2}{3} \\end{bmatrix}$."
+        ],
+        "answer": "E",
+        "solution": "Mặt phẳng $(P): x_1 + x_2 + x_3 = 0$ có véc tơ pháp tuyến $n = (1, 1, 1)^T$, $\\|n\\|^2 = 3$.\nMa trận phép chiếu vuông góc xuống $(P)$ là:\n$$A_g = I - \\frac{1}{\\|n\\|^2}n n^T = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} - \\frac{1}{3}\\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix} = \\begin{bmatrix} \\frac{2}{3} & -\\frac{1}{3} & -\\frac{1}{3} \\\\ -\\frac{1}{3} & \\frac{2}{3} & -\\frac{1}{3} \\\\ -\\frac{1}{3} & -\\frac{1}{3} & \\frac{2}{3} \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT05_Q13",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ $h = f^2 + 2g$ ($f, g$ từ Câu 10). Tìm $h(1, 2, 3)$.",
+        "options": [
+          "A. $(14, -5, -2)$.",
+          "B. $(-493, 120, -11)$.",
+          "C. Đáp án khác.",
+          "D. $(-494, 120, -10)$.",
+          "E. $(-498, 120, -6)$."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tính ma trận chính tắc của $f$ từ $A_f = Q P^{-1} = \\begin{bmatrix} -25 & 16 & 3 \\\\ 6 & -4 & -1 \\\\ -1 & 0 & -1 \\end{bmatrix}$.\n**Bước 2:** Tính $f(1,2,3) = (16, -5, -4)$ và $f^2(1,2,3) = f(16, -5, -4) = (-492, 120, -12)$.\n**Bước 3:** Tính $g(1,2,3) = (1,2,3) - \\frac{1+2+3}{3}(1,1,1) = (-1, 0, 1) \\Rightarrow 2g(1,2,3) = (-2, 0, 2)$.\n**Bước 4:** Cộng lại: $h(1,2,3) = (-492 - 2,\\; 120 + 0,\\; -12 + 2) = (-494, 120, -10)$."
+      },
+      {
+        "id": "DSTT05_Q14",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 14 đến Câu 16) Cho ma trận $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$. Tìm tất cả các giá trị của $m$ để $x = (1, m)^T$ là một véc tơ riêng của $A$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $-2$ và $-1.0$.",
+          "C. $-3$ và $-\\frac{1}{3}$.",
+          "D. $-3$ và $3$.",
+          "E. $-2$ và $-3$."
+        ],
+        "answer": "C",
+        "solution": "Điều kiện $Ax = \\lambda x \\Leftrightarrow \\begin{cases} 3 + 3m = \\lambda \\\\ -3 - 7m = \\lambda m \\end{cases}$.\nThay $\\lambda = 3 + 3m$ vào phương trình dưới: $-3 - 7m = 3m + 3m^2 \\Leftrightarrow 3m^2 + 10m + 3 = 0 \\Leftrightarrow m = -3$ hoặc $m = -\\frac{1}{3}$."
+      },
+      {
+        "id": "DSTT05_Q15",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả trị riêng của ma trận $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $14$ và $5$.",
+          "C. $-8$ và $4$.",
+          "D. $-6$ và $2$.",
+          "E. $-9$ và $2$."
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng: $\\det(A - \\lambda I) = (3 - \\lambda)(-7 - \\lambda) + 9 = \\lambda^2 + 4\\lambda - 12 = 0 \\Leftrightarrow \\lambda = -6$ hoặc $\\lambda = 2$."
+      },
+      {
+        "id": "DSTT05_Q16",
+        "type": "trac_nghiem",
+        "question": "Tìm trị riêng của ma trận $B = A^2 + 4A - 3I$ ($A$ từ Câu 14), với $I$ là ma trận đơn vị cùng cấp.",
+        "options": [
+          "A. $9$.",
+          "B. $7$.",
+          "C. $2$.",
+          "D. Đáp án khác.",
+          "E. $13$."
+        ],
+        "answer": "A",
+        "solution": "Nếu $\\lambda$ là trị riêng của $A$ thì $f(\\lambda) = \\lambda^2 + 4\\lambda - 3$ là trị riêng của $B$:\n- Với $\\lambda_1 = -6$: $(-6)^2 + 4(-6) - 3 = 9$.\n- Với $\\lambda_2 = 2$: $2^2 + 4(2) - 3 = 9$.\nVậy trị riêng duy nhất của $B$ là **$9$**."
+      },
+      {
+        "id": "DSTT05_Q17",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 17 đến Câu 19) Trong một thị trấn có $10000$ hộ dân dùng dịch vụ A, B, C với ma trận Markov $M = \\begin{bmatrix} 0.87 & 0.13 & 0.06 \\\\ 0.06 & 0.74 & 0.09 \\\\ 0.07 & 0.13 & 0.85 \\end{bmatrix}$. Ban đầu có $3000$ hộ dùng A, $5000$ hộ dùng B và $2000$ hộ dùng C. Hỏi sau một năm có bao nhiêu hộ đang dùng dịch vụ A chuyển sang dùng B?",
+        "options": [
+          "A. $390.0$.",
+          "B. $300.0$.",
+          "C. $180.0$.",
+          "D. $650.0$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "C",
+        "solution": "Tỉ lệ hộ chuyển từ A (cột 1) sang B (hàng 2) là $m_{21} = 0.06$.\nSố hộ chuyển từ A sang B sau 1 năm là: $0.06 \\times 3000 = 180.0$."
+      },
+      {
+        "id": "DSTT05_Q18",
+        "type": "trac_nghiem",
+        "question": "Hỏi sau $3$ năm có bao nhiêu hộ sử dụng dịch vụ C (từ Câu 17)?",
+        "options": [
+          "A. $3025.78$.",
+          "B. Đáp án khác.",
+          "C. $3774.452$.",
+          "D. $3000$.",
+          "E. $3199.768$."
+        ],
+        "answer": "E",
+        "solution": "Tính lần lượt $x_k = M x_{k-1}$ với $x_0 = (3000, 5000, 2000)^T$:\n- $x_1 = M x_0 = (3380,\\; 4060,\\; 2560)^T$.\n- $x_2 = M x_1 = (3622,\\; 3437.6,\\; 2940.4)^T$.\n- Thành phần thứ 3 của $x_3 = M x_2$: $C_3 = 0.07(3622) + 0.13(3437.6) + 0.85(2940.4) = 3199.768$."
+      },
+      {
+        "id": "DSTT05_Q19",
+        "type": "trac_nghiem",
+        "question": "Khi mô hình đạt trạng thái cân bằng thì có bao nhiêu hộ sử dụng dịch vụ C (làm tròn đến hàng đơn vị)?",
+        "options": [
+          "A. $5111$.",
+          "B. $3790$.",
+          "C. $3457$.",
+          "D. Đáp án khác.",
+          "E. $4333$."
+        ],
+        "answer": "B",
+        "solution": "Giải hệ $(M - I)x = 0$ kết hợp $A + B + C = 10000$:\n$$\\begin{cases} -0.13A + 0.13B + 0.06C = 0 \\\\ 0.07A + 0.13B - 0.15C = 0 \\end{cases} \\Rightarrow A = 1.05C,\\; B = \\frac{153}{260}C$$\nThay vào tổng: $\\left(1.05 + \\frac{153}{260} + 1\\right)C = \\frac{343}{130}C = 10000 \\Rightarrow C \\approx 3790$."
+      },
+      {
+        "id": "DSTT05_Q20",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 20 đến Câu 22) Cho $A$ là ma trận vuông cấp 3 có các trị riêng là $0, -3, 3$ và các véc tơ riêng tương ứng là $u_1 = \\begin{bmatrix} 1 \\\\ -1 \\\\ 2 \\end{bmatrix}$, $u_2 = \\begin{bmatrix} 2 \\\\ 1 \\\\ -3 \\end{bmatrix}$, $u_3 = \\begin{bmatrix} 3 \\\\ 1 \\\\ -3 \\end{bmatrix}$. Khẳng định nào sau đây **sai**?",
+        "options": [
+          "A. $\\text{trace}(A) = 0$.",
+          "B. $A$ không chéo hóa được.",
+          "C. Có đáp án trong các đáp án còn lại sai.",
+          "D. Hệ phương trình tuyến tính $Ax = 0$ có vô số nghiệm.",
+          "E. $\\det(A) = 0$."
+        ],
+        "answer": "B",
+        "solution": "Ma trận vuông cấp 3 có đủ $3$ trị riêng phân biệt ($0, -3, 3$) nên **chắc chắn chéo hóa được**. Ngoài ra $\\text{trace}(A) = 0 - 3 + 3 = 0$ và $\\det(A) = 0(-3)(3) = 0$ đều đúng. Do đó khẳng định sai là **B**."
+      },
+      {
+        "id": "DSTT05_Q21",
+        "type": "trac_nghiem",
+        "question": "Tính véc tơ $v = A^2 \\cdot (u_1 + 2u_2 - u_3)$ (từ Câu 20).",
+        "options": [
+          "A. $\\begin{bmatrix} 9 \\\\ 9 \\\\ -27 \\end{bmatrix}$.",
+          "B. $\\begin{bmatrix} 5 \\\\ 2 \\\\ -6 \\end{bmatrix}$.",
+          "C. Đáp án khác.",
+          "D. $\\begin{bmatrix} 4 \\\\ 0 \\\\ -1 \\end{bmatrix}$.",
+          "E. $\\begin{bmatrix} 3 \\\\ 0 \\\\ -1 \\end{bmatrix}$."
+        ],
+        "answer": "A",
+        "solution": "Áp dụng tính chất $A^2 u_i = \\lambda_i^2 u_i$:\n$$v = 0^2 u_1 + 2(-3)^2 u_2 - 3^2 u_3 = 18\\begin{bmatrix} 2 \\\\ 1 \\\\ -3 \\end{bmatrix} - 9\\begin{bmatrix} 3 \\\\ 1 \\\\ -3 \\end{bmatrix} = \\begin{bmatrix} 9 \\\\ 9 \\\\ -27 \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT05_Q22",
+        "type": "trac_nghiem",
+        "question": "Tìm ma trận $A$ (từ Câu 20).",
+        "options": [
+          "A. $A = \\begin{bmatrix} -16 & 17 & 17 \\\\ -52 & 62 & 62 \\\\ 38 & -49 & -49 \\end{bmatrix}$.",
+          "B. $A = \\begin{bmatrix} 15 & 117 & 51 \\\\ 6 & 48 & 21 \\\\ -18 & -144 & -63 \\end{bmatrix}$.",
+          "C. $A = \\begin{bmatrix} -15 & 18 & 18 \\\\ -51 & 63 & 63 \\\\ 39 & -48 & -48 \\end{bmatrix}$.",
+          "D. Đáp án khác.",
+          "E. $A = \\begin{bmatrix} -13 & 20 & 20 \\\\ -49 & 65 & 65 \\\\ 41 & -46 & -46 \\end{bmatrix}$."
+        ],
+        "answer": "B",
+        "solution": "Ta có $A = P D P^{-1}$ với $P = \\begin{bmatrix} 1 & 2 & 3 \\\\ -1 & 1 & 1 \\\\ 2 & -3 & -3 \\end{bmatrix}$, $D = \\text{diag}(0, -3, 3)$ và $P^{-1} = \\begin{bmatrix} 0 & -3 & -1 \\\\ -1 & -9 & -4 \\\\ 1 & 7 & 3 \\end{bmatrix}$.\nNhân ba ma trận:\n$$A = \\begin{bmatrix} 0 & -6 & 9 \\\\ 0 & -3 & 3 \\\\ 0 & 9 & -9 \\end{bmatrix} \\begin{bmatrix} 0 & -3 & -1 \\\\ -1 & -9 & -4 \\\\ 1 & 7 & 3 \\end{bmatrix} = \\begin{bmatrix} 15 & 117 & 51 \\\\ 6 & 48 & 21 \\\\ -18 & -144 & -63 \\end{bmatrix}$$"
+      }
+    ]
+  },
+  {
+    "exam_id": "DSTT_DE_06",
+    "exam_title": "Đề cuối kỳ Đại số tuyến tính HK232 (Mã đề 2121)",
+    "duration": 100,
+    "questions": [
+      {
+        "id": "DSTT06_Q01",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 1 và Câu 2) Một nhà hóa học có ba dung dịch axit nồng độ $25\\%$, $45\\%$ và $75\\%$. Ông muốn thu được $168$ lít hỗn hợp nồng độ $35\\%$ axit, trong đó dung dịch $75\\%$ nhiều gấp $2$ lần dung dịch $45\\%$. Cần sử dụng bao nhiêu lít axit có nồng độ $25\\%$?",
+        "options": [
+          "A. $63$",
+          "B. Các câu khác sai.",
+          "C. $252$",
+          "D. $126$.",
+          "E. $128$"
+        ],
+        "answer": "D",
+        "solution": "Gọi $x, y, z$ lần lượt là số lít dung dịch $25\\%, 45\\%, 75\\%$. Ta có hệ:\n$$\\begin{cases} x + y + z = 168 \\\\ 0.25x + 0.45y + 0.75z = 0.35(168) = 58.8 \\\\ z = 2y \\end{cases}$$\nThay $z = 2y$ và $x = 168 - 3y$ vào phương trình hai: $42 + 1.2y = 58.8 \\Rightarrow y = 14$, suy ra $z = 28$ và $x = 126$."
+      },
+      {
+        "id": "DSTT06_Q02",
+        "type": "trac_nghiem",
+        "question": "Cần sử dụng bao nhiêu lít axit có nồng độ $75\\%$ (từ Câu 1)?",
+        "options": [
+          "A. $28$.",
+          "B. $30$",
+          "C. $56$",
+          "D. $14$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Từ kết quả giải hệ ở Câu 1, ta có $y = 14$ nên $z = 2y = 28$ lít."
+      },
+      {
+        "id": "DSTT06_Q03",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 3 và Câu 4) Trong $\\mathbb{R}^3$ với tích vô hướng chính tắc, cho tập véc tơ $E = \\{e_1 = (-3, -4, 0)^T,\\; e_2 = (-2, 3, 7)^T,\\; e_3 = (-7, 19, 35)^T\\}$. Tìm tất cả các giá trị thực của $m$ sao cho $x = (1, 2, m)^T$ **không** nằm trong không gian con sinh bởi $E$.",
+        "options": [
+          "A. Không tồn tại $m$.",
+          "B. $m = 1.8235$.",
+          "C. Các câu khác sai.",
+          "D. Với mọi $m$.",
+          "E. Với mọi $m$ khác $0.8235$."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Nhận xét $e_3 = 5e_2 - e_1$, nên $\\langle E \\rangle = \\langle e_1, e_2 \\rangle$ là mặt phẳng có véc tơ pháp tuyến $n = e_1 \\times e_2 = (-28, 21, -17)$.\n**Bước 2:** $x \\notin \\langle E \\rangle \\Leftrightarrow x \\cdot n \\neq 0 \\Leftrightarrow -28(1) + 21(2) - 17m \\neq 0 \\Leftrightarrow m \\neq \\frac{14}{17} \\approx 0.8235$."
+      },
+      {
+        "id": "DSTT06_Q04",
+        "type": "trac_nghiem",
+        "question": "Tìm số chiều của phần bù vuông góc cho không gian con sinh bởi $E$ (từ Câu 3).",
+        "options": [
+          "A. $3$",
+          "B. $4$",
+          "C. $2$",
+          "D. $0$",
+          "E. $1$"
+        ],
+        "answer": "E",
+        "solution": "Vì $\\dim\\langle E \\rangle = 2$ trong $\\mathbb{R}^3$, số chiều phần bù vuông góc là $\\dim(\\langle E \\rangle^\\perp) = 3 - 2 = 1$."
+      },
+      {
+        "id": "DSTT06_Q05",
+        "type": "trac_nghiem",
+        "question": "Cho $u$ và $v$ là 2 véc tơ trong không gian tích vô hướng $V$. Giả sử $\\|u\\| = 7$, $\\|v\\| = 6$ và khoảng cách $d(u, v) = 5$. Tìm góc (tính bằng radian) giữa 2 véc tơ $u$ và $v$.",
+        "options": [
+          "A. $1.7752$.",
+          "B. $-0.2248$.",
+          "C. $0.7752$.",
+          "D. $1.6752$.",
+          "E. Tất cả các câu khác đều sai."
+        ],
+        "answer": "C",
+        "solution": "Ta có $d(u,v)^2 = \\|u\\|^2 + \\|v\\|^2 - 2(u,v) \\Rightarrow 25 = 49 + 36 - 2(u,v) \\Rightarrow (u,v) = 30$.\nSuy ra $\\cos\\theta = \\frac{(u,v)}{\\|u\\|\\|v\\|} = \\frac{30}{42} = \\frac{5}{7} \\Rightarrow \\theta = \\arccos\\left(\\frac{5}{7}\\right) \\approx 0.7752\\text{ rad}$."
+      },
+      {
+        "id": "DSTT06_Q06",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 6 đến Câu 9) Nghiên cứu thị trường 1000 dân với 3 trạng thái (A, B, không dùng cả 2): mỗi tháng 13% từ A sang B, 20% từ A sang không dùng; 20% từ B sang A, 20% từ B sang không dùng; 10% từ không dùng sang A, 20% sang B. Tìm ma trận Markov (xếp theo thứ tự A, B, không dùng).",
+        "options": [
+          "A. $\\begin{bmatrix} 0 & 20 & 10 \\\\ 13 & 0 & 20 \\\\ 20 & 20 & 0 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} 0.67 & 0.2 & 0.1 \\\\ 0.13 & 0.6 & 0.2 \\\\ 0.2 & 0.2 & 0.7 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} 0.67 & 0.13 & 0.2 \\\\ 0.2 & 0.6 & 0.2 \\\\ 0.1 & 0.2 & 0.7 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} 67 & 20 & 10 \\\\ 13 & 60 & 20 \\\\ 20 & 20 & 70 \\end{bmatrix}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "Mỗi cột thể hiện xác suất chuyển đi từ trạng thái tương ứng (tổng mỗi cột bằng 1):\n- Cột A: $(1 - 0.13 - 0.2,\\; 0.13,\\; 0.2)^T = (0.67, 0.13, 0.2)^T$.\n- Cột B: $(0.2,\\; 0.6,\\; 0.2)^T$.\n- Cột Không dùng: $(0.1,\\; 0.2,\\; 0.7)^T$.\nSuy ra đáp án **B**."
+      },
+      {
+        "id": "DSTT06_Q07",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả trị riêng của ma trận chuyển (Câu 6).",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $0.5, 0.75, 1$",
+          "C. $0.47, 0.65, 1$",
+          "D. $0.65, 0.55, 1$",
+          "E. $0.47, 0.5, 1$"
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Vì $M$ là ma trận Markov nên luôn có trị riêng $\\lambda_1 = 1$.\n**Bước 2:** Kiểm tra nhanh thấy $M(1, -1, 0)^T = (0.47, -0.47, 0)^T = 0.47(1, -1, 0)^T \\Rightarrow \\lambda_2 = 0.47$.\n**Bước 3:** Dùng vết ma trận: $\\lambda_3 = \\text{tr}(M) - 1 - 0.47 = 1.97 - 1.47 = 0.5$."
+      },
+      {
+        "id": "DSTT06_Q08",
+        "type": "trac_nghiem",
+        "question": "Tìm một véc tơ riêng ứng với trị riêng bé nhất của ma trận chuyển (Câu 6).",
+        "options": [
+          "A. $(-10, 7, 3)^T$",
+          "B. $(80, 79, 106)^T$",
+          "C. $(1, -1, 0)^T$",
+          "D. Các câu khác sai.",
+          "E. $(4, 5, -2)^T$"
+        ],
+        "answer": "C",
+        "solution": "Trị riêng bé nhất là $\\lambda = 0.47$. Giải $(M - 0.47I)x = 0$ dễ thấy $x = (1, -1, 0)^T$ thỏa mãn."
+      },
+      {
+        "id": "DSTT06_Q09",
+        "type": "trac_nghiem",
+        "question": "Tìm số người dùng của A sau một thời gian rất dài (làm tròn đến số tự nhiên gần nhất, tổng 1000 dân).",
+        "options": [
+          "A. $400$",
+          "B. $698$",
+          "C. $298$",
+          "D. Các câu khác sai.",
+          "E. $302$"
+        ],
+        "answer": "E",
+        "solution": "Giải hệ trạng thái cân bằng $(M - I)x = 0$ với $A + B + C = 1000$:\n- Hàng 3: $0.2A + 0.2B - 0.3C = 0 \\Leftrightarrow 0.2(1000 - C) = 0.3C \\Leftrightarrow C = 400 \\Rightarrow B = 600 - A$.\n- Hàng 1: $-0.33A + 0.2(600 - A) + 0.1(400) = 0 \\Leftrightarrow 0.53A = 160 \\Rightarrow A \\approx 301.89 \\approx 302$."
+      },
+      {
+        "id": "DSTT06_Q10",
+        "type": "trac_nghiem",
+        "question": "Cho $A$ là ma trận vuông cấp $n$ ($n \\ge 2$). Chọn khẳng định **KHÔNG** tương đương với các khẳng định còn lại.",
+        "options": [
+          "A. Tập các véc tơ hàng của $A$ phụ thuộc tuyến tính.",
+          "B. $\\det(A) = 0$.",
+          "C. Hệ tuyến tính $Ax = 0$ có nghiệm không tầm thường.",
+          "D. Tập các véc tơ cột của $A$ độc lập tuyến tính.",
+          "E. Tồn tại một véc tơ cột của $A$ là tổ hợp tuyến tính của các véc tơ cột còn lại."
+        ],
+        "answer": "D",
+        "solution": "Các khẳng định A, B, C, E đều tương đương với việc $A$ **suy biến** ($\\det(A) = 0$), trong khi **D** tương đương với $A$ **khả nghịch** ($\\det(A) \\neq 0$)."
+      },
+      {
+        "id": "DSTT06_Q11",
+        "type": "trac_nghiem",
+        "question": "Cho $X = \\begin{bmatrix} 32 & -90 & 90 \\\\ 12 & -34 & 29 \\\\ 0 & 0 & -5 \\end{bmatrix}$. Tìm một véc tơ riêng của $X$ tương ứng với trị riêng $\\lambda = 2$.",
+        "options": [
+          "A. $\\begin{bmatrix} -2 \\\\ 1 \\\\ 1 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} -5 \\\\ -2 \\\\ 0 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}$",
+          "D. Các câu khác đều sai.",
+          "E. $\\begin{bmatrix} 3 \\\\ 1 \\\\ 0 \\end{bmatrix}$"
+        ],
+        "answer": "E",
+        "solution": "Giải $(X - 2I)v = 0$ với $X - 2I = \\begin{bmatrix} 30 & -90 & 90 \\\\ 12 & -36 & 29 \\\\ 0 & 0 & -7 \\end{bmatrix}$.\nTừ hàng 3 suy ra $v_3 = 0$; từ hàng 1 suy ra $30v_1 - 90v_2 = 0 \\Leftrightarrow v_1 = 3v_2$. Chọn $v_2 = 1 \\Rightarrow v = (3, 1, 0)^T$."
+      }
+    ]
+  }
+]

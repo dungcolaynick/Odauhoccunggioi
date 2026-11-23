@@ -1,0 +1,588 @@
+[
+  {
+    "exam_id": "DE_01",
+    "exam_title": "Đề cuối kỳ Đại số tuyến tính HK251 – Ca 1 (Đề số 01)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE01_Q01",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{pmatrix}-2 & 3 & 3 & -1 \\\\ -3 & -1 & -2 & a \\\\ 3 & -2 & -1 & b \\\\ -1 & 3 & 3 & -2\\end{pmatrix}$, với $a, b \\in \\mathbb{R}$. Tìm điều kiện cần và đủ của $a, b$ để $A$ khả nghịch.",
+        "options": [
+          "A. $3a + b - 9 = 0$",
+          "B. $3a + 3b - 9 \\neq 0$",
+          "C. $3a + 3b - 9 = 0$",
+          "D. $-9 \\neq 0$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Ma trận $A$ khả nghịch khi và chỉ khi $\\det(A) \\neq 0$.\n**Bước 2:** Biến đổi sơ cấp trên hàng để tính $\\det(A)$: lấy $h_1 \\leftarrow h_1 - h_4$, ta có hàng 1 là $(-1, 0, 0, 1)$. Tiếp tục lấy $h_2 \\leftarrow h_2 + h_3$, ta được hàng 2 là $(0, -3, -3, a+b)$.\n**Bước 3:** Khai triển định thức theo hàng 1 hoặc đưa về dạng tam giác, ta tính được $\\det(A) = 3a + 3b - 9$.\n**Bước 4:** Vậy điều kiện cần và đủ để $A$ khả nghịch là $3a + 3b - 9 \\neq 0$."
+      },
+      {
+        "id": "DE01_Q02",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^{4}$, cho $M=\\{(3,-2,5,-3), (-1,-2,1,-1), (-2,-3,3,m)\\}$ và $x=(-4,1,-2,4)$. Tìm tất cả giá trị của $m$ để $x$ là tổ hợp tuyến tính của $M$.",
+        "options": [
+          "A. $m \\neq 0$",
+          "B. $m = 0$",
+          "C. $m = -\\frac{5}{12}$",
+          "D. $m = 1$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** $x$ là tổ hợp tuyến tính của $M$ khi và chỉ khi hệ phương trình $c_1(3,-2,5,-3)^T + c_2(-1,-2,1,-1)^T + c_3(-2,-3,3,m)^T = (-4,1,-2,4)^T$ có nghiệm.\n**Bước 2:** Xét ma trận mở rộng $\\overline{A} = \\begin{pmatrix}3 & -1 & -2 & -4 \\\\ -2 & -2 & -3 & 1 \\\\ 5 & 1 & 3 & -2 \\\\ -3 & -1 & m & 4\\end{pmatrix}$. Do 3 cột đầu có định thức con cấp 3 ở 3 hàng đầu khác $0$ ($\\det = -24 \\neq 0$), nên $\\text{rank}(A) = 3$.\n**Bước 3:** Hệ có nghiệm khi và chỉ khi $\\text{rank}(\\overline{A}) = 3 \\Leftrightarrow \\det(\\overline{A}) = 0$.\n**Bước 4:** Tính định thức ta được $\\det(\\overline{A}) = 24m + 10 = 0 \\Leftrightarrow m = -\\frac{5}{12}$."
+      },
+      {
+        "id": "DE01_Q03",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^{3}$, cho $M=\\{(-4,4,2), (-5,-4,-2), (-2,3,m)\\}$. Tìm tất cả các giá trị của $m$ để $M$ là một tập sinh của $\\mathbb{R}^{3}$.",
+        "options": [
+          "A. $m = 0$",
+          "B. $m = -1$",
+          "C. $m \\neq \\frac{3}{2}$",
+          "D. $m \\in \\mathbb{R}$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Vì $M$ gồm đúng 3 vectơ trong không gian 3 chiều $\\mathbb{R}^3$, $M$ là tập sinh của $\\mathbb{R}^3$ khi và chỉ khi $M$ độc lập tuyến tính.\n**Bước 2:** Lập ma trận cột (hoặc hàng) từ các vectơ của $M$: $A = \\begin{pmatrix}-4 & -5 & -2 \\\\ 4 & -4 & 3 \\\\ 2 & -2 & m\\end{pmatrix}$.\n**Bước 3:** Tính định thức: $\\det(A) = 36m - 54$.\n**Bước 4:** Yêu cầu $\\det(A) \\neq 0 \\Leftrightarrow 36m - 54 \\neq 0 \\Leftrightarrow m \\neq \\frac{3}{2}$."
+      },
+      {
+        "id": "DE01_Q04",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^{2}$, cho hai cơ sở $E$ và $F$, và ma trận chuyển cơ sở từ $E$ sang $F$ là $P_{F\\leftarrow E}=\\begin{pmatrix}-2 & -1 \\\\ -1 & -1\\end{pmatrix}$. Biết $[x]_{F}=(-5,-4)^{T}$, hãy tìm tọa độ $[x]_{E}$.",
+        "options": [
+          "A. $[x]_{E}=(2,-5)^{T}$",
+          "B. $[x]_{E}=(1,3)^{T}$",
+          "C. $[x]_{E}=(14,9)^{T}$",
+          "D. $[x]_{E}=(-10,-8)^{T}$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Theo công thức chuyển tọa độ với ma trận $P_{F\\leftarrow E}$: $[x]_F = P_{F\\leftarrow E} [x]_E \\Rightarrow [x]_E = P_{F\\leftarrow E}^{-1} [x]_F$.\n**Bước 2:** Tính ma trận nghịch đảo: $\\det(P_{F\\leftarrow E}) = (-2)(-1) - (-1)(-1) = 1$, suy ra $P_{F\\leftarrow E}^{-1} = \\begin{pmatrix}-1 & 1 \\\\ 1 & -2\\end{pmatrix}$.\n**Bước 3:** Nhân ma trận: $[x]_E = \\begin{pmatrix}-1 & 1 \\\\ 1 & -2\\end{pmatrix} \\begin{pmatrix}-5 \\\\ -4\\end{pmatrix} = \\begin{pmatrix}5 - 4 \\\\ -5 + 8\\end{pmatrix} = \\begin{pmatrix}1 \\\\ 3\\end{pmatrix}$."
+      },
+      {
+        "id": "DE01_Q05",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^{3}$, cho cơ sở $E=\\{(2,2,1),(3,3,1),(3,2,4)\\}$ và tọa độ vectơ $x$ theo cơ sở $E$ là $[x]_{E}=(2,3,5)^{T}$. Hãy tìm vectơ $x$.",
+        "options": [
+          "A. $[x]=(28,23,25)^{T}$",
+          "B. $[x]=(28,22,25)^{T}$",
+          "C. $[x]=(22,-13,-1)^{T}$",
+          "D. $[x]=(22,-13,-1)^{T}$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Áp dụng định nghĩa tọa độ vectơ theo cơ sở $E = \\{e_1, e_2, e_3\\}$: $x = 2e_1 + 3e_2 + 5e_3$.\n**Bước 2:** Thay các vectơ vào tính toán:\n$$x = 2(2,2,1) + 3(3,3,1) + 5(3,2,4) = (4+9+15, 4+9+10, 2+3+20) = (28, 23, 25)$$\n**Bước 3:** Vậy $[x] = (28, 23, 25)^T$."
+      },
+      {
+        "id": "DE01_Q06",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{pmatrix}1 & 3 & 1 & 1 \\\\ -1 & -3 & -1 & -1 \\\\ 6 & 18 & 6 & 6\\end{pmatrix}$. Hãy tìm một cơ sở của không gian con $V=\\{x \\in \\mathbb{R}^{4} \\mid Ax=0\\}$.",
+        "options": [
+          "A. $\\{(1,-1,6), (3,-3,18), (1,-1,6), (1,-1,6)\\}$",
+          "B. $\\{(-3,1,0,0), (-1,0,1,0)\\}$",
+          "C. $\\{(-1,0,1,0), (-1,0,0,1)\\}$",
+          "D. $\\{(-3,1,0,0), (-1,0,1,0), (-1,0,0,1)\\}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Biến đổi sơ cấp trên hàng ma trận $A$: lấy $h_2 \\leftarrow h_2 + h_1$ và $h_3 \\leftarrow h_3 - 6h_1$, ta được dạng bậc thang $\\begin{pmatrix}1 & 3 & 1 & 1 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0\\end{pmatrix}$.\n**Bước 2:** Hệ phương trình $Ax = 0$ tương đương với $x_1 + 3x_2 + x_3 + x_4 = 0 \\Leftrightarrow x_1 = -3x_2 - x_3 - x_4$.\n**Bước 3:** Đặt các ẩn tự do $x_2 = a, x_3 = b, x_4 = c$, nghiệm tổng quát có dạng:\n$$x = (-3a-b-c, a, b, c) = a(-3,1,0,0) + b(-1,0,1,0) + c(-1,0,0,1)$$\n**Bước 4:** Vậy một cơ sở của $V$ là $\\{(-3,1,0,0), (-1,0,1,0), (-1,0,0,1)\\}$."
+      },
+      {
+        "id": "DE01_Q07",
+        "type": "trac_nghiem",
+        "question": "Biểu thức nào sau đây là tích vô hướng?",
+        "options": [
+          "A. $\\langle x,y \\rangle = 2x_{1}y_{1}+4x_{2}y_{2}, \\; \\forall x=(x_{1},x_{2}), y=(y_{1},y_{2}) \\in \\mathbb{R}^{2}$",
+          "B. $\\langle x,y \\rangle = x_{1}y_{2}+2x_{2}y_{1}, \\; \\forall x=(x_{1},x_{2}), y=(y_{1},y_{2}) \\in \\mathbb{R}^{2}$",
+          "C. $\\langle f,g \\rangle = \\int_{-1}^{1}[f(x)+2g(x)]dx, \\; \\forall f,g \\in P_{2}[x]$",
+          "D. $\\langle x,y \\rangle = x_{1}y_{1}+3x_{1}y_{2}+3x_{2}y_{1}+2x_{2}y_{2}, \\; \\forall x=(x_{1},x_{2}), y=(y_{1},y_{2}) \\in \\mathbb{R}^{2}$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Một dạng song tuyến tính trên $\\mathbb{R}^2$ là tích vô hướng khi ma trận của nó đối xứng và xác định dương (các định thức con chính đều dương).\n**Bước 2:** Kiểm tra từng phương án:\n- **A:** Ma trận $G = \\begin{pmatrix}2 & 0 \\\\ 0 & 4\\end{pmatrix}$ đối xứng, có $\\Delta_1 = 2 > 0$ và $\\Delta_2 = 8 > 0 \\Rightarrow$ là tích vô hướng.\n- **B:** Không đối xứng vì hệ số của $x_1y_2$ khác $x_2y_1$.\n- **C:** Không có tính song tuyến tính (phép cộng thay vì phép nhân).\n- **D:** Ma trận $G = \\begin{pmatrix}1 & 3 \\\\ 3 & 2\\end{pmatrix}$ có $\\Delta_2 = 2 - 9 = -7 < 0$, không xác định dương."
+      },
+      {
+        "id": "DE01_Q08",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{3}$ với tích vô hướng $\\langle x,y \\rangle = 4x_{1}y_{1}+2x_{2}y_{2}+5x_{3}y_{3}$, với $x=(x_{1},x_{2},x_{3}), y=(y_{1},y_{2},y_{3}) \\in \\mathbb{R}^{3}$. Cho vectơ $u=(2,3,3)$. Tính độ dài của $u$ theo tích vô hướng này.",
+        "options": [
+          "A. $4\\sqrt{6}$",
+          "B. $\\sqrt{79}$",
+          "C. $3\\sqrt{10}$",
+          "D. $5\\sqrt{3}$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Độ dài của vectơ $u$ là $\\|u\\| = \\sqrt{\\langle u, u \\rangle}$.\n**Bước 2:** Tính $\\langle u, u \\rangle = 4(2)^2 + 2(3)^2 + 5(3)^2 = 16 + 18 + 45 = 79$.\n**Bước 3:** Suy ra $\\|u\\| = \\sqrt{79}$."
+      },
+      {
+        "id": "DE01_Q09",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{3}$ với tích vô hướng $\\langle x,y \\rangle = 2x_{1}y_{1}+2x_{2}y_{2}-x_{1}y_{3}-x_{3}y_{1}+x_{3}y_{3}$, với $x=(x_{1},x_{2},x_{3}), y=(y_{1},y_{2},y_{3}) \\in \\mathbb{R}^{3}$. Cho $u=(3,-1,1)$ và $v=(-1,1,m), \\; m \\in \\mathbb{R}$. Tìm tất cả giá trị của $m$ để $u \\perp v$.",
+        "options": [
+          "A. $m = \\frac{11}{2}$",
+          "B. $m = \\frac{8}{5}$",
+          "C. $m = -\\frac{7}{2}$",
+          "D. $m = -\\frac{11}{2}$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Hai vectơ $u \\perp v \\Leftrightarrow \\langle u, v \\rangle = 0$.\n**Bước 2:** Thay tọa độ $u=(3,-1,1)$ và $v=(-1,1,m)$ vào biểu thức tích vô hướng:\n$$\\langle u, v \\rangle = 2(3)(-1) + 2(-1)(1) - (3)(m) - (1)(-1) + (1)(m) = -6 - 2 - 3m + 1 + m = -2m - 7$$\n**Bước 3:** Giải phương trình $-2m - 7 = 0 \\Leftrightarrow m = -\\frac{7}{2}$."
+      },
+      {
+        "id": "DE01_Q10",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{2}$ với tích vô hướng $\\langle x,y \\rangle = 3x_{1}y_{1}-x_{1}y_{2}-x_{2}y_{1}+x_{2}y_{2}$, với $x=(x_{1},x_{2}), y=(y_{1},y_{2}) \\in \\mathbb{R}^{2}$. Cho $u=(3,-3)$. Tìm tất cả giá trị của $m$ để $v=(-2,m) \\in V^{\\perp}$ với $V=\\langle u \\rangle$.",
+        "options": [
+          "A. $m = -6$",
+          "B. $m = -4$",
+          "C. $m = 0$",
+          "D. $m = 1$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** $v \\in V^{\\perp} \\Leftrightarrow v \\perp u \\Leftrightarrow \\langle u, v \\rangle = 0$.\n**Bước 2:** Thay $u=(3,-3)$ và $v=(-2,m)$ vào công thức tích vô hướng:\n$$\\langle u, v \\rangle = 3(3)(-2) - (3)(m) - (-3)(-2) + (-3)(m) = -18 - 3m - 6 - 3m = -6m - 24$$\n**Bước 3:** Giải phương trình $-6m - 24 = 0 \\Leftrightarrow m = -4$."
+      },
+      {
+        "id": "DE01_Q11",
+        "type": "trac_nghiem",
+        "question": "Có bao nhiêu ánh xạ tuyến tính trong các ánh xạ sau?\n1) $f:\\mathbb{R}^{3}\\rightarrow\\mathbb{R}^{3}, \\; f(x_1, x_2, x_3) = (4x_1 - 4x_2, 2x_2 + x_3, 4x_2 - 4x_3)$.\n2) $f:\\mathbb{R}^{2}\\rightarrow\\mathbb{R}^{4}, \\; f(x_{1},x_{2})=(-5x_{1}+3x_{2}, 0, -2x_{1}, -4x_{2})$.\n3) $f:\\mathbb{R}^{2}\\rightarrow\\mathbb{R}^{3}, \\; f(x_{1},x_{2})=(5x_{2}-x_{2}, -x_{1}-2x_{2}, -5x_{1}-3x_{2})$.\n4) $f:\\mathbb{R}^{2}\\rightarrow\\mathbb{R}^{2}, \\; f(x_{1},x_{2})=(-12x_{1}x_{2}, x_{1}-2)$.",
+        "options": [
+          "A. 4",
+          "B. 2",
+          "C. 1",
+          "D. 3"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Một ánh xạ $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ là tuyến tính khi và chỉ khi mọi thành phần tọa độ của ảnh đều là tổ hợp tuyến tính thuần nhất bậc nhất của các biến $x_1, \\dots, x_n$ (không chứa số hạng tự do khác 0, không chứa tích các biến hay bậc khác 1).\n**Bước 2:** Xét từng ánh xạ:\n- (1), (2), (3) đều có các thành phần là biểu thức bậc nhất thuần nhất $\\Rightarrow$ là ánh xạ tuyến tính.\n- (4) chứa tích $x_1x_2$ và hằng số tự do $-2 \\Rightarrow$ không phải ánh xạ tuyến tính.\n**Bước 3:** Vậy có 3 ánh xạ tuyến tính."
+      },
+      {
+        "id": "DE01_Q12",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f:\\mathbb{R}^{3}\\rightarrow\\mathbb{R}^{3}, \\; f(x_{1},x_{2},x_{3})=(-2x_{1}-5x_{2}+2x_{3}, 4x_{1}+4x_{2}+2x_{3}, 2x_{1}-x_{2}+4x_{3})$. Tìm tất cả giá trị $m$ để vectơ $u=(-5,2,m) \\in \\text{Ker}(f)$.",
+        "options": [
+          "A. Không tồn tại",
+          "B. $m = -5$",
+          "C. $m = 0$",
+          "D. $m = 1$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** $u \\in \\text{Ker}(f) \\Leftrightarrow f(u) = (0,0,0)$.\n**Bước 2:** Thay $u=(-5,2,m)$ vào biểu thức $f$:\n- Thành phần 1: $-2(-5) - 5(2) + 2m = 2m = 0 \\Leftrightarrow m = 0$.\n- Thành phần 2: $4(-5) + 4(2) + 2m = 2m - 12 = 0 \\Leftrightarrow m = 6$.\n**Bước 3:** Hai phương trình mâu thuẫn nhau nên không tồn tại giá trị $m$ thỏa mãn."
+      },
+      {
+        "id": "DE01_Q13",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f:\\mathbb{R}^{3}\\rightarrow\\mathbb{R}^{3}, \\; f(x_{1},x_{2},x_{3})=(2x_{1}+2x_{2}-2x_{3}, 3x_{1}-5x_{2}-3x_{3}, -2x_{1}+2x_{2}+2x_{3})$. Tìm tất cả giá trị $m$ để vectơ $v=(-2,-1,m) \\in \\text{Im}(f)$.",
+        "options": [
+          "A. $m = 4$",
+          "B. $m = 1$",
+          "C. $m = 3$",
+          "D. $m = 5$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** $v \\in \\text{Im}(f)$ khi và chỉ khi hệ phương trình $f(x_1, x_2, x_3) = (-2, -1, m)$ có nghiệm:\n$$\\begin{cases} 2(x_1 - x_3) + 2x_2 = -2 \\\\ 3(x_1 - x_3) - 5x_2 = -1 \\\\ -2(x_1 - x_3) + 2x_2 = m \\end{cases}$$\n**Bước 2:** Đặt $t = x_1 - x_3$. Từ hai phương trình đầu ta có $\\begin{cases} 2t + 2x_2 = -2 \\\\ 3t - 5x_2 = -1 \\end{cases} \\Leftrightarrow \\begin{cases} t = -\\frac{3}{4} \\\\ x_2 = -\\frac{1}{4} \\end{cases}$.\n**Bước 3:** Thay vào phương trình thứ ba: $m = -2\\left(-\\frac{3}{4}\\right) + 2\\left(-\\frac{1}{4}\\right) = \\frac{3}{2} - \\frac{1}{2} = 1$."
+      },
+      {
+        "id": "DE01_Q14",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ $f:\\mathbb{R}^{3}\\rightarrow\\mathbb{R}^{3}$ có biểu thức $f(x_{1},x_{2},x_{3})=(x_{1}-x_{2}-2x_{3}, -x_{1}-x_{2}+2x_{3}, -x_{1}-x_{2}+2x_{3})$ và ánh xạ $g:\\mathbb{R}^{3}\\rightarrow\\mathbb{R}^{3}$ có biểu thức $g(x_{1},x_{2},x_{3})=(-3x_{1}+2x_{2}+3x_{3}, 4x_{1}-2x_{2}-x_{3}, -2x_{1}+2x_{2}+5x_{3})$. Tìm ma trận chính tắc của ánh xạ $f \\circ g$.",
+        "options": [
+          "A. $\\begin{pmatrix}-2 & 1 & 1 \\\\ 3 & -3 & 1 \\\\ -3 & 1 & 7\\end{pmatrix}$",
+          "B. $\\begin{pmatrix}-3 & 0 & -6 \\\\ -5 & 4 & 8 \\\\ -5 & 4 & 8\\end{pmatrix}$",
+          "C. $\\begin{pmatrix}-2 & 1 & 1 \\\\ 3 & -3 & 5 \\\\ -3 & 1 & 7\\end{pmatrix}$",
+          "D. $\\begin{pmatrix}7 & 1 & -7 \\\\ 1 & -1 & -1 \\\\ 2 & 3 & -1\\end{pmatrix}$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Lập ma trận chính tắc của $f$ và $g$:\n$$A_f = \\begin{pmatrix}1 & -1 & -2 \\\\ -1 & -1 & 2 \\\\ -1 & -1 & 2\\end{pmatrix}, \\quad A_g = \\begin{pmatrix}-3 & 2 & 3 \\\\ 4 & -2 & -1 \\\\ -2 & 2 & 5\\end{pmatrix}$$\n**Bước 2:** Ma trận chính tắc của ánh xạ hợp $f \\circ g$ là $A_{f \\circ g} = A_f \\cdot A_g$.\n**Bước 3:** Thực hiện phép nhân ma trận:\n$$A_f A_g = \\begin{pmatrix}1(-3)-1(4)-2(-2) & 1(2)-1(-2)-2(2) & 1(3)-1(-1)-2(5) \\\\ -1(-3)-1(4)+2(-2) & -1(2)-1(-2)+2(2) & -1(3)-1(-1)+2(5) \\\\ -1(-3)-1(4)+2(-2) & -1(2)-1(-2)+2(2) & -1(3)-1(-1)+2(5)\\end{pmatrix} = \\begin{pmatrix}-3 & 0 & -6 \\\\ -5 & 4 & 8 \\\\ -5 & 4 & 8\\end{pmatrix}$$"
+      },
+      {
+        "id": "DE01_Q15",
+        "type": "trac_nghiem",
+        "question": "Cho $f:\\mathbb{R}^{2}\\rightarrow\\mathbb{R}^{2}$ là phép chiếu vuông góc theo tích vô hướng chính tắc xuống đường thẳng $\\Delta: -2x_{1}-x_{2}=0$. Tìm $f(x_{1},x_{2})$.",
+        "options": [
+          "A. $\\left(\\frac{2x_{1}-x_{2}}{5}, \\frac{-2x_{1}-4x_{2}}{5}\\right)$",
+          "B. $\\left(\\frac{-2x_{2}+x_{1}}{5}, \\frac{-2x_{1}+4x_{2}}{5}\\right)$",
+          "C. $(0,0)$",
+          "D. $\\left(\\frac{12x_{1}-5x_{2}}{13}, \\frac{-5x_{1}+12x_{2}}{13}\\right)$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Đường thẳng $\\Delta: x_2 = -2x_1$ có một vectơ chỉ phương là $u = (1, -2)$.\n**Bước 2:** Phép chiếu vuông góc của vectơ $x = (x_1, x_2)$ xuống đường thẳng $\\Delta$ được tính theo công thức:\n$$f(x) = \\text{proj}_u(x) = \\frac{\\langle x, u \\rangle}{\\|u\\|^2} u = \\frac{x_1 - 2x_2}{1^2 + (-2)^2}(1, -2) = \\left(\\frac{x_1 - 2x_2}{5}, \\frac{-2x_1 + 4x_2}{5}\\right)$$\n**Bước 3:** Lưu ý đề gốc in nhầm dấu ở thành phần thứ hai của đáp án B là $\\frac{-2x_1 - 4x_2}{5}$; kết quả đúng về mặt toán học là $\\frac{-2x_1 + 4x_2}{5}$."
+      },
+      {
+        "id": "DE01_Q16",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{pmatrix}11 & -21 & 48 \\\\ 30 & -58 & 132 \\\\ 10 & -19 & 43\\end{pmatrix}$. Tìm tập hợp tất cả các trị riêng của ma trận $A$.",
+        "options": [
+          "A. $\\{-1, -4, 1\\}$",
+          "B. $\\{-2, -2, 1\\}$",
+          "C. $\\{-3, -3, 1\\}$",
+          "D. $\\{-2, -4, 1\\}$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tính vết của ma trận $A$: $\\text{tr}(A) = 11 - 58 + 43 = -4$.\n**Bước 2:** Tổng các trị riêng bằng vết của ma trận ($\\lambda_1 + \\lambda_2 + \\lambda_3 = -4$). Kiểm tra tổng các phần tử của từng phương án:\n- A: $-1 + (-4) + 1 = -4$ (thỏa mãn).\n- B: $-2 - 2 + 1 = -3$ (loại).\n- C: $-3 - 3 + 1 = -5$ (loại).\n- D: $-2 - 4 + 1 = -5$ (loại).\n**Bước 3:** Kiểm tra lại phương trình đặc trưng $\\det(A - \\lambda I) = -\\lambda^3 - 4\\lambda^2 + \\lambda + 4 = -(\\lambda - 1)(\\lambda + 1)(\\lambda + 4) = 0$, ta có 3 trị riêng là $\\{-1, -4, 1\\}$."
+      },
+      {
+        "id": "DE01_Q17",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{pmatrix}-27 & 66 & 42 \\\\ -30 & 69 & 42 \\\\ 30 & -66 & -39\\end{pmatrix}$ và vectơ $x=(m,-1,1)^{T}$ với $m \\in \\mathbb{R}$. Tìm tất cả các giá trị thực của $m$ sao cho $x$ là một vectơ riêng của $A$.",
+        "options": [
+          "A. $m = -\\frac{11}{5}$",
+          "B. $m = -\\frac{2}{3}$",
+          "C. $m = \\frac{11}{5}$",
+          "D. $m = -1, \\; m = -\\frac{4}{5}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Vectơ $x = (m, -1, 1)^T \\neq 0$ là vectơ riêng của $A$ khi tồn tại $\\lambda \\in \\mathbb{R}$ sao cho $Ax = \\lambda x$.\n**Bước 2:** Tính $Ax$:\n$$Ax = \\begin{pmatrix}-27m - 24 \\\\ -30m - 27 \\\\ 30m + 27\\end{pmatrix} = \\begin{pmatrix}\\lambda m \\\\ -\\lambda \\\\ \\lambda\\end{pmatrix}$$\n**Bước 3:** Từ hàng 2 và hàng 3 ta có $\\lambda = 30m + 27$. Thay vào hàng 1:\n$$-27m - 24 = (30m + 27)m \\Leftrightarrow 30m^2 + 54m + 24 = 0 \\Leftrightarrow 5m^2 + 9m + 4 = 0$$\n**Bước 4:** Giải phương trình bậc hai được $m = -1$ (ứng với $\\lambda = -3$) hoặc $m = -\\frac{4}{5}$ (ứng với $\\lambda = 3$)."
+      },
+      {
+        "id": "DE01_Q18",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A \\in M_{3}(\\mathbb{R})$ có một vectơ riêng $v=(3,-1,2)^{T}$ ứng với trị riêng $\\lambda=4$. Tính $(A^{2}-A)v$.",
+        "options": [
+          "A. $(36,-12,24)^{T}$",
+          "B. $(63,-58,20)^{T}$",
+          "C. $(60,-60,24)^{T}$",
+          "D. $(64,-59,26)^{T}$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Vì $Av = \\lambda v$ với $\\lambda = 4$, nên với mọi đa thức $P(x)$ ta có $P(A)v = P(\\lambda)v$.\n**Bước 2:** Áp dụng cho $P(x) = x^2 - x$: $(A^2 - A)v = (4^2 - 4)v = 12v$.\n**Bước 3:** Suy ra $(A^2 - A)v = 12(3, -1, 2)^T = (36, -12, 24)^T$."
+      },
+      {
+        "id": "DE01_Q19",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{pmatrix}-7 & -2 & 4 \\\\ 15 & 4 & -12 \\\\ 0 & 0 & -2\\end{pmatrix}$. Hãy tìm tất cả các vectơ riêng của ma trận $A$ ứng với trị riêng $\\lambda=-1$.",
+        "options": [
+          "A. $(-t, 3t, 0), \\; t \\in \\mathbb{R}$",
+          "B. $(0, 2t, t), \\; t \\in \\mathbb{R}$",
+          "C. $(2t, t, 3t), \\; t \\in \\mathbb{R}$",
+          "D. $(-t, 5t, t), \\; t \\in \\mathbb{R}$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Vectơ riêng ứng với $\\lambda = -1$ là nghiệm khác $0$ của hệ $(A + I)x = 0$.\n**Bước 2:** Lập ma trận $A + I = \\begin{pmatrix}-6 & -2 & 4 \\\\ 15 & 5 & -12 \\\\ 0 & 0 & -1\\end{pmatrix}$.\n**Bước 3:** Từ hàng 3 suy ra $-x_3 = 0 \\Rightarrow x_3 = 0$. Thay vào hàng 1: $-6x_1 - 2x_2 = 0 \\Leftrightarrow x_2 = -3x_1$.\n**Bước 4:** Đặt $x_1 = -t$ ($t \\neq 0$), ta được $x = (-t, 3t, 0)$. Chọn đáp án A (lưu ý chặt chẽ toán học thì vectơ riêng cần điều kiện $t \\neq 0$)."
+      },
+      {
+        "id": "DE01_Q20",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{pmatrix}3 & 4 \\\\ -9 & -9\\end{pmatrix}$. Khẳng định nào sau đây là đúng?",
+        "options": [
+          "A. Ma trận $A$ có 2 trị riêng phức và không chéo hóa được.",
+          "B. Ma trận $A$ có 2 trị riêng thực phân biệt và chéo hóa được.",
+          "C. Ma trận $A$ có 1 trị riêng kép và chéo hóa được.",
+          "D. Ma trận $A$ có 1 trị riêng kép và không chéo hóa được."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tìm đa thức đặc trưng của $A$:\n$$\\det(A - \\lambda I) = (3 - \\lambda)(-9 - \\lambda) - 4(-9) = \\lambda^2 + 6\\lambda + 9 = (\\lambda + 3)^2 = 0$$\nVậy $A$ có 1 trị riêng kép $\\lambda = -3$ với bội đại số $n_a = 2$.\n**Bước 2:** Xét ma trận $A + 3I = \\begin{pmatrix}6 & 4 \\\\ -9 & -6\\end{pmatrix}$. Do $\\text{rank}(A + 3I) = 1$, số chiều không gian riêng (bội hình học) là $n_g = 2 - 1 = 1 < n_a$.\n**Bước 3:** Vậy $A$ có 1 trị riêng kép và không chéo hóa được."
+      },
+      {
+        "id": "DE01_Q21",
+        "type": "trac_nghiem",
+        "question": "(Sử dụng thông tin sau cho Câu 21 và Câu 22) Một thành phố được chia làm hai vùng: vùng ven (I) và vùng trung tâm (II). Xác suất người dân chuyển từ vùng ven sang trung tâm sau mỗi năm là $0.04$, và từ trung tâm sang vùng ven là $0.04$. Biết dân số toàn thành phố không đổi theo thời gian.\n\nGiả sử ban đầu vùng ven có $6000$ người và vùng trung tâm có $7997$ người. Hỏi sau $5$ năm, dân số vùng ven là bao nhiêu người? (Làm tròn đến hàng đơn vị).",
+        "options": [
+          "A. 6340",
+          "B. 7120",
+          "C. 5609",
+          "D. 5689"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Lập ma trận chuyển trạng thái (Markov) sau mỗi năm: $P = \\begin{pmatrix}0.96 & 0.04 \\\\ 0.04 & 0.96\\end{pmatrix}$ và vectơ dân số ban đầu $x_0 = \\begin{pmatrix}6000 \\\\ 7997\\end{pmatrix}$.\n**Bước 2:** Tìm trị riêng của $P$: $\\lambda_1 = 1$ (vectơ riêng $v_1 = (1,1)^T$) và $\\lambda_2 = 0.92$ (vectơ riêng $v_2 = (1,-1)^T$). Ta phân tích $x_0 = 6998.5\\begin{pmatrix}1 \\\\ 1\\end{pmatrix} - 998.5\\begin{pmatrix}1 \\\\ -1\\end{pmatrix}$.\n**Bước 3:** Dân số sau 5 năm là $x_5 = P^5 x_0 = 6998.5(1)^5\\begin{pmatrix}1 \\\\ 1\\end{pmatrix} - 998.5(0.92)^5\\begin{pmatrix}1 \\\\ -1\\end{pmatrix}$.\n**Bước 4:** Dân số vùng ven sau 5 năm là $6998.5 - 998.5 \\times 0.92^5 \\approx 6998.5 - 658.09 \\approx 6340.41$, làm tròn là $6340$ người."
+      },
+      {
+        "id": "DE01_Q22",
+        "type": "trac_nghiem",
+        "question": "Giả sử sau nhiều năm, dân số mỗi vùng không thay đổi sau mỗi năm (tức là đạt trạng thái cân bằng). Hỏi thời điểm này, dân số của vùng ven chiếm bao nhiêu phần trăm dân số toàn thành phố?",
+        "options": [
+          "A. 62.0%",
+          "B. 50.0%",
+          "C. 45.0%",
+          "D. 40.0%"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Gọi $x = (p_1, p_2)^T$ là vectơ tỉ lệ dân số ở trạng thái cân bằng ($p_1 + p_2 = 1$). Ta có phương trình $Px = x \\Leftrightarrow (P - I)x = 0$.\n**Bước 2:** Thay $P = \\begin{pmatrix}0.96 & 0.04 \\\\ 0.04 & 0.96\\end{pmatrix}$ vào ta được:\n$$-0.04p_1 + 0.04p_2 = 0 \\Leftrightarrow p_1 = p_2$$\n**Bước 3:** Kết hợp $p_1 + p_2 = 1 \\Rightarrow p_1 = p_2 = 0.5 = 50.0\\%$."
+      }
+    ]
+  },
+  {
+    "exam_id": "DE_02",
+    "exam_title": "Đề cuối kỳ Đại số tuyến tính HK252 (Đề số 02)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE02_Q01",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận vuông $A$ cấp $n \\ge 2$ có đúng 2 trị riêng là $\\lambda_{1}=2$ và $\\lambda_{2}=-2$. Cho đa thức $f(x)=4x^{2}+5$. Tìm tập hợp tất cả các trị riêng của ma trận $B=f(A)$.",
+        "options": [
+          "A. 24",
+          "B. 21; 22",
+          "C. 22",
+          "D. 21"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Theo tính chất của trị riêng, nếu $\\lambda$ là trị riêng của $A$ thì $f(\\lambda)$ là trị riêng của $B = f(A)$.\n**Bước 2:** Tính giá trị $f(\\lambda)$ tại các trị riêng của $A$:\n- Với $\\lambda_1 = 2$: $f(2) = 4(2)^2 + 5 = 21$.\n- Với $\\lambda_2 = -2$: $f(-2) = 4(-2)^2 + 5 = 21$.\n**Bước 3:** Tập hợp tất cả các trị riêng của $B$ chỉ gồm một phần tử duy nhất là $\\{21\\}$."
+      },
+      {
+        "id": "DE02_Q02",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f(x_{1},x_{2})=(2x_{1}+2x_{2}, -x_{1}-x_{2})$. Biết vectơ $y=(m,-5)$ thuộc $\\text{Im}(f)$. Tìm giá trị của $m$.",
+        "options": [
+          "A. 8",
+          "B. 12",
+          "C. 13",
+          "D. 10"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** $y = (m, -5) \\in \\text{Im}(f)$ khi tồn tại $(x_1, x_2)$ sao cho:\n$$\\begin{cases} 2x_1 + 2x_2 = m \\\\ -x_1 - x_2 = -5 \\end{cases}$$\n**Bước 2:** Từ phương trình thứ hai suy ra $x_1 + x_2 = 5$.\n**Bước 3:** Thay vào phương trình thứ nhất: $m = 2(x_1 + x_2) = 2(5) = 10$."
+      },
+      {
+        "id": "DE02_Q03",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{3}$, cho tập hợp các vectơ $M=\\{(2,5,5),(5,1,4),(2,-1,m)\\}$. Tìm tất cả các giá trị của $m$ để $M$ là một tập sinh của $\\mathbb{R}^{3}$.",
+        "options": [
+          "A. $m = 0$",
+          "B. $m \\neq \\frac{13}{23}$",
+          "C. $m \\neq 0$",
+          "D. $m = -1$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** $M$ gồm 3 vectơ trong $\\mathbb{R}^3$ nên $M$ là tập sinh của $\\mathbb{R}^3$ khi và chỉ khi định thức của ma trận lập từ $M$ khác $0$.\n**Bước 2:** Tính định thức:\n$$\\det\\begin{pmatrix}2 & 5 & 2 \\\\ 5 & 1 & -1 \\\\ 5 & 4 & m\\end{pmatrix} = 2(m + 4) - 5(5m + 5) + 2(20 - 5) = 2m + 8 - 25m - 25 + 30 = 13 - 23m$$\n**Bước 3:** Điều kiện $\\det \\neq 0 \\Leftrightarrow 13 - 23m \\neq 0 \\Leftrightarrow m \\neq \\frac{13}{23}$."
+      },
+      {
+        "id": "DE02_Q04",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f:\\mathbb{R}^{3}\\rightarrow\\mathbb{R}^{3}$ có ma trận trong cơ sở $E=\\{(-1,2,1), (-3,3,1), (1,-3,-2)\\}$ là $A_{E}=\\begin{bmatrix}22 & 31 & -41 \\\\ -2 & -6 & 3 \\\\ 13 & 14 & -25\\end{bmatrix}$. Tìm $f(5,-2,-2)$.",
+        "options": [
+          "A. $(-7, -13, -3)$",
+          "B. $(88, 139, -161)$",
+          "C. $(130, -4, 87)$",
+          "D. $(81, 126, -164)$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Lập ma trận cơ sở $P = \\begin{bmatrix}-1 & -3 & 1 \\\\ 2 & 3 & -3 \\\\ 1 & 1 & -2\\end{bmatrix}$. Tìm tọa độ của $x = (5, -2, -2)^T$ theo cơ sở $E$ bằng cách giải $P[x]_E = x$:\nTa được $[x]_E = P^{-1}x = (17, -5, 7)^T$.\n**Bước 2:** Tính tọa độ của ảnh $f(x)$ theo cơ sở $E$:\n$$[f(x)]_E = A_E [x]_E = \\begin{bmatrix}22 & 31 & -41 \\\\ -2 & -6 & 3 \\\\ 13 & 14 & -25\\end{bmatrix} \\begin{bmatrix}17 \\\\ -5 \\\\ 7\\end{bmatrix} = \\begin{bmatrix}-68 \\\\ 17 \\\\ -24\\end{bmatrix}$$\n**Bước 3:** Suy ra $f(x) = P [f(x)]_E = \\begin{bmatrix}-1 & -3 & 1 \\\\ 2 & 3 & -3 \\\\ 1 & 1 & -2\\end{bmatrix} \\begin{bmatrix}-68 \\\\ 17 \\\\ -24\\end{bmatrix} = \\begin{bmatrix}-7 \\\\ -13 \\\\ -3\\end{bmatrix}$."
+      },
+      {
+        "id": "DE02_Q05",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{3}$, cho tập hợp các vectơ $M=\\{(3,2,1),(2,1,-1),(1,1,1)\\}$ và vectơ $x=(1,1,m)$. Tìm tất cả các giá trị của $m$ để $x$ là tổ hợp tuyến tính của $M$.",
+        "options": [
+          "A. $m = 1$",
+          "B. $m = 0$",
+          "C. Không tồn tại $m$",
+          "D. $m \\in \\mathbb{R}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tính định thức của ma trận tạo bởi 3 vectơ trong $M$:\n$$\\det\\begin{pmatrix}3 & 2 & 1 \\\\ 2 & 1 & 1 \\\\ 1 & -1 & 1\\end{pmatrix} = 3(1+1) - 2(2-1) + 1(-2-1) = 6 - 2 - 3 = 1 \\neq 0$$\n**Bước 2:** Do $\\det \\neq 0$, tập $M$ là một cơ sở của $\\mathbb{R}^3$.\n**Bước 3:** Vì $M$ sinh ra toàn bộ $\\mathbb{R}^3$, mọi vectơ $x = (1, 1, m)$ đều là tổ hợp tuyến tính của $M$ với mọi $m \\in \\mathbb{R}$."
+      },
+      {
+        "id": "DE02_Q06",
+        "type": "trac_nghiem",
+        "question": "Có bao nhiêu điều kiện đủ để ma trận vuông $A$ chéo hóa được trong các mệnh đề sau:\n1. Mọi trị riêng của $A$ đều có vectơ riêng.\n2. $\\det(A) \\neq 0$ (hoặc $\\det(A) = 0$).\n3. $A$ khả nghịch.\n4. $A = P \\cdot D \\cdot P^{-1}$, trong đó $P$ là một ma trận khả nghịch và $D$ là một ma trận chéo.",
+        "options": [
+          "A. 2",
+          "B. 1",
+          "C. 3",
+          "D. 0"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Xét từng mệnh đề:\n- (1) Sai: Theo định nghĩa, mọi trị riêng luôn có ít nhất một vectơ riêng, điều này đúng với mọi ma trận vuông kể cả ma trận không chéo hóa được.\n- (2) và (3) Sai: Tính khả nghịch ($\\det(A) \\neq 0$) không đảm bảo ma trận chéo hóa được (ví dụ $A = \\begin{pmatrix}1 & 1 \\\\ 0 & 1\\end{pmatrix}$ khả nghịch nhưng không chéo hóa được).\n- (4) Đúng: Đây chính là định nghĩa của ma trận chéo hóa được.\n**Bước 2:** Vậy chỉ có 1 mệnh đề là điều kiện đủ."
+      },
+      {
+        "id": "DE02_Q07",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f(x_{1},x_{2})=(x_{1}+2x_{2}, x_{1}+2x_{2})$. Tìm $m$ để vectơ $x=(-5,m)$ thuộc $\\text{ker}(f)$.",
+        "options": [
+          "A. $\\frac{7}{2}$",
+          "B. $\\frac{3}{2}$",
+          "C. $-\\frac{1}{2}$",
+          "D. $\\frac{5}{2}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** $x = (-5, m) \\in \\text{ker}(f) \\Leftrightarrow f(-5, m) = (0, 0)$.\n**Bước 2:** Giải phương trình $-5 + 2m = 0 \\Leftrightarrow m = \\frac{5}{2}$."
+      },
+      {
+        "id": "DE02_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{bmatrix}5 & 1 & -2 & -1 \\\\ -3 & -3 & 3 & 3 \\\\ -4 & -4 & 4 & 4\\end{bmatrix}$. Tìm cơ sở của không gian $V=\\{x \\in \\mathbb{R}^{4} \\mid Ax=0\\}$.",
+        "options": [
+          "A. $\\left\\{\\left(-\\frac{1}{4}, -\\frac{3}{4}, 1, 0\\right), (0, 1, 0, 1)\\right\\}$",
+          "B. $\\left\\{\\left(\\frac{1}{4}, \\frac{3}{4}, 1, 0\\right), (0, 1, 0, 1)\\right\\}$",
+          "C. $\\{(5,-3,-4), (1,-3,-4), (-2,3,4), (-1,3,4)\\}$",
+          "D. $\\left\\{\\left(\\frac{1}{4}, \\frac{3}{4}, 1, 0\\right), (0, 1, 0, 1), \\left(\\frac{1}{2}, \\frac{5}{2}, 2, 1\\right)\\right\\}$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Rút gọn ma trận $A$ về dạng bậc thang rút gọn:\nHàng 2 và hàng 3 đều tỉ lệ với $(1, 1, -1, -1)$. Ta có hệ:\n$$\\begin{cases} 5x_1 + x_2 - 2x_3 - x_4 = 0 \\\\ x_1 + x_2 - x_3 - x_4 = 0 \\end{cases}$$\n**Bước 2:** Lấy phương trình 1 trừ phương trình 2: $4x_1 - x_3 = 0 \\Leftrightarrow x_1 = \\frac{1}{4}x_3$.\n**Bước 3:** Thay vào phương trình 2: $x_2 = x_3 + x_4 - \\frac{1}{4}x_3 = \\frac{3}{4}x_3 + x_4$.\n**Bước 4:** Đặt ẩn tự do $x_3 = a, x_4 = b$, ta được $x = a\\left(\\frac{1}{4}, \\frac{3}{4}, 1, 0\\right) + b(0, 1, 0, 1)$. Vậy một cơ sở của $V$ là $\\left\\{\\left(\\frac{1}{4}, \\frac{3}{4}, 1, 0\\right), (0, 1, 0, 1)\\right\\}$."
+      },
+      {
+        "id": "DE02_Q09",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f:\\mathbb{R}^{3}\\rightarrow\\mathbb{R}^{3}$ thỏa mãn: $f(2,1,3)=(15,5,-2)$, $f(-3,3,-2)=(-4,-1,1)$, $f(2,-1,-3)=(-3,7,-6)$. Tìm biểu thức giải tích của $f(x_{1},x_{2},x_{3})$.",
+        "options": [
+          "A. $f(x_{1},x_{2},x_{3})=(3x_{1}-3x_{2}+2x_{3}, 5x_{1}+2x_{2}+x_{3}, -2x_{1}+x_{2}+x_{3})$",
+          "B. $f(x_{1},x_{2},x_{3})=(2x_{1}+3x_{2}+3x_{3}, -x_{1}+2x_{2}+5x_{3}, x_{1}-x_{2}-2x_{3})$",
+          "C. $f(x_{1},x_{2},x_{3})=(3x_{1}+3x_{2}+2x_{3}, 3x_{1}+2x_{2}-x_{3}, -2x_{1}-x_{2}+x_{3})$",
+          "D. $f(x_{1},x_{2},x_{3})=(3x_{1}+2x_{2}+3x_{3}, 5x_{1}-2x_{2}-x_{3}, 2x_{1}-x_{2}-x_{3})$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Gọi $A$ là ma trận chính tắc của $f$. Đặt $X = \\begin{pmatrix}2 & -3 & 2 \\\\ 1 & 3 & -1 \\\\ 3 & -2 & -3\\end{pmatrix}$ và $Y = \\begin{pmatrix}15 & -4 & -3 \\\\ 5 & -1 & 7 \\\\ -2 & 1 & -6\\end{pmatrix}$. Ta có $AX = Y \\Rightarrow A = Y X^{-1}$.\n**Bước 2:** Tính nhanh bằng cách thử điểm $(2,1,3)$ vào các phương án:\n- A: $(3(2)-3(1)+2(3), \\dots) = (9, \\dots) \\neq (15, 5, -2)$ (loại).\n- B: $(2(2)+3(1)+3(3), \\dots) = (16, \\dots)$ (loại).\n- C: $(6+3+6, 6+2-3, -4-1+3) = (15, 5, -2)$ (thỏa mãn).\n- D: $(6+2+9, \\dots) = (17, \\dots)$ (loại).\n**Bước 3:** Kiểm tra lại phương án C với $(-3,3,-2)$ và $(2,-1,-3)$ đều khớp hoàn toàn."
+      },
+      {
+        "id": "DE02_Q10",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A$ cấp 4 như sau: $A=\\begin{bmatrix}2 & -3 & 2 & 2 \\\\ 1 & -2 & 1 & a \\\\ 2 & 1 & -2 & b \\\\ 1 & 3 & -2 & c\\end{bmatrix}$. Tìm hệ số của $b$ trong biểu thức định thức $\\det(A)$.",
+        "options": [
+          "A. -5",
+          "B. 3",
+          "C. -3",
+          "D. 5"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Khai triển định thức $\\det(A)$ theo cột 4, hệ số của phần tử $b$ (ở vị trí hàng 3, cột 4) chính là phần bù đại số $A_{34} = (-1)^{3+4} M_{34} = -M_{34}$.\n**Bước 2:** Tính định thức con $M_{34}$ (bỏ hàng 3, cột 4):\n$$M_{34} = \\det\\begin{pmatrix}2 & -3 & 2 \\\\ 1 & -2 & 1 \\\\ 1 & 3 & -2\\end{pmatrix} = 2(4-3) - (-3)(-2-1) + 2(3+2) = 2 - 9 + 10 = 3$$\n**Bước 3:** Suy ra hệ số của $b$ là $A_{34} = -3$."
+      },
+      {
+        "id": "DE02_Q11",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{bmatrix}2 & -16 \\\\ 0 & -2\\end{bmatrix}$. Có bao nhiêu vectơ riêng của ma trận $A$ trong số các vectơ sau: $v_{1}=(-1,-4)$; $v_{2}=(-1,5)$; $v_{3}=(-2,0)$; $v_{4}=(4,1)$?",
+        "options": [
+          "A. 1",
+          "B. 2",
+          "C. 3",
+          "D. 0"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Kiểm tra điều kiện $Av = \\lambda v$ cho từng vectơ:\n- $Av_1 = (62, 8)^T$ không cùng phương với $v_1 = (-1, -4)^T$.\n- $Av_2 = (-82, -10)^T$ không cùng phương với $v_2 = (-1, 5)^T$.\n- $Av_3 = (-4, 0)^T = 2(-2, 0)^T = 2v_3 \\Rightarrow v_3$ là vectơ riêng.\n- $Av_4 = (-8, -2)^T = -2(4, 1)^T = -2v_4 \\Rightarrow v_4$ là vectơ riêng.\n**Bước 2:** Vậy có 2 vectơ riêng là $v_3$ và $v_4$."
+      },
+      {
+        "id": "DE02_Q12",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{2}$, cho tích vô hướng được xác định bởi biểu thức: $\\langle x,y \\rangle = 4x_{1}y_{1}-4x_{1}y_{2}-4x_{2}y_{1}+5x_{2}y_{2}$. Tính độ dài của vectơ $u=(2,-1)$.",
+        "options": [
+          "A. $\\sqrt{37}$",
+          "B. $37$",
+          "C. $\\sqrt{21}$",
+          "D. $21$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tính $\\langle u, u \\rangle$ với $u = (2, -1)$:\n$$\\langle u, u \\rangle = 4(2)^2 - 4(2)(-1) - 4(-1)(2) + 5(-1)^2 = 16 + 8 + 8 + 5 = 37$$\n**Bước 2:** Độ dài của vectơ $u$ là $\\|u\\| = \\sqrt{\\langle u, u \\rangle} = \\sqrt{37}$."
+      },
+      {
+        "id": "DE02_Q13",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{2}$, ma trận chuyển cơ sở từ cơ sở $E$ sang cơ sở $F$ là $P=\\begin{bmatrix}2 & -1 \\\\ 1 & -1\\end{bmatrix}$. Biết tọa độ của vectơ $x$ đối với cơ sở $E$ là $[x]_{E}=\\begin{bmatrix}1 \\\\ 5\\end{bmatrix}$. Tìm tọa độ của vectơ $x$ đối với cơ sở $F$ (ký hiệu là $[x]_{F}$).",
+        "options": [
+          "A. $\\begin{bmatrix}3 \\\\ 4\\end{bmatrix}$",
+          "B. $\\begin{bmatrix}-1 \\\\ 4\\end{bmatrix}$",
+          "C. $\\begin{bmatrix}-4 \\\\ -3\\end{bmatrix}$",
+          "D. $\\begin{bmatrix}-3 \\\\ -4\\end{bmatrix}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Theo quy ước của đề thi (tương tự Đề 01 Câu 4), ma trận chuyển cơ sở $P = P_{F \\leftarrow E}$ thỏa mãn công thức $[x]_F = P [x]_E$.\n**Bước 2:** Thực hiện phép nhân ma trận:\n$$[x]_F = \\begin{bmatrix}2 & -1 \\\\ 1 & -1\\end{bmatrix} \\begin{bmatrix}1 \\\\ 5\\end{bmatrix} = \\begin{bmatrix}2(1) - 1(5) \\\\ 1(1) - 1(5)\\end{bmatrix} = \\begin{bmatrix}-3 \\\\ -4\\end{bmatrix}$$"
+      },
+      {
+        "id": "DE02_Q14",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{bmatrix}-3 & -1 \\\\ 0 & -4\\end{bmatrix}$. Tìm tất cả các trị riêng của ma trận $A$.",
+        "options": [
+          "A. $-3, 4$",
+          "B. $-3, -4$",
+          "C. $3, 4$",
+          "D. $3, -4$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Nhận xét $A$ là ma trận tam giác trên.\n**Bước 2:** Các trị riêng của ma trận tam giác chính là các phần tử trên đường chéo chính, do đó $\\lambda_1 = -3$ và $\\lambda_2 = -4$."
+      },
+      {
+        "id": "DE02_Q15",
+        "type": "trac_nghiem",
+        "question": "Trong các ánh xạ từ $\\mathbb{R}^{2}\\rightarrow\\mathbb{R}^{2}$ dưới đây, ánh xạ nào không phải là ánh xạ tuyến tính?",
+        "options": [
+          "A. $f(x_{1},x_{2})=(3x_{1}+x_{2}, -x_{1})$",
+          "B. $f(x_{1},x_{2})=(2x_{1}, 5x_{2})$",
+          "C. $f(x_{1},x_{2})=\\left(4x_{1}-\\frac{2}{x_{2}}, 2x_{1}\\right)$",
+          "D. $f(x_{1},x_{2})=(x_{1}-x_{2}, 0)$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Các phương án A, B, D đều có các thành phần là tổ hợp tuyến tính thuần nhất bậc nhất của $x_1, x_2$ nên là ánh xạ tuyến tính.\n**Bước 2:** Phương án C chứa biểu thức phân thức $-\\frac{2}{x_2}$ (không xác định tại $x_2 = 0$ và không tuyến tính), nên không phải là ánh xạ tuyến tính."
+      },
+      {
+        "id": "DE02_Q16",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{2}$, cho tích vô hướng được xác định bởi biểu thức: $\\langle x,y \\rangle = 3x_{1}y_{1}+x_{1}y_{2}+x_{2}y_{1}+3x_{2}y_{2}$. Cho hai vectơ $u=(1,3)$ và $v=(3,m)$. Tìm giá trị của tham số $m$ để hai vectơ này vuông góc với nhau.",
+        "options": [
+          "A. $m = -\\frac{9}{5}$",
+          "B. $m = -1$",
+          "C. $m = \\frac{9}{5}$",
+          "D. $m = 3$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Hai vectơ $u \\perp v \\Leftrightarrow \\langle u, v \\rangle = 0$.\n**Bước 2:** Thay $u=(1,3)$ và $v=(3,m)$ vào biểu thức tích vô hướng:\n$$\\langle u, v \\rangle = 3(1)(3) + (1)(m) + (3)(3) + 3(3)(m) = 9 + m + 9 + 9m = 10m + 18$$\n**Bước 3:** Giải phương trình $10m + 18 = 0 \\Leftrightarrow m = -\\frac{9}{5}$."
+      },
+      {
+        "id": "DE02_Q17",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{2}$, cho tích vô hướng được xác định bởi: $\\langle x,y \\rangle = 2x_{1}y_{1}+2x_{1}y_{2}+2x_{2}y_{1}+3x_{2}y_{2}$. Cho không gian con $V=\\langle (-2,2) \\rangle$. Tìm giá trị của $m$ để vectơ $u=(-1,m)$ thuộc phần bù trực giao $V^{\\perp}$.",
+        "options": [
+          "A. $m = 1$",
+          "B. $m = -2$",
+          "C. $m = 2$",
+          "D. $m = 0$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Đặt $v = (-2, 2)$. Ta có $u \\in V^{\\perp} \\Leftrightarrow \\langle v, u \\rangle = 0$.\n**Bước 2:** Tính tích vô hướng:\n$$\\langle v, u \\rangle = 2(-2)(-1) + 2(-2)(m) + 2(2)(-1) + 3(2)(m) = 4 - 4m - 4 + 6m = 2m$$\n**Bước 3:** Giải phương trình $2m = 0 \\Leftrightarrow m = 0$."
+      },
+      {
+        "id": "DE02_Q18",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A=\\begin{bmatrix}-30 & 24 & -16 \\\\ -56 & 46 & -32 \\\\ -28 & 24 & -18\\end{bmatrix}$. Tìm các vectơ riêng ứng với trị riêng $\\lambda=2$ của ma trận $A$.",
+        "options": [
+          "A. $(t, -2t, t)$",
+          "B. $(2t, t, t)$",
+          "C. $(-t, t, 2t)$",
+          "D. $(t, 2t, t)$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Giải hệ phương trình $(A - 2I)x = 0$ với $A - 2I = \\begin{bmatrix}-32 & 24 & -16 \\\\ -56 & 44 & -32 \\\\ -28 & 24 & -20\\end{bmatrix}$.\n**Bước 2:** Rút gọn các hàng (chia hàng 1 cho $-8$, hàng 2 cho $-4$, hàng 3 cho $-4$):\n$$\\begin{cases} 4x_1 - 3x_2 + 2x_3 = 0 \\\\ 14x_1 - 11x_2 + 8x_3 = 0 \\\\ 7x_1 - 6x_2 + 5x_3 = 0 \\end{cases}$$\n**Bước 3:** Lấy phương trình 2 trừ 2 lần phương trình 3 ta được $x_2 - 2x_3 = 0 \\Leftrightarrow x_2 = 2x_3$. Thay vào phương trình 1: $4x_1 - 6x_3 + 2x_3 = 0 \\Leftrightarrow x_1 = x_3$.\n**Bước 4:** Đặt $x_3 = t$ ($t \\neq 0$), vectơ riêng có dạng $(t, 2t, t)$."
+      },
+      {
+        "id": "DE02_Q19",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^{2}$, cho cơ sở $E=\\{(-1,0),(4,1)\\}$ và vectơ $x=(-2,-4)$. Tìm tọa độ của vectơ $x$ đối với cơ sở $E$ (ký hiệu là $[x]_{E}$).",
+        "options": [
+          "A. $\\begin{bmatrix}14 \\\\ -4\\end{bmatrix}$",
+          "B. $\\begin{bmatrix}-14 \\\\ 4\\end{bmatrix}$",
+          "C. $\\begin{bmatrix}-4 \\\\ -14\\end{bmatrix}$",
+          "D. $\\begin{bmatrix}-14 \\\\ -4\\end{bmatrix}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Giả sử $[x]_E = (c_1, c_2)^T$, ta có $c_1(-1, 0) + c_2(4, 1) = (-2, -4)$.\n**Bước 2:** Lập hệ phương trình:\n$$\\begin{cases} -c_1 + 4c_2 = -2 \\\\ c_2 = -4 \\end{cases}$$\n**Bước 3:** Thay $c_2 = -4$ vào phương trình đầu: $-c_1 - 16 = -2 \\Leftrightarrow c_1 = -14$. Vậy $[x]_E = \\begin{bmatrix}-14 \\\\ -4\\end{bmatrix}$."
+      },
+      {
+        "id": "DE02_Q20",
+        "type": "trac_nghiem",
+        "question": "Trong các biểu thức sau, biểu thức nào định nghĩa một tích vô hướng trên không gian $\\mathbb{R}^{3}$?",
+        "options": [
+          "A. $x_{1}y_{1}+x_{2}y_{2}-x_{3}y_{3}$",
+          "B. $x_{1}y_{1}+x_{1}y_{2}+2x_{2}y_{2}+x_{3}y_{3}$",
+          "C. $x_{1}y_{1}+x_{2}y_{2}+x_{3}y_{3}$",
+          "D. $x_{1}y_{1}+2x_{2}y_{2}$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Kiểm tra các tiên đề của tích vô hướng (đối xứng, song tuyến tính, xác định dương):\n- A: Không xác định dương vì với $x = (0,0,1)$ thì $\\langle x, x \\rangle = -1 < 0$.\n- B: Không đối xứng vì có $x_1y_2$ nhưng không có $x_2y_1$.\n- C: Là tích vô hướng chính tắc (Euclid) trên $\\mathbb{R}^3$.\n- D: Không xác định dương vì với $x = (0,0,1) \\neq 0$ thì $\\langle x, x \\rangle = 0$."
+      },
+      {
+        "id": "DE02_Q21",
+        "type": "trac_nghiem",
+        "question": "(Sử dụng thông tin sau cho Câu 21 và Câu 22) Độ tuổi của một loài động vật được chia làm 3 lớp: lớp I từ 0 đến 4 tháng, lớp II từ 4 đến 8 tháng và lớp III từ 8 tháng trở lên. Biết rằng trung bình sau mỗi 4 tháng, mỗi con lớp I sinh được $0.6$ con; mỗi con lớp II sinh được $2.3$ con; mỗi con lớp III sinh được $3$ con. Tỉ lệ sống sót của lớp I, lớp II và lớp III sau mỗi 4 tháng lần lượt là $70\\%$, $80\\%$ và $30\\%$. Giả sử ban đầu người ta mua mỗi lớp $200$ con về nuôi.\n\nMa trận Leslie của mô hình là:",
+        "options": [
+          "A. $L=\\begin{bmatrix}0.6 & 2.3 & 3 \\\\ 0.7 & 0 & 0 \\\\ 0 & 0.8 & 0.3\\end{bmatrix}$",
+          "B. $L=\\begin{bmatrix}0.6 & 2.3 & 3 \\\\ 0 & 0.7 & 0 \\\\ 0 & 0 & 0.8\\end{bmatrix}$",
+          "C. $L=\\begin{bmatrix}0.6 & 2.3 & 3 \\\\ 0.7 & 0 & 0 \\\\ 0 & 0.8 & 0\\end{bmatrix}$",
+          "D. $L=\\begin{bmatrix}0 & 0.6 & 2.3 \\\\ 0.7 & 0 & 0 \\\\ 0 & 0.8 & 0.3\\end{bmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Hàng 1 của ma trận Leslie chứa tỉ lệ sinh sản của 3 lớp: $(0.6, 2.3, 3)$.\n**Bước 2:** Hàng 2 thể hiện tỉ lệ sống sót chuyển từ lớp I sang lớp II: $(0.7, 0, 0)$.\n**Bước 3:** Hàng 3 thể hiện tỉ lệ sống sót chuyển từ lớp II sang lớp III ($0.8$) và tỉ lệ lớp III sống sót ở lại lớp III ($0.3$, do lớp III là từ 8 tháng trở lên): $(0, 0.8, 0.3)$.\n**Bước 4:** Ghép lại ta được $L = \\begin{bmatrix}0.6 & 2.3 & 3 \\\\ 0.7 & 0 & 0 \\\\ 0 & 0.8 & 0.3\\end{bmatrix}$."
+      },
+      {
+        "id": "DE02_Q22",
+        "type": "trac_nghiem",
+        "question": "Hỏi sau 12 tháng, có bao nhiêu con lớp II? (Kết quả làm tròn đến số nguyên gần nhất).",
+        "options": [
+          "A. 1180",
+          "B. 1690",
+          "C. 1183",
+          "D. 1200"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Mỗi chu kỳ là 4 tháng, nên sau 12 tháng tương ứng với $k = \\frac{12}{4} = 3$ chu kỳ. Vectơ ban đầu $x_0 = \\begin{bmatrix}200 \\\\ 200 \\\\ 200\\end{bmatrix}$.\n**Bước 2:** Tính lần lượt qua từng chu kỳ $x_{k} = L x_{k-1}$:\n- Sau 4 tháng: $x_1 = L x_0 = \\begin{bmatrix}0.6(200)+2.3(200)+3(200) \\\\ 0.7(200) \\\\ 0.8(200)+0.3(200)\\end{bmatrix} = \\begin{bmatrix}1180 \\\\ 140 \\\\ 220\\end{bmatrix}$.\n- Sau 8 tháng: $x_2 = L x_1 = \\begin{bmatrix}0.6(1180)+2.3(140)+3(220) \\\\ 0.7(1180) \\\\ 0.8(140)+0.3(220)\\end{bmatrix} = \\begin{bmatrix}1690 \\\\ 826 \\\\ 178\\end{bmatrix}$.\n- Sau 12 tháng (chỉ cần tính hàng 2 cho lớp II): $x_{3, \\text{II}} = 0.7 \\times x_{2, \\text{I}} = 0.7 \\times 1690 = 1183$.\n**Bước 3:** Vậy sau 12 tháng có $1183$ con lớp II."
+      }
+    ]
+  }
+]
