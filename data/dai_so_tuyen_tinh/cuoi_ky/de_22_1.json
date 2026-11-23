@@ -1,0 +1,874 @@
+[
+  {
+    "exam_id": "DE_08",
+    "exam_title": "Đề cuối kỳ Đại số tuyến tính HK222 (Mã đề 2211 – Đề số 08)",
+    "duration": 100,
+    "questions": [
+      {
+        "id": "DE08_Q01",
+        "type": "trac_nghiem",
+        "question": "Mô hình 1 (Dùng cho Câu 1–10): Cho mô hình cân đối của 3 ngành Than, Điện và Thép của một quốc gia có đầu ra của mỗi ngành được mô tả như trong bảng, trong đó mỗi hàng thể hiện % giá trị sản phẩm mà ngành tương ứng cung cấp cho mỗi ngành khác. Biết tổng giá trị sản phẩm của 3 ngành lần lượt là $2, 2, 3$ tỉ USD. Đặt $A = \\begin{bmatrix}0.05 & 0.1 & 0.2 \\\\ 0.1 & 0.05 & 0.2 \\\\ 0.2 & 0.2 & 0.35\\end{bmatrix}$ và $B = 20A + 2I$.\n\nCầu cuối của ngành thép là bao nhiêu tỉ USD?",
+        "table": {
+          "headers": ["Ngành", "Than", "Điện", "Thép"],
+          "rows": [
+            ["Than", "$0.05$", "$0.1$", "$0.2$"],
+            ["Điện", "$0.1$", "$0.05$", "$0.2$"],
+            ["Thép", "$0.2$", "$0.2$", "$0.35$"]
+          ]
+        },
+        "options": [
+          "A. 0.95.",
+          "B. 1.1.",
+          "C. 1.15.",
+          "D. 1.05.",
+          "E. 1.22."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Với vectơ tổng sản lượng $X = (2, 2, 3)^T$, cầu cuối của các ngành là $D = (I - A)X = X - AX$.\n**Bước 2:** Cầu cuối của ngành thép (hàng 3): $D_3 = 3 - (0.2 \\times 2 + 0.2 \\times 2 + 0.35 \\times 3) = 3 - 1.85 = 1.15$ tỉ USD."
+      },
+      {
+        "id": "DE08_Q02",
+        "type": "trac_nghiem",
+        "question": "Ngành điện đã cung cấp bao nhiêu tỉ USD cho ngành thép?",
+        "options": [
+          "A. 0.4.",
+          "B. 0.5.",
+          "C. 0.1.",
+          "D. 0.2.",
+          "E. 0.6."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Theo giả thiết, $a_{23} = 0.2$ thể hiện ngành điện cung cấp $20\\%$ tổng giá trị sản phẩm của mình ($2$ tỉ USD) cho ngành thép.\n**Bước 2:** Giá trị cung cấp là $0.2 \\times 2 = 0.4$ tỉ USD."
+      },
+      {
+        "id": "DE08_Q03",
+        "type": "trac_nghiem",
+        "question": "Đầu vào của một ngành là tổng giá trị sản phẩm mà ngành đó cần để sản xuất. Đầu ra của một ngành là tổng giá trị sản phẩm mà ngành đó tạo ra được. Lợi nhuận của một ngành bằng tổng đầu ra trừ cho tổng đầu vào. Hỏi lợi nhuận của ngành điện là bao nhiêu tỉ USD?",
+        "options": [
+          "A. 1.1.",
+          "B. 1.6.",
+          "C. 0.9.",
+          "D. 1.15.",
+          "E. Đáp án khác."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tổng đầu vào của ngành điện (cột 2 của bảng nhân với sản lượng từng ngành): $0.1(2) + 0.05(2) + 0.2(3) = 0.2 + 0.1 + 0.6 = 0.9$ tỉ USD.\n**Bước 2:** Lợi nhuận ngành điện: $2 - 0.9 = 1.1$ tỉ USD."
+      },
+      {
+        "id": "DE08_Q04",
+        "type": "trac_nghiem",
+        "question": "Chỉ số ROE (Return On Equity) gọi là tỷ suất lợi nhuận và được tính bằng công thức $\\frac{\\text{đầu ra} - \\text{đầu vào}}{\\text{đầu vào}} \\cdot 100\\%$. Hãy tính ROE của ngành than (kết quả làm tròn đến hàng đơn vị).",
+        "options": [
+          "A. 186%.",
+          "B. 35%.",
+          "C. 65%.",
+          "D. 95%.",
+          "E. 122%."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Tổng đầu vào ngành than (cột 1): $0.05(2) + 0.1(2) + 0.2(3) = 0.9$ tỉ USD.\n**Bước 2:** $\\text{ROE} = \\frac{2 - 0.9}{0.9} \\times 100\\% = \\frac{110}{9}\\% \\approx 122.22\\% \\approx 122\\%$."
+      },
+      {
+        "id": "DE08_Q05",
+        "type": "trac_nghiem",
+        "question": "Số nào sau đây là trị riêng của $A$?",
+        "options": [
+          "A. 0.05.",
+          "B. -0.05.",
+          "C. 0.",
+          "D. 0.1.",
+          "E. -0.12."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Nhận xét ma trận $A + 0.05I = \\begin{bmatrix}0.1 & 0.1 & 0.2 \\\\ 0.1 & 0.1 & 0.2 \\\\ 0.2 & 0.2 & 0.4\\end{bmatrix}$ có 3 hàng tỉ lệ nhau nên $\\det(A + 0.05I) = 0$.\n**Bước 2:** Vậy $\\lambda = -0.05$ là một trị riêng (kép) của $A$."
+      },
+      {
+        "id": "DE08_Q06",
+        "type": "trac_nghiem",
+        "question": "Vectơ nào sau đây là vectơ riêng của ma trận $A$?",
+        "options": [
+          "A. $(2, 0, 1)^T$.",
+          "B. $(1, 1, 2)^T$.",
+          "C. $(1, 1, 1)^T$.",
+          "D. $(3, 1, 2)^T$.",
+          "E. $(-1, 4, 3)^T$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Với $v = (1, 1, 2)^T$, ta tính $Av = \\begin{bmatrix}0.05 + 0.1 + 0.4 \\\\ 0.1 + 0.05 + 0.4 \\\\ 0.2 + 0.2 + 0.7\\end{bmatrix} = \\begin{bmatrix}0.55 \\\\ 0.55 \\\\ 1.1\\end{bmatrix} = 0.55(1, 1, 2)^T$.\n**Bước 2:** Do đó $(1, 1, 2)^T$ là vectơ riêng của $A$ ứng với trị riêng $\\lambda = 0.55$."
+      },
+      {
+        "id": "DE08_Q07",
+        "type": "trac_nghiem",
+        "question": "Xét phép toán tích vô hướng trên $\\mathbb{R}^3$ được xác định bởi $(x, y) = x B y^T$. Gọi $\\alpha$ là góc tạo bởi 2 vectơ $u = (1, 0, 1)$ và $v = (1, 1, 0)$. Khẳng định nào sau đây đúng về $\\alpha$?",
+        "options": [
+          "A. $\\alpha = 90^\\circ$.",
+          "B. $\\alpha = 180^\\circ$.",
+          "C. $\\alpha = 0^\\circ$.",
+          "D. $\\alpha$ là góc nhọn.",
+          "E. $\\alpha$ là góc tù."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tính $B = 20A + 2I = \\begin{bmatrix}3 & 2 & 4 \\\\ 2 & 3 & 4 \\\\ 4 & 4 & 9\\end{bmatrix}$.\n**Bước 2:** Tính $(u, v) = \\begin{bmatrix}1 & 0 & 1\\end{bmatrix} \\begin{bmatrix}3 & 2 & 4 \\\\ 2 & 3 & 4 \\\\ 4 & 4 & 9\\end{bmatrix} \\begin{bmatrix}1 \\\\ 1 \\\\ 0\\end{bmatrix} = \\begin{bmatrix}7 & 6 & 13\\end{bmatrix} \\begin{bmatrix}1 \\\\ 1 \\\\ 0\\end{bmatrix} = 13 > 0$.\n**Bước 3:** Vì $(u, v) > 0$ và $u, v$ không cùng phương, nên $\\cos\\alpha > 0 \\Rightarrow \\alpha$ là góc nhọn."
+      },
+      {
+        "id": "DE08_Q08",
+        "type": "trac_nghiem",
+        "question": "Cùng giả thiết với Câu 7, hãy tìm một cơ sở của không gian con bù vuông góc của $F = \\langle u, v \\rangle$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $\\{(-1, 1, 1)\\}$.",
+          "C. $\\{(1, 1, 0)\\}$.",
+          "D. $\\{(1, 0, 1)\\}$.",
+          "E. $\\{(1, 1, 0), (1, 0, 1)\\}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Vectơ $x = (x_1, x_2, x_3) \\in F^{\\perp} \\Leftrightarrow \\begin{cases} xBu^T = 0 \\\\ xBv^T = 0 \\end{cases}$.\n**Bước 2:** Ta có $Bu^T = (7, 6, 13)^T$ và $Bv^T = (5, 5, 8)^T$, suy ra hệ $\\begin{cases} 7x_1 + 6x_2 + 13x_3 = 0 \\\\ 5x_1 + 5x_2 + 8x_3 = 0 \\end{cases}$.\n**Bước 3:** Giải hệ được nghiệm tỉ lệ với $(-17, 9, 5)$, không trùng với các phương án B, C, D, E. Chọn A."
+      },
+      {
+        "id": "DE08_Q09",
+        "type": "trac_nghiem",
+        "question": "Gọi $f$ là dạng toàn phương trên $\\mathbb{R}^3$ có ma trận biểu diễn trong cơ sở chính tắc là $A$. Khẳng định nào sau đây đúng về loại của dạng toàn phương $f$?",
+        "options": [
+          "A. xác định dương.",
+          "B. không xác định dấu.",
+          "C. xác định âm.",
+          "D. nửa xác định dương.",
+          "E. nửa xác định âm."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Từ Câu 5 và Câu 6, ma trận đối xứng $A$ có các trị riêng là $\\lambda_1 = -0.05 < 0$ (bội 2) và $\\lambda_2 = 0.55 > 0$.\n**Bước 2:** Do có cả trị riêng dương và trị riêng âm, dạng toàn phương $f$ không xác định dấu."
+      },
+      {
+        "id": "DE08_Q10",
+        "type": "tu_luan",
+        "question": "Xét dạng toàn phương $f(x) = x B x^T, \\; x = (x_1, x_2, x_3) \\in \\mathbb{R}^3$. Hãy đưa dạng toàn phương về dạng chính tắc bằng phép biến đổi Lagrange (nêu rõ phép biến đổi).",
+        "answer": "$f(y) = 3y_1^2 + \\frac{5}{3}y_2^2 + \\frac{5}{3}y_3^2$ với phép biến đổi $y_1 = x_1 + \\frac{2}{3}x_2 + \\frac{4}{3}x_3, \\; y_2 = x_2 + \\frac{4}{5}x_3, \\; y_3 = x_3$.",
+        "solution": "**Bước 1:** Với $B = \\begin{bmatrix}3 & 2 & 4 \\\\ 2 & 3 & 4 \\\\ 4 & 4 & 9\\end{bmatrix}$, ta viết biểu thức dạng toàn phương:\n$$f(x) = 3x_1^2 + 3x_2^2 + 9x_3^2 + 4x_1x_2 + 8x_1x_3 + 8x_2x_3$$\n**Bước 2:** Nhóm các số hạng chứa $x_1$ để tạo bình phương đủ:\n$$f(x) = 3\\left(x_1 + \\frac{2}{3}x_2 + \\frac{4}{3}x_3\\right)^2 - \\frac{4}{3}x_2^2 - \\frac{16}{3}x_3^2 - \\frac{16}{3}x_2x_3 + 3x_2^2 + 9x_3^2 + 8x_2x_3$$\n$$= 3\\left(x_1 + \\frac{2}{3}x_2 + \\frac{4}{3}x_3\\right)^2 + \\frac{5}{3}x_2^2 + \\frac{8}{3}x_2x_3 + \\frac{11}{3}x_3^2$$\n**Bước 3:** Tiếp tục gom bình phương đủ theo $x_2$:\n$$f(x) = 3\\left(x_1 + \\frac{2}{3}x_2 + \\frac{4}{3}x_3\\right)^2 + \\frac{5}{3}\\left(x_2 + \\frac{4}{5}x_3\\right)^2 + \\frac{13}{5}x_3^2$$\n*(Kiểm tra lại: $\\frac{11}{3} - \\frac{5}{3}\\cdot\\frac{16}{25} = \\frac{11}{3} - \\frac{16}{15} = \\frac{39}{15} = \\frac{13}{5}$)*.\n**Bước 4:** Đặt phép biến đổi tọa độ không suy biến:\n$$\\begin{cases} y_1 = x_1 + \\frac{2}{3}x_2 + \\frac{4}{3}x_3 \\\\ y_2 = x_2 + \\frac{4}{5}x_3 \\\\ y_3 = x_3 \\end{cases}$$\nDạng chính tắc thu được là $f = 3y_1^2 + \\frac{5}{3}y_2^2 + \\frac{13}{5}y_3^2$."
+      },
+      {
+        "id": "DE08_Q11",
+        "type": "trac_nghiem",
+        "question": "Mô hình 2 (Dùng cho Câu 11–16): Lực lượng cứu hộ ở một thành phố gồm $440$ chiếc xe phân bố ở 3 khu vực: Sân bay, VPĐông và VPTây. Bảng chuyển đổi xác suất mỗi ngày được cho như sau (cột là nơi xuất phát, hàng là nơi quay về). Gọi $P$ là ma trận Markov của mô hình.\n\nXác suất để 1 xe rời khỏi sân bay và quay về văn phòng phía đông là bao nhiêu phần trăm?",
+        "table": {
+          "headers": ["Về \\ Từ", "Sân bay", "VPĐông", "VPTây"],
+          "rows": [
+            ["Sân bay", "$0.9$", "$0.05$", "$0.1$"],
+            ["VPĐông", "$0$", "$0.9$", "$0.05$"],
+            ["VPTây", "$0.1$", "$0.05$", "$0.85$"]
+          ]
+        },
+        "options": [
+          "A. 0%.",
+          "B. 5%.",
+          "C. 10%.",
+          "D. 15%.",
+          "E. Đáp án khác."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tra cột 1 (Sân bay) và hàng 2 (VPĐông) trong bảng, ta có $p_{21} = 0 = 0\\%$."
+      },
+      {
+        "id": "DE08_Q12",
+        "type": "trac_nghiem",
+        "question": "Giả sử sáng ngày thứ 2 đầu tuần có $150$ xe đậu ở mỗi khu vực. Hỏi đến sáng ngày thứ 4 của tuần đó có xấp xỉ bao nhiêu xe đậu ở sân bay?",
+        "options": [
+          "A. 136.",
+          "B. 150.",
+          "C. 173.",
+          "D. 164.",
+          "E. 205."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Từ sáng thứ 2 đến sáng thứ 4 là $2$ ngày ($k = 2$). Vectơ ban đầu $x_0 = (150, 150, 150)^T$.\n**Bước 2:** Tính $x_1 = P x_0 = (157.5, 142.5, 150)^T$.\n**Bước 3:** Số xe ở sân bay sáng thứ 4 (hàng 1 của $x_2 = P x_1$): $0.9(157.5) + 0.05(142.5) + 0.1(150) = 163.875 \\approx 164$ xe."
+      },
+      {
+        "id": "DE08_Q13",
+        "type": "trac_nghiem",
+        "question": "Trạng thái cân bằng $q = (a, b, c)^T$ là trạng thái mà sau mỗi ngày, số lượng các xe phân bố ở mỗi khu vực không đổi. Hỏi khi đạt trạng thái cân bằng, có bao nhiêu % xe cứu hộ đậu ở sân bay? (làm tròn đến 1 chữ số thập phân).",
+        "options": [
+          "A. 8.8%.",
+          "B. 45.5%.",
+          "C. 17.6%.",
+          "D. 50.2%.",
+          "E. 63.25%."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Giải hệ $(P - I)q = 0$ với $a + b + c = 1$:\n$$\\begin{cases} -0.1a + 0.05b + 0.1c = 0 \\\\ -0.1b + 0.05c = 0 \\end{cases} \\Rightarrow c = 2b, \\; a = \\frac{5}{2}b$$\n**Bước 2:** Thay vào $a + b + c = 1 \\Leftrightarrow \\frac{11}{2}b = 1 \\Rightarrow b = \\frac{2}{11}, \\; a = \\frac{5}{11} \\approx 45.45\\% \\approx 45.5\\%$."
+      },
+      {
+        "id": "DE08_Q14",
+        "type": "trac_nghiem",
+        "question": "Trong mô hình Markov, trạng thái phân bố luôn có xu hướng tiến về vectơ trạng thái cân bằng. Hỏi lúc này có bao nhiêu xe đậu ở sân bay?",
+        "options": [
+          "A. 367.",
+          "B. 94.",
+          "C. 219.",
+          "D. Đáp án khác.",
+          "E. 200."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Tổng số xe toàn thành phố là $440$ chiếc.\n**Bước 2:** Số xe đậu ở sân bay khi cân bằng là $\\frac{5}{11} \\times 440 = 200$ xe."
+      },
+      {
+        "id": "DE08_Q15",
+        "type": "trac_nghiem",
+        "question": "Biết ma trận $P$ có 3 trị riêng là $1, a, b$. Hãy tính giá trị của $a + b$ và $ab$ (làm tròn đến 2 chữ số thập phân).",
+        "options": [
+          "A. $a+b = 0.77; \\; ab = 1.72$.",
+          "B. $a+b = 0; \\; ab = 1$.",
+          "C. $a+b = 1.65; \\; ab = 0.68$.",
+          "D. $a+b = 1; \\; ab = 0$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tổng các trị riêng bằng vết của $P$: $1 + a + b = \\text{tr}(P) = 0.9 + 0.9 + 0.85 = 2.65 \\Rightarrow a + b = 1.65$.\n**Bước 2:** Tích các trị riêng bằng định thức của $P$: $1 \\cdot a \\cdot b = \\det(P) = 0.6775 \\approx 0.68$."
+      },
+      {
+        "id": "DE08_Q16",
+        "type": "tu_luan",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x) = (P - I)x$. Hãy tìm một cơ sở và số chiều của $\\text{Im}(f)$ và $\\text{ker}(f)$.",
+        "answer": "$\\dim(\\text{ker}(f)) = 1$, cơ sở $\\{(5, 2, 4)^T\\}$; $\\dim(\\text{Im}(f)) = 2$, cơ sở $\\{(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T\\}$.",
+        "solution": "**Bước 1:** Ma trận chính tắc của $f$ là $A = P - I = \\begin{bmatrix}-0.1 & 0.05 & 0.1 \\\\ 0 & -0.1 & 0.05 \\\\ 0.1 & 0.05 & -0.15\\end{bmatrix}$.\n**Bước 2:** Biến đổi sơ cấp hàng ($h_3 \\leftarrow h_3 + h_1 + h_2$) đưa về dạng bậc thang $\\begin{bmatrix}-0.1 & 0.05 & 0.1 \\\\ 0 & -0.1 & 0.05 \\\\ 0 & 0 & 0\\end{bmatrix}$, suy ra $\\text{rank}(A) = 2$.\n**Bước 3:** Tìm $\\text{Im}(f)$: $\\dim(\\text{Im}(f)) = \\text{rank}(A) = 2$. Chọn 2 cột ứng với 2 cột cơ sở (cột 1 và cột 2) của $A$ làm một cơ sở của $\\text{Im}(f)$: $\\{(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T\\}$.\n**Bước 4:** Tìm $\\text{ker}(f)$: $\\dim(\\text{ker}(f)) = 3 - 2 = 1$. Giải hệ $Ax = 0$ (như Câu 13) được nghiệm tổng quát $t(5, 2, 4)^T$. Một cơ sở của $\\text{ker}(f)$ là $\\{(5, 2, 4)^T\\}$."
+      },
+      {
+        "id": "DE08_Q17",
+        "type": "tu_luan",
+        "question": "Mô hình 3 (Dùng cho Câu 17–23): Cho ma trận $A = \\begin{bmatrix}-\\frac{3}{2} & \\frac{1}{2} \\\\ 1 & m+1\\end{bmatrix}, \\; m \\in \\mathbb{R}$.\n\nVới $m = -2$, tìm tất cả các trị riêng và vectơ riêng của ma trận $A$. Chéo hóa ma trận $A$ (nếu được).",
+        "answer": "Trị riêng $\\lambda_1 = -2$ (VTR $t(-1,1)^T$), $\\lambda_2 = -\\frac{1}{2}$ (VTR $t(1,2)^T$). Chéo hóa được: $P = \\begin{bmatrix}-1 & 1 \\\\ 1 & 2\\end{bmatrix}, D = \\begin{bmatrix}-2 & 0 \\\\ 0 & -\\frac{1}{2}\\end{bmatrix}$.",
+        "solution": "**Bước 1:** Với $m = -2$, $A = \\begin{bmatrix}-\\frac{3}{2} & \\frac{1}{2} \\\\ 1 & -1\\end{bmatrix}$. Phương trình đặc trưng:\n$$\\det(A - \\lambda I) = \\left(-\\frac{3}{2} - \\lambda\\right)(-1 - \\lambda) - \\frac{1}{2} = \\lambda^2 + \\frac{5}{2}\\lambda + 1 = 0 \\Leftrightarrow \\lambda_1 = -2, \\; \\lambda_2 = -\\frac{1}{2}$$\n**Bước 2:** Tìm vectơ riêng:\n- Với $\\lambda_1 = -2$: giải $(A + 2I)x = 0 \\Rightarrow x_1 + x_2 = 0$, vectơ riêng $t(-1, 1)^T \\; (t \\neq 0)$.\n- Với $\\lambda_2 = -\\frac{1}{2}$: giải $(A + \\frac{1}{2}I)x = 0 \\Rightarrow -x_1 + \\frac{1}{2}x_2 = 0$, vectơ riêng $t(1, 2)^T \\; (t \\neq 0)$.\n**Bước 3:** Vì $A$ có 2 trị riêng thực phân biệt nên $A$ chéo hóa được: $A = P D P^{-1}$ với $P = \\begin{bmatrix}-1 & 1 \\\\ 1 & 2\\end{bmatrix}$ và $D = \\begin{bmatrix}-2 & 0 \\\\ 0 & -\\frac{1}{2}\\end{bmatrix}$."
+      },
+      {
+        "id": "DE08_Q18",
+        "type": "trac_nghiem",
+        "question": "Với $m = -2$, hãy tìm tất cả các trị riêng của ma trận $B = 2A^2 + 5A + 6I$.",
+        "options": [
+          "A. $\\{4\\}$.",
+          "B. $\\{2; 3\\}$.",
+          "C. $\\{2\\}$.",
+          "D. $\\{-1; 3\\}$.",
+          "E. $\\{6\\}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Thay các trị riêng $\\lambda_1 = -2, \\lambda_2 = -\\frac{1}{2}$ vào đa thức $g(x) = 2x^2 + 5x + 6$:\n- $g(-2) = 2(4) + 5(-2) + 6 = 4$.\n- $g(-\\frac{1}{2}) = 2(\\frac{1}{4}) + 5(-\\frac{1}{2}) + 6 = 4$.\n**Bước 2:** Tập trị riêng của $B$ là $\\{4\\}$."
+      },
+      {
+        "id": "DE08_Q19",
+        "type": "trac_nghiem",
+        "question": "Tìm $m$ để ma trận $A$ có 1 trị riêng $\\lambda = -1$.",
+        "options": [
+          "A. $m = 2$.",
+          "B. $m = 1$.",
+          "C. $m = 0$.",
+          "D. $m = -1$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** $\\det(A + I) = \\det\\begin{pmatrix}-\\frac{1}{2} & \\frac{1}{2} \\\\ 1 & m+2\\end{pmatrix} = -\\frac{1}{2}(m+2) - \\frac{1}{2} = 0 \\Leftrightarrow m = -3$.\n**Bước 2:** Chọn E (Đáp án khác)."
+      },
+      {
+        "id": "DE08_Q20",
+        "type": "trac_nghiem",
+        "question": "Tìm $m$ để ma trận $A$ có 1 vectơ riêng là $v = (-3, 1)^T$.",
+        "options": [
+          "A. $m = 4/3$.",
+          "B. $m = 2$.",
+          "C. $m = 1/3$.",
+          "D. $m = -1$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính $Av = \\begin{bmatrix}-\\frac{3}{2}(-3) + \\frac{1}{2}(1) \\\\ -3 + m + 1\\end{bmatrix} = \\begin{bmatrix}5 \\\\ m - 2\\end{bmatrix} = \\lambda \\begin{bmatrix}-3 \\\\ 1\\end{bmatrix}$.\n**Bước 2:** Suy ra $\\lambda = -\\frac{5}{3}$ và $m - 2 = -\\frac{5}{3} \\Leftrightarrow m = \\frac{1}{3}$."
+      },
+      {
+        "id": "DE08_Q21",
+        "type": "trac_nghiem",
+        "question": "Với $m = -2$, giả sử một chất điểm ban đầu ở vị trí $(1, 11)^T$ và chuyển động trong mặt phẳng $(Oxy)$ có tọa độ $X(t) = (x(t), y(t))^T$ thỏa mãn hệ phương trình vi phân $X'(t) = \\frac{1}{2} A X(t)$. Tìm tọa độ của chất điểm sau $4\\text{ (s)}$ chuyển động (làm tròn đến 1 chữ số thập phân).",
+        "options": [
+          "A. $(1.4, 3)^T$.",
+          "B. $(2.3, 5.1)^T$.",
+          "C. $(3.1, 2.6)^T$.",
+          "D. $(1.9, 4.3)^T$.",
+          "E. $(1.9, 2.3)^T$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Ma trận $\\frac{1}{2}A$ có các trị riêng $\\mu_1 = -1$ (VTR $(-1,1)^T$) và $\\mu_2 = -\\frac{1}{4}$ (VTR $(1,2)^T$).\n**Bước 2:** Nghiệm tổng quát $X(t) = C_1 e^{-t} \\begin{bmatrix}-1 \\\\ 1\\end{bmatrix} + C_2 e^{-t/4} \\begin{bmatrix}1 \\\\ 2\\end{bmatrix}$. Từ $X(0) = (1, 11)^T$ giải được $C_1 = 3, C_2 = 4$.\n**Bước 3:** Tại $t = 4$: $X(4) = 3e^{-4}\\begin{bmatrix}-1 \\\\ 1\\end{bmatrix} + 4e^{-1}\\begin{bmatrix}1 \\\\ 2\\end{bmatrix} \\approx \\begin{bmatrix}1.42 \\\\ 3.00\\end{bmatrix} \\approx (1.4, 3)^T$."
+      },
+      {
+        "id": "DE08_Q22",
+        "type": "trac_nghiem",
+        "question": "Với giả thiết trong Câu 21, hỏi sau một thời gian dài ($t \\to +\\infty$) chất điểm tiến đến điểm nào?",
+        "options": [
+          "A. $(2, 1)^T$.",
+          "B. $(1, 1)^T$.",
+          "C. $(1, 11)^T$.",
+          "D. $(0, 0)^T$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Khi $t \\to +\\infty$, cả $e^{-t} \\to 0$ và $e^{-t/4} \\to 0$.\n**Bước 2:** Do đó $X(t) \\to (0, 0)^T$."
+      },
+      {
+        "id": "DE08_Q23",
+        "type": "trac_nghiem",
+        "question": "Với giả thiết trong Câu 21, đặt $B = \\frac{1}{2}A$ và $C = \\lim_{n \\to +\\infty} B^n$. Tìm $C$.",
+        "options": [
+          "A. $C = \\begin{bmatrix}-2/3 & 1/3 \\\\ 2/3 & -1/3\\end{bmatrix}$.",
+          "B. $C = \\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}$.",
+          "C. $C = \\begin{bmatrix}-3/4 & 1/4 \\\\ 1/2 & -1/2\\end{bmatrix}$.",
+          "D. Không tồn tại.",
+          "E. Đáp án khác."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Ma trận $B = \\frac{1}{2}A$ có 2 trị riêng là $-1$ và $-\\frac{1}{4}$.\n**Bước 2:** Ta có $B^n = P \\begin{bmatrix}(-1)^n & 0 \\\\ 0 & (-1/4)^n\\end{bmatrix} P^{-1}$. Do $(-1)^n$ dao động không có giới hạn khi $n \\to +\\infty$, nên giới hạn $C$ không tồn tại."
+      },
+      {
+        "id": "DE08_Q24",
+        "type": "trac_nghiem",
+        "question": "Mô hình 4 (Dùng cho Câu 24–28): Chất béo, đạm và hiđrat cacbon tiêu chuẩn mỗi ngày lần lượt là $[45\\text{–}55], [60\\text{–}75], [120\\text{–}150]\\text{ (g)}$. Ma trận hàm lượng 3 loại thực phẩm là $A = \\begin{bmatrix}6 & 12 & 10 \\\\ 10 & 15 & 12 \\\\ 20 & 25 & 35\\end{bmatrix}$ và $f(x) = Ax$.\n\nGiả sử một người một ngày ăn $2$ phần loại 1 và $3$ phần loại 2. Khẳng định nào sau đây đúng về hàm lượng dinh dưỡng người đó ăn so với tiêu chuẩn?",
+        "options": [
+          "A. Chỉ thiếu chất béo.",
+          "B. Chỉ thiếu chất đạm.",
+          "C. Chỉ thiếu chất hiđrat cacbon.",
+          "D. Thiếu đạm và béo.",
+          "E. Thiếu béo và hiđrat cacbon."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính $f(2, 3, 0) = A \\begin{bmatrix}2 \\\\ 3 \\\\ 0\\end{bmatrix} = \\begin{bmatrix}48 \\\\ 65 \\\\ 115\\end{bmatrix}$.\n**Bước 2:** So sánh với tiêu chuẩn: béo $48 \\in [45,55]$ (đủ), đạm $65 \\in [60,75]$ (đủ), hiđrat cacbon $115 < 120$ (thiếu). Vậy chỉ thiếu hiđrat cacbon."
+      },
+      {
+        "id": "DE08_Q25",
+        "type": "trac_nghiem",
+        "question": "Một người muốn có $50\\text{g}$ chất béo, $64\\text{g}$ đạm và $140\\text{g}$ hiđrat cacbon thì số phần thực phẩm loại 1, 2, 3 lần lượt là:",
+        "options": [
+          "A. 1, 2, 2.",
+          "B. 2, 3, 0.",
+          "C. 1, 1, 3.",
+          "D. 2, 1, 1.",
+          "E. 3, 1, 2."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Giải hệ phương trình $Ax = (50, 64, 140)^T$.\n**Bước 2:** Thử trực tiếp $x = (1, 2, 2)^T$: $6(1)+12(2)+10(2)=50$; $10(1)+15(2)+12(2)=64$; $20(1)+25(2)+35(2)=140$ (đúng)."
+      },
+      {
+        "id": "DE08_Q26",
+        "type": "trac_nghiem",
+        "question": "Ma trận của $f$ trong cơ sở $E = \\{(1,0,0), (1,1,0), (0,-1,1)\\}$ là:",
+        "options": [
+          "A. $\\begin{bmatrix}16 & 11 & 33 \\\\ -10 & 0 & -23 \\\\ 20 & 5 & 40\\end{bmatrix}$.",
+          "B. $\\begin{bmatrix}-24 & -52 & -9 \\\\ 30 & 70 & 7 \\\\ 20 & 45 & 10\\end{bmatrix}$.",
+          "C. $\\begin{bmatrix}-16 & 22 & 10 \\\\ -33 & 49 & 22 \\\\ -23 & 33 & 23\\end{bmatrix}$.",
+          "D. $\\begin{bmatrix}18 & 2 & 10 \\\\ 7 & 1 & 2 \\\\ 52 & -9 & 37\\end{bmatrix}$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Ma trận chuyển cơ sở $P = \\begin{bmatrix}1 & 1 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1\\end{bmatrix} \\Rightarrow P^{-1} = \\begin{bmatrix}1 & -1 & -1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1\\end{bmatrix}$.\n**Bước 2:** Tính $A_E = P^{-1} A P = \\begin{bmatrix}-24 & -52 & -9 \\\\ 30 & 70 & 7 \\\\ 20 & 45 & 10\\end{bmatrix}$."
+      },
+      {
+        "id": "DE08_Q27",
+        "type": "trac_nghiem",
+        "question": "Tìm số chiều của $\\text{ker}(f)$.",
+        "options": [
+          "A. 1.",
+          "B. 2.",
+          "C. 0.",
+          "D. 3.",
+          "E. Không tồn tại $\\text{ker}(f)$."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính $\\det(A) = -470 \\neq 0 \\Rightarrow \\text{rank}(A) = 3$.\n**Bước 2:** Suy ra $\\dim(\\text{ker}(f)) = 3 - 3 = 0$."
+      },
+      {
+        "id": "DE08_Q28",
+        "type": "trac_nghiem",
+        "question": "Khẳng định nào sau đây đúng về trị riêng của ma trận $A$?",
+        "options": [
+          "A. $A$ có 2 trị riêng dương và 1 trị riêng âm.",
+          "B. $A$ có 2 trị riêng âm và 1 trị riêng dương.",
+          "C. $A$ có 3 trị riêng dương.",
+          "D. $A$ có 3 trị riêng âm.",
+          "E. Đáp án khác."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Phương trình đặc trưng của $A$ là $-\\lambda^3 + 56\\lambda^2 - 205\\lambda - 470 = 0$.\n**Bước 2:** Giải phương trình thu được 3 trị riêng thực xấp xỉ $\\lambda_1 \\approx 51.87 > 0, \\lambda_2 \\approx 5.71 > 0, \\lambda_3 \\approx -1.59 < 0$. Vậy $A$ có 2 trị riêng dương và 1 trị riêng âm."
+      },
+      {
+        "id": "DE08_Q29",
+        "type": "tu_luan",
+        "question": "Trong không gian Euclide $\\mathbb{R}^2$ với tích vô hướng $(x, y) = 2x_1y_1 + x_1y_2 + x_2y_1 + x_2y_2$, cho tam giác $\\Delta OAB$ với $A(2,0), B(0,3), O(0,0)$.\na) Tìm cơ sở của không gian bù vuông góc của trục hoành $F = \\langle (1; 0) \\rangle$.\nb) Tính diện tích tam giác $\\Delta OAB$ (tính theo tích vô hướng đề bài cho).",
+        "answer": "a) $\\{(-1, 2)\\}$; b) $S_{\\Delta OAB} = 3$.",
+        "solution": "**a)** Vectơ $x = (x_1, x_2) \\in F^{\\perp} \\Leftrightarrow (x, (1,0)) = 0 \\Leftrightarrow 2x_1 + x_2 = 0 \\Leftrightarrow x_2 = -2x_1$.\nVậy một cơ sở của $F^{\\perp}$ là $\\{(1, -2)\\}$ (hoặc $\\{(-1, 2)\\}$).\n**b)** Ta có $\\overrightarrow{OA} = (2, 0)$ và $\\overrightarrow{OB} = (0, 3)$.\n- $\\|\\overrightarrow{OA}\\|^2 = 2(2)^2 = 8$.\n- $\\|\\overrightarrow{OB}\\|^2 = 1(3)^2 = 9$.\n- $(\\overrightarrow{OA}, \\overrightarrow{OB}) = 2(0) + 2(3) + 0(0) + 0(3) = 6$.\nDiện tích tam giác $\\Delta OAB$ là:\n$$S_{\\Delta OAB} = \\frac{1}{2}\\sqrt{\\|\\overrightarrow{OA}\\|^2 \\|\\overrightarrow{OB}\\|^2 - (\\overrightarrow{OA}, \\overrightarrow{OB})^2} = \\frac{1}{2}\\sqrt{8 \\cdot 9 - 6^2} = \\frac{1}{2}\\sqrt{36} = 3$$"
+      }
+    ]
+  },
+  {
+    "exam_id": "DE_09",
+    "exam_title": "Đề cuối kỳ Đại số tuyến tính HK221 – Ca 1 (Mã đề 2912 – Đề số 09)",
+    "duration": 100,
+    "questions": [
+      {
+        "id": "DE09_Q01",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$. Biết $f(1; 1) = (1; 7), \\; f(2; 3) = (4; 18)$. Tìm một cơ sở $E$ để ma trận của $f$ trong cơ sở này là ma trận chéo.",
+        "options": [
+          "A. $\\{(2; -1), (4; 3)\\}$.",
+          "B. $\\{(2; -1), (1; 3)\\}$.",
+          "C. $\\{(1; -1), (1; 3)\\}$.",
+          "D. $\\{(2; 0), (0; 3)\\}$.",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tìm ma trận chính tắc $A = \\begin{bmatrix}1 & 4 \\\\ 7 & 18\\end{bmatrix} \\begin{bmatrix}1 & 2 \\\\ 1 & 3\\end{bmatrix}^{-1} = \\begin{bmatrix}-5 & 6 \\\\ 3 & 4\\end{bmatrix}$.\n**Bước 2:** Tìm trị riêng của $A$: $\\det(A - \\lambda I) = \\lambda^2 + \\lambda - 38$? Khoan, kiểm tra lại: $A = \\begin{bmatrix}1 & 4 \\\\ 7 & 18\\end{bmatrix} \\begin{bmatrix}3 & -2 \\\\ -1 & 1\\end{bmatrix} = \\begin{bmatrix}-1 & 2 \\\\ 3 & 4\\end{bmatrix}$.\n**Bước 3:** Trị riêng của $A$ là $\\lambda_1 = -2$ (VTR $(2, -1)^T$) và $\\lambda_2 = 5$ (VTR $(1, 3)^T$). Cơ sở chéo hóa là $\\{(2; -1), (1; 3)\\}$."
+      },
+      {
+        "id": "DE09_Q02",
+        "type": "trac_nghiem",
+        "question": "Xét mô hình Input-Output mở của một quốc gia gồm 3 ngành kinh tế công nghiệp, nông nghiệp và dịch vụ với ma trận hệ số đầu vào là $A = \\begin{bmatrix}0.1 & 0.3 & 0.2 \\\\ 0.4 & 0.2 & 0.3 \\\\ 0.2 & 0.3 & 0.2\\end{bmatrix}$. Biết rằng trong năm 2022, tổng giá trị sản phẩm dành cho tiêu dùng và xuất khẩu lần lượt là $3, 3, 4$ tỉ USD. Hãy tính tổng giá trị sản phẩm mà ngành công nghiệp đã làm ra trong năm 2022 (làm tròn đến đơn vị tỉ USD).",
+        "options": [
+          "A. 11 tỉ USD.",
+          "B. 14 tỉ USD.",
+          "C. 12 tỉ USD.",
+          "D. 10 tỉ USD.",
+          "E. 13 tỉ USD."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Giải hệ phương trình $(I - A)X = D$ với $D = (3, 3, 4)^T$:\n$$\\begin{bmatrix}0.9 & -0.3 & -0.2 \\\\ -0.4 & 0.8 & -0.3 \\\\ -0.2 & -0.3 & 0.8\\end{bmatrix} \\begin{bmatrix}x_1 \\\\ x_2 \\\\ x_3\\end{bmatrix} = \\begin{bmatrix}3 \\\\ 3 \\\\ 4\\end{bmatrix}$$\n**Bước 2:** Giải hệ thu được $x_1 \\approx 10.92 \\approx 11$ tỉ USD."
+      },
+      {
+        "id": "DE09_Q03",
+        "type": "trac_nghiem",
+        "question": "Một trị riêng của ma trận $A = \\begin{bmatrix}2 & 1 \\\\ -9 & 2\\end{bmatrix}$ là:",
+        "options": [
+          "A. $2 + i$.",
+          "B. $1 - 2i$.",
+          "C. $3 + 2i$.",
+          "D. $1 + 2i$.",
+          "E. $2 + 3i$."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Phương trình đặc trưng: $(2 - \\lambda)^2 + 9 = 0 \\Leftrightarrow \\lambda = 2 \\pm 3i$."
+      },
+      {
+        "id": "DE09_Q04",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị thực của $m$ để dạng toàn phương $Q(X) = -4x_1^2 + mx_2^2 - x_3^2 + 2x_1x_2 + 4x_1x_3 - 6x_2x_3$ xác định âm.",
+        "options": [
+          "A. $m > 0$.",
+          "B. $m < 0$.",
+          "C. $\\forall m \\in \\mathbb{R}$.",
+          "D. $m \\in \\emptyset$.",
+          "E. $m < -1/4$."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Ma trận đối xứng của $Q$ là $M = \\begin{bmatrix}-4 & 1 & 2 \\\\ 1 & m & -3 \\\\ 2 & -3 & -1\\end{bmatrix}$.\n**Bước 2:** Theo tiêu chuẩn Sylvester, $Q$ xác định âm khi $\\Delta_1 < 0, \\Delta_2 > 0, \\Delta_3 < 0$. Tuy nhiên tính $\\Delta_3 = \\det(M) = 25 > 0$ với mọi $m$, nên không tồn tại $m$ thỏa mãn ($m \\in \\emptyset$)."
+      },
+      {
+        "id": "DE09_Q05",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^3$, cho dạng toàn phương $Q(x_1; x_2; x_3) = 2x_1^2 + 3x_2^2 + x_3^2 - 2x_1x_2 + 4x_1x_3$. Ký hiệu chỉ số dương và chỉ số âm quán tính lần lượt là $CS(+)$ và $CS(-)$. Khẳng định nào sau đây đúng?",
+        "options": [
+          "A. $CS(+) = 1, \\; CS(-) = 1$.",
+          "B. $CS(+) = 3, \\; CS(-) = 0$.",
+          "C. $CS(+) = 2, \\; CS(-) = 1$.",
+          "D. $CS(+) = 1, \\; CS(-) = 2$.",
+          "E. $CS(+) = 0, \\; CS(-) = 3$."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Ma trận đối xứng $M = \\begin{bmatrix}2 & -1 & 2 \\\\ -1 & 3 & 0 \\\\ 2 & 0 & 1\\end{bmatrix}$ có các định thức con chính: $\\Delta_1 = 2 > 0, \\Delta_2 = 5 > 0, \\Delta_3 = -7 < 0$.\n**Bước 2:** Dãy dấu của $(1, \\Delta_1, \\Delta_2, \\Delta_3)$ là $(+, +, +, -)$ có 1 lần đổi dấu $\\Rightarrow CS(-) = 1$ và $CS(+) = 2$."
+      },
+      {
+        "id": "DE09_Q06",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $\\mathbb{R}^2$, cho tích vô hướng $(x, y) = 2x_1y_1 + 3x_2y_2$. Tính khoảng cách từ vectơ $v = (2, -1)$ đến không gian con $F = \\{(x_1, x_2) \\mid x_1 - 3x_2 = 0\\}$.",
+        "options": [
+          "A. $\\frac{2}{\\sqrt{7}}$.",
+          "B. $\\frac{5\\sqrt{14}}{7}$.",
+          "C. $\\frac{10\\sqrt{26}}{7}$.",
+          "D. $\\frac{5\\sqrt{7}}{14}$.",
+          "E. Tất cả đều sai."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** $F = \\langle u = (3, 1) \\rangle$. Hình chiếu của $v = (2, -1)$ xuống $F$ là:\n$$p = \\frac{(v, u)}{(u, u)} u = \\frac{2(2)(3) + 3(-1)(1)}{2(3)^2 + 3(1)^2}(3, 1) = \\frac{9}{21}(3, 1) = \\left(\\frac{9}{7}, \\frac{3}{7}\\right)$$\n**Bước 2:** Khoảng cách $d(v, F) = \\|v - p\\| = \\left\\|\\left(\\frac{5}{7}, -\\frac{10}{7}\\right)\\right\\| = \\sqrt{2\\left(\\frac{5}{7}\\right)^2 + 3\\left(-\\frac{10}{7}\\right)^2} = \\frac{5\\sqrt{14}}{7}$."
+      },
+      {
+        "id": "DE09_Q07",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A = \\begin{bmatrix}1 & 1 & 1 \\\\ 2 & 1 & 3 \\\\ 3 & 2 & 0\\end{bmatrix}$. Vectơ nào sau đây là vectơ riêng ứng với trị riêng $\\lambda = -2$ của ma trận $A$?",
+        "options": [
+          "A. $(0; 1; -1)^T$.",
+          "B. $(2; 7; 0)^T$.",
+          "C. $(1; 4; 3)^T$.",
+          "D. $(3; 2; -2)^T$.",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Thử $v = (0, 1, -1)^T$: $Av = (0, -2, 2)^T = -2(0, 1, -1)^T$. Đúng."
+      },
+      {
+        "id": "DE09_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho dạng toàn phương $f(x_1, x_2) = x_1^2 + 2x_1x_2 + 4x_2^2$. Khẳng định nào sau đây là đúng?",
+        "options": [
+          "A. $f$ xác định âm.",
+          "B. $f$ xác định dương.",
+          "C. $f$ bán xác định âm.",
+          "D. $f$ bán xác định dương.",
+          "E. $f$ không xác định dấu."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Viết lại $f(x_1, x_2) = (x_1 + x_2)^2 + 3x_2^2 > 0$ với mọi $(x_1, x_2) \\neq (0, 0)$. Vậy $f$ xác định dương."
+      },
+      {
+        "id": "DE09_Q09",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^3$, $f(x_1; x_2) = (2x_1 + x_2; x_1 - 2x_2; 3x_1 + x_2)$. Vectơ nào sau đây thuộc $\\text{Im}(f)$?",
+        "options": [
+          "A. $(5; 7; 2)$.",
+          "B. $(3; -1; 0)$.",
+          "C. $(2; 1; 1)$.",
+          "D. $(0; 1; 1)$.",
+          "E. $(1; 8; 3)$."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Với $y = (1, 8, 3)$, giải $\\begin{cases} 2x_1 + x_2 = 1 \\\\ x_1 - 2x_2 = 8 \\end{cases} \\Leftrightarrow x_1 = 2, x_2 = -3$.\n**Bước 2:** Kiểm tra thành phần 3: $3(2) + (-3) = 3$ (thỏa mãn). Vậy $(1; 8; 3) \\in \\text{Im}(f)$."
+      },
+      {
+        "id": "DE09_Q10",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^3$ cho dạng toàn phương $Q(X)$ có ma trận là $A = \\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 1 & 3 \\\\ 3 & 3 & 1\\end{bmatrix}$. Tính $Q(1; 2; 3)$.",
+        "options": [
+          "A. 24.",
+          "B. 6.",
+          "C. 76.",
+          "D. 12.",
+          "E. 48."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** $Q(1, 2, 3) = \\begin{bmatrix}1 & 2 & 3\\end{bmatrix} \\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 1 & 3 \\\\ 3 & 3 & 1\\end{bmatrix} \\begin{bmatrix}1 \\\\ 2 \\\\ 3\\end{bmatrix} = \\begin{bmatrix}14 & 13 & 12\\end{bmatrix} \\begin{bmatrix}1 \\\\ 2 \\\\ 3\\end{bmatrix} = 14 + 26 + 36 = 76$."
+      },
+      {
+        "id": "DE09_Q11",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^3$, cho dạng toàn phương $f(x_1; x_2; x_3) = x_1^2 + 2x_2^2 + mx_3^2 - 6x_1x_2 + 4x_1x_3 + 2x_2x_3$. Tìm tất cả các giá trị thực của $m$ để $f$ là dạng toàn phương không xác định dấu.",
+        "options": [
+          "A. $m = 45$.",
+          "B. $m < 0$.",
+          "C. $\\forall m \\in \\mathbb{R}$.",
+          "D. $m > 45$.",
+          "E. $m = 0$."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Xét 2 định thức con chính đầu tiên: $\\Delta_1 = 1 > 0$ và $\\Delta_2 = \\det\\begin{pmatrix}1 & -3 \\\\ -3 & 2\\end{pmatrix} = -7 < 0$.\n**Bước 2:** Do $f(1, 0, 0) = 1 > 0$ và $f(1, 1, 0) = 1 + 2 - 6 = -3 < 0$ không phụ thuộc vào $m$, nên $f$ luôn không xác định dấu với mọi $m \\in \\mathbb{R}$."
+      },
+      {
+        "id": "DE09_Q12",
+        "type": "trac_nghiem",
+        "question": "Cho $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, $f(x_1; x_2) = (x_2; x_1)$. Tìm ma trận của $f$ trong cơ sở $E = \\{(1; 1), (2; 3)\\}$.",
+        "options": [
+          "A. $\\begin{bmatrix}1 & 0 \\\\ 5 & -1\\end{bmatrix}$.",
+          "B. $\\begin{bmatrix}1 & 5 \\\\ 0 & -1\\end{bmatrix}$.",
+          "C. $\\begin{bmatrix}5 & -3 \\\\ 8 & -5\\end{bmatrix}$.",
+          "D. $\\begin{bmatrix}5 & 8 \\\\ -3 & -5\\end{bmatrix}$.",
+          "E. $\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}$."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** $A_E = P^{-1} A P = \\begin{bmatrix}3 & -2 \\\\ -1 & 1\\end{bmatrix} \\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix} \\begin{bmatrix}1 & 2 \\\\ 1 & 3\\end{bmatrix} = \\begin{bmatrix}1 & 5 \\\\ 0 & -1\\end{bmatrix}$."
+      },
+      {
+        "id": "DE09_Q13",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A$ có đúng một trị riêng $\\lambda = 2$. Trị riêng của ma trận $B = A^3 - 3A + 4A^{-1}$ là:",
+        "options": [
+          "A. 4.",
+          "B. 8.",
+          "C. $\\frac{1}{4}$.",
+          "D. 2.",
+          "E. $\\frac{1}{2}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Trị riêng của $B$ là $\\lambda^3 - 3\\lambda + 4\\lambda^{-1} = 2^3 - 3(2) + \\frac{4}{2} = 8 - 6 + 2 = 4$."
+      },
+      {
+        "id": "DE09_Q14",
+        "type": "trac_nghiem",
+        "question": "Trong hệ trục tọa độ $Oxy$, cho tích vô hướng $(u, v) = 3u_1v_1 + u_2v_2$ và tam giác $OAB$ (như hình vẽ). Khẳng định nào sau đây đúng?",
+        "svg": "<svg viewBox='0 0 260 210' xmlns='http://www.w3.org/2000/svg' style='max-width:260px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><defs><marker id='arr14' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1e293b'/></marker></defs><g stroke='#cbd5e1' stroke-width='1'><line x1='30' y1='105' x2='225' y2='105'/><line x1='30' y1='40' x2='225' y2='40'/><line x1='115' y1='25' x2='115' y2='190'/><line x1='185' y1='25' x2='185' y2='190'/></g><line x1='30' y1='170' x2='235' y2='170' stroke='#1e293b' stroke-width='1.5' marker-end='url(#arr14)'/><line x1='45' y1='195' x2='45' y2='20' stroke='#1e293b' stroke-width='1.5' marker-end='url(#arr14)'/><polygon points='45,170 185,170 115,49' fill='none' stroke='#0f172a' stroke-width='2'/><line x1='45' y1='49' x2='115' y2='49' stroke='#475569' stroke-width='1.2' stroke-dasharray='3,3'/><text x='240' y='174' font-size='14' font-style='italic' fill='#0f172a'>x</text><text x='28' y='24' font-size='14' font-style='italic' fill='#0f172a'>y</text><text x='25' y='188' font-size='14' font-style='italic' fill='#0f172a'>O</text><text x='111' y='188' font-size='13' fill='#0f172a'>1</text><text x='181' y='188' font-size='13' fill='#0f172a'>2</text><text x='194' y='162' font-size='14' font-style='italic' fill='#0f172a'>A</text><text x='110' y='40' font-size='14' font-style='italic' fill='#0f172a'>B</text><text x='16' y='54' font-size='13' fill='#0f172a'>√3</text></svg>",
+        "options": [
+          "A. $\\Delta OAB$ vuông cân tại $A$.",
+          "B. $\\Delta OAB$ cân tại $O$.",
+          "C. $\\Delta OAB$ vuông cân tại $B$.",
+          "D. $\\Delta OAB$ là tam giác đều.",
+          "E. Các câu khác sai."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Từ hình vẽ ta có $O(0,0), A(2,0), B(1,\\sqrt{3}) \\Rightarrow \\overrightarrow{OA}=(2,0), \\overrightarrow{OB}=(1,\\sqrt{3}), \\overrightarrow{AB}=(-1,\\sqrt{3})$.\n**Bước 2:** Tính bình phương độ dài các cạnh theo tích vô hướng $(u,v) = 3u_1v_1 + u_2v_2$:\n- $OA^2 = 3(2)^2 = 12$.\n- $OB^2 = 3(1)^2 + (\\sqrt{3})^2 = 6$.\n- $AB^2 = 3(-1)^2 + (\\sqrt{3})^2 = 6$.\n**Bước 3:** Vì $OB = AB = \\sqrt{6}$ và $OB^2 + AB^2 = 12 = OA^2$, nên $\\Delta OAB$ vuông cân tại $B$."
+      },
+      {
+        "id": "DE09_Q15",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A$ có 3 trị riêng là $0, 1, 2$ và 3 vectơ riêng tương ứng lần lượt là $(1; 1; 1), (1; 1; 2), (2; 1; 1)$. Phần tử đầu tiên ($a_{11}$) của ma trận $A$ là:",
+        "options": [
+          "A. 0.",
+          "B. 3.",
+          "C. 2.",
+          "D. 1.",
+          "E. 4."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Lập $P = \\begin{bmatrix}1 & 1 & 2 \\\\ 1 & 1 & 1 \\\\ 1 & 2 & 1\\end{bmatrix}$ và $D = \\text{diag}(0, 1, 2)$.\n**Bước 2:** Tính $A = P D P^{-1}$, phần tử $a_{11} = 4$."
+      },
+      {
+        "id": "DE09_Q16",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^3$, $f(x_1; x_2) = (x_1 + x_2; x_1 - 2x_2; 3x_1 + x_2)$. Biết $f(a; b) = (1; 4; 5)$. Hãy tính $a + b$.",
+        "options": [
+          "A. 0.",
+          "B. 1.",
+          "C. -1.",
+          "D. 2.",
+          "E. -2."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Thành phần đầu tiên của $f(a; b)$ chính là $a + b = 1$."
+      },
+      {
+        "id": "DE09_Q17",
+        "type": "trac_nghiem",
+        "question": "Cho giá của một cổ phiếu trong năm 2022 như sau: tháng 1 là $10\\text{ USD}$, tháng 2 là $13\\text{ USD}$, tháng 3 là $14\\text{ USD}$ và tháng 4 là $16\\text{ USD}$. Giả sử giá cổ phiếu theo quy luật tuyến tính $p(t) = at + b$. Hãy dùng phương pháp bình phương cực tiểu dự đoán giá cổ phiếu này trong tháng 5.",
+        "options": [
+          "A. 18 USD.",
+          "B. 17 USD.",
+          "C. 17.5 USD.",
+          "D. 16 USD.",
+          "E. 16.5 USD."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Lập hệ chuẩn $A^T A \\begin{bmatrix}a \\\\ b\\end{bmatrix} = A^T y$ với $A = \\begin{bmatrix}1 & 1 \\\\ 2 & 1 \\\\ 3 & 1 \\\\ 4 & 1\\end{bmatrix}, y = \\begin{bmatrix}10 \\\\ 13 \\\\ 14 \\\\ 16\\end{bmatrix}$:\n$$\\begin{bmatrix}30 & 10 \\\\ 10 & 4\\end{bmatrix} \\begin{bmatrix}a \\\\ b\\end{bmatrix} = \\begin{bmatrix}142 \\\\ 53\\end{bmatrix} \\Leftrightarrow a = 1.9, \\; b = 8.5$$\n**Bước 2:** Dự đoán tháng 5: $p(5) = 1.9(5) + 8.5 = 18\\text{ USD}$."
+      },
+      {
+        "id": "DE09_Q18",
+        "type": "trac_nghiem",
+        "question": "Tìm giá trị của $m$ để vectơ $x = (1; 1)^T$ là một vectơ riêng của ma trận $A = \\begin{bmatrix}5 & 1 \\\\ 3 & m\\end{bmatrix}$.",
+        "options": [
+          "A. $m = 2$.",
+          "B. $m = 0$.",
+          "C. $m = 1$.",
+          "D. $m = 3$.",
+          "E. $m = -1$."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** $Ax = (6, 3+m)^T = \\lambda(1, 1)^T \\Rightarrow 3 + m = 6 \\Leftrightarrow m = 3$."
+      },
+      {
+        "id": "DE09_Q19",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$. Biết $f(1; 1; 2) = (2; 1; 1), \\; f(2; -1; 3) = (3; 2; 4), \\; f(1; -2; 4) = (1; 0; -2)$. Một cơ sở của $\\text{Im}(f)$ là:",
+        "options": [
+          "A. $\\{(2; 1; 1), (3; 2; 4), (1; 0; -2)\\}$.",
+          "B. $\\{(-1; 1; 1), (2; 4; 1), (3; 1; 5)\\}$.",
+          "C. $\\{(3; 2; -2), (1; 1; 4)\\}$.",
+          "D. $\\{(2; 1; 1), (0; 1; 5)\\}$.",
+          "E. Các câu khác sai."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Vì 3 vectơ nguồn độc lập tuyến tính, $\\text{Im}(f) = \\langle (2,1,1), (3,2,4), (1,0,-2) \\rangle$.\n**Bước 2:** Đưa ma trận hàng về dạng bậc thang: $\\begin{bmatrix}2 & 1 & 1 \\\\ 3 & 2 & 4 \\\\ 1 & 0 & -2\\end{bmatrix} \\to \\begin{bmatrix}2 & 1 & 1 \\\\ 0 & 1 & 5 \\\\ 0 & 0 & 0\\end{bmatrix}$. Vậy một cơ sở của $\\text{Im}(f)$ là $\\{(2; 1; 1), (0; 1; 5)\\}$."
+      },
+      {
+        "id": "DE09_Q20",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết $\\forall x \\in \\mathbb{R}^3, \\; f(x) = 0$. Tìm một cơ sở của $\\text{ker}(f)$.",
+        "options": [
+          "A. $\\{(0,0,1); (0,1,0); (1,1,0)\\}$.",
+          "B. $\\{(0,0,1)\\}$.",
+          "C. Không tồn tại.",
+          "D. $\\{(0,0,1); (0,1,0)\\}$.",
+          "E. Tất cả đều sai."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Do $f(x) = 0, \\; \\forall x \\in \\mathbb{R}^3$ nên $\\text{ker}(f) = \\mathbb{R}^3$.\n**Bước 2:** Tập 3 vectơ độc lập tuyến tính $\\{(0,0,1), (0,1,0), (1,1,0)\\}$ là một cơ sở của $\\mathbb{R}^3$."
+      },
+      {
+        "id": "DE09_Q21",
+        "type": "trac_nghiem",
+        "question": "Cho ma trận $A = \\begin{bmatrix}4 & -1 & 2 \\\\ 2 & 1 & 4 \\\\ 3 & -3 & 9\\end{bmatrix}$ và vectơ $x = \\begin{bmatrix}1 \\\\ 3 \\\\ m\\end{bmatrix}$. Tìm tất cả các giá trị thực của $m$ để $x$ là một vectơ riêng của $A$.",
+        "options": [
+          "A. $m = 0$.",
+          "B. $m = 2$.",
+          "C. $m = -1$.",
+          "D. $m = -2$.",
+          "E. $m = 1$."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** $Ax = (1 + 2m, 5 + 4m, -6 + 9m)^T = \\lambda(1, 3, m)^T$.\n**Bước 2:** Từ hai hàng đầu: $\\lambda = 1 + 2m$ và $5 + 4m = 3(1 + 2m) \\Leftrightarrow m = 1$ (khi đó $\\lambda = 3$, thỏa mãn hàng 3: $-6 + 9 = 3$)."
+      },
+      {
+        "id": "DE09_Q22",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^4 \\to \\mathbb{R}^3$. Biết rằng $\\text{Ker}(f)$ có một cơ sở là $\\{(-1,0,1,0), (0,-1,0,2)\\}$. Tìm số chiều của $\\text{Im}(f)$.",
+        "options": [
+          "A. 1.",
+          "B. 3.",
+          "C. 2.",
+          "D. 0.",
+          "E. 4."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Theo định lý hạng-số khuyết: $\\dim(\\text{Im}(f)) = 4 - \\dim(\\text{Ker}(f)) = 4 - 2 = 2$."
+      },
+      {
+        "id": "DE09_Q23",
+        "type": "trac_nghiem",
+        "question": "Độ tuổi của cá Basa được phân ra làm 3 lớp: lớp I (0–6 tháng, chưa sinh sản), lớp II (6–12 tháng, mỗi con cái sinh trung bình 3 con cái), lớp III (từ 12 tháng trở lên, mỗi con cái sinh trung bình 4 con cái). Tỉ lệ sống sót của con cái lần lượt là $80\\%, 90\\%, 100\\%$. Ban đầu nuôi $1000$ con cá con (500 cái, 500 đực, tỉ lệ 1:1 không đổi). Sau 18 tháng, vớt cá lớp II và lớp III để bán. Tính số lượng cá còn lại trong hồ.",
+        "options": [
+          "A. 2880.",
+          "B. 1920.",
+          "C. 1440.",
+          "D. 720.",
+          "E. 3840."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Ma trận Leslie (chu kỳ 6 tháng) cho cá cái: $L = \\begin{bmatrix}0 & 3 & 4 \\\\ 0.8 & 0 & 0 \\\\ 0 & 0.9 & 1\\end{bmatrix}$, $x_0 = (500, 0, 0)^T$.\n**Bước 2:** Sau 18 tháng ($k = 3$ chu kỳ): $x_1 = (0, 400, 0)^T, \\; x_2 = (1200, 0, 360)^T, \\; x_3 = (1440, 960, 360)^T$.\n**Bước 3:** Vớt lớp II và III thì còn lại cá lớp I: $1440$ con cái $\\Rightarrow$ tổng số cá còn lại (cả đực và cái) là $2 \\times 1440 = 2880$ con."
+      },
+      {
+        "id": "DE09_Q24",
+        "type": "trac_nghiem",
+        "question": "Trong một thành phố, người dân dùng 3 loại mạng viễn thông $X, Y, Z$. Sau mỗi năm, có $8\\%$ khách của $X$ sang $Y$, $12\\%$ sang $Z$; $5\\%$ của $Y$ sang $X$, $10\\%$ sang $Z$; $10\\%$ của $Z$ sang $X$, $5\\%$ sang $Y$. Khi đạt trạng thái cân bằng, mạng $Z$ chiếm bao nhiêu thị phần? (làm tròn 2 chữ số thập phân).",
+        "options": [
+          "A. 28,46%.",
+          "B. 50%.",
+          "C. 42,28%.",
+          "D. 29,27%.",
+          "E. Kết quả khác."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Ma trận Markov $M = \\begin{bmatrix}0.80 & 0.05 & 0.10 \\\\ 0.08 & 0.85 & 0.05 \\\\ 0.12 & 0.10 & 0.85\\end{bmatrix}$.\n**Bước 2:** Giải $(M - I)q = 0$ với $x + y + z = 1$ thu được $z = \\frac{52}{123} \\approx 42.28\\%$."
+      },
+      {
+        "id": "DE09_Q25",
+        "type": "trac_nghiem",
+        "question": "Cho số thực $m$ và ma trận $A = \\begin{bmatrix}1 & 1 & 1 \\\\ 0 & 3 & m \\\\ 0 & 0 & 3\\end{bmatrix}$. Tìm $m$ để $A$ chéo hóa được.",
+        "options": [
+          "A. $m = 0$.",
+          "B. $\\forall m \\in \\mathbb{R}$.",
+          "C. $m = 1$.",
+          "D. $m = 3$.",
+          "E. $\\nexists m \\in \\mathbb{R}$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Trị riêng kép $\\lambda = 3$ có bội đại số bằng 2. Để $A$ chéo hóa được cần $\\text{rank}(A - 3I) = 3 - 2 = 1$.\n**Bước 2:** $A - 3I = \\begin{bmatrix}-2 & 1 & 1 \\\\ 0 & 0 & m \\\\ 0 & 0 & 0\\end{bmatrix}$ có hạng bằng 1 khi và chỉ khi $m = 0$."
+      },
+      {
+        "id": "DE09_Q26",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^2$, cho tích vô hướng $(x; y) = x_1y_1 + 2x_2y_2 - x_1y_2 - x_2y_1$. Hình chiếu vuông góc của vectơ $(1; 1)$ xuống không gian con $F = \\langle (2; -1) \\rangle$ là:",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $(2; -1)$.",
+          "C. $(4; -2)$.",
+          "D. $(4; 3)$.",
+          "E. $(1; 2)$."
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Với $v = (1, 1)$ và $u = (2, -1)$, ta tính $(v, u) = -1$ và $(u, u) = 10$.\n**Bước 2:** Hình chiếu $p = \\frac{-1}{10}(2, -1) = \\left(-\\frac{1}{5}, \\frac{1}{10}\\right)$. Chọn A."
+      },
+      {
+        "id": "DE09_Q27",
+        "type": "trac_nghiem",
+        "question": "Cho $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ có ma trận của $f$ trong cơ sở $E = \\{(1; 1), (2; 3)\\}$ là $\\begin{bmatrix}5 & 8 \\\\ -3 & -5\\end{bmatrix}$. Tìm $f(-1; 1)$.",
+        "options": [
+          "A. $(1; -1)$.",
+          "B. $(89; -34)$.",
+          "C. $(29; -21)$.",
+          "D. $(1; 6)$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tọa độ của $x = (-1, 1)^T$ trong cơ sở $E$ là $[x]_E = \\begin{bmatrix}1 & 2 \\\\ 1 & 3\\end{bmatrix}^{-1} \\begin{bmatrix}-1 \\\\ 1\\end{bmatrix} = \\begin{bmatrix}-5 \\\\ 2\\end{bmatrix}$.\n**Bước 2:** $[f(x)]_E = \\begin{bmatrix}5 & 8 \\\\ -3 & -5\\end{bmatrix} \\begin{bmatrix}-5 \\\\ 2\\end{bmatrix} = \\begin{bmatrix}-9 \\\\ 5\\end{bmatrix} \\Rightarrow f(x) = -9(1,1) + 5(2,3) = (1, 6)$."
+      },
+      {
+        "id": "DE09_Q28",
+        "type": "trac_nghiem",
+        "question": "Trong không gian $P_2[x]$ với tích vô hướng $(p, q) = \\int_{0}^{1} p(x)q(x)dx$, cho không gian con $F = \\{p(x) \\mid p(1) = 0\\}$. Tìm số chiều của không gian con $F^{\\perp}$.",
+        "options": [
+          "A. 0.",
+          "B. 3.",
+          "C. 1.",
+          "D. 2.",
+          "E. 4."
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** $\\dim(P_2[x]) = 3$. Điều kiện $p(1) = a + b + c = 0$ là 1 ràng buộc tuyến tính độc lập nên $\\dim(F) = 3 - 1 = 2$.\n**Bước 2:** Suy ra $\\dim(F^{\\perp}) = 3 - 2 = 1$."
+      },
+      {
+        "id": "DE09_Q29",
+        "type": "trac_nghiem",
+        "question": "Bằng phương pháp trị riêng, hãy giải hệ phương trình vi phân tuyến tính thuần nhất $\\begin{cases} x_1'(t) = x_1(t) + x_2(t) \\\\ x_2'(t) = 6x_1(t) \\end{cases}$.",
+        "options": [
+          "A. $\\begin{cases} x_1(t) = 3C_1e^{-2t} - 2C_2e^{3t} \\\\ x_2(t) = 4C_1e^{-2t} + C_2e^{3t} \\end{cases}$",
+          "B. $\\begin{cases} x_1(t) = C_1e^{2t} + C_2e^{-3t} \\\\ x_2(t) = -3C_1e^{2t} + 2C_2e^{-3t} \\end{cases}$",
+          "C. $\\begin{cases} x_1(t) = 3C_1e^{2t} - 2C_2e^{-3t} \\\\ x_2(t) = 4C_1e^{2t} + C_2e^{-3t} \\end{cases}$",
+          "D. $\\begin{cases} x_1(t) = C_1e^{-2t} + C_2e^{3t} \\\\ x_2(t) = -3C_1e^{-2t} + 2C_2e^{3t} \\end{cases}$",
+          "E. Đáp án khác."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Ma trận hệ số $A = \\begin{bmatrix}1 & 1 \\\\ 6 & 0\\end{bmatrix}$ có trị riêng $\\lambda_1 = -2$ (VTR $(1, -3)^T$) và $\\lambda_2 = 3$ (VTR $(1, 2)^T$).\n**Bước 2:** Nghiệm tổng quát: $x_1(t) = C_1 e^{-2t} + C_2 e^{3t}, \\; x_2(t) = -3C_1 e^{-2t} + 2C_2 e^{3t}$."
+      },
+      {
+        "id": "DE09_Q30",
+        "type": "trac_nghiem",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, biến hình $(A)$ thành hình $(B)$. Tìm ma trận biểu diễn của $f$ trong cơ sở chính tắc.",
+        "svg": "<svg viewBox='0 0 340 165' xmlns='http://www.w3.org/2000/svg' style='max-width:340px;background:#fff;border-radius:8px;border:1px solid #e2e8f0'><defs><marker id='arr30' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1e293b'/></marker></defs><g transform='translate(0,0)'><text x='10' y='22' font-size='12' font-weight='bold' fill='#334155'>(A)</text><line x1='20' y1='85' x2='150' y2='85' stroke='#1e293b' stroke-width='1.2' marker-end='url(#arr30)'/><line x1='85' y1='150' x2='85' y2='15' stroke='#1e293b' stroke-width='1.2' marker-end='url(#arr30)'/><polygon points='85,55 111,70 111,100 85,115 59,100 59,70' fill='#6366f1' opacity='0.9'/><text x='85' y='90' text-anchor='middle' font-size='14' font-weight='bold' fill='#ffffff'>BK</text><circle cx='85' cy='55' r='2.5' fill='#0f172a'/><circle cx='59' cy='85' r='2.5' fill='#0f172a'/><text x='91' y='52' font-size='11' fill='#0f172a'>(0, 1)</text><text x='8' y='98' font-size='10' fill='#0f172a'>(-√3/2, 0)</text><text x='153' y='89' font-size='12' font-style='italic' fill='#0f172a'>x</text><text x='72' y='20' font-size='12' font-style='italic' fill='#0f172a'>y</text></g><g transform='translate(175,0)'><text x='5' y='22' font-size='12' font-weight='bold' fill='#334155'>(B)</text><line x1='10' y1='85' x2='155' y2='85' stroke='#1e293b' stroke-width='1.2' marker-end='url(#arr30)'/><line x1='75' y1='155' x2='75' y2='15' stroke='#1e293b' stroke-width='1.2' marker-end='url(#arr30)'/><polygon points='75,40 114,62.5 114,107.5 75,130 36,107.5 36,62.5' fill='#6366f1' opacity='0.9'/><text x='75' y='85' text-anchor='middle' font-size='16' font-weight='bold' fill='#ffffff' transform='rotate(180 75 85)'>BK</text><circle cx='75' cy='130' r='2.5' fill='#0f172a'/><circle cx='114' cy='85' r='2.5' fill='#0f172a'/><text x='79' y='145' font-size='11' fill='#0f172a'>(0, -3/2)</text><text x='117' y='78' font-size='10' fill='#0f172a'>(3√3/4, 0)</text><text x='62' y='20' font-size='12' font-style='italic' fill='#0f172a'>y</text></g></svg>",
+        "options": [
+          "A. $-\\frac{2}{3}\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$.",
+          "B. $-\\frac{3}{2}\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$.",
+          "C. $\\frac{2}{3}\\begin{bmatrix}0 & 1 \\\\ -1 & 0\\end{bmatrix}$.",
+          "D. $\\frac{3}{2}\\begin{bmatrix}-1 & 1 \\\\ 1 & -1\\end{bmatrix}$.",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Quan sát hình vẽ, ảnh của $(0, 1)$ là $(0, -\\frac{3}{2})$ và ảnh của $(-\\frac{\\sqrt{3}}{2}, 0)$ là $(\\frac{3\\sqrt{3}}{4}, 0)$, đồng thời chữ BK bị xoay ngược $180^\\circ$ và phóng to $1.5$ lần.\n**Bước 2:** Đây là phép vị tự tâm $O$ tỉ số $k = -\\frac{3}{2}$, có ma trận $-\\frac{3}{2}\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$."
+      },
+      {
+        "id": "DE09_Q31",
+        "type": "trac_nghiem",
+        "question": "Trong $\\mathbb{R}^2$, cho tích vô hướng $(x; y) = 2x_1y_1 + 3x_2y_2 - 2x_1y_2 - 2x_2y_1$ và không gian con $F = \\langle (1; 2) \\rangle$. Một cơ sở của $F^{\\perp}$ là:",
+        "options": [
+          "A. $\\{(1; 0), (0; 1)\\}$.",
+          "B. $\\{(2; 1)\\}$.",
+          "C. $\\{(0; 0)\\}$.",
+          "D. $\\{(2; -1)\\}$.",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** $(x, (1, 2)) = 2x_1 + 6x_2 - 4x_1 - 2x_2 = -2x_1 + 4x_2 = 0 \\Leftrightarrow x_1 = 2x_2$.\n**Bước 2:** Một cơ sở của $F^{\\perp}$ là $\\{(2; 1)\\}$."
+      },
+      {
+        "id": "DE09_Q32",
+        "type": "trac_nghiem",
+        "question": "Cho $A$ là một ma trận vuông cấp 3 có đa thức đặc trưng là $P_A(\\lambda) = -\\lambda(\\lambda^2 - 9)$. Khẳng định nào sau đây sai?",
+        "options": [
+          "A. $r(A) = 2$.",
+          "B. $\\det(A) = \\text{trace}(A) = 0$.",
+          "C. $A$ có 3 trị riêng phân biệt.",
+          "D. $A$ không chéo hóa được.",
+          "E. Bội hình học của mỗi trị riêng bằng 1."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** $A$ cấp 3 có 3 trị riêng phân biệt là $0, 3, -3$ nên chắc chắn chéo hóa được.\n**Bước 2:** Khẳng định sai là D."
+      },
+      {
+        "id": "DE09_TL01",
+        "type": "tu_luan",
+        "question": "Trong $\\mathbb{R}^3$, cho tích vô hướng $(x, y) = 3x_1y_1 + 4x_2y_2 + 5x_3y_3 - x_1y_2 - x_2y_1 + x_1y_3 + x_3y_1$ và hai vectơ $u = (1; 1; 2), \\; v = (2; -1; 0)$.\na) Gọi $\\alpha$ là góc giữa 2 vectơ $u$ và $v$. Hãy tính $\\cos\\alpha$.\nb) Tính diện tích tam giác tạo bởi 2 vectơ $u$ và $v$.",
+        "answer": "a) $\\cos\\alpha = \\frac{\\sqrt{145}}{58}$; b) $S = \\frac{\\sqrt{555}}{2}$.",
+        "solution": "**a)** Tính các giá trị theo tích vô hướng đề cho:\n- $(u, v) = 3(1)(2) + 4(1)(-1) + 5(2)(0) - (1)(-1) - (1)(2) + (1)(0) + (2)(2) = 6 - 4 + 1 - 2 + 4 = 5$.\n- $\\|u\\|^2 = (u, u) = 3(1) + 4(1) + 5(4) - 2(1)(1) + 2(1)(2) = 29 \\Rightarrow \\|u\\| = \\sqrt{29}$.\n- $\\|v\\|^2 = (v, v) = 3(4) + 4(1) + 0 - 2(2)(-1) + 0 = 20 \\Rightarrow \\|v\\| = 2\\sqrt{5}$.\nSuy ra $\\cos\\alpha = \\frac{(u, v)}{\\|u\\| \\|v\\|} = \\frac{5}{2\\sqrt{145}} = \\frac{\\sqrt{145}}{58}$.\n**b)** Diện tích tam giác tạo bởi $u, v$:\n$$S = \\frac{1}{2}\\sqrt{\\|u\\|^2 \\|v\\|^2 - (u, v)^2} = \\frac{1}{2}\\sqrt{29 \\cdot 20 - 5^2} = \\frac{\\sqrt{555}}{2}$$"
+      },
+      {
+        "id": "DE09_TL02",
+        "type": "tu_luan",
+        "question": "Cho ma trận $A = \\begin{bmatrix}0 & 1 & 3 \\\\ 2 & -1 & 3 \\\\ 4 & 2 & m\\end{bmatrix}$ có một vectơ riêng là $x = (1; 1; 2)^T$.\na) Tìm $m$.\nb) Chéo hóa ma trận $A$ (với $m$ vừa tìm được ở câu a).\nc) Tính $A^{2022}$.",
+        "answer": "a) $m = 4$; b) $D = \\text{diag}(-2, -2, 7), \\; P = \\begin{bmatrix}-1 & -3 & 1 \\\\ 2 & 0 & 1 \\\\ 0 & 2 & 2\\end{bmatrix}$; c) $A^{2022} = P \\cdot \\text{diag}(2^{2022}, 2^{2022}, 7^{2022}) \\cdot P^{-1}$.",
+        "solution": "**a)** $Ax = (7, 7, 6+2m)^T = \\lambda(1, 1, 2)^T \\Rightarrow \\lambda = 7$ và $6 + 2m = 14 \\Leftrightarrow m = 4$.\n**b)** Với $m = 4$, phương trình đặc trưng $\\det(A - \\lambda I) = -(\\lambda - 7)(\\lambda + 2)^2 = 0 \\Rightarrow \\lambda_1 = 7, \\; \\lambda_2 = -2$ (bội 2).\n- Với $\\lambda = 7$: vectơ riêng $v_3 = (1, 1, 2)^T$.\n- Với $\\lambda = -2$: giải $(A + 2I)x = 0 \\Leftrightarrow 2x_1 + x_2 + 3x_3 = 0$, ta có 2 vectơ riêng độc lập tuyến tính $v_1 = (-1, 2, 0)^T$ và $v_2 = (-3, 0, 2)^T$.\nVậy $A = P D P^{-1}$ với $P = \\begin{bmatrix}-1 & -3 & 1 \\\\ 2 & 0 & 1 \\\\ 0 & 2 & 2\\end{bmatrix}$ và $D = \\begin{bmatrix}-2 & 0 & 0 \\\\ 0 & -2 & 0 \\\\ 0 & 0 & 7\\end{bmatrix}$.\n**c)** Tính $P^{-1} = \\frac{1}{18}\\begin{bmatrix}-2 & 8 & -3 \\\\ -4 & -2 & 3 \\\\ 4 & 2 & 6\\end{bmatrix}$. Ta có:\n$$A^{2022} = P D^{2022} P^{-1} = P \\begin{bmatrix}2^{2022} & 0 & 0 \\\\ 0 & 2^{2022} & 0 \\\\ 0 & 0 & 7^{2022}\\end{bmatrix} P^{-1}$$"
+      }
+    ]
+  }
+]

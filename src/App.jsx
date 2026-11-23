@@ -401,12 +401,11 @@ export default function App() {
       {!selectedSubjectId ? (
         <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="mb-10 text-center">
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Hôm nay bạn muốn ôn môn nào?
+            <h1 className="text-xl font-extrabold leading-relaxed tracking-tight text-slate-900 sm:text-3xl">
+              Thương cha mẹ nên em cố gắng học
+              <br />
+              Quyết nên người không phụ nghĩa mẹ cha
             </h1>
-            <p className="mx-auto mt-2.5 max-w-xl text-sm text-slate-500 sm:text-base">
-              Chọn môn học đại cương bên dưới để luyện đề giữa kỳ, cuối kỳ kèm lời giải chi tiết.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

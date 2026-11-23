@@ -1,0 +1,254 @@
+[
+  {
+    "exam_id": "DSTT_DE_07",
+    "exam_title": "Đề cuối kỳ Đại số tuyến tính HK231 (Mã đề 1111)",
+    "duration": 100,
+    "questions": [
+      {
+        "id": "DSTT07_Q01",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 1 đến Câu 4) Cho ánh xạ tuyến tính $f: \\mathbb{R}_3 \\to \\mathbb{R}_2$ sau đây: $f(x_1, x_2, x_3) = (3x_1 + x_2 - x_3,\\; 4x_1 + x_2 - 2x_3)$. Ma trận của $f$ trong cơ sở chính tắc là",
+        "options": [
+          "A. $\\begin{bmatrix} 2 & -1 & 3 \\\\ 1 & 0 & 0 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & -1 & 1 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{bmatrix}$.",
+          "D. $\\begin{bmatrix} 3 & 4 \\\\ 1 & 1 \\\\ -1 & -2 \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} 1 & 1 \\\\ 1 & -1 \\\\ 0 & 1 \\end{bmatrix}$."
+        ],
+        "answer": "C",
+        "solution": "Xếp các hệ số của hai thành phần ảnh $f(x_1, x_2, x_3)$ lần lượt thành hai hàng của ma trận cỡ $2 \\times 3$:\n$$A = \\begin{bmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT07_Q02",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị của $m$ để véc tơ $x = (1, -2, m) \\in \\ker(f)$ (từ Câu 1).",
+        "options": [
+          "A. $m = 0$.",
+          "B. $m = 1$.",
+          "C. $m = 3$.",
+          "D. Đáp án khác.",
+          "E. $m = 2$."
+        ],
+        "answer": "B",
+        "solution": "Điều kiện $x \\in \\ker(f) \\Leftrightarrow f(1, -2, m) = (0, 0)$:\n$$\\begin{cases} 3(1) + (-2) - m = 0 \\\\ 4(1) + (-2) - 2m = 0 \\end{cases} \\Leftrightarrow m = 1$$"
+      },
+      {
+        "id": "DSTT07_Q03",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị của $m$ để véc tơ $y = (2, m) \\in \\text{Im}(f)$ (từ Câu 1).",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $m = -1$.",
+          "C. $\\forall m \\in \\mathbb{R}$.",
+          "D. $m = 0$.",
+          "E. $m = 1$."
+        ],
+        "answer": "C",
+        "solution": "Ma trận $A = \\begin{bmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{bmatrix}$ có định thức con cấp 2 từ hai cột đầu bằng $3(1) - 1(4) = -1 \\neq 0$, suy ra $r(A) = 2 = \\dim(\\mathbb{R}_2)$.\nDo đó $\\text{Im}(f) = \\mathbb{R}_2$, tức mọi véc tơ $y = (2, m)$ đều thuộc $\\text{Im}(f)$ với **$\\forall m \\in \\mathbb{R}$**."
+      },
+      {
+        "id": "DSTT07_Q04",
+        "type": "trac_nghiem",
+        "question": "Tìm ma trận của $f$ (từ Câu 1) trong cặp cơ sở $E = \\{(1,1,3), (0,1,2), (0,0,1)\\}$ và $F = \\{(1,2), (1,1)\\}$.",
+        "options": [
+          "A. $\\begin{bmatrix} 7 & 11 & 32 \\\\ -6 & -9 & -23 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} -2 & -2 & -1 \\\\ 3 & 1 & 0 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} 8 & 12 & 33 \\\\ -5 & -8 & -22 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} -1 & -1 & 0 \\\\ 4 & 2 & 1 \\end{bmatrix}$",
+          "E. Đáp án khác."
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tính ảnh của từng véc tơ trong cơ sở $E$:\n- $f(1,1,3) = (1, -1)$.\n- $f(0,1,2) = (-1, -3)$.\n- $f(0,0,1) = (-1, -2)$.\n**Bước 2:** Tọa độ của một véc tơ $(a, b)$ trong cơ sở $F = \\{(1,2), (1,1)\\}$ là $(b - a,\\; 2a - b)^T$.\nSuy ra các cột của $[f]_{E,F}$ lần lượt là $(-2, 3)^T$, $(-2, 1)^T$, $(-1, 0)^T$, khớp với đáp án **B**."
+      },
+      {
+        "id": "DSTT07_Q05",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 5 và Câu 6) Trong mặt phẳng $(Oxy)$, cho $f$ là phép quay tâm $O$ một góc $\\varphi = 30^\\circ$ ngược chiều kim đồng hồ và $g$ là phép trượt theo phương $Ox$ với tỉ số $k = 4$. Ma trận của $f$ trong cơ sở chính tắc là",
+        "options": [
+          "A. $\\begin{bmatrix} \\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\\\ -\\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix}$.",
+          "B. Đáp án khác.",
+          "C. $\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ \\frac{\\sqrt{3}}{2} & \\frac{1}{2} \\end{bmatrix}$.",
+          "D. $\\begin{bmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\\\ -\\frac{\\sqrt{3}}{2} & 1 \\end{bmatrix}$."
+        ],
+        "answer": "D",
+        "solution": "Ma trận phép quay ngược chiều kim đồng hồ góc $\\varphi = 30^\\circ$ là:\n$$A_f = \\begin{bmatrix} \\cos 30^\\circ & -\\sin 30^\\circ \\\\ \\sin 30^\\circ & \\cos 30^\\circ \\end{bmatrix} = \\begin{bmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT07_Q06",
+        "type": "trac_nghiem",
+        "question": "Ma trận của $f \\circ g$ (từ Câu 5) trong cơ sở chính tắc là",
+        "options": [
+          "A. $\\begin{bmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} + 2\\sqrt{3} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} + 2 \\end{bmatrix}$.",
+          "B. Đáp án khác.",
+          "C. $\\begin{bmatrix} \\frac{\\sqrt{3}}{2} & \\frac{1}{2} + 2\\sqrt{3} \\\\ -\\frac{1}{2} & -2 + \\frac{\\sqrt{3}}{2} \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} \\frac{\\sqrt{3}}{2} + 2 & -\\frac{1}{2} + 2\\sqrt{3} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} -2 + \\frac{\\sqrt{3}}{2} & \\frac{1}{2} + 2\\sqrt{3} \\\\ -\\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "Phép trượt theo phương $Ox$ với tỉ số $k = 4$ biến $(x, y) \\mapsto (x + 4y, y)$ nên có ma trận $A_g = \\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix}$.\nNhân hai ma trận:\n$$A_{f \\circ g} = A_f A_g = \\begin{bmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} \\end{bmatrix} \\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} \\frac{\\sqrt{3}}{2} & -\\frac{1}{2} + 2\\sqrt{3} \\\\ \\frac{1}{2} & \\frac{\\sqrt{3}}{2} + 2 \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT07_Q07",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 7 và Câu 8) Trong không gian véc tơ $\\mathbb{R}_3$, cho tích vô hướng $(x, y) = 5x_1y_1 + 3x_1y_2 + 4x_1y_3 + 3x_2y_1 + 4x_2y_2 + 4x_3y_1 + 5x_3y_3$ và hai véc tơ $u = (1, 1, 1)$, $v = (2, 1, 3)$. Tích vô hướng của 2 véc tơ $u$ và $v$ là",
+        "options": [
+          "A. $42$.",
+          "B. Đáp án khác.",
+          "C. $70$.",
+          "D. $6$.",
+          "E. $58$."
+        ],
+        "answer": "E",
+        "solution": "Thay trực tiếp tọa độ $u = (1,1,1)$ và $v = (2,1,3)$ vào công thức:\n$$(u, v) = 5(1)(2) + 3(1)(1) + 4(1)(3) + 3(1)(2) + 4(1)(1) + 4(1)(2) + 5(1)(3) = 10 + 3 + 12 + 6 + 4 + 8 + 15 = 58$$"
+      },
+      {
+        "id": "DSTT07_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho không gian con $F = \\langle u, v \\rangle$ (từ Câu 7). Tìm tất cả các giá trị của $m$ để véc tơ $x = (m, -51, -55) \\in F^\\perp$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $m = 55$.",
+          "C. Không tồn tại $m$.",
+          "D. $m = 83$.",
+          "E. $m = 71$."
+        ],
+        "answer": "E",
+        "solution": "**Bước 1:** Đặt ma trận Gram $G = \\begin{bmatrix} 5 & 3 & 4 \\\\ 3 & 4 & 0 \\\\ 4 & 0 & 5 \\end{bmatrix}$. Ta có $Gu = (12, 7, 9)^T$ và $Gv = (25, 10, 23)^T$.\n**Bước 2:** Điều kiện $(x, u) = 0 \\Leftrightarrow 12m + 7(-51) + 9(-55) = 0 \\Leftrightarrow 12m = 852 \\Leftrightarrow m = 71$.\n**Bước 3:** Kiểm tra $(x, v) = 25(71) + 10(-51) + 23(-55) = 1775 - 510 - 1265 = 0$ (thỏa mãn). Vậy $m = 71$."
+      },
+      {
+        "id": "DSTT07_Q09",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 9 đến Câu 12) Cho số thực $m$ và ma trận $A = \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix}$. Cho đa thức $f(x) = 2x^2 + 3x - 2$. Hãy tính $f(A)$.",
+        "options": [
+          "A. $\\begin{bmatrix} 2m+4 & 3m+16 \\\\ 10m+23 & 2m+121 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} m-4 & 9 \\\\ 9m+18 & m+77 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} 2m+2 & 9 \\\\ 13m+22 & 2m+119 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} 2m+4 & 13 \\\\ 13m+26 & 2m+121 \\end{bmatrix}$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tính $A^2 = \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix}^2 = \\begin{bmatrix} m+6 & 5 \\\\ 5m+10 & m+51 \\end{bmatrix}$.\n**Bước 2:** Tính $f(A) = 2A^2 + 3A - 2I$:\n$$f(A) = \\begin{bmatrix} 2m+12 & 10 \\\\ 10m+20 & 2m+102 \\end{bmatrix} + \\begin{bmatrix} -6 & 3 \\\\ 3m+6 & 21 \\end{bmatrix} - \\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix} = \\begin{bmatrix} 2m+4 & 13 \\\\ 13m+26 & 2m+121 \\end{bmatrix}$$"
+      },
+      {
+        "id": "DSTT07_Q10",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị của $m$ để $x = \\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix}$ là một véc tơ riêng của $A$ (từ Câu 9).",
+        "options": [
+          "A. $m = -20$",
+          "B. $m = -22$.",
+          "C. Đáp án khác.",
+          "D. $m = -21$",
+          "E. $m = -16$"
+        ],
+        "answer": "A",
+        "solution": "Điều kiện $Ax = \\lambda x \\Leftrightarrow \\begin{bmatrix} -2 + 3 \\\\ m + 2 + 21 \\end{bmatrix} = \\begin{bmatrix} \\lambda \\\\ 3\\lambda \\end{bmatrix}$.\nTừ hàng 1 suy ra $\\lambda = 1$, thay vào hàng 2: $m + 23 = 3 \\Leftrightarrow m = -20$."
+      },
+      {
+        "id": "DSTT07_Q11",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị thực của $m$ để $A$ (từ Câu 9) có một trị riêng bằng $2$.",
+        "options": [
+          "A. $m = -18$",
+          "B. $m = -27$.",
+          "C. Đáp án khác.",
+          "D. $m = -5$.",
+          "E. $m = -22$."
+        ],
+        "answer": "E",
+        "solution": "Điều kiện $\\det(A - 2I) = 0 \\Leftrightarrow \\det\\begin{bmatrix} -4 & 1 \\\\ m+2 & 5 \\end{bmatrix} = 0 \\Leftrightarrow -20 - (m + 2) = 0 \\Leftrightarrow m = -22$."
+      },
+      {
+        "id": "DSTT07_Q12",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả các giá trị thực của $m$ để $A$ (từ Câu 9) có hai trị riêng thực phân biệt.",
+        "options": [
+          "A. $m > -\\frac{89}{4}$.",
+          "B. $m > -\\frac{81}{4}$",
+          "C. $m > -\\frac{93}{4}$.",
+          "D. Đáp án khác.",
+          "E. $m > -\\frac{77}{4}$."
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $(-2 - \\lambda)(7 - \\lambda) - (m + 2) = 0 \\Leftrightarrow \\lambda^2 - 5\\lambda - (m + 16) = 0$.\nĐiều kiện có hai nghiệm thực phân biệt: $\\Delta = (-5)^2 + 4(m + 16) = 4m + 89 > 0 \\Leftrightarrow m > -\\frac{89}{4}$."
+      },
+      {
+        "id": "DSTT07_Q13",
+        "type": "trac_nghiem",
+        "question": "Trong không gian véc tơ $P_2[x]$, cho tích vô hướng $(f, g) = \\int_{0}^{1} f(x)g(x)\\,dx$. Xét $f(x) = -84$ và $g(x) = m + 484$. Tìm tất cả các giá trị của $m$ để $f \\perp g$.",
+        "options": [
+          "A. $11/18$.",
+          "B. $0$.",
+          "C. $-7/18$",
+          "D. $-25/18$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "E",
+        "solution": "Điều kiện $f \\perp g \\Leftrightarrow \\int_{0}^{1} f(x)g(x)\\,dx = 0$.\nVới biểu thức trong đề: $\\int_{0}^{1} (-84)(m + 484)\\,dx = -84(m + 484) = 0 \\Leftrightarrow m = -484$, không trùng các phương án A–D nên chọn **E**. *(Lưu ý: Kiểm tra lại bản PDF gốc trang 34 xem biểu thức $f(x), g(x)$ có chứa biến $x$ bị mất nét khi scan hay không; đáp án gốc vẫn là E)*."
+      },
+      {
+        "id": "DSTT07_Q14",
+        "type": "trac_nghiem",
+        "question": "(Dùng cho Câu 14 đến Câu 16) Dân cư thành phố chia làm 2 vùng: ngoại ô (vùng ven) và trung tâm. Mỗi năm xác suất chuyển từ trung tâm sang ven là $0.12$ và hướng ngược lại là $x$ ($0 < x < 1$). Các trạng thái xếp theo thứ tự: ngoại ô và trung tâm. Ma trận Markov của mô hình là",
+        "options": [
+          "A. $\\begin{bmatrix} 1-x & 0.12 \\\\ x & 0.88 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} 1-x & x \\\\ 0.12 & 0.88 \\end{bmatrix}$",
+          "C. Đáp án khác.",
+          "D. $\\begin{bmatrix} 0.88 & x \\\\ 0.12 & 1-x \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} 0.88 & 0.12 \\\\ x & 1-x \\end{bmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "- Cột 1 (từ ngoại ô): ở lại ngoại ô là $1 - x$, chuyển vào trung tâm là $x$.\n- Cột 2 (từ trung tâm): chuyển ra ngoại ô là $0.12$, ở lại trung tâm là $1 - 0.12 = 0.88$.\nSuy ra $M = \\begin{bmatrix} 1-x & 0.12 \\\\ x & 0.88 \\end{bmatrix}$."
+      },
+      {
+        "id": "DSTT07_Q15",
+        "type": "trac_nghiem",
+        "question": "Với $x = 0.10$ và ban đầu có $4$ triệu người sống vùng ven và $6$ triệu người sống ở trung tâm (từ Câu 14). Hỏi số người sống ở vùng trung tâm sau $2$ năm là bao nhiêu triệu người? (làm tròn đến 2 chữ số thập phân).",
+        "options": [
+          "A. $5.43$.",
+          "B. $3347.23$.",
+          "C. $3187.19$.",
+          "D. $15.39$.",
+          "E. Đáp án khác."
+        ],
+        "answer": "A",
+        "solution": "Với $M = \\begin{bmatrix} 0.90 & 0.12 \\\\ 0.10 & 0.88 \\end{bmatrix}$ và $x_0 = \\begin{bmatrix} 4 \\\\ 6 \\end{bmatrix}$:\n- Sau 1 năm: $x_1 = M x_0 = \\begin{bmatrix} 0.9(4) + 0.12(6) \\\\ 0.1(4) + 0.88(6) \\end{bmatrix} = \\begin{bmatrix} 4.32 \\\\ 5.68 \\end{bmatrix}$.\n- Sau 2 năm, số dân trung tâm là $0.1(4.32) + 0.88(5.68) = 5.4304 \\approx 5.43$ triệu người."
+      },
+      {
+        "id": "DSTT07_Q16",
+        "type": "trac_nghiem",
+        "question": "Giả sử khi phân bố dân cư đạt trạng thái cân bằng thì số dân trung tâm chiếm $\\frac{20}{23}$ tổng số dân thành phố (từ Câu 14). Tính giá trị $x$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $0.800$.",
+          "C. $0.750$.",
+          "D. $0.950$.",
+          "E. $0.900$."
+        ],
+        "answer": "B",
+        "solution": "Ở trạng thái cân bằng, tỉ lệ vùng ven là $1 - \\frac{20}{23} = \\frac{3}{23}$ và trung tâm là $\\frac{20}{23}$.\nTừ phương trình cân bằng $(M - I)v = 0$: $-x \\cdot \\frac{3}{23} + 0.12 \\cdot \\frac{20}{23} = 0 \\Leftrightarrow 3x = 2.4 \\Leftrightarrow x = 0.800$."
+      },
+      {
+        "id": "DSTT07_TL01",
+        "type": "tu_luan",
+        "question": "[Tự luận - Câu 1] Cho ánh xạ tuyến tính $f: \\mathbb{R}_2 \\to \\mathbb{R}_3$ và 2 véc tơ $e_1 = (2, 1)$, $e_2 = (3, 2)$. Biết rằng $f(e_1) = (1, 1, 0)$, $f(e_2) = (2, 1, -2)$.\na) Tìm $f(2e_1 - 3e_2)$.\nb) Tìm $f(x)$ với $x = (x_1, x_2)$.",
+        "answer": "a) $(-4, -1, 6)$; b) $f(x_1, x_2) = (x_2,\\; x_1 - x_2,\\; 2x_1 - 4x_2)$",
+        "solution": "**a)** Áp dụng tính chất tuyến tính:\n$$f(2e_1 - 3e_2) = 2f(e_1) - 3f(e_2) = 2(1, 1, 0) - 3(2, 1, -2) = (-4, -1, 6)$$\n**b)** Biểu diễn $x = (x_1, x_2) = c_1(2, 1) + c_2(3, 2)$:\n$$\\begin{cases} 2c_1 + 3c_2 = x_1 \\\\ c_1 + 2c_2 = x_2 \\end{cases} \\Leftrightarrow \\begin{cases} c_1 = 2x_1 - 3x_2 \\\\ c_2 = -x_1 + 2x_2 \\end{cases}$$\nThay vào tính $f(x)$:\n$$f(x_1, x_2) = (2x_1 - 3x_2)(1, 1, 0) + (-x_1 + 2x_2)(2, 1, -2) = (x_2,\\; x_1 - x_2,\\; 2x_1 - 4x_2)$$"
+      },
+      {
+        "id": "DSTT07_TL02",
+        "type": "tu_luan",
+        "question": "[Tự luận - Câu 2] Cho ma trận $A = \\begin{bmatrix} -8 & 4 & 15 \\\\ 6 & -3 & -12 \\\\ -8 & 4 & 15 \\end{bmatrix}$. Chéo hóa $A$ (nếu được).",
+        "answer": "$D = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 3 \\end{bmatrix}$, $P = \\begin{bmatrix} 1 & 2 & 1 \\\\ 2 & -3 & -1 \\\\ 0 & 2 & 1 \\end{bmatrix}$ với $P^{-1}AP = D$",
+        "solution": "**Bước 1:** Tìm trị riêng từ $\\det(A - \\lambda I) = 0$:\nNhận xét hàng 1 và hàng 3 giống nhau nên $\\det(A) = 0$; $\\text{tr}(A) = 4$; tổng các định thức con chính cấp 2 bằng $3$. Phương trình đặc trưng:\n$$-\\lambda^3 + 4\\lambda^2 - 3\\lambda = 0 \\Leftrightarrow \\lambda(\\lambda - 1)(\\lambda - 3) = 0 \\Leftrightarrow \\lambda_1 = 0,\\; \\lambda_2 = 1,\\; \\lambda_3 = 3$$\nVì $A$ có 3 trị riêng thực phân biệt nên **$A$ chéo hóa được**.\n**Bước 2:** Tìm véc tơ riêng tương ứng:\n- Với $\\lambda_1 = 0$: giải $Av = 0$ chọn $v_1 = (1, 2, 0)^T$.\n- Với $\\lambda_2 = 1$: giải $(A - I)v = 0$ được $x_1 = x_3,\\; 2x_2 = -3x_1$, chọn $v_2 = (2, -3, 2)^T$.\n- Với $\\lambda_3 = 3$: giải $(A - 3I)v = 0$ được $x_1 = x_3,\\; x_2 = -x_3$, chọn $v_3 = (1, -1, 1)^T$.\n**Bước 3:** Kết luận: Đặt $P = \\begin{bmatrix} 1 & 2 & 1 \\\\ 2 & -3 & -1 \\\\ 0 & 2 & 1 \\end{bmatrix}$ và $D = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 3 \\end{bmatrix}$, ta có $P^{-1}AP = D$."
+      },
+      {
+        "id": "DSTT07_TL03",
+        "type": "tu_luan",
+        "question": "[Tự luận - Câu 3] Trong không gian véc tơ $\\mathbb{R}_3$, cho tích vô hướng $(x, y) = x_1y_1 + 3x_2y_2 + 3x_3y_3$ và mặt phẳng $P = \\langle (1, 1, 2), (2, 1, 1) \\rangle$.\n1) Tìm tất cả các giá trị của $m$ để $x_0 = (3, m, 1) \\in P^\\perp$.\n2) Tìm hình chiếu vuông góc của véc tơ $z = (7, -4, 7)$ xuống mặt phẳng $P$.",
+        "answer": "1) $m = -3$; 2) $\\text{proj}_P(z) = (1, 2, 5)$",
+        "solution": "**1)** Điều kiện $x_0 = (3, m, 1) \\in P^\\perp$ là trực giao với cả hai véc tơ sinh của $P$:\n- $(x_0, (1,1,2)) = 3(1) + 3m(1) + 3(1)(2) = 3m + 9 = 0 \\Leftrightarrow m = -3$.\n- Kiểm tra $(x_0, (2,1,1)) = 3(2) + 3(-3)(1) + 3(1)(1) = 6 - 9 + 3 = 0$ (thỏa mãn). Vậy $m = -3$.\n**2)** Từ câu 1, không gian $P^\\perp$ có cơ sở 1 véc tơ là $w = (3, -3, 1)$.\nTính $(z, w) = 7(3) + 3(-4)(-3) + 3(7)(1) = 78$ và $(w, w) = 3^2 + 3(-3)^2 + 3(1)^2 = 39$.\nHình chiếu vuông góc của $z$ lên mặt phẳng $P$ là:\n$$\\text{proj}_P(z) = z - \\frac{(z, w)}{(w, w)}w = (7, -4, 7) - \\frac{78}{39}(3, -3, 1) = (1, 2, 5)$$"
+      }
+    ]
+  }
+]
