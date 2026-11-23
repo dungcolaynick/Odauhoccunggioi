@@ -1,0 +1,125 @@
+export const SUBJECTS = [
+  { id: 'giai_tich_1', name: 'Giải tích 1' },
+  { id: 'dai_so_tuyen_tinh', name: 'Đại số tuyến tính' },
+];
+
+export const TERMS = [
+  { id: 'giua_ky', name: 'Giữa kỳ' },
+  { id: 'cuoi_ky', name: 'Cuối kỳ' },
+];
+
+const rawModules = import.meta.glob('/data/**/*.json', { eager: true });
+
+function formatFileGroupLabel(fileName) {
+  const base = fileName.replace(/\.json$/i, '');
+  const match = base.match(/^de_(\d+)_(\d+)$/i);
+  if (match) {
+    return `Đề ${match[1]}.${match[2]}`;
+  }
+  const simple = base.replace(/^de_/i, '').replace(/_/g, '.');
+  return `Đề ${simple}`;
+}
+
+function detectSubjectAndTerm(filePath, exam) {
+  const lowerPath = filePath.toLowerCase();
+
+  let subjectId = exam.subject_id || null;
+  if (!subjectId) {
+    if (lowerPath.includes('dai_so_tuyen_tinh') || lowerPath.includes('dstt')) {
+      subjectId = 'dai_so_tuyen_tinh';
+    } else {
+      subjectId = 'giai_tich_1';
+    }
+  }
+
+  let termId = exam.term_id || null;
+  if (!termId) {
+    if (lowerPath.includes('giua_ky') || lowerPath.includes('gk')) {
+      termId = 'giua_ky';
+    } else {
+      termId = 'cuoi_ky';
+    }
+  }
+
+  return { subjectId, termId };
+}
+
+export function parseOption(optionText, index) {
+  const str = String(optionText ?? '').trim();
+  const match = str.match(/^([A-Z])\.\s*([\s\S]*)$/);
+  if (match) {
+    return { key: match[1], label: match[2] };
+  }
+  return {
+    key: String.fromCharCode(65 + index),
+    label: str,
+  };
+}
+
+export function loadAllExamData() {
+  const entries = Object.entries(rawModules)
+    .filter(([filePath]) => /\/de_[^/]+\.json$/i.test(filePath))
+    .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }));
+
+  const fileGroups = [];
+  const exams = [];
+
+  for (const [filePath, mod] of entries) {
+    const fileName = filePath.split('/').pop() || filePath;
+    const fileKey = filePath.replace(/^\/data\//, '').replace(/\.json$/i, '').replace(/\//g, '__');
+    const fileLabel = formatFileGroupLabel(fileName);
+    const payload = mod?.default ?? mod;
+    const examList = Array.isArray(payload) ? payload : payload ? [payload] : [];
+
+    const normalizedExams = examList.map((exam, idx) => {
+      const { subjectId, termId } = detectSubjectAndTerm(filePath, exam);
+      const examId = exam.exam_id || `DE_${idx + 1}`;
+      const uid = `${fileKey}__${examId}`;
+      const questions = Array.isArray(exam.questions)
+        ? exam.questions.map((q, qIdx) => {
+            const qId = q.id || `${examId}_Q${String(qIdx + 1).padStart(2, '0')}`;
+            return {
+              ...q,
+              id: qId,
+              uid: `${fileKey}__${qId}`,
+              number: qIdx + 1,
+              type: q.type || (Array.isArray(q.options) && q.options.length > 0 ? 'trac_nghiem' : 'tu_luan'),
+              chapter: q.chapter || q.topic || q.category || null,
+              hint: q.hint || null,
+              image: q.image || null,
+              imageCaption: q.imageCaption || null,
+              table: q.table || null,
+            };
+          })
+        : [];
+
+      const defaultDuration = subjectId === 'giai_tich_1' && termId === 'cuoi_ky' ? 70 : 60;
+
+      return {
+        uid,
+        exam_id: examId,
+        exam_title: exam.exam_title || `${fileLabel} - Đề ${idx + 1}`,
+        duration: Number(exam.duration) || defaultDuration,
+        subjectId,
+        termId,
+        fileKey,
+        fileLabel,
+        questions,
+      };
+    });
+
+    if (normalizedExams.length > 0) {
+      fileGroups.push({
+        fileKey,
+        fileLabel,
+        subjectId: normalizedExams[0].subjectId,
+        termId: normalizedExams[0].termId,
+        exams: normalizedExams,
+        totalQuestions: normalizedExams.reduce((sum, e) => sum + e.questions.length, 0),
+      });
+      exams.push(...normalizedExams);
+    }
+  }
+
+  return { fileGroups, exams };
+}

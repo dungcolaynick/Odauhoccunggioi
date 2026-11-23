@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 215" width="460" height="215">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <!-- Horizontal asymptote y = 5 -->
+  <line x1="48" y1="54" x2="395" y2="54" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="290" y="42" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">y = 5</text>
+
+  <!-- Axes -->
+  <line x1="45" y1="165" x2="415" y2="165" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="424" y="169" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">x</text>
+
+  <line x1="215" y1="196" x2="215" y2="28" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="211" y="18" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">y</text>
+
+  <!-- Decreasing logistic curve: y(x) = 5 / (1 + e^(x + 1)) -->
+  <path d="M 48 56
+           C 105 58, 138 68, 168 96
+           C 192 119, 206 135, 225 148
+           C 250 160, 295 164, 395 164.5"
+        fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+</svg>

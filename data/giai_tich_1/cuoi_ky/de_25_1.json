@@ -1,0 +1,670 @@
+[
+  {
+    "exam_id": "DE_01",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK251 - Ca 1 (Mã đề 1115)",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE01_Q01",
+        "type": "trac_nghiem",
+        "question": "Tổng số tiệm cận (đứng, ngang, xiên) của đường cong $y = \\frac{x-2}{\\sqrt{4-x^2}}$ là",
+        "options": [
+          "A. 0",
+          "B. 3",
+          "C. 1",
+          "D. 2"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tìm tập xác định: $4 - x^2 > 0 \\Leftrightarrow x \\in (-2, 2)$. Vì tập xác định bị chặn hai đầu nên hàm số không có tiệm cận ngang và không có tiệm cận xiên.\n**Bước 2:** Xét giới hạn tại hai biên $x \\to -2^+$ và $x \\to 2^-$:\n- Tại $x = 2$: $\\lim_{x \\to 2^-} \\frac{x-2}{\\sqrt{(2-x)(2+x)}} = \\lim_{x \\to 2^-} \\frac{-\\sqrt{2-x}}{\\sqrt{2+x}} = 0$ (hữu hạn, nên $x = 2$ không là tiệm cận đứng).\n- Tại $x = -2$: $\\lim_{x \\to -2^+} \\frac{x-2}{\\sqrt{4-x^2}} = -\\infty$, suy ra $x = -2$ là tiệm cận đứng duy nhất.\n**Kết luận:** Tổng cộng có **1** tiệm cận."
+      },
+      {
+        "id": "DE01_Q02",
+        "type": "trac_nghiem",
+        "question": "Tìm tất cả giá trị $a$ để $\\int_{0}^{\\infty} (x+1)e^{ax}\\,dx = 2$",
+        "options": [
+          "A. $a = -1$ hoặc $a = 1/2$",
+          "B. $a = -1$",
+          "C. $a = 1/2$",
+          "D. Không tồn tại $a$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Điều kiện hội tụ của tích phân suy rộng khi $x \\to +\\infty$ là $a < 0$.\n**Bước 2:** Tích phân từng phần đặt $u = x+1 \\Rightarrow du = dx$, $dv = e^{ax}dx \\Rightarrow v = \\frac{1}{a}e^{ax}$:\n$$I = \\left. \\frac{x+1}{a}e^{ax} \\right|_0^{\\infty} - \\frac{1}{a}\\int_0^{\\infty} e^{ax}\\,dx = \\left(0 - \\frac{1}{a}\\right) - \\left. \\frac{1}{a^2}e^{ax} \\right|_0^{\\infty} = -\\frac{1}{a} + \\frac{1}{a^2}$$\n**Bước 3:** Giải phương trình $-\\frac{1}{a} + \\frac{1}{a^2} = 2 \\Leftrightarrow 2a^2 + a - 1 = 0 \\Leftrightarrow a = -1$ (nhận) hoặc $a = \\frac{1}{2}$ (loại vì $a < 0$)."
+      },
+      {
+        "id": "DE01_Q03",
+        "type": "trac_nghiem",
+        "question": "Cho $y(x)$ là nghiệm của phương trình vi phân $y' + \\frac{2y}{x} = 3$, $y(1) = 1.8$, khi đó:",
+        "options": [
+          "A. $y(2) = 2.575$",
+          "B. $y(2) = 2.2$",
+          "C. $y(2) = 2.8$",
+          "D. $y(2) = 2.5$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Phương trình vi phân tuyến tính cấp 1 có thừa số tích phân $\\mu(x) = e^{\\int \\frac{2}{x}dx} = e^{2\\ln|x|} = x^2$.\n**Bước 2:** Nhân hai vế với $x^2$: $(x^2 y)' = 3x^2 \\Rightarrow x^2 y = x^3 + C \\Rightarrow y(x) = x + \\frac{C}{x^2}$.\n**Bước 3:** Thay $y(1) = 1.8 \\Rightarrow 1 + C = 1.8 \\Rightarrow C = 0.8$.\n**Bước 4:** Tính $y(2) = 2 + \\frac{0.8}{2^2} = 2 + 0.2 = 2.2$."
+      },
+      {
+        "id": "DE01_Q04",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x)$ thỏa $f(6.3) = 6.7$, $f'(6.3) = 5$. Khi dùng xấp xỉ tuyến tính để ước tính giá trị $f(5.985)$, ta được kết quả là",
+        "options": [
+          "A. $8.275$",
+          "B. $2.8895$",
+          "C. $5.1250$",
+          "D. $7.1105$"
+        ],
+        "answer": "C",
+        "solution": "Áp dụng công thức xấp xỉ tuyến tính tại $x_0 = 6.3$:\n$$f(x) \\approx f(x_0) + f'(x_0)(x - x_0)$$\nThay $x = 5.985$:\n$$f(5.985) \\approx 6.7 + 5 \\cdot (5.985 - 6.3) = 6.7 + 5 \\cdot (-0.315) = 6.7 - 1.575 = 5.1250$$"
+      },
+      {
+        "id": "DE01_Q05",
+        "type": "trac_nghiem",
+        "question": "Biết rằng chiều dài của đường cong $y = \\cosh x$ trên khoảng $[0, \\ln 2]$ bằng $\\frac{a}{4}$; chọn giá trị đúng của $a$.",
+        "options": [
+          "A. $6$",
+          "B. $5$",
+          "C. $\\frac{3}{2}$",
+          "D. $3$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Ta có $y' = \\sinh x$, suy ra $\\sqrt{1 + (y')^2} = \\sqrt{1 + \\sinh^2 x} = \\cosh x$.\n**Bước 2:** Chiều dài cung là:\n$$L = \\int_0^{\\ln 2} \\cosh x\\,dx = \\left. \\sinh x \\right|_0^{\\ln 2} = \\frac{e^{\\ln 2} - e^{-\\ln 2}}{2} - 0 = \\frac{2 - \\frac{1}{2}}{2} = \\frac{3}{4}$$\nĐối chiếu với $\\frac{a}{4}$, ta được $a = 3$."
+      },
+      {
+        "id": "DE01_Q06",
+        "type": "trac_nghiem",
+        "question": "Hồ nước của một đài phun nước có dạng tròn xoay như hình bên dưới. Giả sử bỏ qua độ dày của thành và đáy hồ, thể tích của hồ chứa nước bằng với thể tích vật thể tròn xoay tạo ra khi miền phẳng giới hạn bởi đường cong $y = \\frac{1}{2} - \\frac{(x+2)^3}{2}$, hai trục tọa độ và đường thẳng $y = 1$ quay quanh trục $Oy$. Biết rằng đơn vị trên các trục tọa độ tính bằng mét (m), thể tích hồ nước bằng",
+        "options": [
+          "A. $14.4513\\text{ m}^3$",
+          "B. $13.8230\\text{ m}^3$",
+          "C. $16.9646\\text{ m}^3$",
+          "D. $7.6296\\text{ m}^3$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tìm giao điểm của đường cong với các đường biên:\n- Khi $x = 0 \\Rightarrow y = \\frac{1}{2} - \\frac{8}{2} = -3.5$ (nằm dưới $Ox$). Khi $y = 0 \\Rightarrow (x+2)^3 = 1 \\Rightarrow x = -1$.\n- Khi $y = 1 \\Rightarrow \\frac{1}{2} - \\frac{(x+2)^3}{2} = 1 \\Rightarrow (x+2)^3 = -1 \\Rightarrow x = -3$.\n**Bước 2:** Biểu diễn $x$ theo $y$: $(x+2)^3 = 1 - 2y \\Rightarrow x = \\sqrt[3]{1 - 2y} - 2$. Với $y \\in [0, 1]$, ta có $x < 0$ nên bán kính quay quanh trục $Oy$ là $R(y) = |x| = 2 - \\sqrt[3]{1 - 2y}$.\n**Bước 3:** Tính thể tích bằng phương pháp đĩa tròn:\n$$V = \\pi \\int_0^1 \\left(2 - (1-2y)^{1/3}\\right)^2 dy = \\pi \\int_0^1 \\left(4 - 4(1-2y)^{1/3} + (1-2y)^{2/3}\\right) dy = \\frac{23\\pi}{5} \\approx 14.4513\\text{ m}^3$$",
+        "image": "/images/de25_1/de01_q06.svg",
+        "imageCaption": "Hình 1"
+      },
+      {
+        "id": "DE01_Q07",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x) = \\int_{3}^{5x+4} t^3\\sqrt{3+t^2}\\,dt$. Giá trị của $f'(-1)$ là",
+        "options": [
+          "A. $0$",
+          "B. $2$",
+          "C. $-2$",
+          "D. $-10$"
+        ],
+        "answer": "D",
+        "solution": "Áp dụng định lý cơ bản của giải tích kết hợp quy tắc đạo hàm hàm hợp:\n$$f'(x) = (5x+4)^3\\sqrt{3 + (5x+4)^2} \\cdot (5x+4)' = 5(5x+4)^3\\sqrt{3 + (5x+4)^2}$$\nThay $x = -1$ (khi đó $5(-1)+4 = -1$):\n$$f'(-1) = 5 \\cdot (-1)^3 \\cdot \\sqrt{3 + (-1)^2} = 5 \\cdot (-1) \\cdot 2 = -10$$"
+      },
+      {
+        "id": "DE01_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = y(x)$ xác định bởi phương trình tham số $x = \\sin t - 2t$, $y = 2(1 - \\cos(2t))$. Hàm số này nghịch biến khi $t$ thuộc khoảng nào dưới đây?",
+        "options": [
+          "A. $\\left(\\frac{\\pi}{2}, \\frac{3\\pi}{4}\\right)$",
+          "B. $\\left(\\frac{3\\pi}{4}, \\frac{5\\pi}{4}\\right)$",
+          "C. $\\left(0, \\frac{\\pi}{4}\\right)$",
+          "D. $\\left(-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right)$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính đạo hàm theo tham số $t$:\n- $x'(t) = \\cos t - 2 < 0$ với mọi $t \\in \\mathbb{R}$.\n- $y'(t) = 2 \\cdot 2\\sin(2t) = 4\\sin(2t)$.\n**Bước 2:** Đạo hàm $y'_x = \\frac{y'(t)}{x'(t)} = \\frac{4\\sin(2t)}{\\cos t - 2}$.\n**Bước 3:** Hàm số nghịch biến khi $y'_x < 0$. Vì mẫu số $\\cos t - 2 < 0$, ta cần tử số $4\\sin(2t) > 0 \\Leftrightarrow \\sin(2t) > 0$.\nTrên khoảng $\\left(0, \\frac{\\pi}{4}\\right)$, ta có $2t \\in \\left(0, \\frac{\\pi}{2}\\right) \\Rightarrow \\sin(2t) > 0$, thỏa mãn yêu cầu."
+      },
+      {
+        "id": "DE01_Q09",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị như hình bên dưới. Đặt $g(x) = \\int_{-10}^{x} f(t)\\,dt$. Biết rằng diện tích của các miền 1, 2 và 3 lần lượt là $1.3$, $3.5$ và $9.6$. Giá trị lớn nhất của $g(x)$ với $-10 \\le x \\le 2$ là",
+        "options": [
+          "A. $1.5$",
+          "B. Các phương án khác sai",
+          "C. $-6.1$",
+          "D. $-7.4$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Gọi các giao điểm của đồ thị với trục $Ox$ lần lượt là $-10 < a < b < 2$. Ta có $g'(x) = f(x)$.\n**Bước 2:** Xét giá trị của $g(x)$ tại các điểm cực trị và hai đầu mút:\n- $g(-10) = 0$.\n- $g(a) = -S_3 = -9.6$ (cực tiểu).\n- $g(b) = -S_3 + S_2 = -9.6 + 3.5 = -6.1$ (cực đại địa phương).\n- $g(2) = -S_3 + S_2 - S_1 = -6.1 - 1.3 = -7.4$.\n**Kết luận:** So sánh các giá trị $\\{0, -9.6, -6.1, -7.4\\}$, giá trị lớn nhất của $g(x)$ trên $[-10, 2]$ là **$0$** (tại $x = -10$). Do đó chọn **B**.",
+        "image": "/images/de25_1/de01_q09.svg",
+        "imageCaption": "Hình 2"
+      },
+      {
+        "id": "DE01_Q10",
+        "type": "trac_nghiem",
+        "question": "Nghiệm tổng quát của phương trình vi phân $y' = x^2 y^2 + 9x^2 + 4y^2 + 36$ là",
+        "options": [
+          "A. $y = 3\\tan(x^3 + 12x) + C$",
+          "B. $y = 3\\tan(x^3 + 12x + C)$",
+          "C. $y = \\tan(x^3 + 12x + C)$",
+          "D. $y = \\tan(3\\tan(x^3 + 12x)) + C$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Phân tích vế phải thành nhân tử:\n$$y' = x^2(y^2 + 9) + 4(y^2 + 9) = (x^2 + 4)(y^2 + 9)$$\n**Bước 2:** Tách biến và lấy nguyên hàm hai vế:\n$$\\int \\frac{dy}{y^2 + 9} = \\int (x^2 + 4)\\,dx \\Leftrightarrow \\frac{1}{3}\\arctan\\left(\\frac{y}{3}\\right) = \\frac{x^3}{3} + 4x + C_1$$\n**Bước 3:** Nhân hai vế với 3 và lấy $\\tan$:\n$$\\arctan\\left(\\frac{y}{3}\\right) = x^3 + 12x + C \\Leftrightarrow y = 3\\tan(x^3 + 12x + C)$$"
+      },
+      {
+        "id": "DE01_Q11",
+        "type": "trac_nghiem",
+        "question": "Cho đường cong $y = \\frac{4}{x^2}$ với $x < 0$. Xét các hình chữ nhật có các đỉnh $(0,0)$, $(x,0)$, $(0,y)$, $(x,y)$ sao cho $(x,y)$ nằm trên đồ thị. Tìm kích thước của hình chữ nhật sao cho chu vi nhỏ nhất.",
+        "options": [
+          "A. $x = -1, y = 4$",
+          "B. $x = -3, y = 1$",
+          "C. $x = -4, y = \\frac{1}{4}$",
+          "D. $x = -2, y = 1$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Vì $x < 0$ và $y = \\frac{4}{x^2} > 0$, hai kích thước của hình chữ nhật là $-x$ và $y$. Chu vi hình chữ nhật là:\n$$P(x) = 2(-x + y) = 2\\left(-x + \\frac{4}{x^2}\\right)$$\n**Bước 2:** Tính đạo hàm và tìm cực trị:\n$$P'(x) = 2\\left(-1 - \\frac{8}{x^3}\\right) = 0 \\Leftrightarrow x^3 = -8 \\Leftrightarrow x = -2$$\n**Bước 3:** Thay $x = -2$ vào phương trình đường cong ta được $y = \\frac{4}{(-2)^2} = 1$."
+      },
+      {
+        "id": "DE01_Q12",
+        "type": "trac_nghiem",
+        "question": "Cho $F(x)$ thỏa mãn $F'(x) = \\frac{\\arcsin^2 x}{\\sqrt{1-x^2}}$. Biết rằng $\\lim_{x \\to 1^-} F(x) = 0$. Giá trị $F(-0.9)$ bằng",
+        "options": [
+          "A. $-1.2319$",
+          "B. $-1.0559$",
+          "C. $-2.1119$",
+          "D. $-1.7599$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tìm nguyên hàm $F(x)$ bằng cách đặt $u = \\arcsin x \\Rightarrow du = \\frac{dx}{\\sqrt{1-x^2}}$:\n$$F(x) = \\int \\arcsin^2 x \\cdot \\frac{dx}{\\sqrt{1-x^2}} = \\frac{\\arcsin^3 x}{3} + C$$\n**Bước 2:** Sử dụng điều kiện $\\lim_{x \\to 1^-} F(x) = 0$:\n$$\\frac{(\\pi/2)^3}{3} + C = 0 \\Leftrightarrow C = -\\frac{\\pi^3}{24}$$\n**Bước 3:** Tính $F(-0.9) = \\frac{\\arcsin^3(-0.9)}{3} - \\frac{\\pi^3}{24} \\approx -0.4680 - 1.2919 = -1.7599$."
+      },
+      {
+        "id": "DE01_Q13",
+        "type": "trac_nghiem",
+        "question": "Tính giá trị trung bình của $f(x) = \\frac{x}{x^2+1}$ với $-1 \\le x \\le 2$.",
+        "options": [
+          "A. $0.1527$",
+          "B. $-0.0333$",
+          "C. $-0.05$",
+          "D. $0.4581$"
+        ],
+        "answer": "A",
+        "solution": "Giá trị trung bình của hàm số trên đoạn $[-1, 2]$ là:\n$$f_{\\text{tb}} = \\frac{1}{2 - (-1)} \\int_{-1}^{2} \\frac{x}{x^2+1}\\,dx = \\frac{1}{3} \\cdot \\left. \\frac{1}{2}\\ln(x^2+1) \\right|_{-1}^{2} = \\frac{1}{6}(\\ln 5 - \\ln 2) = \\frac{1}{6}\\ln(2.5) \\approx 0.1527$$"
+      },
+      {
+        "id": "DE01_Q14",
+        "type": "trac_nghiem",
+        "question": "Biết rằng dưới đây là đồ thị một nghiệm riêng của một trong bốn phương trình trong các phương án. Hãy chọn phương trình đúng.",
+        "options": [
+          "A. $y' = 2y$",
+          "B. $y' = \\frac{-x^2}{y}$",
+          "C. $y' = -3y$",
+          "D. $y' = -x^2 y$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Quan sát đặc điểm đồ thị: hàm số luôn dương ($y > 0$) và nghịch biến trên toàn trục số $\\mathbb{R}$ ($y' < 0$ với mọi $x$, kể cả tại $x = 0$).\n**Bước 2:** Loại trừ các phương án:\n- Phương án A: $y' = 2y > 0$ (đồng biến $\\rightarrow$ loại).\n- Phương án B và D: tại $x = 0$ thì $y'(0) = 0$ (đồ thị có tiếp tuyến nằm ngang tại giao điểm với trục $Oy$, không khớp với độ dốc âm rõ rệt tại $x = 0$ $\\rightarrow$ loại).\n- Phương án C: $y' = -3y \\Rightarrow y = Ce^{-3x}$ ($C > 0$), luôn dương và giảm dốc liên tục qua trục $Oy$.",
+        "image": "/images/de25_1/de01_q14.svg",
+        "imageCaption": "Hình 3"
+      },
+      {
+        "id": "DE01_Q15",
+        "type": "trac_nghiem",
+        "question": "Cho $F(x)$ thỏa mãn $F'(x) = \\frac{1}{x^2+x+1}$. Biết rằng $\\lim_{x \\to +\\infty} F(x) = 0$. Giá trị $F(2)$ bằng",
+        "options": [
+          "A. $-0.3851$",
+          "B. $-0.4621$",
+          "C. $-0.2311$",
+          "D. $-0.4236$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tìm nguyên hàm $F(x)$:\n$$F(x) = \\int \\frac{dx}{\\left(x + \\frac{1}{2}\\right)^2 + \\frac{3}{4}} = \\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{2x+1}{\\sqrt{3}}\\right) + C$$\n**Bước 2:** Từ $\\lim_{x \\to +\\infty} F(x) = 0 \\Rightarrow \\frac{2}{\\sqrt{3}} \\cdot \\frac{\\pi}{2} + C = 0 \\Leftrightarrow C = -\\frac{\\pi}{\\sqrt{3}}$.\n**Bước 3:** Tính $F(2) = \\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{5}{\\sqrt{3}}\\right) - \\frac{\\pi}{\\sqrt{3}} \\approx 1.4287 - 1.8138 = -0.3851$."
+      },
+      {
+        "id": "DE01_Q16",
+        "type": "trac_nghiem",
+        "question": "Dùng tổng Riemann trung tâm với phân hoạch đều 10 đoạn của $[0, 1]$ để tính gần đúng $\\int_{0}^{1} x\\arctan x\\,dx$.",
+        "options": [
+          "A. $0.2849$",
+          "B. $0.2854$",
+          "C. $0.2472$",
+          "D. $0.2850$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Độ dài mỗi đoạn chia là $\\Delta x = \\frac{1 - 0}{10} = 0.1$.\n**Bước 2:** Các điểm trung tâm của 10 đoạn là $x_i^* = 0.05 + 0.1(i - 1)$ với $i = 1, 2, \\dots, 10$ (tức $0.05, 0.15, \\dots, 0.95$).\n**Bước 3:** Tổng Riemann trung tâm:\n$$M_{10} = 0.1 \\sum_{i=1}^{10} x_i^* \\arctan(x_i^*) \\approx 0.2849$$"
+      },
+      {
+        "id": "DE01_Q17",
+        "type": "trac_nghiem",
+        "question": "Cho đường cong tham số $\\begin{cases} x = t^2 + 1, \\\\ y = \\sqrt{t+2}. \\end{cases}$ Phương trình tiếp tuyến với đường cong này tại $(2, 1)$ là",
+        "options": [
+          "A. $4\\sqrt{3}x - y = 4\\sqrt{3} - 2$",
+          "B. $x + 4y = 6$",
+          "C. Tiếp tuyến không tồn tại",
+          "D. $4\\sqrt{3}x - y = 10$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tìm tham số $t$ ứng với điểm $(2, 1)$:\n$$\\begin{cases} t^2 + 1 = 2 \\\\ \\sqrt{t+2} = 1 \\end{cases} \\Leftrightarrow \\begin{cases} t = \\pm 1 \\\\ t + 2 = 1 \\end{cases} \\Leftrightarrow t = -1$$\n**Bước 2:** Tính hệ số góc tiếp tuyến tại $t = -1$:\n$$x'(t) = 2t \\Rightarrow x'(-1) = -2; \\quad y'(t) = \\frac{1}{2\\sqrt{t+2}} \\Rightarrow y'(-1) = \\frac{1}{2}$$\nSuy ra $k = \\frac{y'(-1)}{x'(-1)} = \\frac{1/2}{-2} = -\\frac{1}{4}$.\n**Bước 3:** Phương trình tiếp tuyến: $y - 1 = -\\frac{1}{4}(x - 2) \\Leftrightarrow x + 4y = 6$."
+      },
+      {
+        "id": "DE01_Q18",
+        "type": "trac_nghiem",
+        "question": "Tìm một nguyên hàm $F(x)$ của $\\frac{\\ln x}{\\sqrt[3]{x}}$ thỏa mãn $F(1) = -2.25$.",
+        "options": [
+          "A. $\\lim_{x \\to 0^+} F(x) = +\\infty$",
+          "B. Tất cả đều sai.",
+          "C. $\\lim_{x \\to 0^+} F(x) = 1$",
+          "D. $\\lim_{x \\to 0^+} F(x) = 0$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tích phân từng phần với $u = \\ln x \\Rightarrow du = \\frac{dx}{x}$ và $dv = x^{-1/3}dx \\Rightarrow v = \\frac{3}{2}x^{2/3}$:\n$$F(x) = \\frac{3}{2}x^{2/3}\\ln x - \\int \\frac{3}{2}x^{-1/3}\\,dx = \\frac{3}{2}x^{2/3}\\ln x - \\frac{9}{4}x^{2/3} + C$$\n**Bước 2:** Thay $F(1) = -2.25 \\Rightarrow 0 - 2.25 + C = -2.25 \\Rightarrow C = 0$.\n**Bước 3:** Tính giới hạn khi $x \\to 0^+$ (dùng quy tắc L'Hôpital cho $x^{2/3}\\ln x$): $\\lim_{x \\to 0^+} F(x) = 0$."
+      },
+      {
+        "id": "DE01_Q19",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(t) = 10(1 - e^{-t/3})$. Giá trị $f^{-1}(9)$ bằng",
+        "options": [
+          "A. $3\\ln\\left(\\frac{9}{10}\\right)$",
+          "B. $-3\\ln\\left(\\frac{9}{10}\\right)$",
+          "C. $-\\ln\\left(\\frac{11}{10}\\right)$",
+          "D. $3\\ln(10)$"
+        ],
+        "answer": "D",
+        "solution": "Để tìm $t = f^{-1}(9)$, ta giải phương trình $f(t) = 9$:\n$$10\\left(1 - e^{-t/3}\\right) = 9 \\Leftrightarrow 1 - e^{-t/3} = 0.9 \\Leftrightarrow e^{-t/3} = 0.1 = \\frac{1}{10}$$\nLấy logarit tự nhiên hai vế:\n$$-\\frac{t}{3} = \\ln\\left(\\frac{1}{10}\\right) = -\\ln(10) \\Leftrightarrow t = 3\\ln(10)$$"
+      },
+      {
+        "id": "DE01_Q20",
+        "type": "trac_nghiem",
+        "question": "Cường độ dòng điện $I(t)$ trong mạch điện LC thỏa mãn phương trình vi phân $L \\cdot I''(t) + \\frac{1}{C} \\cdot I(t) = E'(t)$, với $L = 10\\text{ H}$, $C = 0.00625\\text{ F}$. Biết $E(t)$ không đổi ($E(t) = \\text{hằng số}$) và khi đóng công tắc, cường độ dòng điện thỏa $I(0) = 2$, $I'(0) = 1$, tính $I(3)$",
+        "options": [
+          "A. $2.5545\\text{ A}$",
+          "B. $0.5540\\text{ A}$",
+          "C. $0.4552\\text{ A}$",
+          "D. $1.5536\\text{ A}$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Vì $E(t)$ là hằng số nên $E'(t) = 0$. Thay $L = 10$ và $\\frac{1}{C} = \\frac{1}{0.00625} = 160$:\n$$10I''(t) + 160I(t) = 0 \\Leftrightarrow I''(t) + 16I(t) = 0$$\n**Bước 2:** Phương trình đặc trưng $\\lambda^2 + 16 = 0 \\Leftrightarrow \\lambda = \\pm 4i$, nghiệm tổng quát là $I(t) = C_1\\cos(4t) + C_2\\sin(4t)$.\n**Bước 3:** Từ $I(0) = 2 \\Rightarrow C_1 = 2$. Từ $I'(0) = 1 \\Rightarrow 4C_2 = 1 \\Rightarrow C_2 = 0.25$.\n**Bước 4:** Tính $I(3) = 2\\cos(12) + 0.25\\sin(12) \\approx 2(0.84385) + 0.25(-0.53657) = 1.5536\\text{ A}$ (tính theo radian)."
+      },
+      {
+        "id": "DE01_Q21",
+        "type": "trac_nghiem",
+        "question": "Khi nối mạch đang xét ($10I''(t) + 160I(t) = E'(t)$) với nguồn có điện áp $E(t) = 110\\sin(20t)\\text{ V}$ và đóng công tắc, dòng dao động ổn định $I_{sp}$ là nghiệm riêng của phương trình vi phân nêu trên. Với $A$ và $B$ là các hằng số, dạng của nghiệm riêng $I_{sp}$ là",
+        "options": [
+          "A. $tA\\sin(20t)$",
+          "B. $A\\sin(20t)$",
+          "C. $A\\cos(20t) + B\\sin(20t)$",
+          "D. $t(A\\cos(20t) + B\\sin(20t))$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính vế phải: $E'(t) = (110\\sin(20t))' = 2200\\cos(20t)$.\n**Bước 2:** Phương trình trở thành $I''(t) + 16I(t) = 220\\cos(20t)$. Vì tần số góc ngoại lực $\\omega = 20$ khác với tần số riêng $\\omega_0 = 4$ (không cộng hưởng), nghiệm riêng có dạng:\n$$I_{sp}(t) = A\\cos(20t) + B\\sin(20t)$$"
+      },
+      {
+        "id": "DE01_Q22",
+        "type": "trac_nghiem",
+        "question": "Hãy tính độ lớn của $I_{sp}(1.5)$",
+        "options": [
+          "A. $0.8232\\text{ A}$",
+          "B. $0.0832\\text{ A}$",
+          "C. $0.0884\\text{ A}$",
+          "D. $0.0328\\text{ A}$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Thay $I_{sp}(t) = A\\cos(20t) + B\\sin(20t)$ vào phương trình $I'' + 16I = 220\\cos(20t)$:\n$$(-400A + 16A)\\cos(20t) + (-400B + 16B)\\sin(20t) = 220\\cos(20t)$$\n**Bước 2:** Đồng nhất hệ số: $-384A = 220 \\Rightarrow A = -\\frac{220}{384} = -\\frac{55}{96}$ và $B = 0$.\n**Bước 3:** Tính độ lớn tại $t = 1.5$: $|I_{sp}(1.5)| = \\left|-\\frac{55}{96}\\cos(30)\\right| \\approx |-0.57292 \\times 0.15425| \\approx 0.0884\\text{ A}$."
+      }
+    ]
+  },
+  {
+    "exam_id": "DE_02",
+    "exam_title": "Đề cuối kỳ Giải tích 1 HK251 - Ca 2",
+    "duration": 70,
+    "questions": [
+      {
+        "id": "DE02_Q01",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $y = y(x)$ xác định bởi phương trình tham số $x = \\sin t - 2t$, $y = 2(1 - \\cos(2t))$. Với $x \\in (-2\\pi, 2\\pi)$ hàm số này có bao nhiêu điểm cực tiểu?",
+        "options": [
+          "A. 2",
+          "B. 3",
+          "C. 1",
+          "D. 4"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tìm khoảng biến thiên của $t$: vì $x(t) = \\sin t - 2t$ nghịch biến nghiêm ngặt trên $\\mathbb{R}$, giải $\\sin t - 2t = \\pm 2\\pi$ ta được $t \\in (-3.33, 3.33)$ (tức khoảng $(-1.06\\pi, 1.06\\pi)$).\n**Bước 2:** Tính đạo hàm: $y'_x = \\frac{y'(t)}{x'(t)} = \\frac{4\\sin(2t)}{\\cos t - 2}$.\n**Bước 3:** Vì $x'(t) < 0$ nên $x$ giảm khi $t$ tăng. Do đó, điểm cực tiểu của $y(x)$ (tức $y'_x$ đổi dấu từ âm sang dương khi $x$ tăng) tương ứng với lúc $y'_x$ đổi dấu từ dương sang âm khi $t$ tăng — nghĩa là $\\sin(2t)$ đổi dấu từ âm sang dương khi $t$ tăng.\n**Bước 4:** Trong khoảng $t \\in (-3.33, 3.33)$, $\\sin(2t) = 0$ tại $t \\in \\{-\\pi, -\\frac{\\pi}{2}, 0, \\frac{\\pi}{2}, \\pi\\}$. Chỉ có duy nhất điểm $t = 0$ (ứng với $x = 0$) làm $\\sin(2t)$ đổi dấu từ âm sang dương. Vậy có **1** điểm cực tiểu."
+      },
+      {
+        "id": "DE02_Q02",
+        "type": "trac_nghiem",
+        "question": "Cho $F(x) = \\int \\frac{\\ln x}{x^2}\\,dx$ thỏa mãn $F(1) = -1$. Giá trị $F(2)$ bằng",
+        "options": [
+          "A. $-0.5926$",
+          "B. $-0.7619$",
+          "C. $-0.5080$",
+          "D. $-0.8466$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Tích phân từng phần đặt $u = \\ln x \\Rightarrow du = \\frac{dx}{x}$, $dv = x^{-2}dx \\Rightarrow v = -\\frac{1}{x}$:\n$$F(x) = -\\frac{\\ln x}{x} + \\int \\frac{dx}{x^2} = -\\frac{\\ln x + 1}{x} + C$$\n**Bước 2:** Thay $F(1) = -1 \\Rightarrow -\\frac{0 + 1}{1} + C = -1 \\Rightarrow C = 0$.\n**Bước 3:** Tính $F(2) = -\\frac{\\ln 2 + 1}{2} \\approx -\\frac{1.69315}{2} = -0.8466$."
+      },
+      {
+        "id": "DE02_Q03",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x) = \\int_{-1}^{x} (t^3 - 1)\\sqrt{3+t^2}\\,dt$. Kết luận nào sau đây đúng về cực trị của $f$?",
+        "options": [
+          "A. $f$ đạt cực tiểu tại $x = 1$",
+          "B. $f$ không có cực trị",
+          "C. $f$ đạt cực tiểu tại $x = 0$",
+          "D. $f$ đạt cực đại tại $x = 0$"
+        ],
+        "answer": "A",
+        "solution": "Tính đạo hàm theo định lý cơ bản của giải tích:\n$$f'(x) = (x^3 - 1)\\sqrt{3 + x^2}$$\nVì $\\sqrt{3 + x^2} > 0$ với mọi $x \\in \\mathbb{R}$, nghiệm duy nhất của $f'(x) = 0$ là $x = 1$. Khi qua $x = 1$, $f'(x)$ đổi dấu từ âm sang dương nên $f$ đạt cực tiểu tại $x = 1$."
+      },
+      {
+        "id": "DE02_Q04",
+        "type": "trac_nghiem",
+        "question": "Cho điểm $M(x,y)$ di chuyển trên đường cong $y = e^{-2x}$ với $x > 0$. Xét tam giác tạo bởi ba điểm $A(0,1)$, $B(x,0)$ và $M(x,y)$. Tìm tọa độ điểm $M$ sao cho diện tích tam giác đạt giá trị lớn nhất.",
+        "options": [
+          "A. $(1, e^{-2})$",
+          "B. $\\left(\\frac{1}{4}, e^{-1/2}\\right)$",
+          "C. $(0, 1)$",
+          "D. $\\left(\\frac{1}{2}, e^{-1}\\right)$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Với $x > 0$ và $y = e^{-2x} > 0$, tam giác $ABM$ có đáy $BM = y = e^{-2x}$ (song song trục $Oy$) và chiều cao hạ từ $A(0,1)$ xuống đường thẳng $BM$ là $h = x$.\n**Bước 2:** Diện tích tam giác là $S(x) = \\frac{1}{2}x e^{-2x}$.\n**Bước 3:** Đạo hàm: $S'(x) = \\frac{1}{2}e^{-2x}(1 - 2x) = 0 \\Leftrightarrow x = \\frac{1}{2}$.\nThay $x = \\frac{1}{2}$ vào đường cong ta được $y = e^{-1}$, vậy $M\\left(\\frac{1}{2}, e^{-1}\\right)$."
+      },
+      {
+        "id": "DE02_Q05",
+        "type": "trac_nghiem",
+        "question": "Cho các hàm số $f$ và $g$ xác định với mọi $x$ và có một số giá trị như trong bảng bên dưới. Sử dụng thông tin trong bảng để tính các giá trị $(g \\circ f)(5)$ và $(f \\circ f)(2)$, kết quả theo thứ tự là",
+        "options": [
+          "A. $8, 9$",
+          "B. $8, 6$",
+          "C. $6, 8$",
+          "D. $6, 3$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính $(g \\circ f)(5) = g(f(5))$. Tra bảng tại $x = 5$ có $f(5) = 5$, tiếp tục tra tại $x = 5$ có $g(5) = 6$.\n**Bước 2:** Tính $(f \\circ f)(2) = f(f(2))$. Tra bảng tại $x = 2$ có $f(2) = 6$, tiếp tục tra tại $x = 6$ có $f(6) = 8$.\nVậy kết quả theo thứ tự là **6, 8**.",
+        "table": {
+          "caption": "Bảng 1",
+          "rows": [
+            [
+              "$x$",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            [
+              "$f(x)$",
+              "10",
+              "6",
+              "4",
+              "2",
+              "5",
+              "8",
+              "1",
+              "3",
+              "9",
+              "7"
+            ],
+            [
+              "$g(x)$",
+              "2",
+              "5",
+              "8",
+              "9",
+              "6",
+              "3",
+              "1",
+              "4",
+              "7",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "DE02_Q06",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f$ liên tục trên $[28, 43.2]$ và có một số giá trị được cho trong bảng dưới đây. Sử dụng tổng Riemann trái với phân hoạch đều $8$ đoạn để tính $\\int_{28}^{43.2} (x+2)f(x)\\,dx$, ta được kết quả là",
+        "options": [
+          "A. $-541.88$",
+          "B. $-655.88$",
+          "C. Các câu khác sai",
+          "D. $-885.4$"
+        ],
+        "answer": "D",
+        "solution": "**Bước 1:** Độ dài mỗi đoạn là $\\Delta x = \\frac{43.2 - 28}{8} = 1.9$.\n**Bước 2:** Tổng Riemann trái lấy 8 mốc đầu từ $x_0 = 28$ đến $x_7 = 41.3$:\n$$L_8 = 1.9 \\sum_{i=0}^{7} (x_i + 2)f(x_i)$$\n$$L_8 = 1.9 \\left[ 30(2) + 31.9(-3) + 33.8(2) + 35.7(-8) + 37.6(-9) + 39.5(5) + 41.4(-8) + 43.3(6) \\right]$$\n$$L_8 = 1.9 \\times (-466) = -885.4$$",
+        "table": {
+          "caption": "Bảng 2",
+          "rows": [
+            [
+              "$x$",
+              "28",
+              "29.9",
+              "31.8",
+              "33.7",
+              "35.6",
+              "37.5",
+              "39.4",
+              "41.3",
+              "43.2"
+            ],
+            [
+              "$f(x)$",
+              "2",
+              "$-3$",
+              "2",
+              "$-8$",
+              "$-9$",
+              "5",
+              "$-8$",
+              "6",
+              "4"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "DE02_Q07",
+        "type": "trac_nghiem",
+        "question": "Diện tích mặt tròn xoay tạo ra khi phần đường cong $y = \\cosh x$ với $x \\in [0, \\ln 2]$ quay quanh trục $Ox$ bằng",
+        "options": [
+          "A. $1.6956$",
+          "B. $2.3562$",
+          "C. $5.1228$",
+          "D. $2.5614$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Ta có $\\sqrt{1 + (y')^2} = \\sqrt{1 + \\sinh^2 x} = \\cosh x$.\n**Bước 2:** Áp dụng công thức diện tích mặt tròn xoay:\n$$S = 2\\pi \\int_{0}^{\\ln 2} \\cosh^2 x\\,dx = \\pi \\int_{0}^{\\ln 2} (1 + \\cosh(2x))\\,dx = \\pi \\left[ x + \\frac{\\sinh(2x)}{2} \\right]_0^{\\ln 2}$$\n**Bước 3:** Thay cận $\\sinh(2\\ln 2) = \\frac{4 - 1/4}{2} = \\frac{15}{8}$:\n$$S = \\pi \\left( \\ln 2 + \\frac{15}{16} \\right) \\approx 3.14159 \\times (0.69315 + 0.9375) \\approx 5.1228$$"
+      },
+      {
+        "id": "DE02_Q08",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x) = x^3 - 2x + 1$. Có bao nhiêu giá trị $c \\in [0, 3]$ mà $f(c)$ bằng giá trị trung bình của $f$ trên đoạn $[0, 3]$?",
+        "options": [
+          "A. 3",
+          "B. 1",
+          "C. 2",
+          "D. 0"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tính giá trị trung bình của $f$ trên $[0, 3]$:\n$$f_{\\text{tb}} = \\frac{1}{3 - 0}\\int_{0}^{3} (x^3 - 2x + 1)\\,dx = \\frac{1}{3} \\left[ \\frac{x^4}{4} - x^2 + x \\right]_0^3 = \\frac{1}{3}\\left(\\frac{81}{4} - 9 + 3\\right) = \\frac{19}{4} = 4.75$$\n**Bước 2:** Giải phương trình $c^3 - 2c + 1 = 4.75 \\Leftrightarrow c^3 - 2c - 3.75 = 0$.\nKhảo sát trên $[0, 3]$: hàm đạt cực tiểu tại $c = \\sqrt{2/3} \\approx 0.816$ (giá trị âm) rồi đồng biến lên tới $f(3) = 22 > 4.75$. Do đó chỉ cắt đường $y = 4.75$ tại đúng **1** điểm $c \\approx 1.855 \\in [0, 3]$."
+      },
+      {
+        "id": "DE02_Q09",
+        "type": "trac_nghiem",
+        "question": "Tổng số tiệm cận (đứng, ngang, xiên) của đường cong $y = \\frac{\\sqrt{x^2-4}}{2-x}$ là",
+        "options": [
+          "A. 3",
+          "B. 2",
+          "C. 1",
+          "D. 0"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tập xác định: $x \\in (-\\infty, -2] \\cup (2, +\\infty)$.\n**Bước 2:** Tìm tiệm cận ngang:\n- $\\lim_{x \\to +\\infty} \\frac{\\sqrt{x^2-4}}{2-x} = \\lim_{x \\to +\\infty} \\frac{x}{-x} = -1 \\Rightarrow y = -1$ là TCN.\n- $\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2-4}}{2-x} = \\lim_{x \\to -\\infty} \\frac{-x}{-x} = 1 \\Rightarrow y = 1$ là TCN.\n**Bước 3:** Tìm tiệm cận đứng: $\\lim_{x \\to 2^+} \\frac{\\sqrt{x^2-4}}{2-x} = \\lim_{x \\to 2^+} \\frac{-\\sqrt{x+2}}{\\sqrt{x-2}} = -\\infty \\Rightarrow x = 2$ là TCĐ.\n**Kết luận:** Tổng cộng có **3** đường tiệm cận."
+      },
+      {
+        "id": "DE02_Q10",
+        "type": "trac_nghiem",
+        "question": "Cho $y(x)$ là nghiệm của phương trình vi phân $y' - 2xy = 4x^3 e^{x^2}$, $y(0) = 1.5$, khi đó:",
+        "options": [
+          "A. $y(1) \\in (6; 7)$",
+          "B. $y(1) \\in (7; 8)$",
+          "C. $y(1) \\in (9; 10)$",
+          "D. $y(1) \\in (8; 9)$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Thừa số tích phân $\\mu(x) = e^{\\int -2x\\,dx} = e^{-x^2}$.\n**Bước 2:** Nhân hai vế với $e^{-x^2}$: $(y e^{-x^2})' = 4x^3 \\Rightarrow y e^{-x^2} = x^4 + C \\Rightarrow y(x) = (x^4 + C)e^{x^2}$.\n**Bước 3:** Từ $y(0) = 1.5 \\Rightarrow C = 1.5$.\n**Bước 4:** Tính $y(1) = (1 + 1.5)e^1 = 2.5e \\approx 6.7957 \\in (6; 7)$."
+      },
+      {
+        "id": "DE02_Q11",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x) = (x+1)e^{3x}$. Công thức xấp xỉ tuyến tính của $f(x)$ tại $x_0 = 0$ là",
+        "options": [
+          "A. $1 + 3x$",
+          "B. $2 + 3x$",
+          "C. $1 + 4x$",
+          "D. $3 + x$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tính $f(0) = (0+1)e^0 = 1$.\n**Bước 2:** Tính đạo hàm $f'(x) = e^{3x} + 3(x+1)e^{3x} = (3x+4)e^{3x} \\Rightarrow f'(0) = 4$.\n**Bước 3:** Công thức xấp xỉ tuyến tính: $L(x) = f(0) + f'(0)(x - 0) = 1 + 4x$."
+      },
+      {
+        "id": "DE02_Q12",
+        "type": "trac_nghiem",
+        "question": "Biết rằng dưới đây là đồ thị một nghiệm riêng của một trong bốn phương trình vi phân trong các phương án. Hãy chọn phương trình đúng.",
+        "options": [
+          "A. $y' = x^2\\left(\\frac{y}{5} - 1\\right)$",
+          "B. $y' = -y\\left(1 - \\frac{y}{5}\\right)$",
+          "C. $y' = y\\left(1 - \\frac{y}{5}\\right)$",
+          "D. $y' = -x^2\\left(1 - \\frac{y}{5}\\right)$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Với $0 < y < 5$, biểu thức $1 - \\frac{y}{5} > 0$. Đồ thị nghịch biến trên toàn miền nên $y' < 0$, do đó loại phương án C ($y' > 0$).\n**Bước 2:** Tại giao điểm với trục $Oy$ ($x = 0$), đồ thị có độ dốc âm khác 0 ($y'(0) < 0$), trong khi phương án A và D đều cho $y'(0) = 0$ tại $x = 0$. Chỉ có phương trình logistic giảm $y' = -y\\left(1 - \\frac{y}{5}\\right)$ thỏa mãn.",
+        "image": "/images/de25_1/de02_q12.svg",
+        "imageCaption": "Hình 1"
+      },
+      {
+        "id": "DE02_Q13",
+        "type": "trac_nghiem",
+        "question": "Một viên gạch men có kích thước $20\\text{cm} \\times 20\\text{cm}$ và được tạo hoa văn như hình vẽ bên dưới. Nếu đơn vị trên các trục là $10\\text{cm}$ thì các đường cong tạo nên hoa văn là các parabol $y = \\pm x^2$ và $x = \\pm y^2$. Phần được tô đậm trên hình là phần được phủ màu và phần còn lại là nền trắng. Diện tích phần nền trắng là",
+        "options": [
+          "A. $201.6400\\text{ cm}^2$",
+          "B. $266.6667\\text{ cm}^2$",
+          "C. $220.6140\\text{ cm}^2$",
+          "D. $180.149\\text{ cm}^2$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Quy đổi sang hệ tọa độ đơn vị ($1\\text{ đv} = 10\\text{ cm}$): viên gạch là hình vuông $[-1, 1] \\times [-1, 1]$ có diện tích $S_{\\text{gạch}} = 2 \\times 2 = 4\\text{ (đvdt)}$.\n**Bước 2:** Tính diện tích 1 cánh hoa ở góc phần tư thứ nhất giới hạn bởi $y = \\sqrt{x}$ và $y = x^2$ trên $[0, 1]$:\n$$S_{1\\text{ cánh}} = \\int_0^1 (\\sqrt{x} - x^2)\\,dx = \\left[ \\frac{2}{3}x^{3/2} - \\frac{x^3}{3} \\right]_0^1 = \\frac{1}{3}\\text{ (đvdt)}$$\n**Bước 3:** Diện tích 4 cánh hoa tô màu là $4 \\times \\frac{1}{3} = \\frac{4}{3}$, suy ra diện tích nền trắng theo đơn vị tọa độ là $4 - \\frac{4}{3} = \\frac{8}{3}$.\n**Bước 4:** Nhân với $10^2 = 100\\text{ cm}^2$: $S_{\\text{trắng}} = \\frac{8}{3} \\times 100 \\approx 266.6667\\text{ cm}^2$.",
+        "image": "/images/de25_1/de02_q13.svg"
+      },
+      {
+        "id": "DE02_Q14",
+        "type": "trac_nghiem",
+        "question": "Cho $F(x)$ thỏa mãn $F'(x) = \\frac{\\arccos^2 x}{\\sqrt{1-x^2}}$. Biết rằng $\\lim_{x \\to 1^-} F(x) = 0$. Giá trị $F(-0.3)$ bằng",
+        "options": [
+          "A. $-1.7592$",
+          "B. $-2.1990$",
+          "C. $-2.6388$",
+          "D. $-1.3194$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Đặt $u = \\arccos x \\Rightarrow du = -\\frac{dx}{\\sqrt{1-x^2}}$, ta được:\n$$F(x) = -\\int u^2\\,du = -\\frac{\\arccos^3 x}{3} + C$$\n**Bước 2:** Từ $\\lim_{x \\to 1^-} F(x) = 0$ và $\\arccos(1) = 0 \\Rightarrow C = 0$.\n**Bước 3:** Tính $F(-0.3) = -\\frac{\\arccos^3(-0.3)}{3} \\approx -\\frac{(1.87549)^3}{3} = -2.1990$."
+      },
+      {
+        "id": "DE02_Q15",
+        "type": "trac_nghiem",
+        "question": "Cho hàm $F(x)$ thỏa mãn $F'(x) = \\frac{1}{\\sqrt{-5x^2+10}}$. Biết rằng $\\lim_{x \\to \\sqrt{2}^-} F(x) = 0$. Giá trị $F(1.19)$ bằng",
+        "options": [
+          "A. $-0.2553$",
+          "B. $-0.2042$",
+          "C. $-0.1787$",
+          "D. $-0.1532$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Tìm nguyên hàm $F(x)$:\n$$F(x) = \\int \\frac{dx}{\\sqrt{5(2 - x^2)}} = \\frac{1}{\\sqrt{5}}\\arcsin\\left(\\frac{x}{\\sqrt{2}}\\right) + C$$\n**Bước 2:** Từ $\\lim_{x \\to \\sqrt{2}^-} F(x) = 0 \\Rightarrow \\frac{1}{\\sqrt{5}} \\cdot \\frac{\\pi}{2} + C = 0 \\Leftrightarrow C = -\\frac{\\pi}{2\\sqrt{5}}$.\n**Bước 3:** Tính $F(1.19) = \\frac{1}{\\sqrt{5}}\\arcsin\\left(\\frac{1.19}{\\sqrt{2}}\\right) - \\frac{\\pi}{2\\sqrt{5}} \\approx 0.44721 \\times (0.99992 - 1.57080) = -0.2553$."
+      },
+      {
+        "id": "DE02_Q16",
+        "type": "trac_nghiem",
+        "question": "Tìm giá trị $a$ để $\\int_{1}^{\\infty} \\frac{a}{x^a}\\,dx = 3$.",
+        "options": [
+          "A. $a = 1$",
+          "B. $a = 3/2$",
+          "C. $a = 3/4$",
+          "D. Không tồn tại $a$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Điều kiện hội tụ của tích phân $\\int_1^{\\infty} \\frac{dx}{x^a}$ là $a > 1$.\n**Bước 2:** Tính tích phân:\n$$\\int_{1}^{\\infty} a x^{-a}\\,dx = \\left. \\frac{a}{1-a}x^{1-a} \\right|_1^{\\infty} = 0 - \\frac{a}{1-a} = \\frac{a}{a-1}$$\n**Bước 3:** Giải phương trình $\\frac{a}{a-1} = 3 \\Leftrightarrow a = 3a - 3 \\Leftrightarrow a = \\frac{3}{2}$ (thỏa $a > 1$)."
+      },
+      {
+        "id": "DE02_Q17",
+        "type": "trac_nghiem",
+        "question": "Nghiệm tổng quát của phương trình vi phân $y' = \\frac{\\sqrt{9-y^2}}{\\sqrt{x^2+1}}$ là",
+        "options": [
+          "A. $y = 3\\sin(\\ln(\\sqrt{x^2+1}+x)) + C$",
+          "B. $y = 3\\sin(2\\ln(\\sqrt{x^2+1}+x) + C)$",
+          "C. $y = 3\\sin(\\ln(\\sqrt{x^2+1}+x) + C)$",
+          "D. $y = 3\\sin(2\\ln(\\sqrt{x^2+1}+x)) + C$"
+        ],
+        "answer": "C",
+        "solution": "**Bước 1:** Tách biến và lấy nguyên hàm hai vế:\n$$\\int \\frac{dy}{\\sqrt{9 - y^2}} = \\int \\frac{dx}{\\sqrt{x^2 + 1}}$$\n**Bước 2:** Tính nguyên hàm:\n$$\\arcsin\\left(\\frac{y}{3}\\right) = \\ln\\left(x + \\sqrt{x^2 + 1}\\right) + C$$\n**Bước 3:** Giải tìm $y$: $y = 3\\sin\\left(\\ln(\\sqrt{x^2+1} + x) + C\\right)$."
+      },
+      {
+        "id": "DE02_Q18",
+        "type": "trac_nghiem",
+        "question": "Cho đường cong tham số $\\begin{cases} x = \\sqrt{t}, \\\\ y = \\sin t, \\end{cases}$ $t \\in [0, 4\\pi]$ với $A$ và $B$ là hai đầu mút. Xác định số lượng điểm (khác $A$ và $B$) mà tại đó đường tiếp tuyến với đường cong song song với đoạn $AB$.",
+        "options": [
+          "A. 3",
+          "B. 4",
+          "C. 5",
+          "D. 2"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Tọa độ hai đầu mút: $A(0, 0)$ ứng với $t = 0$, và $B(2\\sqrt{\\pi}, 0)$ ứng với $t = 4\\pi$. Đoạn thẳng $AB$ nằm trên trục hoành nên có hệ số góc bằng $0$.\n**Bước 2:** Tiếp tuyến song song với $AB$ khi $y'(t) = 0$ và $x'(t) \\neq 0$ với $t \\in (0, 4\\pi)$.\n**Bước 3:** Giải $\\cos t = 0$ trên khoảng $(0, 4\\pi)$ ta được 4 nghiệm: $t \\in \\left\\{\\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\frac{5\\pi}{2}, \\frac{7\\pi}{2}\\right\\}$. Vậy có **4** điểm thỏa mãn."
+      },
+      {
+        "id": "DE02_Q19",
+        "type": "trac_nghiem",
+        "question": "Cho hàm số $f(x) = \\int_{0}^{x} \\frac{1-3t}{t^2-t+2}\\,dt$. Giá trị $\\lim_{x \\to 1} \\frac{f(x) - f(1)}{x - 1}$ là",
+        "options": [
+          "A. $-1$",
+          "B. $1$",
+          "C. Không tồn tại",
+          "D. $0$"
+        ],
+        "answer": "A",
+        "solution": "Theo định nghĩa đạo hàm, giới hạn đã cho chính là $f'(1)$:\n$$f'(x) = \\frac{1 - 3x}{x^2 - x + 2} \\Rightarrow f'(1) = \\frac{1 - 3(1)}{1^2 - 1 + 2} = \\frac{-2}{2} = -1$$"
+      },
+      {
+        "id": "DE02_Q20",
+        "type": "trac_nghiem",
+        "question": "Dao động $x(t)$ của vật nặng gắn vào lò xo thỏa mãn phương trình vi phân $x''(t) + kx(t) = F(t)$ với $k = 9$. Khi không có ngoại lực ($F(t) = 0$) và $x(0) = 2$, $x'(0) = 1$, hãy tính $x_0(2)$",
+        "options": [
+          "A. $1.8272$",
+          "B. $-0.2388$",
+          "C. $2.2780$",
+          "D. $-2.8272$"
+        ],
+        "answer": "A",
+        "solution": "**Bước 1:** Phương trình $x''(t) + 9x(t) = 0$ có nghiệm tổng quát $x_0(t) = C_1\\cos(3t) + C_2\\sin(3t)$.\n**Bước 2:** Từ $x_0(0) = 2 \\Rightarrow C_1 = 2$. Từ $x'_0(0) = 1 \\Rightarrow 3C_2 = 1 \\Rightarrow C_2 = \\frac{1}{3}$.\n**Bước 3:** Tính $x_0(2) = 2\\cos(6) + \\frac{1}{3}\\sin(6) \\approx 2(0.96017) + \\frac{1}{3}(-0.27942) = 1.8272$ (tính theo radian)."
+      },
+      {
+        "id": "DE02_Q21",
+        "type": "trac_nghiem",
+        "question": "Khi $F(t) = 13\\cos(2t)$, dao động cưỡng bức $x_r(t)$ là nghiệm riêng của phương trình $x''(t) + 9x(t) = 13\\cos(2t)$. Với $A$ và $B$ là các hằng số, dạng của nghiệm riêng $x_r$ là",
+        "options": [
+          "A. $tA\\cos(2t)$",
+          "B. $A\\cos(2t)$",
+          "C. $t(A\\cos(2t) + B\\sin(2t))$",
+          "D. $A\\cos(2t) + B\\sin(2t)$"
+        ],
+        "answer": "D",
+        "solution": "Vì tần số góc của ngoại lực $\\omega = 2$ khác với tần số dao động riêng $\\omega_0 = \\sqrt{9} = 3$ (không xảy ra cộng hưởng), dạng tổng quát của nghiệm riêng theo phương pháp hệ số bất định là:\n$$x_r(t) = A\\cos(2t) + B\\sin(2t)$$"
+      },
+      {
+        "id": "DE02_Q22",
+        "type": "trac_nghiem",
+        "question": "Tính $x_r(3)$.",
+        "options": [
+          "A. Các phương án khác sai",
+          "B. $2.4964$",
+          "C. $1.9640$",
+          "D. $1.4962$"
+        ],
+        "answer": "B",
+        "solution": "**Bước 1:** Thay $x_r(t) = A\\cos(2t) + B\\sin(2t)$ vào phương trình $x'' + 9x = 13\\cos(2t)$:\n$$(-4A + 9A)\\cos(2t) + (-4B + 9B)\\sin(2t) = 13\\cos(2t)$$\n**Bước 2:** Đồng nhất hệ số: $5A = 13 \\Rightarrow A = 2.6$ và $B = 0$, suy ra $x_r(t) = 2.6\\cos(2t)$.\n**Bước 3:** Tính $x_r(3) = 2.6\\cos(6) \\approx 2.6 \\times 0.96017 = 2.4964$ (tính theo radian)."
+      }
+    ]
+  }
+]

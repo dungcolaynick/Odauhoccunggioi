@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <linearGradient id="water3d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="water2d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT: 3D Fountain Bowl -->
+  <g transform="translate(0, 0)">
+    <!-- x-axis -->
+    <line x1="25" y1="185" x2="325" y2="185" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+    <text x="332" y="189" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">x</text>
+
+    <!-- y-axis (lower dashed inside bowl, upper solid) -->
+    <line x1="175" y1="185" x2="175" y2="112" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <line x1="175" y1="112" x2="175" y2="38" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+    <text x="171" y="26" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">y</text>
+
+    <!-- 3D bowl body -->
+    <path d="M 48 112
+             C 56 144, 72 152, 95 154
+             C 118 156, 127 166, 134 185
+             A 41 11 0 0 0 216 185
+             C 223 166, 232 156, 255 154
+             C 278 152, 294 144, 302 112 Z"
+          fill="url(#water3d)" stroke="#0284c7" stroke-width="1.4"/>
+
+    <!-- Top ellipse rim -->
+    <ellipse cx="175" cy="112" rx="127" ry="26" fill="#e0f2fe" fill-opacity="0.72" stroke="#0284c7" stroke-width="1.5"/>
+
+    <!-- Bottom ellipse (front solid, back dashed) -->
+    <path d="M 134 185 A 41 11 0 0 1 216 185" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <path d="M 134 185 A 41 11 0 0 0 216 185" fill="none" stroke="#0284c7" stroke-width="1.4"/>
+  </g>
+
+  <!-- RIGHT: 2D Cross-section Region -->
+  <g transform="translate(360, 0)">
+    <!-- Shaded region: x in [-3, 0], y in [0, 1], left boundary x = cbrt(1-2y) - 2 -->
+    <!-- Map: x=0 -> 150, scaleX=36; y=0 -> 185, scaleY=73 -->
+    <!-- y=1 -> x=-3 -> (42, 112)
+         y=0.75 -> x=-2.79 -> (49.5, 130.25)
+         y=0.5 -> x=-2 -> (78, 148.5)
+         y=0.25 -> x=-1.21 -> (106.5, 166.75)
+         y=0 -> x=-1 -> (114, 185) -->
+    <path d="M 42 112
+             C 48 135, 60 148.5, 78 148.5
+             C 96 148.5, 108 162, 114 185
+             L 150 185
+             L 150 112 Z"
+          fill="url(#water2d)" stroke="#0284c7" stroke-width="1.5"/>
+
+    <!-- x-axis -->
+    <line x1="25" y1="185" x2="215" y2="185" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+    <text x="223" y="189" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">x</text>
+
+    <!-- y-axis -->
+    <line x1="150" y1="185" x2="150" y2="38" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+    <text x="146" y="26" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">y</text>
+
+    <!-- Label y = 1 -->
+    <text x="159" y="117" font-family="Georgia, serif" font-size="15" fill="#0f172a">1</text>
+  </g>
+</svg>

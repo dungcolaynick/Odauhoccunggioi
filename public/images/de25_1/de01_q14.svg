@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" width="460" height="210">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <!-- Axes -->
+  <line x1="45" y1="148" x2="415" y2="148" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="424" y="152" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">x</text>
+
+  <line x1="185" y1="192" x2="185" y2="28" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="181" y="18" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#0f172a">y</text>
+
+  <!-- Exponential decay curve y = C * e^(-k*x) -->
+  <path d="M 48 34
+           C 95 78, 138 102, 185 116
+           C 245 133, 315 140, 405 144"
+        fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

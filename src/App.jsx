@@ -1,0 +1,786 @@
+import { useState, useEffect, useMemo } from 'react';
+import {
+  BookOpen,
+  Clock,
+  CheckCircle2,
+  XCircle,
+  Bookmark,
+  RotateCcw,
+  Search,
+  Sparkles,
+  GraduationCap,
+  SlidersHorizontal,
+  Eye,
+  EyeOff,
+  FolderOpen,
+} from 'lucide-react';
+import { loadAllExamData, SUBJECTS, TERMS } from './utils/examLoader';
+import QuestionCard from './components/QuestionCard';
+
+const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
+
+function loadSavedProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function formatTimer(totalSeconds) {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+export default function App() {
+  const { fileGroups, exams } = useMemo(() => loadAllExamData(), []);
+
+  const [selectedSubjectId, setSelectedSubjectId] = useState('giai_tich_1');
+  const [selectedTermId, setSelectedTermId] = useState('cuoi_ky');
+  const [selectedFileKey, setSelectedFileKey] = useState('all');
+  const [selectedExamUid, setSelectedExamUid] = useState('');
+
+  const [mode, setMode] = useState('practice'); // 'practice' | 'exam'
+  const [examSubmitted, setExamSubmitted] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(0);
+
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [chapterFilter, setChapterFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [autoShowSolution, setAutoShowSolution] = useState(true);
+  const [globalShowSolutions, setGlobalShowSolutions] = useState(null);
+
+  const [progress, setProgress] = useState(() => loadSavedProgress());
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [progress]);
+
+  // Lọc theo Môn học & Kỳ thi (Giữa kỳ / Cuối kỳ)
+  const termFileGroups = useMemo(
+    () => fileGroups.filter((g) => g.subjectId === selectedSubjectId && g.termId === selectedTermId),
+    [fileGroups, selectedSubjectId, selectedTermId]
+  );
+
+  const termExams = useMemo(
+    () => exams.filter((e) => e.subjectId === selectedSubjectId && e.termId === selectedTermId),
+    [exams, selectedSubjectId, selectedTermId]
+  );
+
+  const visibleExams = useMemo(() => {
+    if (selectedFileKey === 'all') return termExams;
+    return termExams.filter((e) => e.fileKey === selectedFileKey);
+  }, [termExams, selectedFileKey]);
+
+  const activeExam = useMemo(() => {
+    return visibleExams.find((e) => e.uid === selectedExamUid) || visibleExams[0] || null;
+  }, [visibleExams, selectedExamUid]);
+
+  // Đồng bộ bộ đề khi đổi môn hoặc kỳ thi
+  useEffect(() => {
+    if (termFileGroups.length === 1) {
+      setSelectedFileKey(termFileGroups[0].fileKey);
+    } else {
+      setSelectedFileKey('all');
+    }
+  }, [selectedSubjectId, selectedTermId, termFileGroups]);
+
+  useEffect(() => {
+    if (visibleExams.length > 0 && !visibleExams.some((e) => e.uid === selectedExamUid)) {
+      setSelectedExamUid(visibleExams[0].uid);
+    } else if (visibleExams.length === 0) {
+      setSelectedExamUid('');
+    }
+  }, [visibleExams, selectedExamUid]);
+
+  // Reset trạng thái đồng hồ khi đổi đề hoặc đổi chế độ
+  useEffect(() => {
+    setExamSubmitted(false);
+    setGlobalShowSolutions(null);
+    setChapterFilter('all');
+    setStatusFilter('all');
+    setSearchQuery('');
+    if (activeExam && mode === 'exam') {
+      setTimeLeft((activeExam.duration || 70) * 60);
+    }
+  }, [activeExam?.uid, mode]);
+
+  // Đồng hồ đếm ngược cho chế độ Thi thử
+  useEffect(() => {
+    if (mode !== 'exam' || examSubmitted || !activeExam) return;
+    if (timeLeft <= 0) {
+      setExamSubmitted(true);
+      return;
+    }
+    const id = setInterval(() => {
+      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [mode, examSubmitted, activeExam, timeLeft]);
+
+  const availableChapters = useMemo(() => {
+    if (!activeExam) return [];
+    const set = new Set();
+    for (const q of activeExam.questions) {
+      if (q.chapter) set.add(q.chapter);
+    }
+    return Array.from(set);
+  }, [activeExam]);
+
+  const stats = useMemo(() => {
+    if (!activeExam) {
+      return { total: 0, answered: 0, correct: 0, wrong: 0, flagged: 0, unanswered: 0 };
+    }
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+    let flagged = 0;
+
+    for (const q of activeExam.questions) {
+      const rec = progress[q.uid];
+      if (rec?.flagged) flagged += 1;
+
+      if (q.type === 'trac_nghiem') {
+        if (rec?.selected) {
+          answered += 1;
+          if (rec.selected === q.answer) correct += 1;
+          else wrong += 1;
+        }
+      } else if (rec?.essayStatus) {
+        answered += 1;
+        if (rec.essayStatus === 'correct') correct += 1;
+        else if (rec.essayStatus === 'wrong') wrong += 1;
+      }
+    }
+
+    return {
+      total: activeExam.questions.length,
+      answered,
+      correct,
+      wrong,
+      flagged,
+      unanswered: activeExam.questions.length - answered,
+    };
+  }, [activeExam, progress]);
+
+  const filteredQuestions = useMemo(() => {
+    if (!activeExam) return [];
+    const qLower = searchQuery.trim().toLowerCase();
+
+    return activeExam.questions.filter((q) => {
+      if (chapterFilter !== 'all' && q.chapter !== chapterFilter) return false;
+
+      const rec = progress[q.uid];
+      const hasAnswer = q.type === 'trac_nghiem' ? Boolean(rec?.selected) : Boolean(rec?.essayStatus);
+      const isRight = q.type === 'trac_nghiem' ? rec?.selected === q.answer : rec?.essayStatus === 'correct';
+      const isWrong =
+        q.type === 'trac_nghiem' ? Boolean(rec?.selected) && rec.selected !== q.answer : rec?.essayStatus === 'wrong';
+
+      if (statusFilter === 'unanswered' && hasAnswer) return false;
+      if (statusFilter === 'correct' && !isRight) return false;
+      if (statusFilter === 'wrong' && !isWrong) return false;
+      if (statusFilter === 'flagged' && !rec?.flagged) return false;
+
+      if (qLower) {
+        const hay = `câu ${q.number} ${q.question} ${(q.options || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(qLower)) return false;
+      }
+
+      return true;
+    });
+  }, [activeExam, progress, statusFilter, chapterFilter, searchQuery]);
+
+  const handleSelectOption = (qUid, optionKey, correctAnswer) => {
+    setProgress((prev) => ({
+      ...prev,
+      [qUid]: {
+        ...prev[qUid],
+        selected: optionKey,
+        isCorrect: optionKey === correctAnswer,
+      },
+    }));
+  };
+
+  const handleClearAnswer = (qUid) => {
+    setProgress((prev) => {
+      const next = { ...prev };
+      if (!next[qUid]) return prev;
+      const { selected, isCorrect, essayStatus, ...rest } = next[qUid];
+      if (Object.keys(rest).length === 0) delete next[qUid];
+      else next[qUid] = rest;
+      return next;
+    });
+  };
+
+  const handleMarkEssay = (qUid, status) => {
+    setProgress((prev) => ({
+      ...prev,
+      [qUid]: {
+        ...prev[qUid],
+        essayStatus: status,
+      },
+    }));
+  };
+
+  const handleToggleFlag = (qUid) => {
+    setProgress((prev) => ({
+      ...prev,
+      [qUid]: {
+        ...prev[qUid],
+        flagged: !prev[qUid]?.flagged,
+      },
+    }));
+  };
+
+  const handleResetCurrentExam = () => {
+    if (!activeExam) return;
+    setProgress((prev) => {
+      const next = { ...prev };
+      for (const q of activeExam.questions) {
+        delete next[q.uid];
+      }
+      return next;
+    });
+    setExamSubmitted(false);
+    setGlobalShowSolutions(false);
+    if (mode === 'exam') {
+      setTimeLeft((activeExam.duration || 70) * 60);
+    }
+  };
+
+  const scrollToQuestion = (qUid) => {
+    const el = document.getElementById(`q-${qUid}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const activeSubject = SUBJECTS.find((s) => s.id === selectedSubjectId) || SUBJECTS[0];
+  const activeTerm = TERMS.find((t) => t.id === selectedTermId) || TERMS[1];
+  const progressPercent = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+  const accuracyPercent = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      {/* Top Header */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-xl font-bold text-white shadow-sm">
+              ∫
+            </div>
+            <div>
+              <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+                Ôn Luyện Đại Cương
+              </h1>
+              <p className="text-xs text-slate-500">
+                {activeSubject.name} • {activeTerm.name}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-1">
+              <button
+                type="button"
+                onClick={() => setMode('practice')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  mode === 'practice'
+                    ? 'bg-white text-blue-700 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Ôn tập
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('exam')}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  mode === 'exam'
+                    ? 'bg-white text-indigo-700 shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <GraduationCap className="h-3.5 w-3.5" />
+                Thi thử
+              </button>
+            </div>
+
+            {mode === 'exam' && activeExam && (
+              <div
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-bold tabular-nums ${
+                  timeLeft <= 300
+                    ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-200'
+                    : 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
+                }`}
+              >
+                <Clock className="h-4 w-4" />
+                {formatTimer(timeLeft)}
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        {/* Khu vực chọn Môn học -> Kỳ thi -> Đề thi */}
+        <section className="mb-6 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs">
+          <div className="flex flex-col gap-4">
+            {/* Cấp 1: Môn học & Cấp 2: Kỳ thi */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              {/* Chọn môn học */}
+              <div className="flex flex-wrap items-center gap-2">
+                {SUBJECTS.map((subj) => {
+                  const count = exams.filter((e) => e.subjectId === subj.id).length;
+                  const isActive = selectedSubjectId === subj.id;
+                  return (
+                    <button
+                      key={subj.id}
+                      type="button"
+                      onClick={() => setSelectedSubjectId(subj.id)}
+                      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                        isActive
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700'
+                      }`}
+                    >
+                      <span>{subj.name}</span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          isActive ? 'bg-blue-500 text-white' : 'bg-white text-slate-500'
+                        }`}
+                      >
+                        {count} đề
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Chọn Giữa kỳ / Cuối kỳ */}
+              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/70 p-1">
+                {TERMS.map((term) => {
+                  const count = exams.filter(
+                    (e) => e.subjectId === selectedSubjectId && e.termId === term.id
+                  ).length;
+                  const isActive = selectedTermId === term.id;
+                  return (
+                    <button
+                      key={term.id}
+                      type="button"
+                      onClick={() => setSelectedTermId(term.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+                        isActive
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <span>{term.name}</span>
+                      <span className="text-[11px] font-medium opacity-70">({count})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Cấp 3: Bộ đề & Danh sách đề thi */}
+            {termFileGroups.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                {termFileGroups.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedFileKey('all')}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                      selectedFileKey === 'all'
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    Tất cả ({termExams.length} đề)
+                  </button>
+                )}
+                {termFileGroups.map((group) => (
+                  <button
+                    key={group.fileKey}
+                    type="button"
+                    onClick={() => setSelectedFileKey(group.fileKey)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                      selectedFileKey === group.fileKey
+                        ? 'bg-blue-600 text-white shadow-xs'
+                        : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700'
+                    }`}
+                  >
+                    <span>{group.fileLabel}</span>
+                    <span className="opacity-75">({group.exams.length} đề)</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {visibleExams.length > 0 && (
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleExams.map((exam) => {
+                  const isSelected = activeExam?.uid === exam.uid;
+                  const examAnswered = exam.questions.filter((q) => {
+                    const r = progress[q.uid];
+                    return q.type === 'trac_nghiem' ? Boolean(r?.selected) : Boolean(r?.essayStatus);
+                  }).length;
+                  const examCorrect = exam.questions.filter((q) => {
+                    const r = progress[q.uid];
+                    return q.type === 'trac_nghiem' ? r?.selected === q.answer : r?.essayStatus === 'correct';
+                  }).length;
+
+                  return (
+                    <button
+                      key={exam.uid}
+                      type="button"
+                      onClick={() => setSelectedExamUid(exam.uid)}
+                      className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition ${
+                        isSelected
+                          ? 'border-blue-500 bg-blue-50/60 ring-1 ring-blue-200'
+                          : 'border-slate-200 bg-slate-50/50 hover:border-blue-300 hover:bg-white'
+                      }`}
+                    >
+                      <div>
+                        <div className="mb-1.5 text-[11px] font-medium text-slate-500">
+                          {exam.duration} phút • {exam.questions.length} câu hỏi
+                        </div>
+                        <h2 className="text-sm font-bold leading-snug text-slate-900">{exam.exam_title}</h2>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-between text-xs text-slate-500">
+                        <span>
+                          Đã làm:{' '}
+                          <strong className="text-slate-800">
+                            {examAnswered}/{exam.questions.length}
+                          </strong>
+                        </span>
+                        {examAnswered > 0 && (
+                          <span className="font-semibold text-emerald-700">
+                            Đúng {examCorrect}/{examAnswered}
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {!activeExam ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+              <FolderOpen className="h-6 w-6" />
+            </div>
+            <h3 className="text-base font-bold text-slate-800">
+              Chưa có đề thi cho {activeSubject.name} — {activeTerm.name}
+            </h3>
+            <p className="mt-1 max-w-md text-sm text-slate-500">
+              Bộ đề cho mục này sẽ hiển thị ngay tại đây sau khi được bổ sung.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+            {/* Cột chính */}
+            <div className="space-y-4">
+              {/* Banner đề đang làm + Bộ lọc */}
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="mb-1 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+                      <span>{activeExam.duration} phút</span>
+                      <span>•</span>
+                      <span>{activeExam.questions.length} câu hỏi</span>
+                    </div>
+                    <h2 className="text-lg font-bold text-slate-900 sm:text-xl">{activeExam.exam_title}</h2>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {mode === 'practice' && (
+                      <button
+                        type="button"
+                        onClick={() => setGlobalShowSolutions((prev) => (prev === true ? false : true))}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:text-blue-700"
+                      >
+                        {globalShowSolutions ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                        {globalShowSolutions ? 'Ẩn tất cả lời giải' : 'Hiện tất cả lời giải'}
+                      </button>
+                    )}
+
+                    {mode === 'exam' && !examSubmitted && (
+                      <button
+                        type="button"
+                        onClick={() => setExamSubmitted(true)}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                        Nộp bài ({stats.answered}/{stats.total})
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleResetCurrentExam}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Làm lại đề
+                    </button>
+                  </div>
+                </div>
+
+                {/* Kết quả Thi thử */}
+                {mode === 'exam' && examSubmitted && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-2 border-emerald-500 bg-white text-emerald-700">
+                        <span className="text-base font-extrabold leading-none">
+                          {stats.correct}/{stats.total}
+                        </span>
+                        <span className="text-[10px] font-semibold">{accuracyPercent}%</span>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-emerald-950">Đã hoàn thành bài thi thử</h3>
+                        <p className="text-xs text-emerald-800">
+                          Đúng {stats.correct} câu • Sai {stats.wrong} câu • Chưa làm {stats.unanswered} câu
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Thanh tìm kiếm & Lọc */}
+                <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="relative min-w-[200px] flex-1">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="search"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Tìm theo từ khóa trong câu hỏi..."
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pl-9 pr-3 text-xs text-slate-800 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                      />
+                    </div>
+
+                    {mode === 'practice' && (
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-600">
+                        <input
+                          type="checkbox"
+                          checked={autoShowSolution}
+                          onChange={(e) => setAutoShowSolution(e.target.checked)}
+                          className="h-3.5 w-3.5 rounded accent-blue-600"
+                        />
+                        Tự mở lời giải khi chọn
+                      </label>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 inline-flex items-center gap-1 text-xs font-medium text-slate-400">
+                      <SlidersHorizontal className="h-3.5 w-3.5" />
+                      Lọc:
+                    </span>
+                    {[
+                      { id: 'all', label: `Tất cả (${stats.total})` },
+                      { id: 'unanswered', label: `Chưa làm (${stats.unanswered})` },
+                      ...(mode === 'practice' || examSubmitted
+                        ? [
+                            { id: 'correct', label: `Đúng (${stats.correct})` },
+                            { id: 'wrong', label: `Sai (${stats.wrong})` },
+                          ]
+                        : []),
+                      { id: 'flagged', label: `Cần ôn lại (${stats.flagged})` },
+                    ].map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setStatusFilter(item.id)}
+                        className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                          statusFilter === item.id
+                            ? 'bg-slate-900 text-white'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {availableChapters.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-xs font-medium text-slate-400">Chương/Dạng:</span>
+                      <button
+                        type="button"
+                        onClick={() => setChapterFilter('all')}
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition ${
+                          chapterFilter === 'all'
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                        }`}
+                      >
+                        Tất cả
+                      </button>
+                      {availableChapters.map((ch) => (
+                        <button
+                          key={ch}
+                          type="button"
+                          onClick={() => setChapterFilter(ch)}
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold transition ${
+                            chapterFilter === ch
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                          }`}
+                        >
+                          {ch}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Danh sách câu hỏi */}
+              {filteredQuestions.length === 0 ? (
+                <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+                  Không có câu hỏi nào phù hợp với bộ lọc hiện tại.
+                </div>
+              ) : (
+                filteredQuestions.map((question) => (
+                  <QuestionCard
+                    key={question.uid}
+                    question={question}
+                    record={progress[question.uid]}
+                    mode={mode}
+                    examSubmitted={examSubmitted}
+                    autoShowSolution={autoShowSolution}
+                    globalShowSolutions={globalShowSolutions}
+                    onSelectOption={handleSelectOption}
+                    onClearAnswer={handleClearAnswer}
+                    onMarkEssay={handleMarkEssay}
+                    onToggleFlag={handleToggleFlag}
+                  />
+                ))
+              )}
+            </div>
+
+            {/* Cột phải: Bảng điều hướng câu hỏi */}
+            <aside className="order-first lg:order-last lg:sticky lg:top-20">
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs">
+                <div className="mb-3 flex items-center justify-between">
+                  <h3 className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                    <BookOpen className="h-4 w-4 text-blue-600" />
+                    Tiến độ làm bài
+                  </h3>
+                  <span className="text-xs font-bold text-blue-700">
+                    {stats.answered}/{stats.total} ({progressPercent}%)
+                  </span>
+                </div>
+
+                <div className="mb-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div
+                    className="h-full rounded-full bg-blue-600 transition-all duration-300"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+
+                <div className="mb-4 grid grid-cols-3 gap-2 text-center">
+                  <div className="rounded-xl bg-emerald-50/80 p-2">
+                    <div className="flex items-center justify-center gap-1 text-xs font-bold text-emerald-700">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      {mode === 'exam' && !examSubmitted ? '—' : stats.correct}
+                    </div>
+                    <div className="text-[11px] text-emerald-700/80">Đúng</div>
+                  </div>
+                  <div className="rounded-xl bg-rose-50/80 p-2">
+                    <div className="flex items-center justify-center gap-1 text-xs font-bold text-rose-700">
+                      <XCircle className="h-3.5 w-3.5" />
+                      {mode === 'exam' && !examSubmitted ? '—' : stats.wrong}
+                    </div>
+                    <div className="text-[11px] text-rose-700/80">Sai</div>
+                  </div>
+                  <div className="rounded-xl bg-amber-50/80 p-2">
+                    <div className="flex items-center justify-center gap-1 text-xs font-bold text-amber-700">
+                      <Bookmark className="h-3.5 w-3.5" />
+                      {stats.flagged}
+                    </div>
+                    <div className="text-[11px] text-amber-700/80">Ôn lại</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
+                  {activeExam.questions.map((q) => {
+                    const rec = progress[q.uid];
+                    const hasAnswer = q.type === 'trac_nghiem' ? Boolean(rec?.selected) : Boolean(rec?.essayStatus);
+                    const isRight =
+                      q.type === 'trac_nghiem' ? rec?.selected === q.answer : rec?.essayStatus === 'correct';
+                    const isWrong =
+                      q.type === 'trac_nghiem'
+                        ? Boolean(rec?.selected) && rec.selected !== q.answer
+                        : rec?.essayStatus === 'wrong';
+
+                    let btnStyle = 'border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-400';
+
+                    if (mode === 'exam' && !examSubmitted) {
+                      if (hasAnswer) {
+                        btnStyle = 'border-blue-600 bg-blue-600 text-white';
+                      }
+                    } else if (isRight) {
+                      btnStyle = 'border-emerald-600 bg-emerald-600 text-white';
+                    } else if (isWrong) {
+                      btnStyle = 'border-rose-600 bg-rose-600 text-white';
+                    }
+
+                    return (
+                      <button
+                        key={q.uid}
+                        type="button"
+                        onClick={() => {
+                          setStatusFilter('all');
+                          setChapterFilter('all');
+                          setSearchQuery('');
+                          setTimeout(() => scrollToQuestion(q.uid), 30);
+                        }}
+                        className={`relative flex h-9 items-center justify-center rounded-lg border text-xs font-bold transition ${btnStyle}`}
+                        title={`Đi tới Câu ${q.number}`}
+                      >
+                        {q.number}
+                        {rec?.flagged && (
+                          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+                  <span className="inline-flex items-center gap-1">
+                    <i className="h-2.5 w-2.5 rounded-full bg-emerald-600" /> Đúng
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <i className="h-2.5 w-2.5 rounded-full bg-rose-600" /> Sai
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <i className="h-2.5 w-2.5 rounded-full bg-blue-600" /> Đã chọn
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <i className="h-2.5 w-2.5 rounded-full bg-amber-400" /> Cần ôn lại
+                  </span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
