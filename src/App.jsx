@@ -142,17 +142,6 @@ export default function App() {
     }
   }, []);
 
-  // Ghi nhận thời gian học thực tế khi đang ở chế độ Thi thử (mỗi 15 giây lưu 1 lần)
-  useEffect(() => {
-    if (mode !== 'exam' || examSubmitted || !activeExam || !selectedSubjectId || !user) return;
-    const id = setInterval(() => {
-      recordUserStats(user, { deltaStudySeconds: 15 }).then((u) => {
-        if (u) setUser(u);
-      });
-    }, 15000);
-    return () => clearInterval(id);
-  }, [mode, examSubmitted, activeExam?.uid, selectedSubjectId, user]);
-
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -190,6 +179,17 @@ export default function App() {
   const activeExam = useMemo(() => {
     return visibleExams.find((e) => e.uid === selectedExamUid) || visibleExams[0] || null;
   }, [visibleExams, selectedExamUid]);
+
+  // Ghi nhận thời gian học thực tế khi đang ở chế độ Thi thử (mỗi 15 giây lưu 1 lần)
+  useEffect(() => {
+    if (mode !== 'exam' || examSubmitted || !activeExam || !selectedSubjectId || !user) return;
+    const id = setInterval(() => {
+      recordUserStats(user, { deltaStudySeconds: 15 }).then((u) => {
+        if (u) setUser(u);
+      });
+    }, 15000);
+    return () => clearInterval(id);
+  }, [mode, examSubmitted, activeExam?.uid, selectedSubjectId, user]);
 
   useEffect(() => {
     if (termFileGroups.length === 1) {
