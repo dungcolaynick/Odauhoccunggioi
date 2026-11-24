@@ -20,10 +20,22 @@ import {
   Grid3x3,
   FlaskConical,
   Languages,
+  Trophy,
+  Swords,
+  UserCircle2,
 } from 'lucide-react';
 import { loadAllExamData, SUBJECTS, TERMS } from './utils/examLoader';
+import {
+  POINTS,
+  subscribeCurrentUser,
+  recordUserStats,
+  getRankTier,
+} from './utils/rankSystem';
 import QuestionCard from './components/QuestionCard';
 import MieuOngAn from './components/MieuOngAn';
+import AuthNameModal from './components/AuthNameModal';
+import LeaderboardModal from './components/LeaderboardModal';
+import PkBattleModal from './components/PkBattleModal';
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
 
@@ -105,6 +117,41 @@ export default function App() {
   const [globalShowSolutions, setGlobalShowSolutions] = useState(null);
 
   const [progress, setProgress] = useState(() => loadSavedProgress());
+
+  // Tài khoản, Xếp hạng & PK Đối kháng
+  const [user, setUser] = useState(null);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
+  const [showPkModal, setShowPkModal] = useState(false);
+  const [initialPkCode, setInitialPkCode] = useState('');
+
+  useEffect(() => {
+    const unsub = subscribeCurrentUser((profile) => {
+      setUser(profile);
+    });
+    return () => unsub && unsub();
+  }, []);
+
+  // Tự mở phòng PK nếu người dùng bấm vào link mời (?pk=XXXXXX)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pkCode = params.get('pk');
+    if (pkCode) {
+      setInitialPkCode(pkCode.toUpperCase());
+      setShowPkModal(true);
+    }
+  }, []);
+
+  // Ghi nhận thời gian học thực tế khi đang ở chế độ Thi thử (mỗi 15 giây lưu 1 lần)
+  useEffect(() => {
+    if (mode !== 'exam' || examSubmitted || !activeExam || !selectedSubjectId || !user) return;
+    const id = setInterval(() => {
+      recordUserStats(user, { deltaStudySeconds: 15 }).then((u) => {
+        if (u) setUser(u);
+      });
+    }, 15000);
+    return () => clearInterval(id);
+  }, [mode, examSubmitted, activeExam?.uid, selectedSubjectId, user]);
 
   useEffect(() => {
     try {
@@ -265,14 +312,38 @@ export default function App() {
   };
 
   const handleSelectOption = (qUid, optionKey, correctAnswer) => {
+    const wasAlreadyRewarded = Boolean(progress[qUid]?.rewarded);
+    const isNowCorrect = optionKey === correctAnswer;
+
+    if (mode === 'practice' && isNowCorrect && !wasAlreadyRewarded && user) {
+      recordUserStats(user, { deltaScore: POINTS.PRACTICE_CORRECT }).then((u) => {
+        if (u) setUser(u);
+      });
+    }
+
     setProgress((prev) => ({
       ...prev,
       [qUid]: {
         ...prev[qUid],
         selected: optionKey,
-        isCorrect: optionKey === correctAnswer,
+        isCorrect: isNowCorrect,
+        rewarded: wasAlreadyRewarded || (mode === 'practice' && isNowCorrect),
       },
     }));
+  };
+
+  const handleSubmitExam = () => {
+    setExamSubmitted(true);
+    if (user && activeExam) {
+      const correctCount = activeExam.questions.filter(
+        (q) => q.type === 'trac_nghiem' && progress[q.uid]?.selected === q.answer
+      ).length;
+      if (correctCount > 0) {
+        recordUserStats(user, { deltaScore: correctCount * POINTS.EXAM_CORRECT }).then((u) => {
+          if (u) setUser(u);
+        });
+      }
+    }
   };
 
   const handleClearAnswer = (qUid) => {
@@ -352,58 +423,101 @@ export default function App() {
             </span>
           </button>
 
-          {selectedSubjectId && (
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => setSelectedSubjectId(null)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Chọn môn khác
-              </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Các nút PK, Bảng xếp hạng & Tài khoản */}
+            <button
+              type="button"
+              onClick={() => setShowPkModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-110"
+            >
+              <Swords className="h-3.5 w-3.5" />
+              <span>PK 1v1</span>
+            </button>
 
-              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-1">
-                <button
-                  type="button"
-                  onClick={() => setMode('practice')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                    mode === 'practice'
-                      ? 'bg-white text-blue-700 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Ôn tập
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode('exam')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                    mode === 'exam'
-                      ? 'bg-white text-indigo-700 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <GraduationCap className="h-3.5 w-3.5" />
-                  Thi thử
-                </button>
-              </div>
+            <button
+              type="button"
+              onClick={() => setShowLeaderboardModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 transition hover:bg-amber-100"
+            >
+              <Trophy className="h-3.5 w-3.5 text-amber-600" />
+              <span className="hidden sm:inline">Xếp hạng</span>
+            </button>
 
-              {mode === 'exam' && activeExam && (
-                <div
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-bold tabular-nums ${
-                    timeLeft <= 300
-                      ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-200'
-                      : 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
-                  }`}
-                >
-                  <Clock className="h-4 w-4" />
-                  {formatTimer(timeLeft)}
-                </div>
+            <button
+              type="button"
+              onClick={() => setShowAuthModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50/50"
+            >
+              {user?.photoURL ? (
+                <img src={user.photoURL} alt={user.displayName} className="h-5 w-5 rounded-full" />
+              ) : (
+                <UserCircle2 className="h-4 w-4 text-blue-600" />
               )}
-            </div>
-          )}
+              {user ? (
+                <>
+                  <span className="max-w-[95px] truncate">{user.displayName}</span>
+                  <span className="rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-extrabold text-blue-700">
+                    {getRankTier(user.score).emoji} {user.score || 0}đ
+                  </span>
+                </>
+              ) : (
+                <span>Đăng nhập</span>
+              )}
+            </button>
+
+            {selectedSubjectId && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSubjectId(null)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span className="hidden md:inline">Chọn môn</span>
+                </button>
+
+                <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100/80 p-1">
+                  <button
+                    type="button"
+                    onClick={() => setMode('practice')}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      mode === 'practice'
+                        ? 'bg-white text-blue-700 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Ôn tập
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMode('exam')}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      mode === 'exam'
+                        ? 'bg-white text-indigo-700 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <GraduationCap className="h-3.5 w-3.5" />
+                    Thi thử
+                  </button>
+                </div>
+
+                {mode === 'exam' && activeExam && (
+                  <div
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-bold tabular-nums ${
+                      timeLeft <= 300
+                        ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-200'
+                        : 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
+                    }`}
+                  >
+                    <Clock className="h-4 w-4" />
+                    {formatTimer(timeLeft)}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
       </header>
 
@@ -652,7 +766,7 @@ export default function App() {
                       {mode === 'exam' && !examSubmitted && (
                         <button
                           type="button"
-                          onClick={() => setExamSubmitted(true)}
+                          onClick={handleSubmitExam}
                           className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
                         >
                           <CheckCircle2 className="h-4 w-4" />
@@ -911,6 +1025,30 @@ export default function App() {
             </div>
           )}
         </main>
+      )}
+
+      {/* Modals: Tài khoản Google & Đặt tên, Bảng xếp hạng gộp, Phòng PK 1v1 */}
+      {showAuthModal && (
+        <AuthNameModal
+          user={user}
+          onClose={() => setShowAuthModal(false)}
+          onUserChange={(u) => setUser(u)}
+        />
+      )}
+
+      {showLeaderboardModal && (
+        <LeaderboardModal currentUser={user} onClose={() => setShowLeaderboardModal(false)} />
+      )}
+
+      {showPkModal && (
+        <PkBattleModal
+          user={user}
+          exams={exams}
+          initialRoomCode={initialPkCode}
+          onNeedAuth={() => setShowAuthModal(true)}
+          onUserUpdated={(u) => setUser(u)}
+          onClose={() => setShowPkModal(false)}
+        />
       )}
     </div>
   );

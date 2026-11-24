@@ -1,7 +1,7 @@
 [
   {
-    "exam_id": "AV1_2931_P1",
-    "exam_title": "Đề cuối kỳ Tiếng Anh 1 HK231 (Mã đề 2931 - Phần 1: Câu 1–35)",
+    "exam_id": "AV1_2931",
+    "exam_title": "Đề cuối kỳ Tiếng Anh 1 HK231 (Mã đề 2931)",
     "duration": 50,
     "questions": [
       {
@@ -458,6 +458,396 @@
         ],
         "answer": "C",
         "solution": "**Phân tích nghĩa tính từ:**\nTự thiết kế và may quần áo cho bản thân (*make my own clothes*) thể hiện sự khéo léo, **sáng tạo (`creative`)**.\n- *reliable*: đáng tin cậy; *personal*: mang tính cá nhân; *viral*: lan truyền nhanh trên mạng.\n**Dịch:** *\"Bạn thật sáng tạo! Tôi thì chẳng bao giờ tự may quần áo cho mình được.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q36",
+        "type": "trac_nghiem",
+        "question": "The football team won their game and ______ their dream of being the best team.",
+        "options": [
+          "A. protected",
+          "B. succeeded",
+          "C. concentrated",
+          "D. achieved"
+        ],
+        "answer": "D",
+        "solution": "**Cụm từ cố định (Collocation):**\n- **`achieve a dream / goal`**: đạt được ước mơ / mục tiêu.\n- *protect*: bảo vệ; *succeed* (thường đi với giới từ *in + V-ing*): thành công; *concentrate* (đi với *on*): tập trung.\n**Dịch:** *\"Đội bóng đã giành chiến thắng và đạt được ước mơ trở thành đội bóng xuất sắc nhất.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q37",
+        "type": "trac_nghiem",
+        "question": "Some people like to ______ and enjoy what is happening.",
+        "options": [
+          "A. live in the moment",
+          "B. make future plan",
+          "C. live for future",
+          "D. live in the memory"
+        ],
+        "answer": "A",
+        "solution": "**Thành ngữ (Idiom) trong giáo trình English 1:**\n- **`live in the moment`**: sống trọn vẹn cho hiện tại (khớp hoàn toàn với vế sau *\"enjoy what is happening\"* – tận hưởng những gì đang diễn ra).\n**Dịch:** *\"Một số người thích sống cho hiện tại và tận hưởng những gì đang diễn ra.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q38",
+        "type": "trac_nghiem",
+        "question": "He gave the children some chocolate to ______ them for behaving well.",
+        "options": [
+          "A. punish",
+          "B. reflect",
+          "C. qualify",
+          "D. reward"
+        ],
+        "answer": "D",
+        "solution": "**Cấu trúc từ vựng:**\n- **`reward somebody for (doing) something`**: thưởng cho ai vì đã làm điều gì tốt (ở đây là *behaving well* – cư xử ngoan ngoãn).\n- *punish*: trừng phạt (trái nghĩa); *reflect*: phản chiếu/suy ngẫm; *qualify*: đủ điều kiện.\n**Dịch:** *\"Anh ấy cho bọn trẻ ít sô-cô-la để thưởng cho việc chúng cư xử ngoan.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q39",
+        "type": "trac_nghiem",
+        "question": "There was a lot of positive feedback, which was very ______.",
+        "options": [
+          "A. ambitious",
+          "B. encouraging",
+          "C. challenging",
+          "D. embarrassing"
+        ],
+        "answer": "B",
+        "solution": "**Phân tích nghĩa tính từ:**\n- **`encouraging`** (adj): mang tính khích lệ, động viên (tương ứng với *positive feedback* – phản hồi tích cực).\n- *ambitious*: đầy tham vọng; *challenging*: đầy thử thách; *embarrassing*: gây xấu hổ, ngượng ngùng.\n**Dịch:** *\"Có rất nhiều phản hồi tích cực, điều đó thực sự mang tính khích lệ rất lớn.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q40",
+        "type": "trac_nghiem",
+        "question": "Discussion ______ are a way of contacting people with similar interests from all over the world.",
+        "options": [
+          "A. social media",
+          "B. forums",
+          "C. responses",
+          "D. conferences"
+        ],
+        "answer": "B",
+        "solution": "**Cụm từ cố định:**\n- **`discussion forums`**: các diễn đàn thảo luận trực tuyến — nơi kết nối những người có cùng sở thích trên khắp thế giới.\n- *social media*: mạng xã hội (danh từ không đếm được, không đi với động từ số nhiều *are*); *responses*: phản hồi; *conferences*: hội nghị.\n**Dịch:** *\"Các diễn đàn thảo luận là một cách để liên lạc với những người có cùng sở thích từ khắp nơi trên thế giới.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q41",
+        "type": "trac_nghiem",
+        "question": "There are different kinds of restaurant customers, one of whom is ______ who usually orders only delicious dishes and asks hundreds of questions about the ingredients.",
+        "options": [
+          "A. vegan",
+          "B. picture taker",
+          "C. food expert",
+          "D. money saver"
+        ],
+        "answer": "C",
+        "solution": "**Từ vựng chủ đề Ẩm thực & Khách hàng (English 1):**\n- **`food expert`**: chuyên gia ẩm thực / người sành ăn — kiểu thực khách chỉ gọi các món ngon đặc sắc và hỏi hàng trăm câu hỏi về nguyên liệu chế biến.\n- *vegan*: người ăn thuần chay; *picture taker*: người thích chụp ảnh đồ ăn; *money saver*: người tiết kiệm tiền.\n**Dịch:** *\"Có nhiều kiểu khách hàng nhà hàng khác nhau, một trong số đó là người sành ăn — người thường chỉ gọi những món ngon và hỏi hàng trăm câu về nguyên liệu.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q42",
+        "type": "trac_nghiem",
+        "question": "I never follow ______ exactly when I cook – I just use them as rough guides.",
+        "options": [
+          "A. recipes",
+          "B. ingredients",
+          "C. chefs",
+          "D. desserts"
+        ],
+        "answer": "A",
+        "solution": "**Phân tích ngữ cảnh nấu nướng:**\n- **`recipes`** (n): công thức nấu ăn — thứ người nấu có thể làm theo chính xác hoặc chỉ dùng làm hướng dẫn tham khảo sơ bộ (*rough guides*).\n- *ingredients*: nguyên liệu; *chefs*: đầu bếp; *desserts*: món tráng miệng.\n**Dịch:** *\"Tôi chẳng bao giờ làm theo chính xác công thức nấu ăn khi vào bếp – tôi chỉ dùng chúng làm hướng dẫn sơ bộ thôi.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q43",
+        "type": "trac_nghiem",
+        "question": "Listening to empowering podcasts is one way to ______ and improve how you're feeling right now.",
+        "options": [
+          "A. get to know",
+          "B. stay fit and healthy",
+          "C. change your mindset",
+          "D. be center of attention"
+        ],
+        "answer": "C",
+        "solution": "**Phân tích nghĩa cụm động từ:**\n- **`change your mindset`**: thay đổi tư duy / suy nghĩ — phù hợp với việc nghe các podcast truyền cảm hứng (*empowering podcasts*) và cải thiện tâm trạng hiện tại (*improve how you're feeling*).\n- *get to know*: làm quen; *stay fit and healthy*: giữ dáng và khỏe mạnh; *be center of attention*: trở thành tâm điểm chú ý.\n**Dịch:** *\"Nghe các podcast truyền động lực là một cách để thay đổi tư duy và cải thiện cảm xúc hiện tại của bạn.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q44",
+        "type": "trac_nghiem",
+        "question": "The ______ in Singapore is very high. It's not a cheap place to live.",
+        "options": [
+          "A. cost of living",
+          "B. quality of life",
+          "C. pace of life",
+          "D. living standard"
+        ],
+        "answer": "A",
+        "solution": "**Từ khóa ngữ cảnh:** Câu sau giải thích rõ *\"It's not a cheap place to live\"* (Đó không phải là một nơi rẻ để sinh sống) → nói về **chi phí sinh hoạt (`cost of living`)**.\n- *quality of life*: chất lượng cuộc sống; *pace of life*: nhịp sống; *living standard*: mức sống.\n**Dịch:** *\"Chi phí sinh hoạt ở Singapore rất cao. Đó không phải là một nơi đắt đỏ vừa túi tiền để sống.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q45",
+        "type": "trac_nghiem",
+        "question": "Alex draws ______ to organize her ideas before writing an essay.",
+        "options": [
+          "A. infographics",
+          "B. mind maps",
+          "C. clues",
+          "D. sequences"
+        ],
+        "answer": "B",
+        "solution": "**Phân tích nghĩa từ vựng:**\n- **`mind maps`**: sơ đồ tư duy — công cụ vẽ để sắp xếp ý tưởng (*organize her ideas*) trước khi viết bài luận.\n- *infographics*: đồ họa thông tin; *clues*: manh mối/gợi ý; *sequences*: chuỗi trình tự.\n**Dịch:** *\"Alex vẽ sơ đồ tư duy để sắp xếp các ý tưởng của mình trước khi viết bài luận.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q46",
+        "type": "trac_nghiem",
+        "question": "[Cloze Passage] School exams are, generally speaking, the first kind of test we take. They find out how much knowledge we have gained. But do they really show how intelligent we are? After all, it isn't a fact that some people (46) ______ are very academically successful don't have any common sense.",
+        "options": [
+          "A. which",
+          "B. whom",
+          "C. whose",
+          "D. who"
+        ],
+        "answer": "D",
+        "solution": "**Mệnh đề quan hệ (Relative Clause):**\nDanh từ đứng trước là chỉ người (**`some people`**) và chỗ trống đóng vai trò làm **chủ ngữ** cho động từ **`are`** theo sau → dùng đại từ quan hệ **`who`**.\n- Loại *which* (chỉ vật), *whom* (chỉ tân ngữ), *whose* (chỉ sở hữu).\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q47",
+        "type": "trac_nghiem",
+        "question": "[Cloze Passage] Intelligence is the speed at which we can understand and react to new situations and it is usually tested by logic puzzles. (47) ______ scientists are now preparing advanced computer technology that will be able to \"read\" our brains, the present tests are still the most popular ways of measuring intelligence.",
+        "options": [
+          "A. Unless",
+          "B. Since",
+          "C. Because",
+          "D. Although"
+        ],
+        "answer": "D",
+        "solution": "**Liên từ chỉ sự nhượng bộ / tương phản:**\n- Vế 1: Các nhà khoa học đang chuẩn bị công nghệ máy tính tiên tiến có thể \"đọc\" được não bộ.\n- Vế 2: Các bài kiểm tra hiện tại vẫn là cách phổ biến nhất để đo trí thông minh.\nHai vế mang nghĩa **tương phản** nhau → dùng **`Although`** (Mặc dù).\n- *Unless*: trừ phi; *Since / Because*: bởi vì.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q48",
+        "type": "trac_nghiem",
+        "question": "[Cloze Passage] The most common IQ tests are by Mensa, an organization that was founded in England in 1946. People (48) ______ the tests are judged in (49) ______ to an average score of 100...",
+        "options": [
+          "A. take",
+          "B. taking",
+          "C. to take",
+          "D. taken"
+        ],
+        "answer": "B",
+        "solution": "**Rút gọn mệnh đề quan hệ dạng chủ động:**\nCâu đầy đủ là: *\"People **who take** the tests are judged...\"* (Những người **làm** bài kiểm tra được đánh giá...).\nVì chủ ngữ *People* thực hiện hành động *take* (nghĩa chủ động), khi lược bỏ đại từ quan hệ *who*, động từ chuyển về dạng **`V-ing` → `taking`**.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q49",
+        "type": "trac_nghiem",
+        "question": "[Cloze Passage] People taking the tests are judged in (49) ______ to an average score of 100, and those who score over 148 are entitled to join Mensa.",
+        "options": [
+          "A. association",
+          "B. regard",
+          "C. relation",
+          "D. concern"
+        ],
+        "answer": "C",
+        "solution": "**Cụm giới từ cố định (Prepositional phrase):**\n- **`in relation to something`**: xét trong mối tương quan với / so sánh với cái gì đó (ở đây là so với mức điểm trung bình 100).\n- Lưu ý bẫy: *with regard to* dùng giới từ *with*, không dùng *in*.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q50",
+        "type": "trac_nghiem",
+        "question": "[Cloze Passage] (50) ______ the questions are straightforward and most people can answer them if allowed enough time. But that's the problem; the whole point of the test is that they're against the clock.",
+        "options": [
+          "A. All",
+          "B. Few",
+          "C. Much",
+          "D. Many"
+        ],
+        "answer": "D",
+        "solution": "**Lượng từ đi với danh từ đếm được số nhiều:**\nDanh từ **`the questions`** là danh từ đếm được số nhiều nên loại *Much* (chỉ đi với danh từ không đếm được). Xét về nghĩa câu sau: *\"and most people can answer them if allowed enough time\"* (và hầu hết mọi người đều có thể trả lời chúng nếu có đủ thời gian) → nghĩa khẳng định số lượng lớn (**`Many`** – Nhiều câu hỏi rất thẳng thắn/dễ hiểu, không thể dùng *Few* mang nghĩa hầu như không có, và bài test IQ không phải *All* tất cả mọi câu đều dễ).\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q51",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 1] According to the text, food is essential for human's ______.\n(Trích đoạn 1: \"Food is an essential part of our lives. We all need food to survive as it provides us with energy and nutrients for healthy growth and development.\")",
+        "options": [
+          "A. obesity and malnutrition",
+          "B. moderation and variety",
+          "C. insomnia and diabetes",
+          "D. growth and development"
+        ],
+        "answer": "D",
+        "solution": "**Dẫn chứng trực tiếp trong câu 2 đoạn 1:**\n*\"We all need food to survive as it provides us with energy and nutrients for healthy **growth and development**.\"* (Tất cả chúng ta đều cần thực phẩm để sinh tồn vì nó cung cấp năng lượng và dưỡng chất cho sự tăng trưởng và phát triển khỏe mạnh).\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q52",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 1] What are some examples of protein-rich foods?",
+        "options": [
+          "A. eggs and beans",
+          "B. oats and wheat",
+          "C. rice and meat",
+          "D. vitamins and fibers"
+        ],
+        "answer": "A",
+        "solution": "**Dẫn chứng trực tiếp trong đoạn 2:**\n*\"**Protein-rich foods like eggs, beans, fish, and meat** help with growth and repair of tissues in the body.\"* (Các thực phẩm giàu đạm như trứng, các loại đậu, cá và thịt giúp phát triển và phục hồi mô trong cơ thể).\n- Loại B (*oats and wheat* là ngũ cốc cung cấp tinh bột); loại C (*rice* là tinh bột); loại D (*vitamins and fibers* là dưỡng chất, không phải tên món ăn).\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q53",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 1] According to the text, how can eating a variety of foods help us?",
+        "options": [
+          "A. It can lead to health problems like obesity or malnutrition.",
+          "B. It provides us with all the necessary nutrients that our bodies need.",
+          "C. It consumes calcium which is needed for strong bones.",
+          "D. It makes eating less enjoyable."
+        ],
+        "answer": "B",
+        "solution": "**Dẫn chứng trực tiếp ở cuối đoạn 2:**\n*\"Eating a variety of foods is important **in order to get all the essential nutrients that our bodies need**.\"* (Việc ăn đa dạng các loại thực phẩm rất quan trọng nhằm hấp thu đầy đủ mọi dưỡng chất thiết yếu mà cơ thể chúng ta cần).\n- Lưu ý: *essential nutrients* trong bài đồng nghĩa với *necessary nutrients* ở đáp án B.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q54",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 1] According to the text, when choosing what to eat, ______ should be considered.",
+        "options": [
+          "A. physical activity",
+          "B. wealth and health",
+          "C. price and quality",
+          "D. moderation and variety"
+        ],
+        "answer": "D",
+        "solution": "**Dẫn chứng trực tiếp trong đoạn 3:**\n*\"It is important to remember that **food choices should be based on moderation and variety**.\"* (Điều quan trọng cần nhớ là việc lựa chọn thực phẩm nên dựa trên sự điều độ và đa dạng).\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q55",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 1] The word \"properly\" in the last sentence (\"...keep our bodies functioning properly.\") is closest in meaning to ______.",
+        "options": [
+          "A. weakly",
+          "B. necessarily",
+          "C. correctly",
+          "D. easily"
+        ],
+        "answer": "C",
+        "solution": "**Giải nghĩa từ vựng trong ngữ cảnh:**\n- **`properly`** (adv): một cách đúng đắn, hợp lý, bình thường/tốt đẹp (`keep our bodies functioning properly` = giữ cho cơ thể hoạt động đúng chức năng/trơn tru).\n- Đồng nghĩa gần nhất là **`correctly`** (một cách đúng đắn/chính xác).\n- *weakly*: một cách yếu ớt; *necessarily*: một cách cần thiết; *easily*: một cách dễ dàng.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q56",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 2] What is the main idea of the essay?\n(Tiêu đề bài đọc: \"Achieving Goals and Ambitions: A Path to Success\" – Đạt được mục tiêu và hoài bão: Con đường dẫn tới thành công)",
+        "options": [
+          "A. The importance of setting vague goals.",
+          "B. Steps to achieve goals and ambitions.",
+          "C. The significance of seeking support from others.",
+          "D. The inevitability of self-doubt in goal setting."
+        ],
+        "answer": "B",
+        "solution": "**Phân tích ý chính toàn bài (Main Idea):**\nNgay câu cuối đoạn 1 nêu luận điểm chủ đạo: *\"To reach these objectives, one must follow a few essential steps.\"* (Để đạt được những mục tiêu này, người ta phải tuân theo một vài bước thiết yếu), sau đó đoạn 2 liệt kê tuần tự *Firstly... Secondly... Thirdly... Fourthly... Lastly...* → ý chính là **Các bước để đạt được mục tiêu và hoài bão (`Steps to achieve goals and ambitions`)**.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q57",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 2] Why is it essential to break goals into smaller steps?",
+        "options": [
+          "A. To make the journey overwhelming.",
+          "B. To have vague ambitions.",
+          "C. To facilitate regular progress checks.",
+          "D. To set unrealistic objectives."
+        ],
+        "answer": "C",
+        "solution": "**Dẫn chứng trực tiếp ở ý 'Secondly' đoạn 2:**\n*\"Secondly, break your goals into smaller, manageable steps. These small milestones make the journey less overwhelming and **allow for regular check-ins on your progress**.\"* (Những cột mốc nhỏ này giúp hành trình bớt choáng ngợp hơn và cho phép kiểm tra tiến độ thường xuyên).\n- *allow for regular check-ins on your progress* đồng nghĩa hoàn toàn với *facilitate regular progress checks* ở đáp án C.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q58",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 2] What should you do to stay motivated when working towards your goals?",
+        "options": [
+          "A. Embrace self-doubt.",
+          "B. Avoid setbacks.",
+          "C. Visualize your success and keep a positive mindset.",
+          "D. Never share your goals with anyone."
+        ],
+        "answer": "C",
+        "solution": "**Dẫn chứng trực tiếp ở ý 'Thirdly' đoạn 2:**\n*\"Thirdly, staying motivated is key. Remind yourself why you want to achieve your goals. **Visualize your success, and keep a positive mindset.**\"* (Hãy hình dung ra thành công của bạn và giữ một tư duy tích cực).\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q59",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 2] How can staying organized help you achieve your goals?",
+        "options": [
+          "A. By making the journey overwhelming.",
+          "B. By keeping you on track and consistent.",
+          "C. By causing self-doubt.",
+          "D. By preventing the need for support from others."
+        ],
+        "answer": "B",
+        "solution": "**Dẫn chứng trực tiếp ở ý 'Fourthly' đoạn 2:**\n*\"Fourthly, stay organized and committed. Create a schedule or to-do list to **keep you on track**. Allocate time for working towards your goals regularly, and **be consistent**.\"* (Giữ cho bạn đi đúng hướng và kiên định/nhất quán).\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q60",
+        "type": "trac_nghiem",
+        "question": "[Reading - Passage 2] What is the word \"tough\" in paragraph 2 (\"...when things get tough.\") closest in meaning to?",
+        "options": [
+          "A. easy",
+          "B. better",
+          "C. difficult",
+          "D. unrealistic"
+        ],
+        "answer": "C",
+        "solution": "**Giải nghĩa từ vựng trong ngữ cảnh:**\n- **`tough`** (adj): khó khăn, gian nan (`when things get tough` = khi mọi việc trở nên khó khăn) → đồng nghĩa với **`difficult`**.\n- *easy*: dễ dàng (trái nghĩa); *better*: tốt hơn; *unrealistic*: phi thực tế.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q61",
+        "type": "trac_nghiem",
+        "question": "[Sentence Building] When / you / finish / school / what / you / do?",
+        "options": [
+          "A. When you will finish school, what are you going to do?",
+          "B. When you finish school, what are you going to do?",
+          "C. When you are finishing school, what are you doing?",
+          "D. When do you finish school, what you are going to do?"
+        ],
+        "answer": "B",
+        "solution": "**Quy tắc mệnh đề trạng ngữ chỉ thời gian (`When`):**\n1. Trong mệnh đề bắt đầu bằng **`When`** chỉ thời gian tương lai, động từ **KHÔNG được chia thì tương lai (`will`)** mà phải chia ở **Hiện tại đơn (`finish`)** → loại ngay A.\n2. Mệnh đề chính là câu hỏi nên phải đảo trợ động từ lên trước chủ ngữ (`what are you going to do?`) → loại D (`what you are...` sai trật tự câu hỏi).\n**Dịch:** *\"Khi học xong thì bạn dự định sẽ làm gì?\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q62",
+        "type": "trac_nghiem",
+        "question": "[Sentence Building] Conversation lovers / care / little / what food / they / order / because / they / interested / chatting more.",
+        "options": [
+          "A. Conversation lovers care little about what food they order because they interested in chatting more.",
+          "B. Conversation lovers care little what food they order because they are interested in chatting more.",
+          "C. Conversation lovers care little about what food do they order because they interested in chatting more.",
+          "D. Conversation lovers care little about what food they order because they are interested in chatting more."
+        ],
+        "answer": "D",
+        "solution": "**Kiểm tra 3 cấu trúc ngữ pháp trong câu:**\n1. **`care (little) about something`**: quan tâm (ít) đến điều gì → phải có giới từ **`about`** (loại B).\n2. Mệnh đề danh ngữ **`what food they order`** nằm giữa câu khẳng định nên **không đảo trợ động từ `do`** (loại C).\n3. Cấu trúc **`to be interested in + V-ing`**: hứng thú với việc gì → phải có động từ to be **`are`** trước *interested* (loại A).\n**Dịch:** *\"Những người thích trò chuyện ít quan tâm đến việc họ gọi món gì vì họ hứng thú với việc tán gẫu hơn.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q63",
+        "type": "trac_nghiem",
+        "question": "[Sentence Building] Extroverts / love / be / center / attention.",
+        "options": [
+          "A. Extroverts love to be the center in attention.",
+          "B. Extroverts love being the center of attention.",
+          "C. Extroverts love to being the center in attention.",
+          "D. Extroverts love being center of attention."
+        ],
+        "answer": "B",
+        "solution": "**Kiểm tra cấu trúc động từ và cụm danh từ cố định:**\n- **`love + V-ing / to V`** → chọn `love being` (loại C vì *to being* sai dạng động từ).\n- Thành ngữ chuẩn: **`be the center of attention`** (trở thành tâm điểm của sự chú ý) — bắt buộc có mạo từ **`the`** trước *center* và giới từ **`of`** (loại A dùng sai giới từ *in*, loại D thiếu mạo từ *the*).\n**Dịch:** *\"Những người hướng ngoại rất thích trở thành tâm điểm của sự chú ý.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q64",
+        "type": "trac_nghiem",
+        "question": "[Sentence Building] Yesterday / I / decide / stop / eat / animal products / become / vegan.",
+        "options": [
+          "A. Yesterday, I decided to stop eating animal products becoming a vegan.",
+          "B. Yesterday, I decided to stop eating animal products to become a vegan.",
+          "C. Yesterday, I decided stopping eating animal products becoming a vegan.",
+          "D. Yesterday, I decided to stop to eat animal products to become a vegan."
+        ],
+        "answer": "B",
+        "solution": "**Kiểm tra 3 cấu trúc nối động từ:**\n1. **`decide + to V`**: quyết định làm gì → `decided to stop` (loại C).\n2. **`stop + V-ing`**: dừng hẳn việc đang làm (khác với *stop to V*: dừng lại để làm việc khác) → `stop eating animal products` = ngừng ăn các sản phẩm từ động vật (loại D).\n3. **`to V` chỉ mục đích**: để trở thành một người ăn thuần chay → `to become a vegan` (loại A).\n**Dịch:** *\"Hôm qua, tôi đã quyết định ngừng ăn các sản phẩm từ động vật để trở thành một người ăn thuần chay.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q65",
+        "type": "trac_nghiem",
+        "question": "[Sentence Building] Alice / walk / street / when / she / fall over / suddenly.",
+        "options": [
+          "A. Alice walked in the street when she fell over suddenly.",
+          "B. Alice walked in the street when she was falling over suddenly.",
+          "C. Alice was walking in the street when she fell over suddenly.",
+          "D. Alice was walking in the street when she was falling over suddenly."
+        ],
+        "answer": "C",
+        "solution": "**Sự phối hợp thì Quá khứ tiếp diễn & Quá khứ đơn:**\n- Hành động đang diễn ra làm nền (Alice đang đi bộ trên đường): chia **Quá khứ tiếp diễn** → **`was walking`**.\n- Hành động ngắn bất ngờ xen vào (bỗng nhiên bị vấp ngã): chia **Quá khứ đơn** → **`fell over`**.\n**Dịch:** *\"Alice đang đi bộ trên đường thì bỗng nhiên cô ấy bị ngã.\"*\n**Chốt đáp án: C.**"
       }
     ]
   }
