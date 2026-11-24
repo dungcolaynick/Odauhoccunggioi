@@ -319,6 +319,8 @@ export default function PvpArenaModal({
                         <option value={10}>10 câu</option>
                         <option value={15}>15 câu</option>
                         <option value={20}>20 câu</option>
+                        <option value={30}>30 câu</option>
+                        <option value={40}>40 câu (Max)</option>
                       </select>
                     </div>
                     <div>
@@ -332,6 +334,11 @@ export default function PvpArenaModal({
                         <option value={10}>10 phút</option>
                         <option value={15}>15 phút</option>
                         <option value={20}>20 phút</option>
+                        <option value={30}>30 phút</option>
+                        <option value={45}>45 phút</option>
+                        <option value={60}>60 phút</option>
+                        <option value={70}>70 phút</option>
+                        <option value={90}>90 phút</option>
                       </select>
                     </div>
                     <div>
@@ -564,16 +571,64 @@ export default function PvpArenaModal({
                       </div>
 
                       {activeQ.image && (
-                        <div className="mb-4 flex justify-center rounded-xl bg-slate-50 p-3">
-                          <img src={activeQ.image} alt="" className="max-h-48 object-contain" />
-                        </div>
+                        <figure className="mb-4 flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50 p-3">
+                          <img src={activeQ.image} alt={activeQ.imageCaption || ''} className="max-h-56 w-auto max-w-full object-contain" />
+                          {activeQ.imageCaption && (
+                            <figcaption className="mt-1.5 text-xs font-semibold text-slate-500">{activeQ.imageCaption}</figcaption>
+                          )}
+                        </figure>
                       )}
 
                       {activeQ.svg && (
-                        <div
-                          className="mb-4 flex justify-center rounded-xl bg-slate-50 p-3 [&_svg]:max-h-48"
-                          dangerouslySetInnerHTML={{ __html: activeQ.svg }}
-                        />
+                        <figure className="mb-4 flex flex-col items-center rounded-xl border border-slate-100 bg-slate-50 p-3">
+                          <div
+                            className="flex max-w-full justify-center overflow-x-auto [&_svg]:h-auto [&_svg]:max-h-56 [&_svg]:max-w-full"
+                            dangerouslySetInnerHTML={{ __html: activeQ.svg }}
+                          />
+                          {activeQ.imageCaption && (
+                            <figcaption className="mt-1.5 text-xs font-semibold text-slate-500">{activeQ.imageCaption}</figcaption>
+                          )}
+                        </figure>
+                      )}
+
+                      {activeQ.table && (Array.isArray(activeQ.table.rows) || Array.isArray(activeQ.table.headers)) && (
+                        <div className="mb-4 flex flex-col items-center">
+                          <div className="w-full overflow-x-auto rounded-xl border border-slate-200">
+                            <table className="w-full border-collapse text-center text-xs sm:text-sm">
+                              {Array.isArray(activeQ.table.headers) && activeQ.table.headers.length > 0 && (
+                                <thead>
+                                  <tr className="bg-slate-100/80 font-semibold text-slate-900">
+                                    {activeQ.table.headers.map((cell, ci) => (
+                                      <th key={ci} className="border border-slate-200 px-2.5 py-1.5 whitespace-nowrap">
+                                        <MathText text={String(cell)} />
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                              )}
+                              <tbody>
+                                {(activeQ.table.rows || []).map((row, ri) => (
+                                  <tr
+                                    key={ri}
+                                    className={!activeQ.table.headers && ri === 0 ? 'bg-slate-100/80 font-semibold text-slate-900' : 'bg-white text-slate-700'}
+                                  >
+                                    {row.map((cell, ci) => (
+                                      <td
+                                        key={ci}
+                                        className={`border border-slate-200 px-2.5 py-1.5 whitespace-nowrap ${ci === 0 ? 'bg-slate-50 font-semibold text-slate-900' : ''}`}
+                                      >
+                                        <MathText text={String(cell)} />
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                          {activeQ.table.caption && (
+                            <span className="mt-1.5 text-xs font-semibold text-slate-500">{activeQ.table.caption}</span>
+                          )}
+                        </div>
                       )}
 
                       <div className="grid grid-cols-1 gap-2">
