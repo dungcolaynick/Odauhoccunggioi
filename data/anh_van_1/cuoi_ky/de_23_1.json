@@ -1,0 +1,464 @@
+[
+  {
+    "exam_id": "AV1_2931_P1",
+    "exam_title": "Đề cuối kỳ Tiếng Anh 1 HK231 (Mã đề 2931 - Phần 1: Câu 1–35)",
+    "duration": 50,
+    "questions": [
+      {
+        "id": "AV2931_Q01",
+        "type": "trac_nghiem",
+        "question": "[Pronunciation] Which underlined part is pronounced differently? (Xét chữ cái 'e' đầu tiên / nguyên âm được gạch chân trong nhóm từ: dessert, intention, expert, executive)",
+        "options": [
+          "A. dessert",
+          "B. intention",
+          "C. expert",
+          "D. executive"
+        ],
+        "answer": "C",
+        "solution": "**Phân tích phiên âm quốc tế (IPA) chữ 'e' đầu tiên:**\n- **A. dessert** /dɪˈzɜːrt/ → âm **/ɪ/** (lưu ý: *dessert* nghĩa là món tráng miệng, trọng âm âm tiết 2; đừng nhầm với *desert* /ˈdezərt/ là sa mạc).\n- **B. intention** /ɪnˈtenʃn/ → âm **/ɪ/**.\n- **C. expert** /ˈekspɜːrt/ → âm **/e/**.\n- **D. executive** /ɪɡˈzekjətɪv/ → âm **/ɪ/**.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q02",
+        "type": "trac_nghiem",
+        "question": "[Pronunciation] Which underlined part is pronounced differently? (Xét chữ cái 'a' được gạch chân trong nhóm từ: allergic, accurate, attack, drama)",
+        "options": [
+          "A. allergic",
+          "B. accurate",
+          "C. attack",
+          "D. drama"
+        ],
+        "answer": "D",
+        "solution": "**Phân tích phiên âm quốc tế (IPA) chữ 'a':**\n- **A. allergic** /əˈlɜːrdʒɪk/ → âm **/ə/** (hoặc /æ/ ở tiếng Anh-Mỹ tùy vị trí gạch chân, đều là nguyên âm ngắn).\n- **B. accurate** /ˈækjərət/ → âm **/æ/**.\n- **C. attack** /əˈtæk/ → âm **/ə/** hoặc **/æ/**.\n- **D. drama** /ˈdrɑːmə/ → âm **/ɑː/** dài (đọc là 'đra-mờ', hoàn toàn khác các từ còn lại).\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q03",
+        "type": "trac_nghiem",
+        "question": "[Pronunciation] Which underlined part is pronounced differently? (Xét đuôi '-ed' trong nhóm từ: walked, joined, finished, danced)",
+        "options": [
+          "A. walked",
+          "B. joined",
+          "C. finished",
+          "D. danced"
+        ],
+        "answer": "B",
+        "solution": "**Quy tắc phát âm đuôi '-ed' siêu nhanh:**\n1. Đọc là **/ɪd/** khi âm cuối của từ gốc là **/t/, /d/**.\n2. Đọc là **/t/** khi âm cuối vô thanh: **/k/, /s/, /ʃ/, /tʃ/, /f/, /p/** (mẹo nhớ: *Khi Sang Sông Phải Chờ Thu Phí*).\n3. Đọc là **/d/** với các âm hữu thanh còn lại.\n\n**Áp dụng vào từng từ:**\n- **A. walked** /wɔːkt/ → kết thúc bằng /k/ → đọc **/t/**.\n- **B. joined** /dʒɔɪnd/ → kết thúc bằng /n/ (hữu thanh) → đọc **/d/**.\n- **C. finished** /ˈfɪnɪʃt/ → kết thúc bằng /ʃ/ → đọc **/t/**.\n- **D. danced** /dænst/ → kết thúc bằng /s/ → đọc **/t/**.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q04",
+        "type": "trac_nghiem",
+        "question": "[Pronunciation] Which underlined part is pronounced differently? (Xét chữ cái 'a' được gạch chân trong nhóm từ: category, celebrate, concentrate, motivate)",
+        "options": [
+          "A. category",
+          "B. celebrate",
+          "C. concentrate",
+          "D. motivate"
+        ],
+        "answer": "A",
+        "solution": "**Phân tích phiên âm quốc tế (IPA) chữ 'a' ở âm tiết cuối (-ate vs -a-):**\n- **A. category** /ˈkætəɡɔːri/ → chữ 'a' đầu tiên đọc là **/æ/** (hoặc chữ 'e' ở giữa đọc /ə/).\n- **B. celebrate** /ˈselɪbreɪt/ → đuôi `-ate` của động từ đọc là **/eɪ/**.\n- **C. concentrate** /ˈkɑːnsntreɪt/ → đuôi `-ate` của động từ đọc là **/eɪ/**.\n- **D. motivate** /ˈmoʊtɪveɪt/ → đuôi `-ate` của động từ đọc là **/eɪ/**.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q05",
+        "type": "trac_nghiem",
+        "question": "[Pronunciation] Which underlined part is pronounced differently? (Xét nguyên âm được gạch chân trong nhóm từ: peanut, colleague, Egypt, Brazil)",
+        "options": [
+          "A. peanut",
+          "B. colleague",
+          "C. Egypt",
+          "D. Brazil"
+        ],
+        "answer": "D",
+        "solution": "**Phân tích phiên âm quốc tế (IPA) nguyên âm được gạch chân:**\n- **A. peanut** /ˈpiːnʌt/ → cụm `ea` đọc là **/iː/** dài.\n- **B. colleague** /ˈkɑːliːɡ/ → cụm `ea` đọc là **/iː/** dài.\n- **C. Egypt** /ˈiːdʒɪpt/ → chữ `E` đầu tiên đọc là **/iː/** dài.\n- **D. Brazil** /brəˈzɪl/ → chữ `a` đọc là **/ə/** (hoặc chữ `i` đọc là **/ɪ/** ngắn), không có âm /iː/ dài như 3 từ trên.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q06",
+        "type": "trac_nghiem",
+        "question": "[Stress] Which word is stressed differently from the others?",
+        "options": [
+          "A. organize",
+          "B. cauliflower",
+          "C. prepare",
+          "D. username"
+        ],
+        "answer": "C",
+        "solution": "**Xác định trọng âm từng từ:**\n- **A. organize** /ˈɔːrɡənaɪz/ → trọng âm **1** (động từ 3 âm tiết đuôi `-ize` trọng âm rơi vào âm tiết thứ 3 tính từ cuối lên).\n- **B. cauliflower** /ˈkɑːliflaʊər/ → trọng âm **1** (danh từ ghép).\n- **C. prepare** /prɪˈper/ → trọng âm **2** (động từ 2 âm tiết, âm đầu chứa nguyên âm yếu /ɪ/).\n- **D. username** /ˈjuːzərneɪm/ → trọng âm **1** (danh từ ghép).\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q07",
+        "type": "trac_nghiem",
+        "question": "[Stress] Which word is stressed differently from the others?",
+        "options": [
+          "A. allergy",
+          "B. environment",
+          "C. decision",
+          "D. sashimi"
+        ],
+        "answer": "A",
+        "solution": "**Xác định trọng âm từng từ:**\n- **A. allergy** /ˈælərdʒi/ → trọng âm **1** (danh từ 3 âm tiết đuôi `-y` trọng âm rơi vào âm tiết thứ 3 từ dưới lên).\n- **B. environment** /ɪnˈvaɪrənmənt/ → trọng âm **2**.\n- **C. decision** /dɪˈsɪʒn/ → trọng âm **2** (từ có đuôi `-sion` trọng âm rơi ngay trước nó).\n- **D. sashimi** /səˈʃiːmi/ → trọng âm **2**.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q08",
+        "type": "trac_nghiem",
+        "question": "[Stress] Which word is stressed differently from the others?",
+        "options": [
+          "A. ingredient",
+          "B. marine",
+          "C. character",
+          "D. executive"
+        ],
+        "answer": "C",
+        "solution": "**Xác định trọng âm từng từ:**\n- **A. ingredient** /ɪnˈɡriːdiənt/ → trọng âm **2**.\n- **B. marine** /məˈriːn/ → trọng âm **2**.\n- **C. character** /ˈkærəktər/ → trọng âm **1**.\n- **D. executive** /ɪɡˈzekjətɪv/ → trọng âm **2** (đuôi `-ive` trọng âm rơi vào âm tiết ngay trước).\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q09",
+        "type": "trac_nghiem",
+        "question": "[Stress] Which word is stressed differently from the others?",
+        "options": [
+          "A. challenge",
+          "B. purpose",
+          "C. scientist",
+          "D. reward"
+        ],
+        "answer": "D",
+        "solution": "**Xác định trọng âm từng từ:**\n- **A. challenge** /ˈtʃælɪndʒ/ → trọng âm **1** (danh từ/động từ 2 âm tiết).\n- **B. purpose** /ˈpɜːrpəs/ → trọng âm **1** (danh từ 2 âm tiết).\n- **C. scientist** /ˈsaɪəntɪst/ → trọng âm **1**.\n- **D. reward** /rɪˈwɔːrd/ → trọng âm **2** (tiền tố `re-` đọc yếu /rɪ/, trọng âm rơi vào âm tiết gốc `-ward`).\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q10",
+        "type": "trac_nghiem",
+        "question": "[Stress] Which word is stressed differently from the others?",
+        "options": [
+          "A. embarrassed",
+          "B. accidentally",
+          "C. competitive",
+          "D. external"
+        ],
+        "answer": "B",
+        "solution": "**Xác định trọng âm từng từ:**\n- **A. embarrassed** /ɪmˈbærəst/ → trọng âm **2**.\n- **B. accidentally** /ˌæksɪˈdentəli/ → trọng âm **3** (gốc từ *accident* trọng âm 1, thêm hậu tố `-al` thành *accidental* trọng âm dịch sang âm **3**).\n- **C. competitive** /kəmˈpetətɪv/ → trọng âm **2** (đuôi `-ive` trọng âm rơi trước nó).\n- **D. external** /ɪkˈstɜːrnl/ → trọng âm **2**.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q11",
+        "type": "trac_nghiem",
+        "question": "\"My wife has an appointment with a doctor. She ______ Dr. North next Tuesday.\"",
+        "options": [
+          "A. will see",
+          "B. sees",
+          "C. may see",
+          "D. is seeing"
+        ],
+        "answer": "D",
+        "solution": "**Dấu hiệu ngữ pháp:** Câu trước nói rõ *\"has an appointment\"* (đã đặt lịch hẹn chắc chắn với bác sĩ từ trước) kèm thời gian tương lai *\"next Tuesday\"*.\n- **Thì hiện tại tiếp diễn (`is seeing`)** dùng để diễn tả một **kế hoạch, lịch hẹn cá nhân đã được sắp xếp chắc chắn** trong tương lai gần.\n- Loại A (`will see` dùng cho quyết định tức thời hoặc dự đoán không có căn cứ), loại B (`sees` hiện tại đơn chỉ lịch trình tàu xe/thời khóa biểu cố định).\n**Dịch:** *\"Vợ tôi có lịch hẹn với bác sĩ. Cô ấy sẽ đi khám bác sĩ North vào thứ Ba tới.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q12",
+        "type": "trac_nghiem",
+        "question": "I was looking for a birthday present for my mother but I didn't find ______ suitable.",
+        "options": [
+          "A. anywhere",
+          "B. someone",
+          "C. anything",
+          "D. something"
+        ],
+        "answer": "C",
+        "solution": "**Cách dùng đại từ bất định (`something` vs `anything`):**\n- Động từ ở thể **phủ định** (`didn't find`) và danh từ cần thay thế là **vật** (*a birthday present* - món quà sinh nhật).\n- Trong câu phủ định và nghi vấn thông thường, ta dùng **anything** (bất cứ thứ gì) thay cho *something*.\n**Dịch:** *\"Tôi đã tìm quà sinh nhật cho mẹ nhưng không tìm thấy thứ gì phù hợp cả.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q13",
+        "type": "trac_nghiem",
+        "question": "\"Would you like ______ to drink?\" – \"No, thanks!\"",
+        "options": [
+          "A. anything",
+          "B. something",
+          "C. somewhere",
+          "D. nothing"
+        ],
+        "answer": "B",
+        "solution": "**Ngoại lệ cực kỳ quan trọng của `something`:**\nMặc dù đây là câu hỏi (có dấu `?`), nhưng câu mở đầu bằng **`Would you like...`** mang ý nghĩa **mời mọc, đề nghị lịch sự** (người hỏi mong đợi câu trả lời đồng ý). Trong câu mời mọc/đề nghị, ta BẮT BUỘC dùng **something** chứ không dùng *anything*.\n**Dịch:** *\"Bạn có muốn uống chút gì không?\" – \"Không, cảm ơn bạn!\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q14",
+        "type": "trac_nghiem",
+        "question": "While we ______ the meal in the kitchen, someone ______ the door.",
+        "options": [
+          "A. was preparing/ was knocking",
+          "B. prepared/ was knocking",
+          "C. were preparing/ knocked",
+          "D. were prepared/ knocked"
+        ],
+        "answer": "C",
+        "solution": "**Sự phối hợp thì Quá khứ tiếp diễn & Quá khứ đơn:**\n- Hành động đang diễn ra kéo dài trong quá khứ (sau *While*): **were preparing** (chủ ngữ số nhiều *we* dùng *were*, loại A; câu chủ động nên loại dạng bị động D).\n- Hành động ngắn bất ngờ xen vào: **knocked** (chia quá khứ đơn).\n**Dịch:** *\"Trong khi chúng tôi đang chuẩn bị bữa ăn trong bếp thì có ai đó gõ cửa.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q15",
+        "type": "trac_nghiem",
+        "question": "\"Will you lend me $10?\" – \"I promise I ______ back to you tomorrow.\"",
+        "options": [
+          "A. am paying",
+          "B. am going to pay",
+          "C. pay",
+          "D. will pay"
+        ],
+        "answer": "D",
+        "solution": "**Dấu hiệu nhận biết thì Tương lai đơn (`will + V`):**\nĐộng từ **`promise`** (hứa) đi kèm trạng từ *tomorrow* là dấu hiệu kinh điển của thì **Tương lai đơn** (diễn tả lời hứa, quyết định ngay lúc nói).\n**Dịch:** *\"Bạn cho tôi mượn 10 đô nhé?\" – \"Tôi hứa ngày mai tôi sẽ trả lại bạn.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q16",
+        "type": "trac_nghiem",
+        "question": "I didn't go ______ on my holiday. I was so bored!",
+        "options": [
+          "A. nowhere",
+          "B. somewhere",
+          "C. anywhere",
+          "D. everywhere"
+        ],
+        "answer": "C",
+        "solution": "**Quy tắc tránh phủ định kép trong tiếng Anh:**\nCâu đã có trợ động từ phủ định **`didn't`**, nên tuyệt đối không dùng *nowhere* (sẽ thành phủ định kép sai ngữ pháp). Trong câu phủ định chỉ nơi chốn ta dùng **anywhere**.\n**Dịch:** *\"Tôi chẳng đi đâu cả vào kỳ nghỉ của mình. Tôi chán chết đi được!\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q17",
+        "type": "trac_nghiem",
+        "question": "\"Why did you buy this paint?\" – \"I ______ my bedroom tomorrow.\"",
+        "options": [
+          "A. am going to paint",
+          "B. will paint",
+          "C. paint",
+          "D. am painting"
+        ],
+        "answer": "A",
+        "solution": "**Phân biệt `be going to + V` và `will + V`:**\nNgười nói **đã mua sẵn sơn** (*\"Why did you buy this paint?\"*) trước thời điểm nói → đây là **dự định/kế hoạch đã có chuẩn bị từ trước** chứ không phải quyết định bộc phát ngay lúc nói, nên dùng **`am going to paint`**.\n**Dịch:** *\"Sao bạn lại mua thùng sơn này thế?\" – \"Ngày mai tôi định sơn lại phòng ngủ của mình.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q18",
+        "type": "trac_nghiem",
+        "question": "Last night my friend and I ______ some free time, so we ______ to a show.",
+        "options": [
+          "A. had/ went",
+          "B. were having/ going",
+          "C. had/ were going",
+          "D. were having/ went"
+        ],
+        "answer": "A",
+        "solution": "**Thì Quá khứ đơn (`V2/ed`):**\nTrạng từ **`Last night`** (tối qua) chỉ thời điểm xác định đã kết thúc hẳn trong quá khứ. Hai hành động nối tiếp nhau (có thời gian rảnh → đi xem biểu diễn) đều chia ở **quá khứ đơn**: **`had / went`** (đồng thời *have* với nghĩa sở hữu thời gian là động từ trạng thái không chia tiếp diễn).\n**Dịch:** *\"Tối qua tôi và bạn tôi có chút thời gian rảnh nên chúng tôi đã đi xem một buổi biểu diễn.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q19",
+        "type": "trac_nghiem",
+        "question": "I called Roger at nine last night, but he ______ at home. He ______ at the library.",
+        "options": [
+          "A. was/ was studying",
+          "B. was/ is studying",
+          "C. wasn't/ studied",
+          "D. wasn't/ was studying"
+        ],
+        "answer": "D",
+        "solution": "**Phân tích ngữ cảnh & dấu hiệu thời gian:**\n- Liên từ **`but`** (nhưng) báo hiệu sự đối lập: gọi điện nhưng anh ấy **không** có ở nhà → dùng phủ định quá khứ đơn **`wasn't`**.\n- Cụm **`at nine last night`** (lúc 9 giờ tối qua) chỉ một **thời điểm cụ thể trong quá khứ**, hành động đang diễn ra tại đúng thời điểm đó chia **Quá khứ tiếp diễn** → **`was studying`**.\n**Dịch:** *\"Tôi gọi cho Roger lúc 9 giờ tối qua, nhưng cậu ấy không có ở nhà. Lúc đó cậu ấy đang học bài ở thư viện.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q20",
+        "type": "trac_nghiem",
+        "question": "Tony ______ in the front row during class, but today he ______ in the last row.",
+        "options": [
+          "A. usually sits/ is sitting",
+          "B. usually sits/ sits",
+          "C. sits usually/ sits",
+          "D. is usually sitting/ sits"
+        ],
+        "answer": "A",
+        "solution": "**Đối lập giữa thói quen (Hiện tại đơn) và hành động tạm thời hôm nay (Hiện tại tiếp diễn):**\n- Vế 1 có trạng từ tần suất **`usually`** (thường xuyên) chỉ thói quen hằng ngày → chia Hiện tại đơn, trạng từ tần suất đứng **trước** động từ thường: **`usually sits`** (loại C vì đặt sai vị trí trạng từ).\n- Vế 2 có **`but today`** (nhưng hôm nay) chỉ sự thay đổi tạm thời khác với thường lệ → chia Hiện tại tiếp diễn: **`is sitting`**.\n**Dịch:** *\"Tony thường ngồi ở hàng ghế đầu trong giờ học, nhưng hôm nay cậu ấy lại đang ngồi ở hàng cuối.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q21",
+        "type": "trac_nghiem",
+        "question": "______ like the soup? Does it need more garlic?",
+        "options": [
+          "A. How do you",
+          "B. How often do you",
+          "C. How are you",
+          "D. How did you"
+        ],
+        "answer": "A",
+        "solution": "**Mẫu câu giao tiếp hỏi cảm nhận khi đang ăn:**\nCâu sau dùng thì hiện tại đơn (*\"Does it need more garlic?\"* – Nó có cần thêm tỏi không?) cho thấy người nói đang ăn món súp ngay lúc đó và hỏi cảm nhận hiện tại: **`How do you like + món ăn?`** (= Bạn thấy món súp thế nào / có hợp khẩu vị không?).\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q22",
+        "type": "trac_nghiem",
+        "question": "The curry in this restaurant ______ delicious. It ______ me of my grandmother's curry.",
+        "options": [
+          "A. is tasting/ reminds",
+          "B. tastes/ reminds",
+          "C. tastes/ is reminding",
+          "D. is tasting/ is reminding"
+        ],
+        "answer": "B",
+        "solution": "**Động từ chỉ tri giác / trạng thái (Stative verbs):**\n- **`taste`** (có vị như thế nào) là động từ chỉ cảm giác/tính chất → **không chia ở thì tiếp diễn** (chỉ chia tiếp diễn khi mang nghĩa hành động *nếm thử*), chủ ngữ *The curry* số ít nên chia **`tastes`**.\n- **`remind`** (gợi nhớ đến) là động từ chỉ nhận thức/trạng thái → không chia tiếp diễn, chủ ngữ *It* số ít chia **`reminds`**.\n**Dịch:** *\"Món cà ri ở nhà hàng này có vị rất ngon. Nó làm tôi nhớ đến món cà ri của bà tôi.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q23",
+        "type": "trac_nghiem",
+        "question": "Bertha is allergic ______ peanut, so she can't eat it.",
+        "options": [
+          "A. on",
+          "B. at",
+          "C. to",
+          "D. from"
+        ],
+        "answer": "C",
+        "solution": "**Cấu trúc giới từ cố định (Collocation):**\n**`be allergic to something`**: bị dị ứng với thứ gì đó.\n**Dịch:** *\"Bertha bị dị ứng với đậu phộng nên cô ấy không thể ăn nó.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q24",
+        "type": "trac_nghiem",
+        "question": "\"______ was your favourite sport as a child and ______ did you play it?\" – \"Football – I played every day.\"",
+        "options": [
+          "A. How/ what",
+          "B. What/ when",
+          "C. What/ how often",
+          "D. When/ how long"
+        ],
+        "answer": "C",
+        "solution": "**Đối chiếu câu hỏi với thông tin trong câu trả lời:**\n- Câu trả lời 1 là tên môn thể thao (*\"Football\"* – Bóng đá) → từ để hỏi là **`What`** (Cái gì/môn gì).\n- Câu trả lời 2 là tần suất (*\"every day\"* – mỗi ngày) → từ để hỏi là **`how often`** (bao lâu một lần / tần suất thế nào).\n**Dịch:** *\"Hồi nhỏ môn thể thao yêu thích của bạn là gì và bạn chơi nó thường xuyên thế nào?\" – \"Bóng đá – tôi chơi mỗi ngày.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q25",
+        "type": "trac_nghiem",
+        "question": "Anna: \"We need more milk.\" – Kate: \"I ______ some on the way home.\"",
+        "options": [
+          "A. get",
+          "B. am going to get",
+          "C. am getting",
+          "D. will get"
+        ],
+        "answer": "D",
+        "solution": "**Phân biệt quyết định tức thời (`will + V`) với kế hoạch có sẵn (`be going to`):**\nTrước khi Anna thông báo *\"We need more milk\"* (Chúng ta hết sữa rồi / cần mua thêm sữa), Kate hoàn toàn chưa biết và chưa có kế hoạch mua. Kate đưa ra quyết định **ngay tại thời điểm nói** → dùng **`will get`**.\n**Dịch:** *\"Anna: 'Nhà mình cần mua thêm sữa.' – Kate: 'Để lát trên đường về mình ghé mua một ít.'\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q26",
+        "type": "trac_nghiem",
+        "question": "Despite finding ______ challenging, the diligent student spent extra hours mastering complex reactions.",
+        "options": [
+          "A. chemistry",
+          "B. geography",
+          "C. archaeology",
+          "D. history"
+        ],
+        "answer": "A",
+        "solution": "**Từ khóa ngữ cảnh:** Cụm **`complex reactions`** (các phản ứng phức tạp) thuộc về môn **Hóa học (`chemistry`)**.\n- *geography*: địa lý; *archaeology*: khảo cổ học; *history*: lịch sử.\n**Dịch:** *\"Mặc dù thấy môn Hóa học đầy thử thách, cậu sinh viên chăm chỉ vẫn dành thêm nhiều giờ để nắm vững các phản ứng phức tạp.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q27",
+        "type": "trac_nghiem",
+        "question": "The gourmet chef insisted on using only ______ ingredient to create a masterpiece.",
+        "options": [
+          "A. low-fat",
+          "B. high-quality",
+          "C. veggie",
+          "D. buttery"
+        ],
+        "answer": "B",
+        "solution": "**Phân tích nghĩa từ vựng:**\n- **`high-quality`** (adj): chất lượng cao — phù hợp với *gourmet chef* (đầu bếp sành ăn/cao cấp) muốn tạo ra một kiệt tác ẩm thực (*masterpiece*).\n- *low-fat*: ít béo; *veggie*: thuộc về rau củ/chay; *buttery*: nhiều bơ.\n**Dịch:** *\"Vị đầu bếp sành ăn khăng khăng chỉ sử dụng nguyên liệu chất lượng cao để tạo nên một kiệt tác.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q28",
+        "type": "trac_nghiem",
+        "question": "The restaurant offered a good menu, including a ______ option for those preferring plant-based protein.",
+        "options": [
+          "A. pastry",
+          "B. tuna",
+          "C. curry",
+          "D. tofu"
+        ],
+        "answer": "D",
+        "solution": "**Từ khóa ngữ cảnh:** Cụm **`plant-based protein`** (đạm thực vật).\n- **`tofu`** (n): đậu phụ / đậu hũ — nguồn cung cấp đạm thực vật phổ biến nhất.\n- *pastry*: bánh ngọt nướng; *tuna*: cá ngừ (động vật); *curry*: món cà ri.\n**Dịch:** *\"Nhà hàng phục vụ thực đơn phong phú, bao gồm cả lựa chọn đậu phụ cho những thực khách ưa chuộng đạm thực vật.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q29",
+        "type": "trac_nghiem",
+        "question": "If I were you, I would add ______ of salt, and a sprinkling of milled pepper.",
+        "options": [
+          "A. a carton",
+          "B. a bottle",
+          "C. a sack",
+          "D. a teaspoon"
+        ],
+        "answer": "D",
+        "solution": "**Cụm từ chỉ định lượng trong nấu ăn (Quantifiers):**\n- **`a teaspoon of salt`**: một thìa cà phê muối — phù hợp nhất khi nêm gia vị cùng một nhúm tiêu xay (*a sprinkling of milled pepper*).\n- *a carton*: một hộp giấy (sữa/nước ép); *a bottle*: một chai; *a sack*: một bao tải.\n**Dịch:** *\"Nếu tôi là bạn, tôi sẽ thêm một thìa cà phê muối và rắc một chút tiêu xay.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q30",
+        "type": "trac_nghiem",
+        "question": "In Britain, the ______ Sunday lunch consists of roast meat, potatoes and other vegetables.",
+        "options": [
+          "A. traditional",
+          "B. tradition",
+          "C. traditionally",
+          "D. traditionalist"
+        ],
+        "answer": "A",
+        "solution": "**Cấu trúc từ loại (Word form):**\nĐứng sau mạo từ **`the`** và trước cụm danh từ **`Sunday lunch`** (bữa trưa ngày Chủ nhật), ta cần một **tính từ** để bổ nghĩa cho danh từ → chọn **`traditional`** (truyền thống).\n- *tradition* (n): truyền thống; *traditionally* (adv): một cách truyền thống; *traditionalist* (n): người theo chủ nghĩa truyền thống.\n**Dịch:** *\"Ở Anh, bữa trưa Chủ nhật truyền thống gồm có thịt quay, khoai tây và các loại rau củ khác.\"*\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "AV2931_Q31",
+        "type": "trac_nghiem",
+        "question": "They got a/an ______ apartment in the center of Paris for sightseeing at night.",
+        "options": [
+          "A. amazed",
+          "B. external",
+          "C. fabulous",
+          "D. specific"
+        ],
+        "answer": "C",
+        "solution": "**Phân tích nghĩa tính từ:**\n- **`fabulous`** (adj): tuyệt vời, tráng lệ, rất đẹp — dùng để khen ngợi một căn hộ ở trung tâm Paris.\n- *amazed* (adj): kinh ngạc (chỉ cảm xúc của người, không dùng cho căn hộ); *external*: bên ngoài; *specific*: cụ thể.\n**Dịch:** *\"Họ thuê được một căn hộ tuyệt vời ngay trung tâm Paris để tiện ngắm cảnh về đêm.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q32",
+        "type": "trac_nghiem",
+        "question": "Now that we have a baby and we are very busy, we ______ get the chance to go to the cinema.",
+        "options": [
+          "A. usually",
+          "B. often",
+          "C. frequently",
+          "D. seldom"
+        ],
+        "answer": "D",
+        "solution": "**Logic ngữ nghĩa:** Có em bé và rất bận rộn (*very busy*) → **hiếm khi** có cơ hội đi xem phim.\n- **`seldom`** (adv): hiếm khi (tần suất rất thấp).\n- Các từ còn lại (*usually*: thường xuyên, *often*: hay, *frequently*: thường xuyên) đều mang nghĩa tần suất cao, ngược nghĩa với bối cảnh bận rộn.\n**Dịch:** *\"Bây giờ có con nhỏ và rất bận rộn nên chúng tôi hiếm khi có cơ hội đi xem phim.\"*\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "AV2931_Q33",
+        "type": "trac_nghiem",
+        "question": "A good teacher has to be able to ______ her students.",
+        "options": [
+          "A. strengthen",
+          "B. highlight",
+          "C. motivate",
+          "D. memorize"
+        ],
+        "answer": "C",
+        "solution": "**Phân tích nghĩa động từ:**\n- **`motivate`** (v): truyền động lực, khích lệ tinh thần (học sinh).\n- *strengthen*: củng cố, làm mạnh thêm; *highlight*: làm nổi bật; *memorize*: ghi nhớ, học thuộc lòng.\n**Dịch:** *\"Một giáo viên giỏi phải có khả năng truyền động lực cho học sinh của mình.\"*\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "AV2931_Q34",
+        "type": "trac_nghiem",
+        "question": "There are opportunities to develop vital skills and learning ______ that can be applied across the school curriculum.",
+        "options": [
+          "A. feedback",
+          "B. strategies",
+          "C. checklist",
+          "D. extract"
+        ],
+        "answer": "B",
+        "solution": "**Cụm từ chuyên ngành giáo dục (Collocation):**\n**`learning strategies`**: các chiến lược / phương pháp học tập (đi song hành với *vital skills* – các kỹ năng thiết yếu).\n- *feedback*: phản hồi; *checklist*: danh mục kiểm tra; *extract*: đoạn trích.\n**Dịch:** *\"Có nhiều cơ hội để phát triển các kỹ năng thiết yếu và chiến lược học tập có thể áp dụng xuyên suốt chương trình học ở trường.\"*\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "AV2931_Q35",
+        "type": "trac_nghiem",
+        "question": "You're so ______! I could never make my own clothes.",
+        "options": [
+          "A. reliable",
+          "B. personal",
+          "C. creative",
+          "D. viral"
+        ],
+        "answer": "C",
+        "solution": "**Phân tích nghĩa tính từ:**\nTự thiết kế và may quần áo cho bản thân (*make my own clothes*) thể hiện sự khéo léo, **sáng tạo (`creative`)**.\n- *reliable*: đáng tin cậy; *personal*: mang tính cá nhân; *viral*: lan truyền nhanh trên mạng.\n**Dịch:** *\"Bạn thật sáng tạo! Tôi thì chẳng bao giờ tự may quần áo cho mình được.\"*\n**Chốt đáp án: C.**"
+      }
+    ]
+  }
+]

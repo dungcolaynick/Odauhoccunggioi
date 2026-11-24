@@ -27,6 +27,13 @@ export const SUBJECTS = [
     symbol: '⚗',
     accent: 'amber',
   },
+  {
+    id: 'anh_van_1',
+    name: 'Anh văn 1',
+    subtitle: 'Phát âm, trọng âm, ngữ pháp, từ vựng & đọc hiểu',
+    symbol: 'Aa',
+    accent: 'rose',
+  },
 ];
 
 export const TERMS = [
@@ -61,6 +68,8 @@ function detectSubjectAndTerm(filePath, exam) {
       subjectId = 'vat_ly_1';
     } else if (lowerPath.includes('hoa_dai_cuong') || lowerPath.includes('hdc')) {
       subjectId = 'hoa_dai_cuong';
+    } else if (lowerPath.includes('anh_van_1') || lowerPath.includes('av1')) {
+      subjectId = 'anh_van_1';
     } else {
       subjectId = 'giai_tich_1';
     }

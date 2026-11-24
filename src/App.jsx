@@ -19,6 +19,7 @@ import {
   Atom,
   Grid3x3,
   FlaskConical,
+  Languages,
 } from 'lucide-react';
 import { loadAllExamData, SUBJECTS, TERMS } from './utils/examLoader';
 import QuestionCard from './components/QuestionCard';
@@ -58,6 +59,14 @@ const SUBJECT_STYLES = {
     pill: 'bg-amber-100/80 text-amber-800',
     cta: 'text-amber-700 group-hover:translate-x-1',
     Icon: FlaskConical,
+  },
+  rose: {
+    cardBg: 'from-rose-50/90 via-white to-pink-50/60',
+    border: 'border-rose-200/80 hover:border-rose-400',
+    iconBg: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-rose-200',
+    pill: 'bg-rose-100/80 text-rose-700',
+    cta: 'text-rose-700 group-hover:translate-x-1',
+    Icon: Languages,
   },
 };
 
