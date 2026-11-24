@@ -1,5 +1,7 @@
 import { doc, getDoc, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from '../lib/firebase';
+import { auth, db, isFirebaseConfigured } from '../lib/firebase';
+
+const canUseCloud = () => Boolean(isFirebaseConfigured && db && auth?.currentUser);
 
 const LOCAL_PVP_ROOMS_KEY = 'odauhoccunggioi_pvp_rooms_v1';
 const PVP_CHANNEL = 'odauhoccunggioi_pvp_channel_v1';
@@ -66,7 +68,7 @@ export async function createPvpRoom({ host, exam, questionIds, durationSeconds, 
     },
   };
 
-  if (isFirebaseConfigured && db) {
+  if (canUseCloud()) {
     await setDoc(doc(db, 'pvp_rooms', code), room);
   } else {
     const rooms = getLocalRooms();
@@ -91,7 +93,7 @@ export async function joinPvpRoom({ code, player }) {
     joinedAt: Date.now(),
   };
 
-  if (isFirebaseConfigured && db) {
+  if (canUseCloud()) {
     const ref = doc(db, 'pvp_rooms', cleanCode);
     const snap = await getDoc(ref);
     if (!snap.exists()) throw new Error('Không tìm thấy phòng PvP với mã này.');
@@ -129,7 +131,7 @@ export async function startPvpRoom(code) {
   const cleanCode = code.trim().toUpperCase();
   const patch = { status: 'playing', startedAt: Date.now() };
 
-  if (isFirebaseConfigured && db) {
+  if (canUseCloud()) {
     await updateDoc(doc(db, 'pvp_rooms', cleanCode), patch);
     return;
   }
@@ -142,7 +144,7 @@ export async function startPvpRoom(code) {
 
 export async function finishPvpRoom(code) {
   const cleanCode = code.trim().toUpperCase();
-  if (isFirebaseConfigured && db) {
+  if (canUseCloud()) {
     await updateDoc(doc(db, 'pvp_rooms', cleanCode), { status: 'finished' });
     return;
   }
@@ -156,7 +158,7 @@ export async function finishPvpRoom(code) {
 export async function updatePvpPlayer({ code, uid, score, answered, finished, elapsedSeconds }) {
   const cleanCode = code.trim().toUpperCase();
 
-  if (isFirebaseConfigured && db) {
+  if (canUseCloud()) {
     const ref = doc(db, 'pvp_rooms', cleanCode);
     const snap = await getDoc(ref);
     if (!snap.exists()) return;
@@ -204,7 +206,7 @@ export async function updatePvpPlayer({ code, uid, score, answered, finished, el
 export function subscribePvpRoom(code, callback) {
   const cleanCode = code.trim().toUpperCase();
 
-  if (isFirebaseConfigured && db) {
+  if (canUseCloud()) {
     return onSnapshot(doc(db, 'pvp_rooms', cleanCode), (snap) => {
       if (snap.exists()) callback(snap.data());
     });

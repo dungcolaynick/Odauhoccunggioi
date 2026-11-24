@@ -1,5 +1,7 @@
 import { doc, getDoc, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from '../lib/firebase';
+import { auth, db, isFirebaseConfigured } from '../lib/firebase';
+
+const canUseCloud = () => Boolean(isFirebaseConfigured && db && auth?.currentUser);
 
 const LOCAL_ROOMS_KEY = 'odauhoccunggioi_pk_rooms_v1';
 const PK_CHANNEL = 'odauhoccunggioi_pk_channel_v1';
@@ -70,7 +72,7 @@ export async function createPkRoom({ host, exam, questionIds, durationSeconds, v
       : null,
   };
 
-  if (isFirebaseConfigured && db && !vsBot) {
+  if (canUseCloud() && !vsBot) {
     await setDoc(doc(db, 'pk_rooms', code), room);
   } else {
     const rooms = getLocalRooms();
@@ -84,7 +86,7 @@ export async function joinPkRoom({ code, guest }) {
   const cleanCode = code.trim().toUpperCase();
   if (!cleanCode) throw new Error('Vui lòng nhập mã phòng.');
 
-  if (isFirebaseConfigured && db) {
+  if (canUseCloud()) {
     const ref = doc(db, 'pk_rooms', cleanCode);
     const snap = await getDoc(ref);
     if (!snap.exists()) throw new Error('Không tìm thấy phòng PK với mã này.');
@@ -128,7 +130,7 @@ export async function startPkRoom(code, vsBot = false) {
   const cleanCode = code.trim().toUpperCase();
   const patch = { status: 'playing', startedAt: Date.now() };
 
-  if (isFirebaseConfigured && db && !vsBot) {
+  if (canUseCloud() && !vsBot) {
     await updateDoc(doc(db, 'pk_rooms', cleanCode), patch);
     return;
   }
@@ -143,7 +145,7 @@ export async function updatePkPlayerProgress({ code, role, score, answered, fini
   const cleanCode = code.trim().toUpperCase();
   const finishedAt = finished ? Date.now() : null;
 
-  if (isFirebaseConfigured && db && !vsBot) {
+  if (canUseCloud() && !vsBot) {
     const ref = doc(db, 'pk_rooms', cleanCode);
     const snap = await getDoc(ref);
     if (!snap.exists()) return;
@@ -173,7 +175,7 @@ export async function updatePkPlayerProgress({ code, role, score, answered, fini
 export function subscribePkRoom(code, vsBot, callback) {
   const cleanCode = code.trim().toUpperCase();
 
-  if (isFirebaseConfigured && db && !vsBot) {
+  if (canUseCloud() && !vsBot) {
     return onSnapshot(doc(db, 'pk_rooms', cleanCode), (snap) => {
       if (snap.exists()) callback(snap.data());
     });
