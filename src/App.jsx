@@ -22,6 +22,7 @@ import {
   Languages,
   Trophy,
   Swords,
+  Users,
   UserCircle2,
 } from 'lucide-react';
 import { loadAllExamData, SUBJECTS, TERMS } from './utils/examLoader';
@@ -36,6 +37,7 @@ import MieuOngAn from './components/MieuOngAn';
 import AuthNameModal from './components/AuthNameModal';
 import LeaderboardModal from './components/LeaderboardModal';
 import PkBattleModal from './components/PkBattleModal';
+import PvpArenaModal from './components/PvpArenaModal';
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
 
@@ -124,6 +126,8 @@ export default function App() {
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
   const [showPkModal, setShowPkModal] = useState(false);
   const [initialPkCode, setInitialPkCode] = useState('');
+  const [showPvpModal, setShowPvpModal] = useState(false);
+  const [initialPvpCode, setInitialPvpCode] = useState('');
 
   useEffect(() => {
     const unsub = subscribeCurrentUser((profile) => {
@@ -132,13 +136,17 @@ export default function App() {
     return () => unsub && unsub();
   }, []);
 
-  // Tự mở phòng PK nếu người dùng bấm vào link mời (?pk=XXXXXX)
+  // Tự mở phòng PK hoặc PvP nếu người dùng bấm vào link mời (?pk=CODE hoặc ?pvp=CODE)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const pkCode = params.get('pk');
+    const pvpCode = params.get('pvp');
     if (pkCode) {
       setInitialPkCode(pkCode.toUpperCase());
       setShowPkModal(true);
+    } else if (pvpCode) {
+      setInitialPvpCode(pvpCode.toUpperCase());
+      setShowPvpModal(true);
     }
   }, []);
 
@@ -424,7 +432,7 @@ export default function App() {
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Các nút PK, Bảng xếp hạng & Tài khoản */}
+            {/* Các nút PK, PvP nhóm, Bảng xếp hạng & Tài khoản */}
             <button
               type="button"
               onClick={() => setShowPkModal(true)}
@@ -432,6 +440,16 @@ export default function App() {
             >
               <Swords className="h-3.5 w-3.5" />
               <span>PK 1v1</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowPvpModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:brightness-110"
+              title="Phòng PvP tối đa 10 người (không tính xếp hạng)"
+            >
+              <Users className="h-3.5 w-3.5" />
+              <span>PvP (10)</span>
             </button>
 
             <button
@@ -1048,6 +1066,16 @@ export default function App() {
           onNeedAuth={() => setShowAuthModal(true)}
           onUserUpdated={(u) => setUser(u)}
           onClose={() => setShowPkModal(false)}
+        />
+      )}
+
+      {showPvpModal && (
+        <PvpArenaModal
+          user={user}
+          exams={exams}
+          initialRoomCode={initialPvpCode}
+          onNeedAuth={() => setShowAuthModal(true)}
+          onClose={() => setShowPvpModal(false)}
         />
       )}
     </div>
