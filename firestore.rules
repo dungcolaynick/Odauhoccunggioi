@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Hồ sơ & Bảng xếp hạng người dùng
+    match /users/{uid} {
+      // Mọi người có thể xem bảng xếp hạng
+      allow read: if true;
+
+      // Chỉ chủ tài khoản Google mới được tạo hồ sơ của chính mình
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 32
+        && request.resource.data.score is number
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 200
+        && request.resource.data.studySeconds is number
+        && request.resource.data.studySeconds >= 0
+        && request.resource.data.studySeconds <= 600;
+
+      // Chỉ chủ tài khoản được cập nhật hồ sơ của mình + chống hack nhảy điểm bất thường
+      allow update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 32
+        && request.resource.data.score is number
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= resource.data.score + 200
+        && request.resource.data.studySeconds is number
+        && request.resource.data.studySeconds >= resource.data.studySeconds
+        && request.resource.data.studySeconds <= resource.data.studySeconds + 600
+        && request.resource.data.pkWins <= resource.data.pkWins + 1
+        && request.resource.data.pkLosses <= resource.data.pkLosses + 1
+        && request.resource.data.pkDraws <= resource.data.pkDraws + 1;
+
+      // Cấm xóa tài khoản trên database
+      allow delete: if false;
+    }
+
+    // 2. Phòng PK 1v1 (tính xếp hạng)
+    match /pk_rooms/{roomCode} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.host.uid == request.auth.uid;
+
+      allow update: if request.auth != null
+        && (
+          resource.data.host.uid == request.auth.uid
+          || resource.data.guest == null
+          || resource.data.guest.uid == request.auth.uid
+        );
+
+      allow delete: if false;
+    }
+
+    // 3. Phòng PvP nhóm (tối đa 10 người, không tính xếp hạng)
+    match /pvp_rooms/{roomCode} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.maxPlayers is number
+        && request.resource.data.maxPlayers >= 2
+        && request.resource.data.maxPlayers <= 10;
+
+      allow update: if request.auth != null
+        && (
+          resource.data.hostUid == request.auth.uid
+          || request.auth.uid in resource.data.players
+          || resource.data.players.size() < resource.data.maxPlayers
+        );
+
+      allow delete: if false;
+    }
+
+    // Chặn toàn bộ các collection lạ khác
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
