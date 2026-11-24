@@ -57,8 +57,8 @@ export default function MieuOngAn() {
 
   return (
     /* Vùng đệm nhẹ xung quanh để vừa rê chuột tới gần Miếu là hiện bàn tay 🙏 */
-    <div className="cursor-pray mt-10 flex justify-end p-4 -m-4">
-      <div className="relative w-full max-w-[290px] rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/95 via-orange-50/70 to-rose-50/60 p-4 shadow-sm transition-all duration-200 hover:border-amber-300 hover:shadow-md">
+    <div className="cursor-pray mt-6 flex justify-end p-4 -m-4 xl:fixed xl:bottom-5 xl:right-5 xl:z-30 xl:m-0 xl:p-3">
+      <div className="relative w-full max-w-[270px] rounded-2xl border-2 border-amber-300/90 bg-gradient-to-br from-amber-50 via-orange-50/95 to-rose-50/90 p-4 shadow-lg backdrop-blur-xs transition-all duration-200 hover:border-amber-400 hover:shadow-xl">
         {/* Layer bong bóng 🔥 bay lên giống thả emote Story Facebook */}
         <div className="pointer-events-none absolute inset-x-0 bottom-10 h-52 overflow-visible">
           {bubbles.map((b) => (
