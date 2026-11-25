@@ -147,21 +147,7 @@ export default function QuestionCard({
       </div>
 
       {/* Hình vẽ minh họa */}
-      {question.svg && (
-        <figure className="mb-5 flex flex-col items-center rounded-xl border border-[#D5C7A9] bg-white p-4">
-          <div
-            className="flex max-w-full justify-center overflow-x-auto [&_svg]:h-auto [&_svg]:max-h-64 [&_svg]:max-w-full"
-            dangerouslySetInnerHTML={{ __html: question.svg }}
-          />
-          {question.imageCaption && (
-            <figcaption className="mt-2 text-xs font-semibold text-[#5C6352]">
-              {question.imageCaption}
-            </figcaption>
-          )}
-        </figure>
-      )}
-
-      {question.image && (
+      {question.image ? (
         <figure className="mb-5 flex flex-col items-center rounded-xl border border-[#D5C7A9] bg-white p-4">
           <img
             src={question.image}
@@ -175,7 +161,19 @@ export default function QuestionCard({
             </figcaption>
           )}
         </figure>
-      )}
+      ) : question.svg ? (
+        <figure className="mb-5 flex flex-col items-center rounded-xl border border-[#D5C7A9] bg-white p-4">
+          <div
+            className="flex w-full justify-center overflow-x-auto [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-h-64 [&_svg]:max-w-full"
+            dangerouslySetInnerHTML={{ __html: question.svg }}
+          />
+          {question.imageCaption && (
+            <figcaption className="mt-2 text-xs font-semibold text-[#5C6352]">
+              {question.imageCaption}
+            </figcaption>
+          )}
+        </figure>
+      ) : null}
 
       {/* Bảng dữ liệu */}
       {question.table && (Array.isArray(question.table.rows) || Array.isArray(question.table.headers)) && (

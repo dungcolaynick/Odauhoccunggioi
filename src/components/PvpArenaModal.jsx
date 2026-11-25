@@ -39,45 +39,50 @@ function formatClock(totalSeconds) {
 }
 
 function QuestionVisuals({ question }) {
+  const imageSrc = question.image || question.sharedImage || null;
+  const svgMarkup = !imageSrc ? question.svg || question.sharedSvg || null : null;
+  const imageCaption = question.imageCaption || question.sharedImageCaption || null;
+  const tableData = question.table || question.sharedTable || null;
+
   return (
     <>
-      {question.image && (
+      {imageSrc && (
         <figure className="mb-4 flex flex-col items-center rounded-xl border border-[#D5C7A9] bg-white p-3">
           <img
-            src={question.image}
-            alt={question.imageCaption || ''}
-            className="max-h-56 w-auto max-w-full object-contain"
+            src={imageSrc}
+            alt={imageCaption || ''}
+            className="max-h-60 w-auto max-w-full object-contain"
           />
-          {question.imageCaption && (
+          {imageCaption && (
             <figcaption className="mt-1.5 text-xs font-semibold text-[#5C6352]">
-              {question.imageCaption}
+              {imageCaption}
             </figcaption>
           )}
         </figure>
       )}
 
-      {question.svg && (
+      {svgMarkup && (
         <figure className="mb-4 flex flex-col items-center rounded-xl border border-[#D5C7A9] bg-white p-3">
           <div
-            className="flex max-w-full justify-center overflow-x-auto [&_svg]:h-auto [&_svg]:max-h-56 [&_svg]:max-w-full"
-            dangerouslySetInnerHTML={{ __html: question.svg }}
+            className="flex w-full justify-center overflow-x-auto [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-h-60 [&_svg]:max-w-full"
+            dangerouslySetInnerHTML={{ __html: svgMarkup }}
           />
-          {question.imageCaption && (
+          {imageCaption && (
             <figcaption className="mt-1.5 text-xs font-semibold text-[#5C6352]">
-              {question.imageCaption}
+              {imageCaption}
             </figcaption>
           )}
         </figure>
       )}
 
-      {question.table && (Array.isArray(question.table.rows) || Array.isArray(question.table.headers)) && (
+      {tableData && (Array.isArray(tableData.rows) || Array.isArray(tableData.headers)) && (
         <div className="mb-4 flex flex-col items-center">
           <div className="w-full overflow-x-auto rounded-xl border border-[#C8B99B] bg-white">
             <table className="w-full border-collapse text-center text-xs sm:text-sm">
-              {Array.isArray(question.table.headers) && question.table.headers.length > 0 && (
+              {Array.isArray(tableData.headers) && tableData.headers.length > 0 && (
                 <thead>
                   <tr className="bg-[#EAE1CE] font-bold text-[#1E3528]">
-                    {question.table.headers.map((cell, ci) => (
+                    {tableData.headers.map((cell, ci) => (
                       <th key={ci} className="border border-[#C8B99B] px-2.5 py-1.5 whitespace-nowrap">
                         <MathText text={String(cell)} />
                       </th>
@@ -86,11 +91,11 @@ function QuestionVisuals({ question }) {
                 </thead>
               )}
               <tbody>
-                {(question.table.rows || []).map((row, ri) => (
+                {(tableData.rows || []).map((row, ri) => (
                   <tr
                     key={ri}
                     className={
-                      !question.table.headers && ri === 0
+                      !tableData.headers && ri === 0
                         ? 'bg-[#EAE1CE] font-bold text-[#1E3528]'
                         : 'bg-white text-[#1F241D]'
                     }
@@ -110,8 +115,8 @@ function QuestionVisuals({ question }) {
               </tbody>
             </table>
           </div>
-          {question.table.caption && (
-            <span className="mt-1.5 text-xs font-semibold text-[#5C6352]">{question.table.caption}</span>
+          {tableData.caption && (
+            <span className="mt-1.5 text-xs font-semibold text-[#5C6352]">{tableData.caption}</span>
           )}
         </div>
       )}

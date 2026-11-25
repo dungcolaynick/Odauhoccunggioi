@@ -137,6 +137,56 @@ export function loadAllExamData() {
           })
         : [];
 
+      // Gắn hình/biểu đồ/bảng dùng chung cho các câu cùng nhóm (hữu ích khi xáo câu ở PK/PvP)
+      for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
+        const src = questions[qIdx];
+        if (!src.image && !src.svg && !src.table) continue;
+        const text = src.question || '';
+        const rangeMatch = text.match(/dùng\s+cho\s+câu\s+(\d+)\s*(?:[–\-]|đến(?:\s+câu)?|và(?:\s+câu)?)\s*(\d+)/i);
+        if (rangeMatch) {
+          const startNum = parseInt(rangeMatch[1], 10);
+          const endNum = parseInt(rangeMatch[2], 10);
+          for (let n = startNum; n <= endNum; n += 1) {
+            const target = questions[n - 1];
+            if (!target || target === src) continue;
+            if (!target.image && !target.svg && src.image) {
+              target.sharedImage = src.image;
+              target.sharedImageCaption = src.imageCaption || null;
+            }
+            if (!target.image && !target.svg && src.svg) {
+              target.sharedSvg = src.svg;
+              target.sharedImageCaption = target.sharedImageCaption || src.imageCaption || null;
+            }
+            if (!target.table && src.table) {
+              target.sharedTable = src.table;
+            }
+          }
+        }
+      }
+
+      for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
+        const q = questions[qIdx];
+        if (q.image || q.svg || q.table || q.sharedImage || q.sharedSvg || q.sharedTable) continue;
+        const text = q.question || '';
+        const refMatch = text.match(/(?:hình|đồ thị|biểu đồ|bảng|như|trong|ở|từ|\()\s*câu\s+(\d+)/i);
+        if (refMatch) {
+          const refNum = parseInt(refMatch[1], 10);
+          const src = questions[refNum - 1];
+          if (src && src !== q && (src.image || src.svg || src.table)) {
+            if (src.image) {
+              q.sharedImage = src.image;
+              q.sharedImageCaption = src.imageCaption || null;
+            } else if (src.svg) {
+              q.sharedSvg = src.svg;
+              q.sharedImageCaption = src.imageCaption || null;
+            }
+            if (src.table) {
+              q.sharedTable = src.table;
+            }
+          }
+        }
+      }
+
       const defaultDuration =
         subjectId === 'vat_ly_1' && termId === 'cuoi_ky'
           ? 90
