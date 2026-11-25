@@ -28,11 +28,11 @@ export const POINTS = {
 };
 
 export function getRankTier(score = 0) {
-  if (score >= 1500) return { label: 'Thủ khoa', emoji: '👑', color: 'text-amber-700 bg-amber-100 border-amber-300' };
-  if (score >= 700) return { label: 'Học bá', emoji: '🏆', color: 'text-purple-700 bg-purple-100 border-purple-300' };
-  if (score >= 300) return { label: 'Cao thủ', emoji: '⚡', color: 'text-blue-700 bg-blue-100 border-blue-300' };
-  if (score >= 100) return { label: 'Cày cuốc', emoji: '📘', color: 'text-emerald-700 bg-emerald-100 border-emerald-300' };
-  return { label: 'Tân binh', emoji: '🌱', color: 'text-slate-700 bg-slate-100 border-slate-300' };
+  if (score >= 1500) return { label: 'Thủ khoa', emoji: '👑', color: 'text-[#FAF7F0] bg-[#A61C1C] border-[#7F1515]' };
+  if (score >= 700) return { label: 'Học bá', emoji: '🏆', color: 'text-[#FAF7F0] bg-[#1E3528] border-[#14241B]' };
+  if (score >= 300) return { label: 'Cao thủ', emoji: '⚡', color: 'text-[#FAF7F0] bg-[#4A5D23] border-[#364518]' };
+  if (score >= 100) return { label: 'Cày cuốc', emoji: '📘', color: 'text-[#1E3528] bg-[#D9BE87] border-[#BFA065]' };
+  return { label: 'Tân binh', emoji: '🌱', color: 'text-[#3E4537] bg-[#EAE1CE] border-[#D5C7A9]' };
 }
 
 export function formatStudyDuration(totalSeconds = 0) {

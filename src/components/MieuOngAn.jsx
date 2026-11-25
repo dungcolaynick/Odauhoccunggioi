@@ -34,7 +34,7 @@ export default function MieuOngAn() {
     const batchCount = 3;
     const newBubbles = Array.from({ length: batchCount }, (_, i) => {
       const id = nextIdRef.current++;
-      const leftOffset = 18 + Math.random() * 64; // % across button area
+      const leftOffset = 18 + Math.random() * 64;
       const sway1 = `${Math.round((Math.random() - 0.5) * 34)}px`;
       const sway2 = `${Math.round((Math.random() - 0.5) * 52)}px`;
       const sway3 = `${Math.round((Math.random() - 0.5) * 44)}px`;
@@ -48,7 +48,6 @@ export default function MieuOngAn() {
     setFireCount((c) => c + 1);
     setBlessing(BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)]);
 
-    // Dọn các bong bóng đã bay xong
     setTimeout(() => {
       const idsToRemove = new Set(newBubbles.map((b) => b.id));
       setBubbles((prev) => prev.filter((b) => !idsToRemove.has(b.id)));
@@ -56,10 +55,9 @@ export default function MieuOngAn() {
   };
 
   return (
-    /* Vùng đệm nhẹ xung quanh để vừa rê chuột tới gần Miếu là hiện bàn tay 🙏 */
-    <div className="cursor-pray mt-6 flex justify-end p-4 -m-4 xl:fixed xl:bottom-5 xl:right-5 xl:z-30 xl:m-0 xl:p-3">
-      <div className="relative w-full max-w-[270px] rounded-2xl border-2 border-amber-300/90 bg-gradient-to-br from-amber-50 via-orange-50/95 to-rose-50/90 p-4 shadow-lg backdrop-blur-xs transition-all duration-200 hover:border-amber-400 hover:shadow-xl">
-        {/* Layer bong bóng 🔥 bay lên giống thả emote Story Facebook */}
+    <div className="cursor-pray mt-8 flex justify-end p-3 -m-3 xl:fixed xl:bottom-5 xl:right-5 xl:z-30 xl:m-0 xl:p-3">
+      <div className="relative w-full max-w-[268px] rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#1E3528] transition-transform duration-200 hover:-translate-y-0.5">
+        {/* Bong bóng 🔥 bay lên */}
         <div className="pointer-events-none absolute inset-x-0 bottom-10 h-52 overflow-visible">
           {bubbles.map((b) => (
             <span
@@ -81,32 +79,32 @@ export default function MieuOngAn() {
         </div>
 
         {/* Header miếu */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-amber-600 text-lg shadow-xs">
+        <div className="flex items-center justify-between gap-2 border-b border-[#D5C7A9] pb-2.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#A61C1C] text-lg text-[#FAF7F0]">
               ⛩️
             </span>
             <div>
-              <h3 className="text-sm font-extrabold tracking-tight text-amber-950">Miếu ông Ân</h3>
-              <p className="text-[11px] font-medium text-amber-800/80">Góc tâm linh mùa thi</p>
+              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#1E3528]">
+                Miếu ông Ân
+              </h3>
+              <p className="text-[11px] font-medium text-[#5C6352]">Góc tâm linh mùa thi</p>
             </div>
           </div>
 
           {fireCount > 0 && (
-            <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-orange-700 ring-1 ring-amber-200">
+            <span className="rounded-md border border-[#D5C7A9] bg-[#EAE1CE] px-2 py-0.5 text-[11px] font-bold text-[#A61C1C]">
               🔥 {fireCount}
             </span>
           )}
         </div>
 
-        {/* Lời chúc */}
-        <p className="mt-2.5 min-h-[32px] text-xs leading-relaxed text-amber-900/90">{blessing}</p>
+        <p className="mt-2.5 min-h-[32px] text-xs leading-relaxed text-[#3A4032]">{blessing}</p>
 
-        {/* Nút xin lửa */}
         <button
           type="button"
           onClick={handleAskForFire}
-          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-xs transition active:scale-95 hover:brightness-105"
+          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#A61C1C] px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-[#FAF7F0] transition active:translate-y-0.5 hover:bg-[#8B1616]"
         >
           <span className="text-sm">🤲</span>
           <span>Cho con tí lửa</span>

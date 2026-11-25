@@ -1,11 +1,29 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+:root {
+  --cong-cream: #F4EFE2;
+  --cong-paper: #FAF7F0;
+  --cong-sand: #EAE1CE;
+  --cong-tan: #D5C7A9;
+  --cong-green-dark: #1E3528;
+  --cong-olive: #4A5D23;
+  --cong-red: #A61C1C;
+  --cong-ink: #1F241D;
+}
+
 @layer base {
   html {
     font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     scroll-behavior: smooth;
+    background-color: #F4EFE2;
+    color: #1F241D;
   }
+}
+
+.font-display {
+  font-family: "Oswald", "Be Vietnam Pro", sans-serif;
+  letter-spacing: 0.02em;
 }
 
 .katex {
@@ -20,6 +38,99 @@
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
+}
+
+/* Hiệu ứng chuyển màn hình mượt mà khi bấm vào từng môn */
+@keyframes viewFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-view-enter {
+  animation: viewFadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4 kiểu hiệu ứng động khác nhau, mượt mà cho câu truyền cảm hứng */
+@keyframes quoteSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes quoteBlurFocus {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes quoteEditorialGlide {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.045em;
+    transform: translate3d(-14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.01em;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes quoteGentlePop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.quote-anim-0 {
+  animation: quoteSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.quote-anim-1 {
+  animation: quoteBlurFocus 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.quote-anim-2 {
+  animation: quoteEditorialGlide 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.quote-anim-3 {
+  animation: quoteGentlePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Miếu ông Ân Easter Egg */
