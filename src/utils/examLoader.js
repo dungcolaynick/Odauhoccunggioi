@@ -87,6 +87,21 @@ function detectSubjectAndTerm(filePath, exam) {
   return { subjectId, termId };
 }
 
+function normalizeSvgMarkup(svgStr) {
+  if (!svgStr || typeof svgStr !== 'string') return null;
+  return svgStr.replace(/<svg\b([^>]*)>/i, (full, attrs) => {
+    const hasWidth = /\bwidth\s*=/i.test(attrs);
+    const hasHeight = /\bheight\s*=/i.test(attrs);
+    if (hasWidth && hasHeight) return full;
+    const vbMatch = attrs.match(/viewBox\s*=\s*['"]\s*[\d.\-]+\s+[\d.\-]+\s+([\d.]+)\s+([\d.]+)\s*['"]/i);
+    const w = vbMatch ? Math.round(parseFloat(vbMatch[1])) : 320;
+    const h = vbMatch ? Math.round(parseFloat(vbMatch[2])) : 200;
+    const addW = hasWidth ? '' : ` width="${w}"`;
+    const addH = hasHeight ? '' : ` height="${h}"`;
+    return `<svg${attrs}${addW}${addH}>`;
+  });
+}
+
 export function parseOption(optionText, index) {
   const str = String(optionText ?? '').trim();
   const match = str.match(/^([A-Z])\.\s*([\s\S]*)$/);
@@ -131,7 +146,7 @@ export function loadAllExamData() {
               hint: q.hint || null,
               image: q.image || null,
               imageCaption: q.imageCaption || null,
-              svg: q.svg || null,
+              svg: normalizeSvgMarkup(q.svg),
               table: q.table || null,
             };
           })

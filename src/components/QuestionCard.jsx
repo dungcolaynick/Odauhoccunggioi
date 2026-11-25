@@ -164,7 +164,7 @@ export default function QuestionCard({
       ) : question.svg ? (
         <figure className="mb-5 flex flex-col items-center rounded-xl border border-[#D5C7A9] bg-white p-4">
           <div
-            className="flex w-full justify-center overflow-x-auto [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-h-64 [&_svg]:max-w-full"
+            className="w-full overflow-x-auto [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-h-72 [&_svg]:max-w-full"
             dangerouslySetInnerHTML={{ __html: question.svg }}
           />
           {question.imageCaption && (
