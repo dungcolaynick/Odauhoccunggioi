@@ -46,6 +46,11 @@ export default function QuestionCard({
   }, [globalShowSolutions]);
 
   useEffect(() => {
+    if (mode === 'exam' && !examSubmitted) {
+      setShowHint(false);
+      setShowSolution(false);
+      return;
+    }
     if (mode === 'practice' && isMultipleChoice && selected && autoShowSolution) {
       setShowSolution(true);
     }
@@ -313,7 +318,7 @@ export default function QuestionCard({
       )}
 
       {/* Nút gợi ý & lời giải chi tiết */}
-      {(question.hint || question.solution) && (mode === 'practice' || examSubmitted || !isMultipleChoice) && (
+      {(question.hint || question.solution) && (mode === 'practice' || examSubmitted) && (
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#EAE1CE] pt-3.5">
           {question.hint && (
             <button
@@ -360,7 +365,7 @@ export default function QuestionCard({
       )}
 
       {/* Khối lời giải chi tiết (viền trái đỏ Cộng giống tài liệu mẫu) */}
-      {showSolution && question.solution && (mode === 'practice' || examSubmitted || !isMultipleChoice) && (
+      {showSolution && question.solution && (mode === 'practice' || examSubmitted) && (
         <div className="mt-3 rounded-lg border border-[#D5C7A9] border-l-4 border-l-[#A61C1C] bg-[#EFE8D5] p-4 text-[14.5px] leading-relaxed text-[#1F241D]">
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <span className="font-display text-xs font-bold uppercase tracking-wider text-[#A61C1C]">

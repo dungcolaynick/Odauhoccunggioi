@@ -130,7 +130,8 @@ export default function App() {
 
   const [mode, setMode] = useState('practice'); // 'practice' | 'exam'
   const [examSubmitted, setExamSubmitted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(70 * 60);
+  const submitExamRef = useRef(null);
 
   const [statusFilter, setStatusFilter] = useState('all');
   const [chapterFilter, setChapterFilter] = useState('all');
@@ -305,28 +306,35 @@ export default function App() {
     }
   }, [visibleExams, selectedExamUid]);
 
+  // Đặt lại trạng thái khi đổi đề thi
   useEffect(() => {
     setExamSubmitted(false);
     setGlobalShowSolutions(null);
     setChapterFilter('all');
     setStatusFilter('all');
     setSearchQuery('');
-    if (activeExam && mode === 'exam') {
+    if (activeExam) {
       setTimeLeft((activeExam.duration || 70) * 60);
     }
-  }, [activeExam?.uid, mode]);
+  }, [activeExam?.uid]);
 
+  // Đếm ngược giờ Thi thử và tự động nộp bài khi về 00:00 (tránh race condition khi vừa bấm sang Thi thử)
   useEffect(() => {
     if (mode !== 'exam' || examSubmitted || !activeExam || !selectedSubjectId) return;
-    if (timeLeft <= 0) {
-      setExamSubmitted(true);
-      return;
-    }
     const id = setInterval(() => {
-      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(id);
+          setTimeout(() => {
+            if (submitExamRef.current) submitExamRef.current();
+          }, 0);
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => clearInterval(id);
-  }, [mode, examSubmitted, activeExam, timeLeft, selectedSubjectId]);
+  }, [mode, examSubmitted, activeExam?.uid, selectedSubjectId]);
 
   const availableChapters = useMemo(() => {
     if (!activeExam) return [];
@@ -429,6 +437,20 @@ export default function App() {
     }));
   };
 
+  const handleSwitchMode = (nextMode) => {
+    if (nextMode === mode) return;
+    setExamSubmitted(false);
+    setStatusFilter('all');
+    if (nextMode === 'exam') {
+      setGlobalShowSolutions(false);
+      setTimeLeft(((activeExam?.duration) || 70) * 60);
+      setMode('exam');
+    } else {
+      setGlobalShowSolutions(null);
+      setMode('practice');
+    }
+  };
+
   const handleSubmitExam = () => {
     setExamSubmitted(true);
     if (user && activeExam) {
@@ -442,6 +464,7 @@ export default function App() {
       }
     }
   };
+  submitExamRef.current = handleSubmitExam;
 
   const handleClearAnswer = (qUid) => {
     setProgress((prev) => {
@@ -596,7 +619,7 @@ export default function App() {
                 <div className="inline-flex rounded-lg border-2 border-[#1E3528] bg-[#EAE1CE] p-0.5">
                   <button
                     type="button"
-                    onClick={() => setMode('practice')}
+                    onClick={() => handleSwitchMode('practice')}
                     className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-bold transition ${
                       mode === 'practice'
                         ? 'bg-[#1E3528] text-[#FAF7F0]'
@@ -608,7 +631,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setMode('exam')}
+                    onClick={() => handleSwitchMode('exam')}
                     className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-bold transition ${
                       mode === 'exam'
                         ? 'bg-[#A61C1C] text-[#FAF7F0]'
