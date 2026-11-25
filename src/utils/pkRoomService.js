@@ -1,7 +1,17 @@
 import { doc, getDoc, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from '../lib/firebase';
 
-const canUseCloud = () => Boolean(isFirebaseConfigured && db && auth?.currentUser);
+export const canUseCloud = () => Boolean(isFirebaseConfigured && db && auth?.currentUser);
+
+async function ensureAuthReady() {
+  if (isFirebaseConfigured && auth?.authStateReady) {
+    try {
+      await auth.authStateReady();
+    } catch {
+      // Ignore
+    }
+  }
+}
 
 const LOCAL_ROOMS_KEY = 'odauhoccunggioi_pk_rooms_v1';
 const PK_CHANNEL = 'odauhoccunggioi_pk_channel_v1';
@@ -72,6 +82,11 @@ export async function createPkRoom({ host, exam, questionIds, durationSeconds, v
       : null,
   };
 
+  await ensureAuthReady();
+  if (canUseCloud() && !vsBot && auth.currentUser?.uid) {
+    room.host.uid = auth.currentUser.uid;
+  }
+
   if (canUseCloud() && !vsBot) {
     await setDoc(doc(db, 'pk_rooms', code), room);
   } else {
@@ -86,15 +101,22 @@ export async function joinPkRoom({ code, guest }) {
   const cleanCode = code.trim().toUpperCase();
   if (!cleanCode) throw new Error('Vui lòng nhập mã phòng.');
 
+  await ensureAuthReady();
+  const effectiveUid = canUseCloud() && auth.currentUser?.uid ? auth.currentUser.uid : guest.uid;
+
   if (canUseCloud()) {
     const ref = doc(db, 'pk_rooms', cleanCode);
     const snap = await getDoc(ref);
-    if (!snap.exists()) throw new Error('Không tìm thấy phòng PK với mã này.');
+    if (!snap.exists()) {
+      throw new Error(
+        `Không tìm thấy mã phòng ${cleanCode} trên hệ thống Online. Kiểm tra lại mã phòng (hoặc chủ phòng chưa đăng nhập Google).`
+      );
+    }
     const room = snap.data();
-    if (room.host?.uid === guest.uid) return room;
-    if (room.guest && room.guest.uid !== guest.uid) throw new Error('Phòng PK này đã đủ 2 người chơi.');
+    if (room.host?.uid === effectiveUid) return room;
+    if (room.guest && room.guest.uid !== effectiveUid) throw new Error('Phòng PK này đã đủ 2 người chơi.');
     const guestObj = {
-      uid: guest.uid,
+      uid: effectiveUid,
       displayName: guest.displayName,
       photoURL: guest.photoURL || '',
       score: 0,
@@ -108,7 +130,11 @@ export async function joinPkRoom({ code, guest }) {
 
   const rooms = getLocalRooms();
   const room = rooms[cleanCode];
-  if (!room) throw new Error('Không tìm thấy phòng PK (chế độ cục bộ chỉ đồng bộ trên cùng trình duyệt).');
+  if (!room) {
+    throw new Error(
+      `Bạn đang dùng Tên tạm cục bộ nên chưa kết nối được phòng Online (${cleanCode}). Hãy bấm "Đăng nhập bằng Google" ngay bên dưới để đấu cùng bạn bè!`
+    );
+  }
   if (room.host?.uid === guest.uid) return room;
   if (room.guest && room.guest.uid !== guest.uid) throw new Error('Phòng PK này đã đủ 2 người chơi.');
 

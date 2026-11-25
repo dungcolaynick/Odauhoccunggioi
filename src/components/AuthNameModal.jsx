@@ -26,8 +26,16 @@ export default function AuthNameModal({ user, pendingActionLabel = '', onClose, 
     } catch (err) {
       if (err?.message === 'FIREBASE_NOT_CONFIGURED') {
         setError('Chưa cấu hình Firebase. Bạn có thể đặt tên nhanh bên dưới để bắt đầu ngay!');
+      } else if (err?.code === 'auth/unauthorized-domain' && window.location.hostname === '127.0.0.1') {
+        setError(
+          'Firebase chỉ cho phép đăng nhập Google trên tên miền "localhost" (không nhận 127.0.0.1). Hãy mở http://localhost:' +
+            (window.location.port || '5173') +
+            ' để đăng nhập Google nhé!'
+        );
+      } else if (err?.code === 'auth/popup-blocked') {
+        setError('Trình duyệt đã chặn cửa sổ bật lên (Popup). Hãy cho phép Popup trên trang này rồi bấm lại nhé!');
       } else {
-        setError('Không thể đăng nhập Google lúc này. Bạn thử lại hoặc đặt tên nhanh bên dưới nhé.');
+        setError('Không thể đăng nhập Google lúc này. Nếu muốn đấu với Bot trên máy này, bạn có thể đặt tên nhanh bên dưới.');
       }
     } finally {
       setLoading(false);

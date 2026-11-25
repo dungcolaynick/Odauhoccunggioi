@@ -1271,6 +1271,7 @@ export default function App() {
             setPendingArena('pvp');
             setShowAuthModal(true);
           }}
+          onUserUpdated={(u) => setUser(u)}
           onClose={() => setShowPvpModal(false)}
         />
       )}

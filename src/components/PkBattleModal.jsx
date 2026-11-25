@@ -23,8 +23,10 @@ import {
   startPkRoom,
   updatePkPlayerProgress,
   subscribePkRoom,
+  canUseCloud,
 } from '../utils/pkRoomService';
-import { POINTS, recordUserStats } from '../utils/rankSystem';
+import { POINTS, recordUserStats, signInWithGoogle } from '../utils/rankSystem';
+import { isFirebaseConfigured } from '../lib/firebase';
 import MathText from './MathText';
 
 function formatSecs(s) {
@@ -412,6 +414,28 @@ export default function PkBattleModal({
   const me = room?.[myRole];
   const opp = room?.[myRole === 'host' ? 'guest' : 'host'];
   const answeredTotal = Object.keys(myAnswers).length;
+  const cloudActive = canUseCloud();
+
+  const handleInlineGoogleLogin = async () => {
+    setError('');
+    if (window.location.hostname === '127.0.0.1') {
+      const targetUrl = `http://localhost:${window.location.port || '5173'}${window.location.pathname}${
+        joinCode ? `?pk=${joinCode}` : window.location.search
+      }`;
+      window.location.href = targetUrl;
+      return;
+    }
+    try {
+      const profile = await signInWithGoogle();
+      if (onUserUpdated) onUserUpdated(profile);
+    } catch (err) {
+      if (err?.code === 'auth/popup-blocked') {
+        setError('Trình duyệt chặn Popup đăng nhập Google. Hãy cho phép Popup ở thanh địa chỉ rồi thử lại nhé!');
+      } else {
+        setError('Không thể đăng nhập Google ở cửa sổ này. Hãy thử mở trên Chrome/Edge bình thường nhé.');
+      }
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#142018]/70 p-2 sm:p-4">
@@ -459,7 +483,28 @@ export default function PkBattleModal({
         <div ref={scrollSheetRef} className="flex-1 overflow-y-auto p-4 sm:p-6">
           {/* STEP 1: LOBBY */}
           {step === 'lobby' && (
-            <div className="mx-auto grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="mx-auto max-w-4xl space-y-4">
+              {isFirebaseConfigured && !cloudActive && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#A61C1C] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9]">
+                  <div className="text-xs leading-relaxed text-[#1F241D]">
+                    <span className="mr-2 inline-block rounded bg-[#A61C1C] px-2 py-0.5 text-[10px] font-extrabold uppercase text-[#FAF7F0]">
+                      Chế độ Cục bộ
+                    </span>
+                    Bạn đang dùng tên tạm <strong className="text-[#1E3528]">{user?.displayName}</strong> (vẫn đấu được với <strong>Bot Bách Khoa</strong>). Để <strong>tạo hoặc vào mã phòng Online với bạn bè</strong>, hãy đăng nhập Google!
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleInlineGoogleLogin}
+                    className="shrink-0 rounded-xl border-2 border-[#1E3528] bg-[#1E3528] px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide text-[#FAF7F0] transition hover:bg-[#A61C1C]"
+                  >
+                    {window.location.hostname === '127.0.0.1'
+                      ? 'Mở localhost & Đăng nhập Google'
+                      : 'Đăng nhập bằng Google ngay'}
+                  </button>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div className="rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-5 shadow-[4px_4px_0px_#D5C7A9]">
                 <h3 className="font-display flex items-center gap-2 text-lg font-bold uppercase tracking-wide text-[#1E3528]">
                   <Users className="h-5 w-5 text-[#A61C1C]" />
@@ -592,6 +637,7 @@ export default function PkBattleModal({
                 <div className="mt-4 rounded-xl border-l-4 border-l-[#A61C1C] bg-[#EAE1CE] p-3 text-xs leading-relaxed text-[#3E4537]">
                   <strong className="text-[#1E3528]">Thể thức thi thật:</strong> Toàn bộ câu hỏi cuộn dọc trên một tờ đề, không lộ đáp án giữa chừng. Nộp bài xong mới chấm điểm và mở toàn bộ lời giải!
                 </div>
+              </div>
               </div>
             </div>
           )}

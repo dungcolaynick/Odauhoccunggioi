@@ -1,4 +1,4 @@
-import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
+import { signInWithPopup, signInAnonymously, signOut, onAuthStateChanged } from 'firebase/auth';
 import {
   doc,
   getDoc,
@@ -136,10 +136,31 @@ export async function signInWithGoogle() {
 
 export async function signInQuickLocal(displayName) {
   const clean = (displayName || '').trim() || 'Học viên';
-  const uid = `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  let uid = `local_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  let isAnonymousCloud = false;
+
+  // Nếu Firebase bật Anonymous Auth, tự cấp phiên Cloud để vào được phòng PK/PvP Online ngay bằng tên nhanh
+  if (isFirebaseConfigured && auth) {
+    try {
+      if (!auth.currentUser) {
+        const cred = await signInAnonymously(auth);
+        if (cred?.user?.uid) {
+          uid = cred.user.uid;
+          isAnonymousCloud = true;
+        }
+      } else if (auth.currentUser.isAnonymous) {
+        uid = auth.currentUser.uid;
+        isAnonymousCloud = true;
+      }
+    } catch {
+      // Anonymous Auth chưa bật trên Firebase Console -> dùng chế độ cục bộ
+    }
+  }
+
   const profile = {
     ...createDefaultProfile({ uid, displayName: clean, isGoogle: false }),
     hasCustomName: true,
+    isAnonymousCloud,
   };
   saveLocalUser(profile);
   return profile;
@@ -167,6 +188,17 @@ export function subscribeCurrentUser(callback) {
       if (!u) {
         const local = getLocalUser();
         callback(local && !local.isGoogle ? local : null);
+        return;
+      }
+      if (u.isAnonymous) {
+        const local = getLocalUser();
+        if (local && !local.isGoogle) {
+          const synced = { ...local, uid: u.uid, isAnonymousCloud: true };
+          saveLocalUser(synced);
+          callback(synced);
+        } else {
+          callback(null);
+        }
         return;
       }
       const ref = doc(db, 'users', u.uid);

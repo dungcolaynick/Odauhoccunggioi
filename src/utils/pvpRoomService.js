@@ -1,7 +1,17 @@
 import { doc, getDoc, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from '../lib/firebase';
 
-const canUseCloud = () => Boolean(isFirebaseConfigured && db && auth?.currentUser);
+export const canUseCloud = () => Boolean(isFirebaseConfigured && db && auth?.currentUser);
+
+async function ensureAuthReady() {
+  if (isFirebaseConfigured && auth?.authStateReady) {
+    try {
+      await auth.authStateReady();
+    } catch {
+      // Ignore
+    }
+  }
+}
 
 const LOCAL_PVP_ROOMS_KEY = 'odauhoccunggioi_pvp_rooms_v1';
 const PVP_CHANNEL = 'odauhoccunggioi_pvp_channel_v1';
@@ -68,6 +78,16 @@ export async function createPvpRoom({ host, exam, questionIds, durationSeconds, 
     },
   };
 
+  await ensureAuthReady();
+  const effectiveUid = canUseCloud() && auth.currentUser?.uid ? auth.currentUser.uid : host.uid;
+  room.hostUid = effectiveUid;
+  room.players = {
+    [effectiveUid]: {
+      ...room.players[host.uid],
+      uid: effectiveUid,
+    },
+  };
+
   if (canUseCloud()) {
     await setDoc(doc(db, 'pvp_rooms', code), room);
   } else {
@@ -82,8 +102,11 @@ export async function joinPvpRoom({ code, player }) {
   const cleanCode = code.trim().toUpperCase();
   if (!cleanCode) throw new Error('Vui lòng nhập mã phòng PvP.');
 
+  await ensureAuthReady();
+  const effectiveUid = canUseCloud() && auth.currentUser?.uid ? auth.currentUser.uid : player.uid;
+
   const playerObj = {
-    uid: player.uid,
+    uid: effectiveUid,
     displayName: player.displayName,
     photoURL: player.photoURL || '',
     score: 0,
@@ -96,23 +119,31 @@ export async function joinPvpRoom({ code, player }) {
   if (canUseCloud()) {
     const ref = doc(db, 'pvp_rooms', cleanCode);
     const snap = await getDoc(ref);
-    if (!snap.exists()) throw new Error('Không tìm thấy phòng PvP với mã này.');
+    if (!snap.exists()) {
+      throw new Error(
+        `Không tìm thấy mã phòng ${cleanCode} trên hệ thống Online. Kiểm tra lại mã phòng (hoặc người tạo phòng chưa đăng nhập Google).`
+      );
+    }
     const room = snap.data();
     const players = room.players || {};
 
-    if (players[player.uid]) return room;
+    if (players[effectiveUid]) return room;
     if (room.status === 'finished') throw new Error('Phòng PvP này đã kết thúc.');
     if (Object.keys(players).length >= (room.maxPlayers || 10)) {
       throw new Error(`Phòng PvP đã đủ ${room.maxPlayers || 10} người chơi.`);
     }
 
-    await updateDoc(ref, { [`players.${player.uid}`]: playerObj });
-    return { ...room, players: { ...players, [player.uid]: playerObj } };
+    await updateDoc(ref, { [`players.${effectiveUid}`]: playerObj });
+    return { ...room, players: { ...players, [effectiveUid]: playerObj } };
   }
 
   const rooms = getLocalRooms();
   const room = rooms[cleanCode];
-  if (!room) throw new Error('Không tìm thấy phòng PvP này.');
+  if (!room) {
+    throw new Error(
+      `Bạn đang dùng Tên tạm cục bộ nên chưa kết nối được phòng Online (${cleanCode}). Hãy bấm "Đăng nhập bằng Google" ngay bên dưới để vào phòng cùng bạn bè!`
+    );
+  }
   const players = room.players || {};
 
   if (players[player.uid]) return room;
@@ -157,13 +188,15 @@ export async function finishPvpRoom(code) {
 
 export async function updatePvpPlayer({ code, uid, score, answered, finished, elapsedSeconds }) {
   const cleanCode = code.trim().toUpperCase();
+  await ensureAuthReady();
 
   if (canUseCloud()) {
+    const effectiveUid = auth.currentUser?.uid || uid;
     const ref = doc(db, 'pvp_rooms', cleanCode);
     const snap = await getDoc(ref);
     if (!snap.exists()) return;
     const room = snap.data();
-    const existing = room.players?.[uid];
+    const existing = room.players?.[effectiveUid];
     if (!existing) return;
 
     const updatedPlayer = {
@@ -174,11 +207,11 @@ export async function updatePvpPlayer({ code, uid, score, answered, finished, el
       elapsedSeconds: finished ? elapsedSeconds : existing.elapsedSeconds,
     };
 
-    const nextPlayers = { ...(room.players || {}), [uid]: updatedPlayer };
+    const nextPlayers = { ...(room.players || {}), [effectiveUid]: updatedPlayer };
     const allFinished = Object.values(nextPlayers).every((p) => p.finished);
 
     await updateDoc(ref, {
-      [`players.${uid}`]: updatedPlayer,
+      [`players.${effectiveUid}`]: updatedPlayer,
       ...(allFinished ? { status: 'finished' } : {}),
     });
     return;
