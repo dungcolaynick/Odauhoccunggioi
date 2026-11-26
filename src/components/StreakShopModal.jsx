@@ -24,6 +24,7 @@ import {
   getDailyProgressState,
   getAvailableShopPoints,
   evaluateAchievements,
+  isAdminUser,
   claimDailyQuest,
   purchaseShopItem,
   claimAchievementReward,
@@ -45,12 +46,19 @@ export default function StreakShopModal({
   const [busyId, setBusyId] = useState('');
   const [feedback, setFeedback] = useState(null);
 
+  const isAdmin = isAdminUser(user);
   const daily = useMemo(() => getDailyProgressState(user), [user]);
   const availablePoints = useMemo(() => getAvailableShopPoints(user), [user]);
   const ownedItems = useMemo(() => (Array.isArray(user?.ownedItems) ? user.ownedItems : []), [user]);
   const ownedStickers = useMemo(() => (Array.isArray(user?.ownedStickers) ? user.ownedStickers : []), [user]);
-  const earnedBadges = useMemo(() => (Array.isArray(user?.badges) ? user.badges : []), [user]);
-  const unlockedAchievements = useMemo(() => (user ? evaluateAchievements(user) : []), [user]);
+  const earnedBadges = useMemo(
+    () => (isAdmin ? BADGE_DEFINITIONS.map((b) => b.id) : Array.isArray(user?.badges) ? user.badges : []),
+    [user, isAdmin]
+  );
+  const unlockedAchievements = useMemo(
+    () => (isAdmin ? ACHIEVEMENTS.map((a) => a.id) : user ? evaluateAchievements(user) : []),
+    [user, isAdmin]
+  );
   const claimedAchievements = useMemo(
     () => (Array.isArray(user?.claimedAchievements) ? user.claimedAchievements : []),
     [user]
@@ -73,8 +81,8 @@ export default function StreakShopModal({
   }, [achGroupFilter]);
 
   const ownedStickerObjects = useMemo(
-    () => CAT_STICKERS.filter((s) => ownedStickers.includes(s.id)),
-    [ownedStickers]
+    () => (isAdmin ? CAT_STICKERS : CAT_STICKERS.filter((s) => ownedStickers.includes(s.id))),
+    [ownedStickers, isAdmin]
   );
 
   const streakPercent = Math.min(100, Math.round((daily.dailyQuestionsToday / DAILY_STREAK_TARGET) * 100));
@@ -439,7 +447,7 @@ export default function StreakShopModal({
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'all', label: 'Tất cả' },
-                  { id: 'sticker', label: '🐱 Sticker Mèo' },
+                  { id: 'sticker', label: '🐱 Ảnh Mèo (50đ)' },
                   { id: 'frame', label: 'Khung Avatar' },
                   { id: 'title', label: 'Danh hiệu BXH' },
                   { id: 'vip', label: 'Khiên & Đề VIP' },
@@ -464,12 +472,14 @@ export default function StreakShopModal({
                 {filteredShopItems.map((item) => {
                   const isOwned =
                     !item.repeatable &&
-                    (ownedItems.includes(item.id) || (item.stickerId && ownedStickers.includes(item.stickerId)));
+                    (isAdmin ||
+                      ownedItems.includes(item.id) ||
+                      (item.stickerId && ownedStickers.includes(item.stickerId)));
                   const isEquipped =
-                    (item.stickerId && user?.equippedSticker === item.stickerId) ||
+                    (item.stickerId && (user?.equippedSticker === item.stickerId || user?.customAvatar === item.image)) ||
                     (item.frameId && user?.avatarFrame === item.frameId) ||
                     (item.titleValue && user?.customTitle === item.titleValue);
-                  const canAfford = availablePoints >= item.cost;
+                  const canAfford = isAdmin || availablePoints >= item.cost;
 
                   return (
                     <div
@@ -485,7 +495,7 @@ export default function StreakShopModal({
                               <img
                                 src={item.image}
                                 alt={item.name}
-                                className="h-12 w-12 shrink-0 rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] object-contain p-0.5"
+                                className="h-14 w-14 shrink-0 rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] object-cover"
                               />
                             ) : (
                               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1E3528]/30 bg-[#EAE1CE] text-lg">

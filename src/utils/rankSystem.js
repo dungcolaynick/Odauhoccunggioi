@@ -144,52 +144,70 @@ export const CUSTOM_TITLES = [
   { id: 'Quản Trị Viên Tối Cao 👑', label: 'Quản Trị Viên Tối Cao 👑', minLevel: 1, adminOnly: true },
 ];
 
-// Danh sách Sticker Mèo (dùng file placeholder trong public/images/stickers/, thay PNG/GIF động bất kỳ lúc nào!)
+// Danh sách Ảnh đại diện & Sticker Mèo Meme trong Shop (mỗi ảnh 50đ) + Sticker thưởng Thành tựu
 export const CAT_STICKERS = [
   {
-    id: 'cat_study',
-    name: 'Mèo Cày Đêm',
-    description: 'Mèo đeo kính gõ máy tính / lật sách chăm chỉ.',
-    image: '/images/stickers/cat_study.gif',
+    id: 'mel_alien',
+    name: 'mel alien',
+    description: 'zip zip zap zop zop',
+    image: '/images/stickers/mel_alien.jpg',
     cost: 50,
     source: 'shop',
-    quote: 'Cày thêm vài câu nữa thôi sen ơi!',
+    quote: 'zip zip zap zop zop',
   },
   {
-    id: 'cat_cheer',
-    name: 'Mèo Cổ Vũ',
-    description: 'Mèo vẫy cờ / thả tim cổ vũ mỗi khi làm đúng.',
-    image: '/images/stickers/cat_cheer.gif',
-    cost: 80,
+    id: 'mel_no',
+    name: 'mel nổ',
+    description: 'Kabooom!',
+    image: '/images/stickers/mel_no.jpg',
+    cost: 50,
     source: 'shop',
-    quote: 'Giỏi quá đi! Auto qua môn nha!',
+    quote: 'Kabooom!',
   },
   {
-    id: 'cat_panic',
-    name: 'Mèo Hoang Mang',
-    description: 'Mèo ôm đầu toát mồ hôi – cực hợp treo góc màn hình lúc thi thử.',
-    image: '/images/stickers/cat_panic.gif',
-    cost: 100,
+    id: 'mel_bel_mcd',
+    name: 'mel bel thik macdonald',
+    description: 'mel bel kh thích ăn rau..',
+    image: '/images/stickers/mel_bel_mcd.jpg',
+    cost: 50,
     source: 'shop',
-    quote: 'Ủa câu này học ở chương nào vậy?!',
+    quote: 'mel bel kh thích ăn rau..',
   },
   {
-    id: 'cat_noel',
-    name: 'Mèo Giáng Sinh',
-    description: 'Đồng bộ với giao diện mùa Noel hiện tại của web.',
-    image: '/images/stickers/cat_noel.gif',
-    cost: 120,
+    id: 'mel_nger_doi',
+    name: 'mel nger đôi',
+    description: 'huh?',
+    image: '/images/stickers/mel_nger_doi.jpg',
+    cost: 50,
     source: 'shop',
-    quote: 'Ông Già Nô Ân phù hộ điểm A+!',
+    quote: 'huh?',
   },
   {
-    id: 'cat_cool',
-    name: 'Mèo Thần Tài Qua Môn',
-    description: 'Mèo cầm bảng "Auto A+" phát tài điểm số.',
-    image: '/images/stickers/cat_cool.png',
-    cost: 150,
+    id: 'mel_phong_van',
+    name: 'mel ngơ khi phỏng vấn',
+    description: 'blem mlem hem huh?',
+    image: '/images/stickers/mel_phong_van.jpg',
+    cost: 50,
     source: 'shop',
-    quote: 'Auto A+! Không rớt môn nào!',
+    quote: 'blem mlem hem huh?',
+  },
+  {
+    id: 'mel_time',
+    name: 'mel thời gian',
+    description: 'my mel has come.',
+    image: '/images/stickers/mel_time.jpg',
+    cost: 50,
+    source: 'shop',
+    quote: 'my mel has come.',
+  },
+  {
+    id: 'chef_meo',
+    name: 'chef mèo',
+    description: 'Les rêves des amoureux sont comme le bon vin... và 367 lời nhạc trong chuột đầu bếp.',
+    image: '/images/stickers/chef_meo.jpg',
+    cost: 50,
+    source: 'shop',
+    quote: 'Les rêves des amoureux sont comme le bon vin...',
   },
   // 3 Sticker thưởng độc quyền từ Thành tựu
   {
@@ -1238,10 +1256,11 @@ export async function purchaseShopItem(profile, itemId) {
 
   const draft = {
     ...profile,
-    spentPoints: nextSpent,
+    spentPoints: isAdminUser(profile) ? Number(profile.spentPoints) || 0 : nextSpent,
     ownedItems: nextOwned,
     ownedStickers: nextStickers,
     equippedSticker: nextEquippedSticker,
+    customAvatar: item.image ? item.image : profile.customAvatar || '',
     streakShields: nextShields,
     // Tự động trang bị luôn nếu mua khung hoặc danh hiệu
     avatarFrame: item.frameId ? item.frameId : profile.avatarFrame || 'classic',
@@ -1259,10 +1278,11 @@ export async function purchaseShopItem(profile, itemId) {
     try {
       const ref = doc(db, 'users', profile.uid);
       await updateDoc(ref, {
-        spentPoints: nextSpent,
+        spentPoints: updated.spentPoints,
         ownedItems: nextOwned,
         ownedStickers: nextStickers,
         equippedSticker: nextEquippedSticker,
+        customAvatar: updated.customAvatar,
         streakShields: nextShields,
         avatarFrame: updated.avatarFrame,
         customTitle: updated.customTitle,
@@ -1350,14 +1370,17 @@ export async function claimAchievementReward(profile, achievementId) {
  */
 export async function equipCatSticker(profile, stickerId = '') {
   if (!profile) return { ok: false, error: 'Vui lòng đăng nhập.' };
+  const admin = isAdminUser(profile);
   const ownedStickers = Array.isArray(profile.ownedStickers) ? profile.ownedStickers : [];
-  if (stickerId && !ownedStickers.includes(stickerId)) {
-    return { ok: false, error: 'Bạn chưa sở hữu sticker mèo này.' };
+  if (stickerId && !admin && !ownedStickers.includes(stickerId)) {
+    return { ok: false, error: 'Bạn chưa sở hữu ảnh mèo này.' };
   }
 
+  const stickerObj = CAT_STICKERS.find((s) => s.id === stickerId);
   const updated = {
     ...profile,
     equippedSticker: stickerId || '',
+    ...(stickerObj?.image ? { customAvatar: stickerObj.image } : {}),
     lastSeenAt: Date.now(),
     updatedAt: Date.now(),
   };
@@ -1368,6 +1391,7 @@ export async function equipCatSticker(profile, stickerId = '') {
       const ref = doc(db, 'users', profile.uid);
       await updateDoc(ref, {
         equippedSticker: updated.equippedSticker,
+        ...(stickerObj?.image ? { customAvatar: stickerObj.image } : {}),
         lastSeenAt: updated.lastSeenAt,
         updatedAt: serverTimestamp(),
       });
@@ -1376,6 +1400,49 @@ export async function equipCatSticker(profile, stickerId = '') {
     }
   }
   return { ok: true, profile: updated };
+}
+
+/**
+ * Quyền Admin tối cao: Ban / Gỡ Ban & Reset điểm những tài khoản hack điểm xếp hạng
+ */
+export async function setUserBanStatusAsAdmin(targetUid, { banned = true, resetScore = false } = {}) {
+  if (!targetUid) return { ok: false };
+  const patch = {
+    banned: Boolean(banned),
+    bannedAt: banned ? Date.now() : null,
+    ...(resetScore
+      ? {
+          score: 0,
+          coopScore: 0,
+          pkWins: 0,
+          pkWinStreak: 0,
+          bestPkWinStreak: 0,
+        }
+      : {}),
+  };
+
+  // Cập nhật bản cục bộ nếu có
+  const map = getLocalLeaderboardMap();
+  if (map[targetUid]) {
+    map[targetUid] = { ...map[targetUid], ...patch };
+    saveLocalLeaderboardMap(map);
+  }
+  const localMe = getLocalUser();
+  if (localMe?.uid === targetUid) {
+    saveLocalUser({ ...localMe, ...patch });
+  }
+
+  if (isFirebaseConfigured && db) {
+    try {
+      await updateDoc(doc(db, 'users', targetUid), {
+        ...patch,
+        updatedAt: serverTimestamp(),
+      });
+    } catch {
+      // Fallback local
+    }
+  }
+  return { ok: true };
 }
 
 /**
@@ -1452,7 +1519,9 @@ export function subscribeLeaderboard(sortByField, callback) {
         });
       }
     }
-    return Array.from(byUid.values()).sort((a, b) => (Number(b[field]) || 0) - (Number(a[field]) || 0));
+    return Array.from(byUid.values())
+      .filter((u) => !u.banned)
+      .sort((a, b) => (Number(b[field]) || 0) - (Number(a[field]) || 0));
   };
 
   if (isFirebaseConfigured && db) {
@@ -1469,7 +1538,9 @@ export function subscribeLeaderboard(sortByField, callback) {
 
   const emitLocal = () => {
     const map = getLocalLeaderboardMap();
-    const list = Object.values(map).sort((a, b) => (b[field] || 0) - (a[field] || 0));
+    const list = Object.values(map)
+      .filter((u) => !u.banned)
+      .sort((a, b) => (b[field] || 0) - (a[field] || 0));
     callback(list);
   };
 

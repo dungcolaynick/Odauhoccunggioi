@@ -16,6 +16,8 @@ import {
   Check,
   Palette,
   UserCircle2,
+  Ban,
+  RotateCcw,
 } from 'lucide-react';
 import { isFirebaseConfigured } from '../lib/firebase';
 import {
@@ -35,6 +37,7 @@ import {
   formatStudyDuration,
   isAdminUser,
   subscribeAllUsersForAdmin,
+  setUserBanStatusAsAdmin,
 } from '../utils/rankSystem';
 import { subscribeNoelWishes, deleteNoelWishAsAdmin } from '../utils/noelWishService';
 import { subscribeGuestVisitorsForAdmin } from '../utils/visitorService';
@@ -890,6 +893,11 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
                                     ADMIN
                                   </span>
                                 )}
+                                {u.banned && (
+                                  <span className="rounded bg-[#A61C1C] px-1.5 py-0.5 text-[9px] font-black text-[#FAF7F0]">
+                                    🚫 ĐÃ BAN BXH
+                                  </span>
+                                )}
                                 <span className={`rounded border px-1.5 py-0.5 text-[9.5px] font-bold ${uLevel.color}`}>
                                   Lv.{uLevel.level}
                                 </span>
@@ -900,7 +908,7 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-3 text-right text-[11px]">
+                          <div className="flex flex-wrap items-center gap-2.5 text-right text-[11px]">
                             <div>
                               <div className="font-extrabold text-[#A61C1C]">
                                 {Math.max(1, Number(u.visitCount) || 1)} lượt vào
@@ -913,6 +921,38 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
                               <div className="font-bold text-[#1E3528]">{u.score || 0}đ</div>
                               <div className="text-[#5C6352]">{formatStudyDuration(u.studySeconds)}</div>
                             </div>
+                            {!isAdminUser(u) && (
+                              <div className="flex items-center gap-1 border-l border-[#D5C7A9] pl-2.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setUserBanStatusAsAdmin(u.uid, { banned: !u.banned, resetScore: false })
+                                  }
+                                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-extrabold transition ${
+                                    u.banned
+                                      ? 'border-[#2E5A36] bg-[#E5ECD8] text-[#2E5A36] hover:bg-[#2E5A36] hover:text-[#FAF7F0]'
+                                      : 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C] hover:bg-[#A61C1C] hover:text-[#FAF7F0]'
+                                  }`}
+                                  title={u.banned ? 'Gỡ Ban khỏi Bảng Xếp Hạng' : 'Ban tài khoản khỏi Bảng Xếp Hạng'}
+                                >
+                                  <Ban className="h-3 w-3" />
+                                  <span>{u.banned ? 'Gỡ Ban' : 'Ban'}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (window.confirm(`Reset toàn bộ điểm của "${u.displayName}" về 0đ và Ban khỏi BXH?`)) {
+                                      setUserBanStatusAsAdmin(u.uid, { banned: true, resetScore: true });
+                                    }
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-md border border-[#1E3528] bg-[#EAE1CE] px-2 py-1 text-[10px] font-extrabold text-[#1E3528] transition hover:bg-[#1E3528] hover:text-[#FAF7F0]"
+                                  title="Reset điểm hack về 0đ + Ban khỏi BXH"
+                                >
+                                  <RotateCcw className="h-3 w-3" />
+                                  <span>0đ</span>
+                                </button>
+                              </div>
+                            )}
                           </div>
                         </div>
                       );
