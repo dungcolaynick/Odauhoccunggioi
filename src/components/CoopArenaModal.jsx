@@ -15,6 +15,7 @@ import {
   ArrowRight,
   MessageSquare,
   Send,
+  UserX,
 } from 'lucide-react';
 import MathText from './MathText';
 import UserAvatar from './UserAvatar';
@@ -25,6 +26,7 @@ import {
   createCoopRoom,
   joinCoopRoom,
   addCoopBotTeammate,
+  kickCoopMember,
   startCoopMatch,
   submitCoopAnswer,
   finishCoopMatch,
@@ -74,14 +76,21 @@ export default function CoopArenaModal({
 
   const coopTier = useMemo(() => getCoopRankTier(user?.coopScore || 0), [user?.coopScore]);
 
-  // Đăng ký đồng bộ phòng Hợp sức real-time
+  // Đăng ký đồng bộ phòng Hợp sức real-time (tự rời phòng nếu bị chủ phòng kick)
   useEffect(() => {
     if (!room?.code) return undefined;
     const unsub = subscribeCoopRoom(room.code, room.isCloud, (updated) => {
+      const myUid = myMemberUid || user?.uid;
+      const roster = updated?.players || updated?.members || {};
+      if (myUid && updated?.hostUid !== myUid && !roster[myUid]) {
+        setRoom(null);
+        setError('Bạn đã bị Chủ phòng mời ra khỏi phòng Hợp sức.');
+        return;
+      }
       setRoom(updated);
     });
     return () => unsub && unsub();
-  }, [room?.code, room?.isCloud]);
+  }, [room?.code, room?.isCloud, myMemberUid, user?.uid]);
 
   // Tự động join nếu vào từ link mời (?coop=CODE)
   useEffect(() => {
@@ -553,7 +562,7 @@ export default function CoopArenaModal({
                   return (
                     <div
                       key={i}
-                      className={`flex flex-col items-center justify-center rounded-xl border-2 p-3 text-center ${
+                      className={`relative flex flex-col items-center justify-center rounded-xl border-2 p-3 text-center ${
                         member
                           ? 'border-[#1E3528] bg-[#FAF7F0]'
                           : 'border-dashed border-[#C8B99B] bg-[#F4EFE2] opacity-70'
@@ -561,6 +570,23 @@ export default function CoopArenaModal({
                     >
                       {member ? (
                         <>
+                          {isHost && member.uid !== room.hostUid && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                kickCoopMember({
+                                  roomCode: room.code,
+                                  isCloud: room.isCloud,
+                                  targetUid: member.uid,
+                                })
+                              }
+                              className="absolute right-1.5 top-1.5 inline-flex items-center gap-0.5 rounded-md border border-[#A61C1C] bg-[#F8E2E2] px-1.5 py-0.5 text-[9.5px] font-extrabold text-[#A61C1C] transition hover:bg-[#A61C1C] hover:text-[#FAF7F0]"
+                              title={member.isBot ? 'Kick Bot khỏi đội' : `Kick ${member.displayName} khỏi phòng`}
+                            >
+                              <UserX className="h-2.5 w-2.5" />
+                              <span>Kick</span>
+                            </button>
+                          )}
                           <UserAvatar user={member} size="md" />
                           <div className="mt-2 w-full truncate text-xs font-extrabold text-[#1E3528]">
                             {member.displayName}

@@ -6,6 +6,7 @@ import {
   onSnapshot,
   serverTimestamp,
   arrayUnion,
+  deleteField,
 } from 'firebase/firestore';
 import { signInAnonymously } from 'firebase/auth';
 import { auth, db, isFirebaseConfigured } from '../lib/firebase';
@@ -283,6 +284,32 @@ export async function addCoopBotTeammate({ roomCode, isCloud }) {
   const bot = buildBot(players);
   if (!bot) return;
   writeLocalRoom(code, normalizeRoom({ ...local, players: { ...players, [bot.uid]: bot } }));
+}
+
+/**
+ * Chủ phòng kick thành viên hoặc kick Bot ra khỏi phòng Hợp sức
+ */
+export async function kickCoopMember({ roomCode, isCloud, targetUid }) {
+  const code = String(roomCode || '').trim().toUpperCase();
+  if (!code || !targetUid) return;
+
+  if (isCloud && isFirebaseConfigured && db) {
+    try {
+      await updateDoc(doc(db, COOP_COLLECTION, code), {
+        [`players.${targetUid}`]: deleteField(),
+        updatedAt: serverTimestamp(),
+      });
+      return;
+    } catch {
+      // Fallback local
+    }
+  }
+
+  const local = readLocalRoom(code);
+  if (!local) return;
+  const players = { ...(local.players || local.members || {}) };
+  delete players[targetUid];
+  writeLocalRoom(code, normalizeRoom({ ...local, players }));
 }
 
 export async function startCoopMatch({ roomCode, isCloud }) {

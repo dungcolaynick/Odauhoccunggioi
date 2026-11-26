@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, onSnapshot, deleteField } from 'firebase/firestore';
 import { auth, db, isFirebaseConfigured } from '../lib/firebase';
 
 export const canUseCloud = () => Boolean(isFirebaseConfigured && db && auth?.currentUser);
@@ -182,6 +182,25 @@ export async function finishPvpRoom(code) {
   const rooms = getLocalRooms();
   if (rooms[cleanCode]) {
     rooms[cleanCode] = { ...rooms[cleanCode], status: 'finished' };
+    saveLocalRooms(rooms, cleanCode);
+  }
+}
+
+export async function kickPvpPlayer({ code, targetUid }) {
+  const cleanCode = code.trim().toUpperCase();
+  if (!cleanCode || !targetUid) return;
+  await ensureAuthReady();
+  if (canUseCloud()) {
+    await updateDoc(doc(db, 'pvp_rooms', cleanCode), {
+      [`players.${targetUid}`]: deleteField(),
+    });
+    return;
+  }
+  const rooms = getLocalRooms();
+  if (rooms[cleanCode]?.players?.[targetUid]) {
+    const nextPlayers = { ...rooms[cleanCode].players };
+    delete nextPlayers[targetUid];
+    rooms[cleanCode] = { ...rooms[cleanCode], players: nextPlayers };
     saveLocalRooms(rooms, cleanCode);
   }
 }

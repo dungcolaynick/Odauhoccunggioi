@@ -16,6 +16,7 @@ import {
   Send,
   CheckCircle2,
   XCircle,
+  UserX,
 } from 'lucide-react';
 import { SUBJECTS, parseOption } from '../utils/examLoader';
 import {
@@ -24,6 +25,7 @@ import {
   startPvpRoom,
   updatePvpPlayer,
   finishPvpRoom,
+  kickPvpPlayer,
   subscribePvpRoom,
   canUseCloud,
 } from '../utils/pvpRoomService';
@@ -204,6 +206,12 @@ export default function PvpArenaModal({
   useEffect(() => {
     if (!room?.code) return;
     const unsub = subscribePvpRoom(room.code, (updated) => {
+      if (user?.uid && updated.hostUid !== user.uid && updated.players && !updated.players[user.uid]) {
+        setRoom(null);
+        setStep('lobby');
+        setError('Bạn đã bị Chủ phòng mời ra khỏi phòng PvP.');
+        return;
+      }
       setRoom(updated);
       if (updated.status === 'playing' && step === 'waiting') {
         setStep('playing');
@@ -213,7 +221,7 @@ export default function PvpArenaModal({
       }
     });
     return () => unsub && unsub();
-  }, [room?.code, step]);
+  }, [room?.code, step, user?.uid]);
 
   const handleSubmitMyAnswers = async (forcedElapsed = null) => {
     if (!user || !room || submittingRef.current || myPlayer?.finished) return;
@@ -633,6 +641,17 @@ export default function PvpArenaModal({
                         </div>
                         <div className="text-[10px] font-bold text-[#4A5D23]">Sẵn sàng ✓</div>
                       </div>
+                      {isHost && p.uid !== room.hostUid && (
+                        <button
+                          type="button"
+                          onClick={() => kickPvpPlayer({ code: room.code, targetUid: p.uid })}
+                          className="inline-flex shrink-0 items-center gap-0.5 rounded-md border border-[#A61C1C] bg-[#F8E2E2] px-1.5 py-1 text-[10px] font-extrabold text-[#A61C1C] transition hover:bg-[#A61C1C] hover:text-[#FAF7F0]"
+                          title={`Kick ${p.displayName} khỏi phòng`}
+                        >
+                          <UserX className="h-3 w-3" />
+                          <span>Kick</span>
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
