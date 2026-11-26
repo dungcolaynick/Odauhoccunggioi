@@ -1,11 +1,11 @@
-import { memo, useState, useEffect, useMemo } from 'react';
+import { memo, useState, useEffect, useMemo, useRef } from 'react';
 import { X, Heart, Send, Sparkles, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
 import { CatTreeMascot } from './SeasonalDecorations';
 import { isAdminUser } from '../utils/rankSystem';
 import {
   subscribeNoelWishes,
   addNoelWish,
-  updateNoelWishHearts,
+  toggleNoelWishHeart,
   deleteNoelWishAsAdmin,
   loadLikedWishMap,
   saveLikedWishMap,
@@ -50,16 +50,22 @@ function OngGiaNoAn({
   onQuickWishConsumed,
 }) {
   const isAdmin = isAdminUser(user);
+  const likedUserKey = user?.uid || 'guest';
   const [open, setOpen] = useState(false);
   const [wishes, setWishes] = useState(() => loadLocalWishes());
-  const [likedMap, setLikedMap] = useState(() => loadLikedWishMap());
+  const [likedMap, setLikedMap] = useState(() => loadLikedWishMap(likedUserKey));
   const [selectedWishId, setSelectedWishId] = useState(null);
   const [heartBurstId, setHeartBurstId] = useState(null);
+  const pendingHeartIdsRef = useRef(new Set());
 
   const [wishText, setWishText] = useState('');
   const [authorName, setAuthorName] = useState('');
   const [pickedOrnament, setPickedOrnament] = useState(ORNAMENT_CHOICES[0]);
   const [justPosted, setJustPosted] = useState(false);
+
+  useEffect(() => {
+    setLikedMap(loadLikedWishMap(likedUserKey));
+  }, [likedUserKey]);
 
   useEffect(() => {
     const unsub = subscribeNoelWishes(setWishes);
@@ -89,11 +95,6 @@ function OngGiaNoAn({
       text: incomingQuickWish.text,
     }).then((newWish) => {
       setWishes((prev) => (prev.some((w) => w.id === newWish.id) ? prev : [newWish, ...prev]));
-      setLikedMap((prev) => {
-        const next = { ...prev, [newWish.id]: true };
-        saveLikedWishMap(next);
-        return next;
-      });
       setOpen(true);
       setSelectedWishId(newWish.id);
     });
@@ -119,22 +120,45 @@ function OngGiaNoAn({
   );
   const selectedWish = selectedWishIndex >= 0 ? wishes[selectedWishIndex] : null;
 
-  const handleToggleHeart = (wishId, e) => {
+  const handleToggleHeart = async (wishId, e) => {
     if (e) e.stopPropagation();
+    if (pendingHeartIdsRef.current.has(wishId)) return;
     const target = wishes.find((w) => w.id === wishId);
     if (!target) return;
+
     const alreadyLiked = Boolean(likedMap[wishId]);
-    const nextHearts = Math.max(0, (target.hearts || 0) + (alreadyLiked ? -1 : 1));
+    const delta = alreadyLiked ? -1 : 1;
+    const prevHearts = Number(target.hearts) || 0;
+    const optimisticHearts = Math.max(0, prevHearts + delta);
+
+    pendingHeartIdsRef.current.add(wishId);
     setLikedMap((prev) => {
       const next = { ...prev, [wishId]: !alreadyLiked };
-      saveLikedWishMap(next);
+      saveLikedWishMap(next, likedUserKey);
       return next;
     });
-    setWishes((prev) => prev.map((w) => (w.id === wishId ? { ...w, hearts: nextHearts } : w)));
-    updateNoelWishHearts(target, nextHearts);
+    setWishes((prev) => prev.map((w) => (w.id === wishId ? { ...w, hearts: optimisticHearts } : w)));
+
     if (!alreadyLiked) {
       setHeartBurstId(wishId);
       setTimeout(() => setHeartBurstId((cur) => (cur === wishId ? null : cur)), 650);
+    }
+
+    try {
+      const res = await toggleNoelWishHeart(target, delta);
+      if (res.ok) {
+        setWishes((prev) => prev.map((w) => (w.id === wishId ? { ...w, hearts: res.hearts } : w)));
+      } else {
+        // Rollback nếu Firestore từ chối/mất kết nối để UI luôn khớp với server
+        setLikedMap((prev) => {
+          const next = { ...prev, [wishId]: alreadyLiked };
+          saveLikedWishMap(next, likedUserKey);
+          return next;
+        });
+        setWishes((prev) => prev.map((w) => (w.id === wishId ? { ...w, hearts: prevHearts } : w)));
+      }
+    } finally {
+      pendingHeartIdsRef.current.delete(wishId);
     }
   };
 
@@ -162,11 +186,6 @@ function OngGiaNoAn({
     });
 
     setWishes((prev) => (prev.some((w) => w.id === newWish.id) ? prev : [newWish, ...prev]));
-    setLikedMap((prev) => {
-      const next = { ...prev, [newWish.id]: true };
-      saveLikedWishMap(next);
-      return next;
-    });
     setWishText('');
     setJustPosted(true);
     setSelectedWishId(newWish.id);

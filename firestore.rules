@@ -63,6 +63,7 @@ service cloud.firestore {
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hearts'])
         && request.resource.data.hearts is number
         && request.resource.data.hearts >= 0
+        && request.resource.data.hearts >= resource.data.hearts - 1
         && request.resource.data.hearts <= resource.data.hearts + 1
       );
 

@@ -2,12 +2,12 @@ import {
   collection,
   doc,
   setDoc,
-  updateDoc,
   deleteDoc,
   onSnapshot,
   query,
   orderBy,
   limit,
+  runTransaction,
 } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../lib/firebase';
 
@@ -165,27 +165,39 @@ export function loadLocalWishes() {
   }
 }
 
-function saveLocalWishes(list) {
+function saveLocalWishes(list, { silent = false } = {}) {
   try {
     localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(list));
-    broadcastWishUpdate();
+    if (!silent) broadcastWishUpdate();
   } catch {
     // Ignore
   }
 }
 
-export function loadLikedWishMap() {
+function getLikedStorageKey(userKey = 'guest') {
+  const safeKey = String(userKey || 'guest').trim() || 'guest';
+  return `${LIKED_STORAGE_KEY}_${safeKey}`;
+}
+
+export function loadLikedWishMap(userKey = 'guest') {
   try {
-    const raw = localStorage.getItem(LIKED_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    const scopedKey = getLikedStorageKey(userKey);
+    const raw = localStorage.getItem(scopedKey);
+    if (raw) return JSON.parse(raw);
+    // Tương thích ngược cho guest từ key cũ
+    if (!userKey || userKey === 'guest') {
+      const legacy = localStorage.getItem(LIKED_STORAGE_KEY);
+      return legacy ? JSON.parse(legacy) : {};
+    }
+    return {};
   } catch {
     return {};
   }
 }
 
-export function saveLikedWishMap(map) {
+export function saveLikedWishMap(map, userKey = 'guest') {
   try {
-    localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify(map));
+    localStorage.setItem(getLikedStorageKey(userKey), JSON.stringify(map));
   } catch {
     // Ignore
   }
@@ -209,27 +221,23 @@ export function subscribeNoelWishes(callback) {
 
   if (isFirebaseConfigured && db) {
     const q = query(collection(db, 'noel_wishes'), orderBy('createdTs', 'desc'), limit(60));
-    let localFallbackEmit = null;
     const unsub = onSnapshot(
       q,
       (snap) => {
         const cloud = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         const merged = mergeWithSeeds(cloud);
+        // Đồng bộ cache cục bộ với bản mới nhất từ Firestore để F5 không bị giật về số tim cũ
+        saveLocalWishes(merged, { silent: true });
         callback(merged);
       },
-      () => {
-        // Nếu Firestore rules chưa deploy cho noel_wishes -> fallback cục bộ mượt mà
+      (err) => {
+        console.warn('[NoelWish] Firestore snapshot error, fallback local:', err?.code || err);
         callback(loadLocalWishes());
       }
     );
 
-    const onLocalSync = () => {
-      if (localFallbackEmit) localFallbackEmit();
-    };
-    window.addEventListener('storage', onLocalSync);
     return () => {
       unsub();
-      window.removeEventListener('storage', onLocalSync);
     };
   }
 
@@ -257,7 +265,7 @@ export async function addNoelWish({ author, authorEmail = '', isAdmin = false, o
     ornament,
     color,
     text: String(text || '').trim().slice(0, 220),
-    hearts: 1,
+    hearts: 0,
     createdAt: 'Vừa treo lên cây',
     createdTs: now,
   };
@@ -268,25 +276,67 @@ export async function addNoelWish({ author, authorEmail = '', isAdmin = false, o
   if (isFirebaseConfigured && db) {
     try {
       await setDoc(doc(db, 'noel_wishes', wish.id), wish);
-    } catch {
-      // Fallback đã lưu cục bộ
+    } catch (err) {
+      console.warn('[NoelWish] Không thể lưu điều ước lên Firestore:', err?.code || err);
     }
   }
   return wish;
 }
 
-export async function updateNoelWishHearts(wish, nextHearts) {
-  const safeHearts = Math.max(0, Number(nextHearts) || 0);
-  const local = loadLocalWishes().map((w) => (w.id === wish.id ? { ...w, hearts: safeHearts } : w));
-  saveLocalWishes(local);
+/**
+ * Cộng/trừ tim nguyên tử (atomic transaction) trên Firestore để không bao giờ ghi đè mất tim của người khác.
+ * delta: +1 (thả tim) hoặc -1 (bỏ tim)
+ */
+export async function toggleNoelWishHeart(wish, delta) {
+  const step = delta >= 0 ? 1 : -1;
+  const fallbackHearts = Math.max(0, (Number(wish?.hearts) || 0) + step);
 
-  if (isFirebaseConfigured && db && !wish.id.startsWith('bot_')) {
+  if (isFirebaseConfigured && db && wish?.id && !wish.id.startsWith('bot_')) {
+    const wishRef = doc(db, 'noel_wishes', wish.id);
     try {
-      await updateDoc(doc(db, 'noel_wishes', wish.id), { hearts: safeHearts });
-    } catch {
-      // Ignore
+      const serverHearts = await runTransaction(db, async (tx) => {
+        const snap = await tx.get(wishRef);
+        if (!snap.exists()) {
+          // Nếu doc chưa kịp có trên Firestore (trường hợp mạng chậm), tạo lại với số tim mới
+          const initialHearts = Math.max(0, step);
+          tx.set(wishRef, {
+            id: wish.id,
+            author: String(wish.author || 'ẩn danh săn A+').trim().slice(0, 36),
+            authorEmail: String(wish.authorEmail || ''),
+            isAdmin: Boolean(wish.isAdmin),
+            ornament: wish.ornament || '⭐',
+            color: wish.color || '#A61C1C',
+            text: String(wish.text || '').trim().slice(0, 220),
+            hearts: initialHearts,
+            createdAt: wish.createdAt || 'Vừa treo lên cây',
+            createdTs: Number(wish.createdTs) || Date.now(),
+          });
+          return initialHearts;
+        }
+        const current = Number(snap.data()?.hearts) || 0;
+        const next = Math.max(0, current + step);
+        tx.update(wishRef, { hearts: next });
+        return next;
+      });
+
+      const local = loadLocalWishes().map((w) => (w.id === wish.id ? { ...w, hearts: serverHearts } : w));
+      saveLocalWishes(local, { silent: true });
+      return { ok: true, hearts: serverHearts };
+    } catch (err) {
+      console.warn('[NoelWish] Lỗi cập nhật tim trên Firestore:', err?.code || err);
+      return { ok: false, hearts: Number(wish?.hearts) || 0, error: err };
     }
   }
+
+  // Fallback cục bộ cho bot wishes hoặc khi không cấu hình Firebase
+  const local = loadLocalWishes().map((w) => (w.id === wish.id ? { ...w, hearts: fallbackHearts } : w));
+  saveLocalWishes(local);
+  return { ok: true, hearts: fallbackHearts };
+}
+
+export async function updateNoelWishHearts(wish, nextHearts) {
+  const delta = (Number(nextHearts) || 0) >= (Number(wish?.hearts) || 0) ? 1 : -1;
+  return toggleNoelWishHeart(wish, delta);
 }
 
 /**
