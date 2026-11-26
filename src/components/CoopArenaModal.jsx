@@ -13,6 +13,8 @@ import {
   Sparkles,
   LogIn,
   ArrowRight,
+  MessageSquare,
+  Send,
 } from 'lucide-react';
 import MathText from './MathText';
 import UserAvatar from './UserAvatar';
@@ -26,6 +28,7 @@ import {
   startCoopMatch,
   submitCoopAnswer,
   finishCoopMatch,
+  sendCoopChatMessage,
   subscribeCoopRoom,
   calculateCoopRankBreakdown,
 } from '../utils/coopService';
@@ -55,10 +58,19 @@ export default function CoopArenaModal({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [awardedInfo, setAwardedInfo] = useState(null);
+  const [chatInput, setChatInput] = useState('');
+  const [sendingChat, setSendingChat] = useState(false);
 
   const rewardedRef = useRef(false);
+  const chatEndRef = useRef(null);
   const roomRef = useRef(room);
   roomRef.current = room;
+
+  const messagesList = useMemo(() => (Array.isArray(room?.messages) ? room.messages : []), [room?.messages]);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messagesList.length]);
 
   const coopTier = useMemo(() => getCoopRankTier(user?.coopScore || 0), [user?.coopScore]);
 
@@ -264,6 +276,31 @@ export default function CoopArenaModal({
   const currentTeamAns = currentQuestion ? room?.teamAnswers?.[currentQuestion.idx] : null;
   const isHost = Boolean(room && activeUid && room.hostUid === activeUid);
 
+  const handleSendChat = async (overrideText) => {
+    if (!room || !user) return;
+    const msgText = String(overrideText ?? chatInput).trim();
+    if (!msgText) return;
+    if (overrideText === undefined) setChatInput('');
+    setSendingChat(true);
+    try {
+      await sendCoopChatMessage({
+        roomCode: room.code,
+        isCloud: room.isCloud,
+        userId: activeUid,
+        userName: user.displayName || 'Đồng đội',
+        text: msgText,
+      });
+    } finally {
+      setSendingChat(false);
+    }
+  };
+
+  const formatMsgTime = (ts) => {
+    if (!ts) return '';
+    const d = new Date(ts);
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#142018]/75 p-3 sm:p-4 backdrop-blur-xs"
@@ -271,7 +308,11 @@ export default function CoopArenaModal({
         if (e.target === e.currentTarget && room?.status !== 'playing') onClose();
       }}
     >
-      <div className="animate-modal-pop flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] shadow-[6px_6px_0px_#1E3528]">
+      <div
+        className={`animate-modal-pop flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] shadow-[6px_6px_0px_#1E3528] ${
+          room ? 'max-w-5xl' : 'max-w-4xl'
+        }`}
+      >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 border-b-2 border-[#1E3528] bg-[#1E3528] px-5 py-3.5 text-[#FAF7F0]">
           <div className="flex items-center gap-2.5">
@@ -313,8 +354,9 @@ export default function CoopArenaModal({
           </button>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+        {/* Body + Chat Đội */}
+        <div className={`flex min-h-0 flex-1 flex-col overflow-hidden ${room ? 'lg:flex-row' : ''}`}>
+          <div className="flex-1 overflow-y-auto p-5">
           {/* STAGE 1: LOBBY */}
           {!room && (
             <div className="space-y-4">
@@ -813,6 +855,102 @@ export default function CoopArenaModal({
                 );
               })()}
             </div>
+          )}
+          </div>
+
+          {/* Khung Chat Đội Real-time (hiện khi đang ở trong phòng Hợp sức) */}
+          {room && (
+            <aside className="flex max-h-64 w-full shrink-0 flex-col border-t-2 border-[#D5C7A9] bg-[#F4EFE2] lg:max-h-none lg:w-72 lg:border-t-0 lg:border-l-2">
+              <div className="flex items-center justify-between border-b border-[#D5C7A9] bg-[#EAE1CE] px-3.5 py-2.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#1E3528]">
+                  <MessageSquare className="h-3.5 w-3.5 text-[#A61C1C]" />
+                  <span>Chat Đội ({messagesList.length})</span>
+                </div>
+                <span className="text-[10px] font-bold text-[#2E5A36]">
+                  {membersList.length}/{MAX_COOP_PLAYERS} người
+                </span>
+              </div>
+
+              {/* Danh sách tin nhắn */}
+              <div className="flex-1 space-y-2 overflow-y-auto p-3">
+                {messagesList.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-[#C8B99B] bg-[#FAF7F0] p-3 text-center text-[11px] text-[#5C6352]">
+                    Chưa có tin nhắn nào. Nhắn phân công câu hỏi hoặc cầu cứu đồng đội ngay nhé!
+                  </div>
+                ) : (
+                  messagesList.map((m) => {
+                    const isMine = m.uid === activeUid;
+                    return (
+                      <div key={m.id} className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}>
+                        <div className="mb-0.5 flex items-center gap-1 text-[10px] font-bold text-[#5C6352]">
+                          <span>{isMine ? 'Bạn' : m.name}</span>
+                          <span className="opacity-70">{formatMsgTime(m.createdAt)}</span>
+                        </div>
+                        <div
+                          className={`max-w-[90%] break-words rounded-xl border px-2.5 py-1.5 text-xs font-medium leading-snug ${
+                            isMine
+                              ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
+                              : 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1F241D]'
+                          }`}
+                        >
+                          {m.text}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+                <div ref={chatEndRef} />
+              </div>
+
+              {/* Nút chat nhanh phân công / cầu cứu */}
+              <div className="flex flex-wrap gap-1 border-t border-[#D5C7A9] bg-[#FAF7F0] px-2.5 py-1.5">
+                {[
+                  room.status === 'playing' && currentQuestion
+                    ? `✋ Tui nhận câu ${currentQuestion.number} nha!`
+                    : '✋ Sẵn sàng rồi!',
+                  room.status === 'playing' && currentQuestion
+                    ? `🆘 Cứu câu ${currentQuestion.number} với!`
+                    : '🔥 Lên điểm nào đội ơi!',
+                  '✅ Xong rồi!',
+                ].map((quick) => (
+                  <button
+                    key={quick}
+                    type="button"
+                    disabled={sendingChat}
+                    onClick={() => handleSendChat(quick)}
+                    className="rounded-md border border-[#D5C7A9] bg-[#F4EFE2] px-1.5 py-0.5 text-[10px] font-bold text-[#1E3528] transition hover:border-[#1E3528] hover:bg-[#EAE1CE]"
+                  >
+                    {quick}
+                  </button>
+                ))}
+              </div>
+
+              {/* Ô nhập tin nhắn */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSendChat();
+                }}
+                className="flex items-center gap-1.5 border-t border-[#D5C7A9] bg-[#FAF7F0] p-2.5"
+              >
+                <input
+                  type="text"
+                  maxLength={200}
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder="Nhắn với đồng đội..."
+                  className="min-w-0 flex-1 rounded-lg border-2 border-[#C8B99B] bg-white px-2.5 py-1.5 text-xs text-[#1F241D] outline-none focus:border-[#1E3528]"
+                />
+                <button
+                  type="submit"
+                  disabled={sendingChat || !chatInput.trim()}
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-[#1E3528] bg-[#A61C1C] text-[#FAF7F0] transition hover:bg-[#8E1616] disabled:opacity-45"
+                  aria-label="Gửi tin nhắn"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                </button>
+              </form>
+            </aside>
           )}
         </div>
       </div>

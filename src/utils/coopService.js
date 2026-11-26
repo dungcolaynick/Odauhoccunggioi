@@ -5,6 +5,7 @@ import {
   updateDoc,
   onSnapshot,
   serverTimestamp,
+  arrayUnion,
 } from 'firebase/firestore';
 import { signInAnonymously } from 'firebase/auth';
 import { auth, db, isFirebaseConfigured } from '../lib/firebase';
@@ -135,6 +136,7 @@ export async function createCoopRoom({ hostUser, subjectId, subjectName, questio
       [activeUid]: hostMember,
     },
     teamAnswers: {}, // { [qIdx]: { selected, isCorrect, solvedByUid, solvedByName, attempts } }
+    messages: [], // Chat đội real-time
     startedAt: null,
     finishedAt: null,
     createdAt: now,
@@ -377,6 +379,39 @@ export async function finishCoopMatch({ roomCode, isCloud }) {
   const local = readLocalRoom(code);
   if (!local) return;
   writeLocalRoom(code, normalizeRoom({ ...local, status: 'finished', finishedAt }));
+}
+
+/**
+ * Gửi tin nhắn Chat Đội trong phòng Hợp sức (đồng bộ real-time qua Firestore hoặc local)
+ */
+export async function sendCoopChatMessage({ roomCode, isCloud, userId, userName, text }) {
+  const clean = String(text || '').trim().slice(0, 200);
+  if (!clean) return;
+  const code = String(roomCode || '').trim().toUpperCase();
+  const msg = {
+    id: `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+    uid: userId,
+    name: userName || 'Đồng đội',
+    text: clean,
+    createdAt: Date.now(),
+  };
+
+  if (isCloud && isFirebaseConfigured && db) {
+    try {
+      await updateDoc(doc(db, COOP_COLLECTION, code), {
+        messages: arrayUnion(msg),
+        updatedAt: serverTimestamp(),
+      });
+      return;
+    } catch {
+      // Fallback local nếu mất mạng
+    }
+  }
+
+  const local = readLocalRoom(code);
+  if (!local) return;
+  const nextMessages = [...(Array.isArray(local.messages) ? local.messages : []), msg].slice(-80);
+  writeLocalRoom(code, normalizeRoom({ ...local, messages: nextMessages }));
 }
 
 export function subscribeCoopRoom(roomCode, isCloud, callback) {
