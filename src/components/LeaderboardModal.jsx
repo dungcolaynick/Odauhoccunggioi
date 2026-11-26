@@ -11,10 +11,12 @@ import {
   BADGE_DEFINITIONS,
 } from '../utils/rankSystem';
 import UserAvatar from './UserAvatar';
+import UserProfileViewerModal from './UserProfileViewerModal';
 
 export default function LeaderboardModal({ currentUser, onClose }) {
   const [tab, setTab] = useState('score');
   const [players, setPlayers] = useState([]);
+  const [viewingUser, setViewingUser] = useState(null);
 
   useEffect(() => {
     const unsub = subscribeLeaderboard(tab, setPlayers);
@@ -120,10 +122,17 @@ export default function LeaderboardModal({ currentUser, onClose }) {
                 return (
                   <div
                     key={p.uid}
-                    className={`flex items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 transition ${
+                    onClick={() => setViewingUser(p)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') setViewingUser(p);
+                    }}
+                    title="Bấm để xem hồ sơ & phóng to ảnh đại diện"
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 transition ${
                       isMe
-                        ? 'border-[#1E3528] bg-[#EAE1CE]'
-                        : 'border-[#D5C7A9] bg-white hover:border-[#4A5D23]'
+                        ? 'border-[#1E3528] bg-[#EAE1CE] hover:brightness-95'
+                        : 'border-[#D5C7A9] bg-white hover:border-[#4A5D23] hover:bg-[#FAF7F0]'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
@@ -229,6 +238,13 @@ export default function LeaderboardModal({ currentUser, onClose }) {
           )}
         </div>
       </div>
+
+      {viewingUser && (
+        <UserProfileViewerModal
+          targetUser={viewingUser}
+          onClose={() => setViewingUser(null)}
+        />
+      )}
     </div>
   );
 }

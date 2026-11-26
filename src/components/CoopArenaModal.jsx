@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import MathText from './MathText';
 import UserAvatar from './UserAvatar';
+import UserProfileViewerModal from './UserProfileViewerModal';
 import { SUBJECTS } from '../utils/examLoader';
 import { getCoopRankTier, recordCoopResult } from '../utils/rankSystem';
 import {
@@ -62,6 +63,7 @@ export default function CoopArenaModal({
   const [awardedInfo, setAwardedInfo] = useState(null);
   const [chatInput, setChatInput] = useState('');
   const [sendingChat, setSendingChat] = useState(false);
+  const [viewingUser, setViewingUser] = useState(null);
 
   const rewardedRef = useRef(false);
   const chatEndRef = useRef(null);
@@ -587,10 +589,17 @@ export default function CoopArenaModal({
                               <span>Kick</span>
                             </button>
                           )}
-                          <UserAvatar user={member} size="md" />
-                          <div className="mt-2 w-full truncate text-xs font-extrabold text-[#1E3528]">
-                            {member.displayName}
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => !member.isBot && setViewingUser(member)}
+                            className={`flex flex-col items-center ${member.isBot ? 'cursor-default' : 'cursor-pointer hover:opacity-85'}`}
+                            title={member.isBot ? member.displayName : 'Bấm để xem hồ sơ & phóng to ảnh đại diện'}
+                          >
+                            <UserAvatar user={member} size="md" />
+                            <div className="mt-2 w-full truncate text-xs font-extrabold text-[#1E3528]">
+                              {member.displayName}
+                            </div>
+                          </button>
                           <span className="mt-1 rounded bg-[#EAE1CE] px-1.5 py-0.5 text-[10px] font-bold text-[#5C6352]">
                             {member.uid === room.hostUid ? '👑 Đội trưởng' : member.isBot ? '🤖 Bot AI' : 'Thành viên'}
                           </span>
@@ -983,6 +992,13 @@ export default function CoopArenaModal({
           )}
         </div>
       </div>
+
+      {viewingUser && (
+        <UserProfileViewerModal
+          targetUser={viewingUser}
+          onClose={() => setViewingUser(null)}
+        />
+      )}
     </div>
   );
 }
