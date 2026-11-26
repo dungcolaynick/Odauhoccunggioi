@@ -91,8 +91,8 @@ export const CatTreeMascot = memo(function CatTreeMascot({
 /**
  * Dải Banner Noel trên cùng đồng bộ 100% một màu nền xanh rêu đậm toàn màn hình máy tính:
  * - Dây lụa đỏ, tất Noel, kẹo gậy, quả châu lặp nối liền mạch 100% chiều ngang (không bị lệch màu 2 đầu)
+ * - Ông Già Noel cưỡi đàn 5 chú tuần lộc bay ngang từ trái sang phải ngay trong khuôn viền banner
  * - Bé Mèo Cây Thông bên trái chớp mắt & lạch bạch
- * - Ông Già Noel vector sắc nét cưỡi 3 chú tuần lộc phi nước đại cử động khớp chân tự nhiên
  */
 export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner() {
   if (!isEventActive('noel')) return null;
@@ -113,7 +113,7 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner() {
         }}
       />
 
-      {/* Ông Già Noel cưỡi đàn 3 chú tuần lộc chạy khớp chân tự nhiên ngang bầu trời */}
+      {/* Ông Già Noel cưỡi đàn 5 chú tuần lộc bay từ trái sang phải trong khuôn viền banner */}
       <SantaSleighScene />
 
       {/* Bé Mèo Cây Thông chớp mắt & nhún nhảy ở góc trái dưới */}

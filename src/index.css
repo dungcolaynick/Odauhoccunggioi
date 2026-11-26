@@ -170,189 +170,101 @@
 }
 
 /* =========================================================
-   HIỆU ỨNG SỰ KIỆN NOEL (GPU-accelerated, xương khớp tự nhiên)
+   HIỆU ỨNG SỰ KIỆN NOEL (Bay ngang trong khuôn viền Header Banner)
    ========================================================= */
 
-/* Cỗ xe Ông Già Noel & đàn tuần lộc phi lượn sóng tự nhiên ngang bầu trời */
-@keyframes santaSkyFlight {
+@keyframes santaBannerFlight {
   0% {
-    transform: translate3d(-650px, 6px, 0) rotate(-1.5deg);
+    transform: translate3d(-115%, 4px, 0) rotate(-1.5deg);
   }
-  20% {
-    transform: translate3d(14vw, -6px, 0) rotate(1.2deg);
+  35% {
+    transform: translate3d(35vw, -5px, 0) rotate(1.2deg);
   }
-  40% {
-    transform: translate3d(38vw, 5px, 0) rotate(-1.8deg);
-  }
-  60% {
-    transform: translate3d(62vw, -7px, 0) rotate(1.4deg);
-  }
-  80% {
-    transform: translate3d(84vw, 4px, 0) rotate(-1.2deg);
+  70% {
+    transform: translate3d(70vw, 3px, 0) rotate(-1.5deg);
   }
   100% {
-    transform: translate3d(105vw, -5px, 0) rotate(0deg);
+    transform: translate3d(105vw, -4px, 0) rotate(0.5deg);
   }
 }
 
-.animate-santa-sky-flight {
-  animation: santaSkyFlight 17s linear infinite;
-  will-change: transform;
+@keyframes reindeerSpriteGallop {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
 }
 
-/* Chuyển động xương khớp 2 đốt chân phi nước đại (Gallop) tự nhiên của Tuần Lộc */
-@keyframes reindeerBodyGallop {
+@keyframes reindeerBounce {
   0%, 100% {
-    transform: translate3d(0, -3.5px, 0) rotate(-5.5deg);
+    transform: translate3d(0, -3px, 0) rotate(-1.5deg);
   }
   50% {
-    transform: translate3d(0, 3px, 0) rotate(4.5deg);
+    transform: translate3d(0, 3px, 0) rotate(1.5deg);
   }
 }
 
-@keyframes reindeerFrontUpper {
+@keyframes santaGallopBob {
   0%, 100% {
-    transform: rotate(-44deg);
-  }
-  28% {
-    transform: rotate(6deg);
-  }
-  55% {
-    transform: rotate(36deg);
-  }
-  78% {
-    transform: rotate(-12deg);
-  }
-}
-
-@keyframes reindeerFrontLower {
-  0%, 100% {
-    transform: rotate(-6deg);
-  }
-  28% {
-    transform: rotate(10deg);
-  }
-  55% {
-    transform: rotate(52deg);
-  }
-  78% {
-    transform: rotate(68deg);
-  }
-}
-
-@keyframes reindeerHindUpper {
-  0%, 100% {
-    transform: rotate(46deg);
-  }
-  28% {
-    transform: rotate(10deg);
-  }
-  55% {
-    transform: rotate(-34deg);
-  }
-  80% {
-    transform: rotate(14deg);
-  }
-}
-
-@keyframes reindeerHindLower {
-  0%, 100% {
-    transform: rotate(18deg);
-  }
-  28% {
-    transform: rotate(42deg);
-  }
-  55% {
-    transform: rotate(16deg);
-  }
-  80% {
-    transform: rotate(6deg);
-  }
-}
-
-@keyframes reindeerHeadBob {
-  0%, 100% {
-    transform: rotate(6deg);
+    transform: translate3d(0, -2.5px, 0) rotate(-1deg);
   }
   50% {
-    transform: rotate(-5deg);
+    transform: translate3d(0, 2.5px, 0) rotate(1.2deg);
   }
 }
 
-@keyframes reindeerTailFlick {
+@keyframes rudolphGlowPulse {
   0%, 100% {
-    transform: rotate(14deg);
+    opacity: 0.72;
+    transform: scale(0.94);
   }
   50% {
-    transform: rotate(-12deg);
-  }
-}
-
-@keyframes sleighCabBob {
-  0%, 100% {
-    transform: translate3d(0, -1.8px, 0) rotate(-1deg);
-  }
-  50% {
-    transform: translate3d(0, 2px, 0) rotate(1.2deg);
-  }
-}
-
-@keyframes santaArmWave {
-  0%, 100% {
-    transform: rotate(-10deg);
-  }
-  50% {
-    transform: rotate(16deg);
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
 @keyframes starTwinkle {
   0%, 100% {
-    transform: scale(0.7) rotate(0deg);
+    transform: scale(0.72) rotate(0deg);
     opacity: 0.45;
   }
   50% {
-    transform: scale(1.18) rotate(22deg);
+    transform: scale(1.16) rotate(18deg);
     opacity: 1;
   }
 }
 
-.reindeer-body-gallop {
-  transform-origin: 0px 0px;
-  animation: reindeerBodyGallop 0.56s ease-in-out infinite;
+.animate-santa-banner-flight {
+  animation: santaBannerFlight 16s linear infinite;
+  will-change: transform;
 }
-.reindeer-front-upper {
-  transform-origin: 0px 0px;
-  animation: reindeerFrontUpper 0.56s ease-in-out infinite;
+
+.animate-reindeer-gallop {
+  animation: reindeerSpriteGallop 0.48s steps(4, end) infinite;
+  will-change: transform;
 }
-.reindeer-front-lower {
-  transform-origin: 0px 0px;
-  animation: reindeerFrontLower 0.56s ease-in-out infinite;
+
+.reindeer-bounce {
+  transform-origin: center center;
+  animation: reindeerBounce 0.48s ease-in-out infinite;
+  will-change: transform;
 }
-.reindeer-hind-upper {
-  transform-origin: 0px 0px;
-  animation: reindeerHindUpper 0.56s ease-in-out infinite;
+
+.santa-gallop-bob {
+  transform-origin: center center;
+  animation: santaGallopBob 0.72s ease-in-out infinite;
+  will-change: transform;
 }
-.reindeer-hind-lower {
-  transform-origin: 0px 0px;
-  animation: reindeerHindLower 0.56s ease-in-out infinite;
+
+.rudolph-glow-pulse {
+  transform-origin: bottom left;
+  animation: rudolphGlowPulse 0.9s ease-in-out infinite;
+  will-change: transform, opacity;
 }
-.reindeer-head-bob {
-  transform-origin: 0px 0px;
-  animation: reindeerHeadBob 0.56s ease-in-out infinite;
-}
-.reindeer-tail-flick {
-  transform-origin: 0px 0px;
-  animation: reindeerTailFlick 0.56s ease-in-out infinite;
-}
-.sleigh-cab-bob {
-  transform-origin: 235px 108px;
-  animation: sleighCabBob 0.85s ease-in-out infinite;
-}
-.animate-santa-wave {
-  transform-origin: 0px 0px;
-  animation: santaArmWave 1.1s ease-in-out infinite;
-}
+
 .animate-star-twinkle {
   transform-origin: 0px 0px;
   animation: starTwinkle 1.4s ease-in-out infinite;
