@@ -62,6 +62,7 @@ const PkBattleModal = lazy(() => import('./components/PkBattleModal'));
 const PvpArenaModal = lazy(() => import('./components/PvpArenaModal'));
 const CoopArenaModal = lazy(() => import('./components/CoopArenaModal'));
 const StreakShopModal = lazy(() => import('./components/StreakShopModal'));
+const StudyRoomStickerLayer = lazy(() => import('./components/StudyRoomStickerLayer'));
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
 const THEME_STORAGE_KEY = 'odauhoccunggioi_theme_v1';
@@ -193,6 +194,7 @@ export default function App() {
   const [showStreakShopModal, setShowStreakShopModal] = useState(false);
   const [streakShopInitialTab, setStreakShopInitialTab] = useState('streak');
   const [showExamConfirmModal, setShowExamConfirmModal] = useState(false);
+  const [editingRoom, setEditingRoom] = useState(false);
   const [vipExam, setVipExam] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     try {
@@ -868,11 +870,29 @@ export default function App() {
               <>
                 <button
                   type="button"
-                  onClick={() => setSelectedSubjectId(null)}
+                  onClick={() => {
+                    setEditingRoom(false);
+                    setSelectedSubjectId(null);
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#C8B99B] bg-[#F4EFE2] px-3 py-1.5 text-xs font-bold text-[#1E3528] transition hover:border-[#1E3528]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span className="hidden md:inline">Chọn môn</span>
+                </button>
+
+                {/* Nút Edit Phòng — Dán, di chuyển, xoay, phóng to/thu nhỏ & chỉnh độ mờ sticker */}
+                <button
+                  type="button"
+                  onClick={() => setEditingRoom((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 text-xs font-extrabold transition ${
+                    editingRoom
+                      ? 'border-[#1E3528] bg-[#F6CE46] text-[#1E3528] shadow-[2px_2px_0px_#1E3528]'
+                      : 'border-[#1E3528] bg-[#E5ECD8] text-[#1E3528] hover:bg-[#D7E3C3]'
+                  }`}
+                  title="Trang trí phòng ôn tập bằng sticker (di chuyển, xoay, phóng to/thu nhỏ, chỉnh độ mờ, tải ảnh từ máy)"
+                >
+                  <span>🎨</span>
+                  <span>{editingRoom ? 'Đang Edit Phòng' : 'Edit Phòng'}</span>
                 </button>
 
                 <div className="inline-flex rounded-lg border-2 border-[#1E3528] bg-[#EAE1CE] p-0.5">
@@ -1061,11 +1081,20 @@ export default function App() {
         </main>
         )
       ) : (
-        /* MÀN HÌNH CHI TIẾT MÔN HỌC — Hiệu ứng chuyển cảnh mượt khi mở từng môn */
-        <main
-          key={`${selectedSubjectId}-${selectedTermId}`}
-          className="animate-view-enter mx-auto max-w-7xl px-4 py-6 sm:px-6"
-        >
+        /* MÀN HÌNH CHI TIẾT MÔN HỌC — Kèm lớp Sticker trang trí phòng (nằm sau chữ khi lưu) */
+        <>
+          <Suspense fallback={null}>
+            <StudyRoomStickerLayer
+              user={user}
+              isEditing={editingRoom}
+              onFinishEdit={() => setEditingRoom(false)}
+            />
+          </Suspense>
+
+          <main
+            key={`${selectedSubjectId}-${selectedTermId}`}
+            className="animate-view-enter relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6"
+          >
           {/* Thanh chọn Kỳ thi -> Bộ đề -> Đề thi */}
           <section className="mb-6 rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9] sm:p-5">
             <div className="flex flex-col gap-4">
@@ -1576,7 +1605,8 @@ export default function App() {
               </aside>
             </div>
           )}
-        </main>
+          </main>
+        </>
       )}
 
       {/* Hộp thoại xác nhận "Vào thi?" trước khi bắt đầu chế độ Thi thử */}
