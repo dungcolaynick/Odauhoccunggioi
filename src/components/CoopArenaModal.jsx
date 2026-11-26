@@ -44,6 +44,7 @@ export default function CoopArenaModal({
   onClose,
 }) {
   const [room, setRoom] = useState(null);
+  const [myMemberUid, setMyMemberUid] = useState('');
   const [roomCodeInput, setRoomCodeInput] = useState(initialRoomCode || '');
   const [selectedSubject, setSelectedSubject] = useState('all');
   const [questionCount, setQuestionCount] = useState(10);
@@ -77,6 +78,8 @@ export default function CoopArenaModal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialRoomCode, user?.uid]);
 
+  const activeUid = myMemberUid || user?.uid || '';
+
   // Đếm ngược thời gian khi đang làm bài
   useEffect(() => {
     if (!room || room.status !== 'playing' || !room.startedAt) return undefined;
@@ -84,18 +87,18 @@ export default function CoopArenaModal({
       const elapsed = Math.floor((Date.now() - room.startedAt) / 1000);
       const rem = Math.max(0, (room.durationSec || 600) - elapsed);
       setTimeLeft(rem);
-      if (rem <= 0 && room.hostUid === user?.uid) {
+      if (rem <= 0 && room.hostUid === activeUid) {
         finishCoopMatch({ roomCode: room.code, isCloud: room.isCloud });
       }
     };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [room?.status, room?.startedAt, room?.durationSec, room?.code, room?.isCloud, room?.hostUid, user?.uid]);
+  }, [room?.status, room?.startedAt, room?.durationSec, room?.code, room?.isCloud, room?.hostUid, activeUid]);
 
   // Bot đồng đội hỗ trợ giải các câu chưa có người làm (chỉ chạy trên máy Đội trưởng)
   useEffect(() => {
-    if (!room || room.status !== 'playing' || room.hostUid !== user?.uid) return undefined;
+    if (!room || room.status !== 'playing' || room.hostUid !== activeUid) return undefined;
     const bots = Object.values(room.members || {}).filter((m) => m.isBot);
     if (bots.length === 0) return undefined;
 
@@ -135,7 +138,7 @@ export default function CoopArenaModal({
   useEffect(() => {
     if (!room || room.status !== 'finished' || !user || rewardedRef.current) return;
     rewardedRef.current = true;
-    const breakdown = calculateCoopRankBreakdown(room, user.uid);
+    const breakdown = calculateCoopRankBreakdown(room, activeUid);
     setAwardedInfo(breakdown);
     recordCoopResult(user, {
       deltaCoopScore: breakdown.total,
@@ -143,7 +146,7 @@ export default function CoopArenaModal({
     }).then((u) => {
       if (u) onUserUpdated?.(u);
     });
-  }, [room, user, onUserUpdated]);
+  }, [room, user, activeUid, onUserUpdated]);
 
   const buildQuestionsPool = (subjectId, count) => {
     const pool = [];
@@ -183,6 +186,7 @@ export default function CoopArenaModal({
       rewardedRef.current = false;
       setAwardedInfo(null);
       setActiveQIdx(0);
+      setMyMemberUid(created.myMemberUid || user.uid);
       setRoom(created);
     } catch (err) {
       setError(err?.message || 'Không thể tạo phòng Hợp sức.');
@@ -208,6 +212,7 @@ export default function CoopArenaModal({
       rewardedRef.current = false;
       setAwardedInfo(null);
       setActiveQIdx(0);
+      setMyMemberUid(joined.myMemberUid || user.uid);
       setRoom(joined);
     } catch (err) {
       setError(err?.message || 'Không tìm thấy phòng Hợp sức.');
@@ -231,7 +236,7 @@ export default function CoopArenaModal({
     await submitCoopAnswer({
       roomCode: room.code,
       isCloud: room.isCloud,
-      userId: user.uid,
+      userId: activeUid,
       userName: user.displayName || 'Đồng đội',
       questionIdx: q.idx,
       selectedKey: optKey,
@@ -240,8 +245,8 @@ export default function CoopArenaModal({
   };
 
   const membersList = useMemo(
-    () => Object.values(room?.members || {}).sort((a, b) => (b.correctCount || 0) - (a.correctCount || 0)),
-    [room?.members]
+    () => Object.values(room?.players || room?.members || {}).sort((a, b) => (b.correctCount || 0) - (a.correctCount || 0)),
+    [room?.players, room?.members]
   );
 
   const solvedCount = useMemo(
@@ -257,7 +262,7 @@ export default function CoopArenaModal({
 
   const currentQuestion = room?.questions?.[activeQIdx] || null;
   const currentTeamAns = currentQuestion ? room?.teamAnswers?.[currentQuestion.idx] : null;
-  const isHost = Boolean(room && user && room.hostUid === user.uid);
+  const isHost = Boolean(room && activeUid && room.hostUid === activeUid);
 
   return (
     <div
@@ -279,9 +284,18 @@ export default function CoopArenaModal({
                   Đấu Trường Hợp Sức (Tối đa {MAX_COOP_PLAYERS} người)
                 </h2>
                 {room?.code && (
-                  <span className="rounded-md border border-[#F6CE46] bg-[#A61C1C] px-2 py-0.5 text-[11px] font-black tracking-widest text-[#FAF7F0]">
-                    MÃ: {room.code}
-                  </span>
+                  <>
+                    <span className="rounded-md border border-[#F6CE46] bg-[#A61C1C] px-2 py-0.5 text-[11px] font-black tracking-widest text-[#FAF7F0]">
+                      MÃ: {room.code}
+                    </span>
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold ${
+                        room.isCloud ? 'bg-[#E5ECD8] text-[#1E3528]' : 'bg-[#EAE1CE] text-[#5C6352]'
+                      }`}
+                    >
+                      {room.isCloud ? '🌐 Online' : '💻 Nội bộ'}
+                    </span>
+                  </>
                 )}
               </div>
               <p className="text-[11px] text-[#D5C7A9]">
@@ -718,7 +732,7 @@ export default function CoopArenaModal({
           {room && room.status === 'finished' && (
             <div className="space-y-4">
               {(() => {
-                const info = awardedInfo || calculateCoopRankBreakdown(room, user?.uid);
+                const info = awardedInfo || calculateCoopRankBreakdown(room, activeUid);
                 return (
                   <>
                     <div className="rounded-2xl border-2 border-[#1E3528] bg-[#1E3528] p-5 text-center text-[#FAF7F0]">

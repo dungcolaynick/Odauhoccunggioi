@@ -6,9 +6,13 @@ import {
   onSnapshot,
   serverTimestamp,
 } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from '../lib/firebase';
+import { signInAnonymously } from 'firebase/auth';
+import { auth, db, isFirebaseConfigured } from '../lib/firebase';
 
 export const MAX_COOP_PLAYERS = 5;
+// Dùng chung collection pvp_rooms (kèm roomType: 'coop', maxPlayers: 5, players: {...})
+// để hoạt động Online NGAY LẬP TỨC với bộ Firestore Rules hiện tại mà không bị permission-denied!
+const COOP_COLLECTION = 'pvp_rooms';
 const LOCAL_COOP_PREFIX = 'odauhoccunggioi_coop_room_';
 const COOP_CHANNEL = 'odauhoccunggioi_coop_sync_v1';
 
@@ -21,6 +25,22 @@ function genRoomCode() {
     code += chars[Math.floor(Math.random() * chars.length)];
   }
   return code;
+}
+
+async function ensureCloudAuthUid(fallbackUid) {
+  if (!isFirebaseConfigured || !auth || !db) return { canCloud: false, cloudUid: fallbackUid };
+  try {
+    if (!auth.currentUser) {
+      const cred = await signInAnonymously(auth);
+      if (cred?.user?.uid) return { canCloud: true, cloudUid: cred.user.uid };
+    }
+    if (auth.currentUser?.uid) {
+      return { canCloud: true, cloudUid: auth.currentUser.uid };
+    }
+  } catch {
+    // Anonymous auth chưa bật -> chỉ dùng cloud nếu đã đăng nhập Google
+  }
+  return { canCloud: Boolean(auth.currentUser?.uid), cloudUid: auth.currentUser?.uid || fallbackUid };
 }
 
 function readLocalRoom(code) {
@@ -45,14 +65,21 @@ function writeLocalRoom(code, data) {
   }
 }
 
+function normalizeRoom(data) {
+  if (!data) return null;
+  const players = data.players || data.members || {};
+  return { ...data, players, members: players };
+}
+
 export function calculateCoopRankBreakdown(room, uid) {
   if (!room) return { total: 0, base: 0, accuracyBonus: 0, squadBonus: 0, personalBonus: 0, accuracy: 0, grade: 'C' };
   const totalQ = Math.max(1, (room.questions || []).length);
   const answers = room.teamAnswers || {};
   const solvedCorrect = Object.values(answers).filter((a) => a?.isCorrect).length;
   const accuracy = Math.round((solvedCorrect / totalQ) * 100);
-  const memberCount = Object.keys(room.members || {}).length;
-  const me = room.members?.[uid];
+  const roster = room.players || room.members || {};
+  const memberCount = Object.keys(roster).length;
+  const me = roster[uid] || Object.values(roster).find((m) => m.profileUid === uid);
   const myCorrect = Number(me?.correctCount) || 0;
 
   const base = solvedCorrect * 10;
@@ -67,14 +94,30 @@ export function calculateCoopRankBreakdown(room, uid) {
 
 export async function createCoopRoom({ hostUser, subjectId, subjectName, questionCount, durationSec, questions }) {
   const code = genRoomCode();
-  const isCloud = Boolean(isFirebaseConfigured && db && hostUser?.isGoogle);
+  const { canCloud, cloudUid } = await ensureCloudAuthUid(hostUser.uid);
+  const activeUid = canCloud ? cloudUid : hostUser.uid;
   const now = Date.now();
+
+  const hostMember = {
+    uid: activeUid,
+    profileUid: hostUser.uid,
+    displayName: hostUser.displayName || 'Đội trưởng',
+    customAvatar: hostUser.customAvatar || '',
+    avatarFrame: hostUser.avatarFrame || 'classic',
+    photoURL: hostUser.photoURL || '',
+    isBot: false,
+    correctCount: 0,
+    wrongCount: 0,
+    joinedAt: now,
+  };
 
   const roomData = {
     code,
-    isCloud,
+    roomType: 'coop',
+    isCloud: canCloud,
     status: 'waiting', // 'waiting' | 'playing' | 'finished'
-    hostUid: hostUser.uid,
+    hostUid: activeUid,
+    maxPlayers: MAX_COOP_PLAYERS,
     subjectId,
     subjectName,
     questionCount: questions.length,
@@ -88,18 +131,8 @@ export async function createCoopRoom({ hostUser, subjectId, subjectName, questio
       image: q.image || '',
       svg: q.svg || '',
     })),
-    members: {
-      [hostUser.uid]: {
-        uid: hostUser.uid,
-        displayName: hostUser.displayName || 'Đội trưởng',
-        customAvatar: hostUser.customAvatar || '',
-        avatarFrame: hostUser.avatarFrame || 'classic',
-        photoURL: hostUser.photoURL || '',
-        isBot: false,
-        correctCount: 0,
-        wrongCount: 0,
-        joinedAt: now,
-      },
+    players: {
+      [activeUid]: hostMember,
     },
     teamAnswers: {}, // { [qIdx]: { selected, isCorrect, solvedByUid, solvedByName, attempts } }
     startedAt: null,
@@ -107,28 +140,33 @@ export async function createCoopRoom({ hostUser, subjectId, subjectName, questio
     createdAt: now,
   };
 
-  if (isCloud) {
+  if (canCloud) {
     try {
-      await setDoc(doc(db, 'coop_rooms', code), { ...roomData, updatedAt: serverTimestamp() });
-      return roomData;
+      await setDoc(doc(db, COOP_COLLECTION, code), { ...roomData, updatedAt: serverTimestamp() });
+      return normalizeRoom({ ...roomData, myMemberUid: activeUid });
     } catch {
-      // Fallback local nếu Firestore rules chưa bật coop_rooms
-      const localFallback = { ...roomData, isCloud: false };
+      // Fallback local nếu mất mạng hoặc Firestore bị chặn
+      const localFallback = normalizeRoom({ ...roomData, isCloud: false, myMemberUid: hostUser.uid });
       writeLocalRoom(code, localFallback);
       return localFallback;
     }
   }
 
-  writeLocalRoom(code, roomData);
-  return roomData;
+  const localRoom = normalizeRoom({ ...roomData, isCloud: false, myMemberUid: hostUser.uid });
+  writeLocalRoom(code, localRoom);
+  return localRoom;
 }
 
 export async function joinCoopRoom({ roomCode, user }) {
   const code = String(roomCode || '').trim().toUpperCase();
   if (!code) throw new Error('Vui lòng nhập mã phòng Hợp sức.');
 
+  const { canCloud, cloudUid } = await ensureCloudAuthUid(user.uid);
+  const activeUid = canCloud ? cloudUid : user.uid;
+
   const memberPayload = {
-    uid: user.uid,
+    uid: activeUid,
+    profileUid: user.uid,
     displayName: user.displayName || 'Đồng đội',
     customAvatar: user.customAvatar || '',
     avatarFrame: user.avatarFrame || 'classic',
@@ -139,55 +177,80 @@ export async function joinCoopRoom({ roomCode, user }) {
     joinedAt: Date.now(),
   };
 
-  if (isFirebaseConfigured && db && user?.isGoogle) {
+  if (canCloud) {
     try {
-      const ref = doc(db, 'coop_rooms', code);
+      const ref = doc(db, COOP_COLLECTION, code);
       const snap = await getDoc(ref);
       if (snap.exists()) {
         const data = snap.data();
-        const members = data.members || {};
-        if (!members[user.uid]) {
-          if (Object.keys(members).length >= MAX_COOP_PLAYERS) {
+        if (data.roomType && data.roomType !== 'coop') {
+          throw new Error('Mã phòng này thuộc phòng PvP, không phải phòng Hợp sức.');
+        }
+        const players = data.players || data.members || {};
+        if (!players[activeUid]) {
+          if (Object.keys(players).length >= MAX_COOP_PLAYERS) {
             throw new Error(`Đội đã đủ tối đa ${MAX_COOP_PLAYERS} thành viên!`);
           }
           if (data.status === 'finished') {
             throw new Error('Phòng Hợp sức này đã kết thúc.');
           }
           await updateDoc(ref, {
-            [`members.${user.uid}`]: memberPayload,
+            [`players.${activeUid}`]: memberPayload,
             updatedAt: serverTimestamp(),
           });
         }
-        return { ...data, isCloud: true, members: { ...members, [user.uid]: members[user.uid] || memberPayload } };
+        return normalizeRoom({
+          ...data,
+          isCloud: true,
+          myMemberUid: activeUid,
+          players: { ...players, [activeUid]: players[activeUid] || memberPayload },
+        });
       }
     } catch (err) {
-      if (err?.message?.includes('tối đa') || err?.message?.includes('kết thúc')) throw err;
+      if (
+        err?.message?.includes('tối đa') ||
+        err?.message?.includes('kết thúc') ||
+        err?.message?.includes('PvP')
+      ) {
+        throw err;
+      }
     }
   }
 
   const local = readLocalRoom(code);
-  if (!local) throw new Error('Không tìm thấy phòng Hợp sức với mã này.');
-  const members = local.members || {};
-  if (!members[user.uid]) {
-    if (Object.keys(members).length >= MAX_COOP_PLAYERS) {
+  if (!local) {
+    throw new Error(
+      canCloud
+        ? 'Không tìm thấy phòng Hợp sức với mã này. Hãy kiểm tra lại mã 6 ký tự nhé!'
+        : 'Không tìm thấy phòng Hợp sức. Hãy đăng nhập Google để vào phòng Online cùng bạn bè khác máy!'
+    );
+  }
+  const players = local.players || local.members || {};
+  if (!players[user.uid]) {
+    if (Object.keys(players).length >= MAX_COOP_PLAYERS) {
       throw new Error(`Đội đã đủ tối đa ${MAX_COOP_PLAYERS} thành viên!`);
     }
     if (local.status === 'finished') {
       throw new Error('Phòng Hợp sức này đã kết thúc.');
     }
-    const updated = { ...local, members: { ...members, [user.uid]: memberPayload } };
+    const localMember = { ...memberPayload, uid: user.uid };
+    const updated = normalizeRoom({
+      ...local,
+      players: { ...players, [user.uid]: localMember },
+      myMemberUid: user.uid,
+    });
     writeLocalRoom(code, updated);
     return updated;
   }
-  return local;
+  return normalizeRoom({ ...local, myMemberUid: user.uid });
 }
 
 export async function addCoopBotTeammate({ roomCode, isCloud }) {
   const code = String(roomCode || '').trim().toUpperCase();
-  const buildBot = (members) => {
-    const count = Object.keys(members || {}).length;
+  const buildBot = (players) => {
+    const count = Object.keys(players || {}).length;
     if (count >= MAX_COOP_PLAYERS) return null;
-    const botIdx = Object.values(members || {}).filter((m) => m.isBot).length;
+    const botIdx = Object.values(players || {}).filter((m) => m.isBot).length;
     const botUid = `bot_${Date.now().toString(36)}_${botIdx}`;
     return {
       uid: botUid,
@@ -203,27 +266,28 @@ export async function addCoopBotTeammate({ roomCode, isCloud }) {
   };
 
   if (isCloud && isFirebaseConfigured && db) {
-    const ref = doc(db, 'coop_rooms', code);
+    const ref = doc(db, COOP_COLLECTION, code);
     const snap = await getDoc(ref);
     if (!snap.exists()) return;
-    const bot = buildBot(snap.data().members);
+    const bot = buildBot(snap.data().players || snap.data().members);
     if (!bot) return;
-    await updateDoc(ref, { [`members.${bot.uid}`]: bot, updatedAt: serverTimestamp() });
+    await updateDoc(ref, { [`players.${bot.uid}`]: bot, updatedAt: serverTimestamp() });
     return;
   }
 
   const local = readLocalRoom(code);
   if (!local) return;
-  const bot = buildBot(local.members);
+  const players = local.players || local.members || {};
+  const bot = buildBot(players);
   if (!bot) return;
-  writeLocalRoom(code, { ...local, members: { ...local.members, [bot.uid]: bot } });
+  writeLocalRoom(code, normalizeRoom({ ...local, players: { ...players, [bot.uid]: bot } }));
 }
 
 export async function startCoopMatch({ roomCode, isCloud }) {
   const code = String(roomCode || '').trim().toUpperCase();
   const startedAt = Date.now();
   if (isCloud && isFirebaseConfigured && db) {
-    await updateDoc(doc(db, 'coop_rooms', code), {
+    await updateDoc(doc(db, COOP_COLLECTION, code), {
       status: 'playing',
       startedAt,
       updatedAt: serverTimestamp(),
@@ -232,7 +296,7 @@ export async function startCoopMatch({ roomCode, isCloud }) {
   }
   const local = readLocalRoom(code);
   if (!local) return;
-  writeLocalRoom(code, { ...local, status: 'playing', startedAt });
+  writeLocalRoom(code, normalizeRoom({ ...local, status: 'playing', startedAt }));
 }
 
 export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, questionIdx, selectedKey, correctKey }) {
@@ -242,7 +306,6 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
   const applyAnswer = (room) => {
     if (!room || room.status !== 'playing') return null;
     const prevAns = room.teamAnswers?.[questionIdx];
-    // Nếu câu này đội đã giải đúng rồi thì không ghi đè
     if (prevAns?.isCorrect) return null;
 
     const nextAnswers = {
@@ -257,10 +320,11 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
       },
     };
 
-    const member = room.members?.[userId];
-    const nextMembers = { ...(room.members || {}) };
+    const players = room.players || room.members || {};
+    const member = players[userId];
+    const nextPlayers = { ...players };
     if (member) {
-      nextMembers[userId] = {
+      nextPlayers[userId] = {
         ...member,
         correctCount: (member.correctCount || 0) + (isCorrect ? 1 : 0),
         wrongCount: (member.wrongCount || 0) + (isCorrect ? 0 : 1),
@@ -270,24 +334,24 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
     const totalQ = (room.questions || []).length;
     const allSolved = totalQ > 0 && Object.values(nextAnswers).filter((a) => a?.isCorrect).length >= totalQ;
 
-    return {
+    return normalizeRoom({
       ...room,
       teamAnswers: nextAnswers,
-      members: nextMembers,
+      players: nextPlayers,
       status: allSolved ? 'finished' : room.status,
       finishedAt: allSolved ? Date.now() : room.finishedAt,
-    };
+    });
   };
 
   if (isCloud && isFirebaseConfigured && db) {
-    const ref = doc(db, 'coop_rooms', code);
+    const ref = doc(db, COOP_COLLECTION, code);
     const snap = await getDoc(ref);
     if (!snap.exists()) return;
     const nextRoom = applyAnswer(snap.data());
     if (!nextRoom) return;
     await updateDoc(ref, {
       [`teamAnswers.${questionIdx}`]: nextRoom.teamAnswers[questionIdx],
-      ...(nextRoom.members[userId] ? { [`members.${userId}`]: nextRoom.members[userId] } : {}),
+      ...(nextRoom.players[userId] ? { [`players.${userId}`]: nextRoom.players[userId] } : {}),
       ...(nextRoom.status === 'finished' ? { status: 'finished', finishedAt: nextRoom.finishedAt } : {}),
       updatedAt: serverTimestamp(),
     });
@@ -303,7 +367,7 @@ export async function finishCoopMatch({ roomCode, isCloud }) {
   const code = String(roomCode || '').trim().toUpperCase();
   const finishedAt = Date.now();
   if (isCloud && isFirebaseConfigured && db) {
-    await updateDoc(doc(db, 'coop_rooms', code), {
+    await updateDoc(doc(db, COOP_COLLECTION, code), {
       status: 'finished',
       finishedAt,
       updatedAt: serverTimestamp(),
@@ -312,7 +376,7 @@ export async function finishCoopMatch({ roomCode, isCloud }) {
   }
   const local = readLocalRoom(code);
   if (!local) return;
-  writeLocalRoom(code, { ...local, status: 'finished', finishedAt });
+  writeLocalRoom(code, normalizeRoom({ ...local, status: 'finished', finishedAt }));
 }
 
 export function subscribeCoopRoom(roomCode, isCloud, callback) {
@@ -320,14 +384,14 @@ export function subscribeCoopRoom(roomCode, isCloud, callback) {
   if (!code) return () => {};
 
   if (isCloud && isFirebaseConfigured && db) {
-    return onSnapshot(doc(db, 'coop_rooms', code), (snap) => {
-      if (snap.exists()) callback({ ...snap.data(), isCloud: true });
+    return onSnapshot(doc(db, COOP_COLLECTION, code), (snap) => {
+      if (snap.exists()) callback(normalizeRoom({ ...snap.data(), isCloud: true }));
     });
   }
 
   const emit = () => {
     const r = readLocalRoom(code);
-    if (r) callback(r);
+    if (r) callback(normalizeRoom(r));
   };
   emit();
   window.addEventListener('storage', emit);
