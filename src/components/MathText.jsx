@@ -1,5 +1,20 @@
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import katex from 'katex';
+
+const HTML_CACHE = new Map();
+const MAX_CACHE_SIZE = 3000;
+
+function getCachedLatexHtml(rawText, multiline) {
+  const key = `${multiline ? 'M' : 'I'}:${rawText ?? ''}`;
+  const cached = HTML_CACHE.get(key);
+  if (cached !== undefined) return cached;
+  const rendered = renderRichLatexToHtml(rawText, multiline);
+  if (HTML_CACHE.size >= MAX_CACHE_SIZE) {
+    HTML_CACHE.clear();
+  }
+  HTML_CACHE.set(key, rendered);
+  return rendered;
+}
 
 function escapeHtml(text) {
   return text
@@ -144,9 +159,11 @@ function renderRichLatexToHtml(rawText, multiline = false) {
   return finalHtml;
 }
 
-export default function MathText({ text, multiline = false, className = '' }) {
-  const html = useMemo(() => renderRichLatexToHtml(text, multiline), [text, multiline]);
+function MathText({ text, multiline = false, className = '' }) {
+  const html = useMemo(() => getCachedLatexHtml(text, multiline), [text, multiline]);
   const Tag = multiline ? 'div' : 'span';
 
   return <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
+
+export default memo(MathText);

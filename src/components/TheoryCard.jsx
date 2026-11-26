@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { BookMarked, ChevronDown, ChevronUp } from 'lucide-react';
 import MathText from './MathText';
 
-export default function TheoryCard({ theory }) {
+function TheoryCard({ theory }) {
   const [open, setOpen] = useState(true);
   if (!theory) return null;
 
@@ -185,3 +185,5 @@ export default function TheoryCard({ theory }) {
     </section>
   );
 }
+
+export default memo(TheoryCard);

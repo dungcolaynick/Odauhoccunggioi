@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback, useDeferredValue, lazy, Suspense } from 'react';
 import {
   BookOpen,
   Clock,
@@ -35,10 +35,11 @@ import {
 import QuestionCard from './components/QuestionCard';
 import TheoryCard from './components/TheoryCard';
 import MieuOngAn from './components/MieuOngAn';
-import AuthNameModal from './components/AuthNameModal';
-import LeaderboardModal from './components/LeaderboardModal';
-import PkBattleModal from './components/PkBattleModal';
-import PvpArenaModal from './components/PvpArenaModal';
+
+const AuthNameModal = lazy(() => import('./components/AuthNameModal'));
+const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
+const PkBattleModal = lazy(() => import('./components/PkBattleModal'));
+const PvpArenaModal = lazy(() => import('./components/PvpArenaModal'));
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
 
@@ -137,10 +138,14 @@ export default function App() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [chapterFilter, setChapterFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [autoShowSolution, setAutoShowSolution] = useState(true);
   const [globalShowSolutions, setGlobalShowSolutions] = useState(null);
 
   const [progress, setProgress] = useState(() => loadSavedProgress());
+  const modeRef = useRef(mode);
+  const userRef = useRef(null);
+  modeRef.current = mode;
 
   // Câu truyền cảm hứng chuyển động mượt mà với nhiều hiệu ứng khác nhau
   const [quoteIdx, setQuoteIdx] = useState(0);
@@ -148,6 +153,7 @@ export default function App() {
 
   // Tài khoản, Xếp hạng & Đấu trường PK / PvP
   const [user, setUser] = useState(null);
+  userRef.current = user;
   const [authReady, setAuthReady] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [pendingArena, setPendingArena] = useState(null); // 'pk' | 'pvp' | null
@@ -384,7 +390,7 @@ export default function App() {
 
   const filteredQuestions = useMemo(() => {
     if (!activeExam) return [];
-    const qLower = searchQuery.trim().toLowerCase();
+    const qLower = deferredSearchQuery.trim().toLowerCase();
 
     return activeExam.questions.filter((q) => {
       if (chapterFilter !== 'all' && q.chapter !== chapterFilter) return false;
@@ -401,42 +407,48 @@ export default function App() {
       if (statusFilter === 'flagged' && !rec?.flagged) return false;
 
       if (qLower) {
-        const hay = `câu ${q.number} ${q.question} ${(q.options || []).join(' ')}`.toLowerCase();
+        const hay = q.searchHaystack || `câu ${q.number} ${q.question} ${(q.options || []).join(' ')}`.toLowerCase();
         if (!hay.includes(qLower)) return false;
       }
 
       return true;
     });
-  }, [activeExam, progress, statusFilter, chapterFilter, searchQuery]);
+  }, [activeExam, progress, statusFilter, chapterFilter, deferredSearchQuery]);
 
-  const handleOpenSubject = (subjectId) => {
-    setSelectedSubjectId(subjectId);
-    const hasFinal = exams.some((e) => e.subjectId === subjectId && e.termId === 'cuoi_ky');
-    const hasMid = exams.some((e) => e.subjectId === subjectId && e.termId === 'giua_ky');
-    setSelectedTermId(hasFinal || !hasMid ? 'cuoi_ky' : 'giua_ky');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleOpenSubject = useCallback(
+    (subjectId) => {
+      setSelectedSubjectId(subjectId);
+      const hasFinal = exams.some((e) => e.subjectId === subjectId && e.termId === 'cuoi_ky');
+      const hasMid = exams.some((e) => e.subjectId === subjectId && e.termId === 'giua_ky');
+      setSelectedTermId(hasFinal || !hasMid ? 'cuoi_ky' : 'giua_ky');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [exams]
+  );
 
-  const handleSelectOption = (qUid, optionKey, correctAnswer) => {
-    const wasAlreadyRewarded = Boolean(progress[qUid]?.rewarded);
+  const handleSelectOption = useCallback((qUid, optionKey, correctAnswer) => {
     const isNowCorrect = optionKey === correctAnswer;
+    const isPractice = modeRef.current === 'practice';
+    const currentUser = userRef.current;
 
-    if (mode === 'practice' && isNowCorrect && !wasAlreadyRewarded && user) {
-      recordUserStats(user, { deltaScore: POINTS.PRACTICE_CORRECT }).then((u) => {
-        if (u) setUser(u);
-      });
-    }
-
-    setProgress((prev) => ({
-      ...prev,
-      [qUid]: {
-        ...prev[qUid],
-        selected: optionKey,
-        isCorrect: isNowCorrect,
-        rewarded: wasAlreadyRewarded || (mode === 'practice' && isNowCorrect),
-      },
-    }));
-  };
+    setProgress((prev) => {
+      const wasAlreadyRewarded = Boolean(prev[qUid]?.rewarded);
+      if (isPractice && isNowCorrect && !wasAlreadyRewarded && currentUser) {
+        recordUserStats(currentUser, { deltaScore: POINTS.PRACTICE_CORRECT }).then((u) => {
+          if (u) setUser(u);
+        });
+      }
+      return {
+        ...prev,
+        [qUid]: {
+          ...prev[qUid],
+          selected: optionKey,
+          isCorrect: isNowCorrect,
+          rewarded: wasAlreadyRewarded || (isPractice && isNowCorrect),
+        },
+      };
+    });
+  }, []);
 
   const handleSwitchMode = (nextMode) => {
     if (nextMode === mode) return;
@@ -467,7 +479,7 @@ export default function App() {
   };
   submitExamRef.current = handleSubmitExam;
 
-  const handleClearAnswer = (qUid) => {
+  const handleClearAnswer = useCallback((qUid) => {
     setProgress((prev) => {
       const next = { ...prev };
       if (!next[qUid]) return prev;
@@ -476,9 +488,9 @@ export default function App() {
       else next[qUid] = rest;
       return next;
     });
-  };
+  }, []);
 
-  const handleMarkEssay = (qUid, status) => {
+  const handleMarkEssay = useCallback((qUid, status) => {
     setProgress((prev) => ({
       ...prev,
       [qUid]: {
@@ -486,9 +498,9 @@ export default function App() {
         essayStatus: status,
       },
     }));
-  };
+  }, []);
 
-  const handleToggleFlag = (qUid) => {
+  const handleToggleFlag = useCallback((qUid) => {
     setProgress((prev) => ({
       ...prev,
       [qUid]: {
@@ -496,7 +508,7 @@ export default function App() {
         flagged: !prev[qUid]?.flagged,
       },
     }));
-  };
+  }, []);
 
   const handleResetCurrentExam = () => {
     if (!activeExam) return;
@@ -1221,65 +1233,67 @@ export default function App() {
         </main>
       )}
 
-      {/* Cửa sổ Đăng nhập / Đặt tên (z-[70] — luôn mở trước PK/PvP nếu chưa đăng nhập) */}
-      {showAuthModal && (
-        <AuthNameModal
-          user={user}
-          pendingActionLabel={
-            pendingArena === 'pk'
-              ? 'Đấu trường PK 1v1'
-              : pendingArena === 'pvp'
-                ? 'Phòng PvP Nhóm'
-                : ''
-          }
-          onUserChange={(u) => setUser(u)}
-          onClose={(loggedInProfile) => {
-            setShowAuthModal(false);
-            const target = pendingArena;
-            setPendingArena(null);
-            const activeProfile = loggedInProfile || user;
-            if (activeProfile && target === 'pk') {
-              setShowPkModal(true);
-            } else if (activeProfile && target === 'pvp') {
-              setShowPvpModal(true);
+      {/* Cửa sổ Đăng nhập / Đặt tên & các Modal tải lười (lazy-load) */}
+      <Suspense fallback={null}>
+        {showAuthModal && (
+          <AuthNameModal
+            user={user}
+            pendingActionLabel={
+              pendingArena === 'pk'
+                ? 'Đấu trường PK 1v1'
+                : pendingArena === 'pvp'
+                  ? 'Phòng PvP Nhóm'
+                  : ''
             }
-          }}
-        />
-      )}
+            onUserChange={(u) => setUser(u)}
+            onClose={(loggedInProfile) => {
+              setShowAuthModal(false);
+              const target = pendingArena;
+              setPendingArena(null);
+              const activeProfile = loggedInProfile || user;
+              if (activeProfile && target === 'pk') {
+                setShowPkModal(true);
+              } else if (activeProfile && target === 'pvp') {
+                setShowPvpModal(true);
+              }
+            }}
+          />
+        )}
 
-      {showLeaderboardModal && (
-        <LeaderboardModal currentUser={user} onClose={() => setShowLeaderboardModal(false)} />
-      )}
+        {showLeaderboardModal && (
+          <LeaderboardModal currentUser={user} onClose={() => setShowLeaderboardModal(false)} />
+        )}
 
-      {showPkModal && (
-        <PkBattleModal
-          user={user}
-          exams={exams}
-          initialRoomCode={initialPkCode}
-          onNeedAuth={() => {
-            setShowPkModal(false);
-            setPendingArena('pk');
-            setShowAuthModal(true);
-          }}
-          onUserUpdated={(u) => setUser(u)}
-          onClose={() => setShowPkModal(false)}
-        />
-      )}
+        {showPkModal && (
+          <PkBattleModal
+            user={user}
+            exams={exams}
+            initialRoomCode={initialPkCode}
+            onNeedAuth={() => {
+              setShowPkModal(false);
+              setPendingArena('pk');
+              setShowAuthModal(true);
+            }}
+            onUserUpdated={(u) => setUser(u)}
+            onClose={() => setShowPkModal(false)}
+          />
+        )}
 
-      {showPvpModal && (
-        <PvpArenaModal
-          user={user}
-          exams={exams}
-          initialRoomCode={initialPvpCode}
-          onNeedAuth={() => {
-            setShowPvpModal(false);
-            setPendingArena('pvp');
-            setShowAuthModal(true);
-          }}
-          onUserUpdated={(u) => setUser(u)}
-          onClose={() => setShowPvpModal(false)}
-        />
-      )}
+        {showPvpModal && (
+          <PvpArenaModal
+            user={user}
+            exams={exams}
+            initialRoomCode={initialPvpCode}
+            onNeedAuth={() => {
+              setShowPvpModal(false);
+              setPendingArena('pvp');
+              setShowAuthModal(true);
+            }}
+            onUserUpdated={(u) => setUser(u)}
+            onClose={() => setShowPvpModal(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

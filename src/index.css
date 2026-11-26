@@ -40,6 +40,12 @@
   padding: 0.25rem 0;
 }
 
+/* Bỏ qua layout/paint cho các câu hỏi nằm ngoài màn hình khi cuộn đề dài (100+ câu) */
+.question-card-opt {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
 /* Hiệu ứng chuyển màn hình mượt mà khi bấm vào từng môn */
 @keyframes viewFadeUp {
   0% {

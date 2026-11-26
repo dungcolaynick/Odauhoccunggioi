@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { memo, useState, useEffect, useMemo, useRef } from 'react';
 import {
   X,
   Swords,
@@ -36,7 +36,7 @@ function formatSecs(s) {
   return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
 
-function QuestionVisuals({ question }) {
+const QuestionVisuals = memo(function QuestionVisuals({ question }) {
   const imageSrc = question.image || question.sharedImage || null;
   const svgMarkup = !imageSrc ? question.svg || question.sharedSvg || null : null;
   const imageCaption = question.imageCaption || question.sharedImageCaption || null;
@@ -120,7 +120,7 @@ function QuestionVisuals({ question }) {
       )}
     </>
   );
-}
+});
 
 export default function PkBattleModal({
   user,
@@ -750,7 +750,7 @@ export default function PkBattleModal({
                         <article
                           key={q.id}
                           id={`pk-q-${idx}`}
-                          className="scroll-mt-4 rounded-xl border-2 border-[#D5C7A9] bg-[#FAF7F0] p-4 sm:p-5"
+                          className="question-card-opt scroll-mt-4 rounded-xl border-2 border-[#D5C7A9] bg-[#FAF7F0] p-4 sm:p-5"
                         >
                           <div className="mb-3 flex items-center justify-between border-b border-[#EAE1CE] pb-2.5">
                             <span className="font-display rounded bg-[#1E3528] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FAF7F0]">

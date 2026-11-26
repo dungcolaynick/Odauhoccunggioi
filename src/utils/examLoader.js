@@ -157,6 +157,7 @@ export function loadAllExamData() {
               imageCaption: q.imageCaption || null,
               svg: normalizeSvgMarkup(q.svg),
               table: q.table || null,
+              searchHaystack: `câu ${qIdx + 1} ${q.question || ''} ${(q.options || []).join(' ')}`.toLowerCase(),
             };
           })
         : [];

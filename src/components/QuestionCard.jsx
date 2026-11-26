@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { memo, useState, useEffect, useMemo } from 'react';
 import {
   Bookmark,
   CheckCircle2,
@@ -12,7 +12,7 @@ import {
 import MathText from './MathText';
 import { parseOption } from '../utils/examLoader';
 
-export default function QuestionCard({
+function QuestionCard({
   question,
   record,
   mode,
@@ -28,6 +28,10 @@ export default function QuestionCard({
   const [showSolution, setShowSolution] = useState(false);
 
   const isMultipleChoice = question.type === 'trac_nghiem';
+  const parsedOptions = useMemo(
+    () => (isMultipleChoice && Array.isArray(question.options) ? question.options.map((opt, i) => parseOption(opt, i)) : []),
+    [isMultipleChoice, question.options]
+  );
   const selected = record?.selected ?? null;
   const isFlagged = Boolean(record?.flagged);
 
@@ -71,7 +75,7 @@ export default function QuestionCard({
   return (
     <article
       id={`q-${question.uid}`}
-      className={`scroll-mt-24 rounded-xl border-2 bg-[#FAF7F0] p-5 sm:p-6 transition-all ${cardBorder}`}
+      className={`question-card-opt scroll-mt-24 rounded-xl border-2 bg-[#FAF7F0] p-5 sm:p-6 transition-colors ${cardBorder}`}
     >
       {/* Header */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE1CE] pb-3">
@@ -226,10 +230,9 @@ export default function QuestionCard({
       )}
 
       {/* Trắc nghiệm */}
-      {isMultipleChoice && Array.isArray(question.options) && (
+      {isMultipleChoice && parsedOptions.length > 0 && (
         <div className="grid grid-cols-1 gap-2.5">
-          {question.options.map((optText, idx) => {
-            const { key, label } = parseOption(optText, idx);
+          {parsedOptions.map(({ key, label }) => {
             const isSelected = selected === key;
             const isAnswerKey = question.answer === key;
 
@@ -381,3 +384,5 @@ export default function QuestionCard({
     </article>
   );
 }
+
+export default memo(QuestionCard);

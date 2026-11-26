@@ -15,6 +15,21 @@ export default defineConfig(({ mode }) => ({
   build: {
     sourcemap: false,
     minify: 'esbuild',
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/data/') || id.includes('\\data\\')) {
+            return 'exam-data';
+          }
+          if (id.includes('node_modules')) {
+            if (id.includes('firebase')) return 'vendor-firebase';
+            if (id.includes('katex')) return 'vendor-katex';
+            if (id.includes('lucide-react')) return 'vendor-icons';
+            if (id.includes('react-dom') || id.includes('react')) return 'vendor-react';
+          }
+        },
+      },
+    },
   },
   esbuild:
     mode === 'production'
