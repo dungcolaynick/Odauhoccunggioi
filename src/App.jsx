@@ -33,6 +33,7 @@ import {
   getRankTier,
 } from './utils/rankSystem';
 import QuestionCard from './components/QuestionCard';
+import TheoryCard from './components/TheoryCard';
 import MieuOngAn from './components/MieuOngAn';
 import AuthNameModal from './components/AuthNameModal';
 import LeaderboardModal from './components/LeaderboardModal';
@@ -1082,6 +1083,10 @@ export default function App() {
                     )}
                   </div>
                 </div>
+
+                {mode === 'practice' && activeExam?.theory && (
+                  <TheoryCard key={activeExam.uid} theory={activeExam.theory} />
+                )}
 
                 {filteredQuestions.length === 0 ? (
                   <div className="rounded-2xl border-2 border-[#D5C7A9] bg-[#FAF7F0] p-10 text-center text-sm font-medium text-[#5C6352]">

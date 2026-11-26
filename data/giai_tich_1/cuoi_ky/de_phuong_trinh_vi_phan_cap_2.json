@@ -1,0 +1,1365 @@
+[
+  {
+    "exam_id": "PTVP_CAP_2",
+    "exam_title": "Bài Phương trình vi phân cấp 2",
+    "subject_id": "giai_tich_1",
+    "term_id": "cuoi_ky",
+    "duration": 90,
+    "theory": {
+      "title": "Lý thuyết và phương pháp giải Phương trình vi phân cấp 2",
+      "general_form": "Phương trình vi phân tuyến tính cấp 2 hệ số hằng: $a y'' + b y' + c y = f(x)$ ($a \\neq 0$)",
+      "step_1": {
+        "title": "Bước 1: Tìm nghiệm tổng quát $y_{tn}$ của phương trình thuần nhất $a y'' + b y' + c y = 0$",
+        "characteristic_equation": "Xét phương trình đặc trưng: $a k^2 + b k + c = 0$. Tìm 2 nghiệm $k_1, k_2$:",
+        "cases": [
+          {
+            "condition": "$k_1, k_2$ là hai nghiệm thực phân biệt ($k_1 \\neq k_2$)",
+            "general_solution": "$y_{tn} = C_1 e^{k_1 x} + C_2 e^{k_2 x}$"
+          },
+          {
+            "condition": "$k_1, k_2$ là nghiệm thực kép ($k_1 = k_2 = k$)",
+            "general_solution": "$y_{tn} = C_1 e^{k x} + C_2 x e^{k x} = (C_1 + C_2 x) e^{k x}$"
+          },
+          {
+            "condition": "Nghiệm phức liên hợp dạng $k = \\alpha \\pm \\beta i$",
+            "general_solution": "$y_{tn} = C_1 e^{\\alpha x} \\cos(\\beta x) + C_2 e^{\\alpha x} \\sin(\\beta x) = e^{\\alpha x} \\left(C_1 \\cos(\\beta x) + C_2 \\sin(\\beta x)\\right)$"
+          }
+        ]
+      },
+      "step_2": {
+        "title": "Bước 2: Tìm một nghiệm riêng $y_r$ của phương trình không thuần nhất bằng phương pháp hệ số bất định",
+        "case_1": {
+          "form_f": "$f(x) = e^{\\alpha x} P_n(x)$ ($P_n(x)$ là đa thức bậc $n$)",
+          "form_yr": "$y_r = e^{\\alpha x} x^s Q_n(x)$",
+          "parameters": [
+            "• $s = 0$ nếu $\\alpha$ không phải là nghiệm của phương trình đặc trưng ($a k^2 + bk + c = 0$).",
+            "• $s = 1$ nếu $\\alpha$ là nghiệm đơn của phương trình đặc trưng (tức $\\alpha = k_1$ hoặc $\\alpha = k_2$).",
+            "• $s = 2$ nếu $\\alpha$ là nghiệm kép của phương trình đặc trưng (tức $\\alpha = k_1 = k_2$).",
+            "• $Q_n(x)$ là đa thức cùng bậc $n$ với $P_n(x)$:",
+            "  - Bậc 0: $Q(x) = A$",
+            "  - Bậc 1: $Q(x) = A x + B$",
+            "  - Bậc 2: $Q(x) = A x^2 + B x + C$"
+          ]
+        },
+        "case_2": {
+          "form_f": "$f(x) = e^{\\alpha x} \\left[ P_n(x) \\cos(\\beta x) + P_m(x) \\sin(\\beta x) \\right]$",
+          "form_yr": "$y_r = e^{\\alpha x} x^s \\left[ Q_k(x) \\cos(\\beta x) + R_k(x) \\sin(\\beta x) \\right]$",
+          "parameters": [
+            "• $s = 0$ nếu $\\alpha \\pm \\beta i$ không trùng với nghiệm nào của phương trình đặc trưng.",
+            "• $s = 1$ nếu $\\alpha \\pm \\beta i$ trùng với nghiệm của phương trình đặc trưng.",
+            "• $Q_k(x)$ và $R_k(x)$ là các đa thức cùng bậc $k = \\max(n, m)$ (bậc lớn nhất giữa $P_n(x)$ và $P_m(x)$).",
+            "• Lưu ý đặc biệt: Nếu $f(x) = a \\sin(\\beta x) + b \\cos(\\beta x)$ và $\\pm \\beta i$ không là nghiệm đặc trưng thì $y_r = A \\sin(\\beta x) + B \\cos(\\beta x)$."
+          ]
+        }
+      },
+      "step_3": {
+        "title": "Bước 3: Kết luận nghiệm tổng quát",
+        "formula": "$y_{tq} = y_{tn} + y_r$ (Nếu $f(x) = 0$ thì $y_{tq} = y_{tn}$)."
+      },
+      "important_notes": [
+        "Với phương trình $a y'' + b y' + c y = f(x)$, ba đồng nhất thức sau luôn thỏa mãn:",
+        "1) $a y_r'' + b y_r' + c y_r = f(x)$",
+        "2) $a y_{tn}'' + b y_{tn}' + c y_{tn} = 0$",
+        "3) $a y_{tq}'' + b y_{tq}' + c y_{tq} = f(x)$"
+      ]
+    },
+    "questions": [
+      {
+        "id": "PTVP2_Q001",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' - 12y' - 13y = (2 - x)e^x$.\n1. Tìm nghiệm thuần nhất của phương trình trên.\n2. Tìm nghiệm riêng của phương trình trên.\n3. Tìm nghiệm tổng quát của phương trình trên.",
+        "solution": "**Đáp số:**\n1. $y_{tn} = C_1 e^{13x} + C_2 e^{-x}$\n2. $y_r = e^x \\left(\\frac{1}{24} x - \\frac{29}{288}\\right)$\n3. $y = C_1 e^{13x} + C_2 e^{-x} + e^x \\left(\\frac{1}{24} x - \\frac{29}{288}\\right)$\n\n**Lời giải chi tiết:**\n1. Phương trình đặc trưng: $k^2 - 12k - 13 = 0 \\implies k_1 = 13, k_2 = -1$.\nSuy ra nghiệm thuần nhất: $y_{tn} = C_1 e^{13x} + C_2 e^{-x}$.\n\n2. Vế phải $f(x) = e^x (2 - x)$ có $\\alpha = 1$, không phải là nghiệm của phương trình đặc trưng nên $s = 0$.\nĐa thức bậc 1 nên nghiệm riêng có dạng: $y_r = e^x (Ax + B)$.\nĐạo hàm:\n$y_r' = e^x (Ax + B) + A e^x = e^x (Ax + A + B)$\n$y_r'' = e^x (Ax + B) + 2A e^x = e^x (Ax + 2A + B)$\nThế vào phương trình:\n$e^x (Ax + 2A + B) - 12 e^x (Ax + A + B) - 13 e^x (Ax + B) = (2 - x)e^x$\n$\\iff -24Ax + (-24B - 10A) = -x + 2$\nĐồng nhất hệ số:\n$$\\begin{cases} -24A = -1 \\\\ -24B - 10A = 2 \\end{cases} \\implies \\begin{cases} A = \\frac{1}{24} \\\\ B = -\\frac{29}{288} \\end{cases}$$\nVậy $y_r = e^x \\left(\\frac{1}{24} x - \\frac{29}{288}\\right)$.\n\n3. Nghiệm tổng quát của phương trình:\n$$y = y_{tn} + y_r = C_1 e^{13x} + C_2 e^{-x} + e^x \\left(\\frac{1}{24} x - \\frac{29}{288}\\right)$$"
+      },
+      {
+        "id": "PTVP2_Q002",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' + 4y = 2x e^{2x}$.\n1. Tìm nghiệm thuần nhất của phương trình.\n2. Tìm dạng nghiệm riêng của phương trình.\n3. Tìm dạng nghiệm của phương trình.",
+        "solution": "**Đáp số:**\n1. $y_{tn} = C_1 \\cos 2x + C_2 \\sin 2x$\n2. $y_r = e^{2x}(Ax + B)$\n3. $y = C_1 \\cos 2x + C_2 \\sin 2x + e^{2x}(Ax + B)$\n\n**Lời giải chi tiết:**\n1. Phương trình đặc trưng: $k^2 + 4 = 0 \\implies k = 0 \\pm 2i$.\nSuy ra $y_{tn} = C_1 \\cos 2x + C_2 \\sin 2x$.\n\n2. Vế phải $f(x) = 2x e^{2x}$ có $\\alpha = 2$ không là nghiệm của phương trình đặc trưng ($s = 0$).\nVì $P(x) = 2x$ là đa thức bậc 1 nên dạng nghiệm riêng là $y_r = e^{2x}(Ax + B)$.\n\n3. Dạng nghiệm tổng quát của phương trình:\n$$y = y_{tn} + y_r = C_1 \\cos 2x + C_2 \\sin 2x + e^{2x}(Ax + B)$$"
+      },
+      {
+        "id": "PTVP2_Q003",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' + 4y = 2 \\cos 3x - \\sin 3x$. Tìm nghiệm riêng của phương trình.",
+        "solution": "**Đáp số:**\n$y_r = -\\frac{2}{5} \\cos 3x + \\frac{1}{5} \\sin 3x$\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng: $k^2 + 4 = 0 \\implies k = \\pm 2i$.\nVế phải $f(x) = 2 \\cos 3x - \\sin 3x$ có $\\alpha \\pm \\beta i = \\pm 3i$, không trùng với nghiệm đặc trưng $\\pm 2i$ nên $s = 0$.\nDo đó nghiệm riêng có dạng: $y_r = A \\cos 3x + B \\sin 3x$.\nĐạo hàm:\n$y_r' = -3A \\sin 3x + 3B \\cos 3x$\n$y_r'' = -9A \\cos 3x - 9B \\sin 3x$\nThế vào phương trình ban đầu:\n$(-9A \\cos 3x - 9B \\sin 3x) + 4(A \\cos 3x + B \\sin 3x) = 2 \\cos 3x - \\sin 3x$\n$\\iff -5A \\cos 3x - 5B \\sin 3x = 2 \\cos 3x - \\sin 3x$\nĐồng nhất hệ số:\n$$\\begin{cases} -5A = 2 \\\\ -5B = -1 \\end{cases} \\implies \\begin{cases} A = -\\frac{2}{5} \\\\ B = \\frac{1}{5} \\end{cases}$$\nVậy $y_r = -\\frac{2}{5} \\cos 3x + \\frac{1}{5} \\sin 3x$."
+      },
+      {
+        "id": "PTVP2_Q004",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' + 3y' - 4y = 2e^{-x}$ (1). Với $C_1, C_2$ là các hằng số tùy ý, nghiệm tổng quát của phương trình thuần nhất $y'' + 3y' - 4y = 0$ là:",
+        "options": [
+          "A. $y_{tn} = C_1 e^x + C_2 e^{-4x}$",
+          "B. $y_{tn} = (C_1 \\sin(-4x) + C_2 \\cos(-4x)) e^{-x}$",
+          "C. $y_{tn} = C_1 e^{-x} + C_2 e^{-4x}$",
+          "D. $y_{tn} = C_1 e^x \\cos x + C_2 e^{-4x} \\sin(-4x)$",
+          "E. $y_{tn} = (C_1 + C_2 x) e^x$"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $k^2 + 3k - 4 = 0 \\implies k_1 = 1, k_2 = -4$.\nVì phương trình đặc trưng có 2 nghiệm thực phân biệt nên nghiệm tổng quát của phương trình thuần nhất là:\n$$y_{tn} = C_1 e^x + C_2 e^{-4x}$$"
+      },
+      {
+        "id": "PTVP2_Q005",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' + 3y' - 4y = 2e^{-x}$ (1). Với $A, B$ là các hằng số nào đó, nghiệm riêng của phương trình (1) tìm bằng phương pháp hệ số bất định có dạng:",
+        "options": [
+          "A. $A e^x$",
+          "B. $A x e^{-x}$",
+          "C. $A e^{-x}$",
+          "D. $A x e^x$",
+          "E. $(Ax + B)e^{-x}$"
+        ],
+        "answer": "C",
+        "solution": "Vế phải $f(x) = 2e^{-x}$ có $\\alpha = -1$ và $P(x) = 2$ (đa thức bậc 0).\nVì $\\alpha = -1$ không trùng với nghiệm nào của phương trình đặc trưng ($k_1 = 1, k_2 = -4$) nên số mũ $s = 0$.\nDo đó dạng nghiệm riêng là $y_r = A e^{-x}$."
+      },
+      {
+        "id": "PTVP2_Q006",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' + 3y' - 4y = 2e^{-x}$ (1). Với $C_1, C_2$ là các hằng số tùy ý, nghiệm tổng quát của phương trình (1) là:",
+        "options": [
+          "A. $y = C_1 e^x \\cos x + C_2 e^{-4x} \\sin(-4x) + \\frac{e^{-x}}{3}$",
+          "B. $y = C_1 e^{-x} + C_2 e^{-4x} - \\frac{e^{-x}}{3x}$",
+          "C. $y = C_1 e^x + C_2 x e^x + \\frac{e^{-x}}{3}$",
+          "D. $y = e^{-x} (C_1 \\sin(-4x) + C_2 \\cos(-4x)) + \\frac{e^{-x}}{3}$",
+          "E. $y = C_1 e^x + C_2 e^{-4x} - \\frac{e^{-x}}{3}$"
+        ],
+        "answer": "E",
+        "solution": "Ta tìm hằng số $A$ trong nghiệm riêng $y_r = A e^{-x}$:\n$y_r' = -A e^{-x},\\quad y_r'' = A e^{-x}$\nThế vào phương trình (1):\n$A e^{-x} + 3(-A e^{-x}) - 4(A e^{-x}) = 2e^{-x} \\iff -6A e^{-x} = 2e^{-x} \\implies A = -\\frac{1}{3}$\nDo đó $y_r = -\\frac{e^{-x}}{3}$.\nNghiệm tổng quát: $y = y_{tn} + y_r = C_1 e^x + C_2 e^{-4x} - \\frac{e^{-x}}{3}$."
+      },
+      {
+        "id": "PTVP2_Q007",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho $k$ là một hằng số. Biết rằng phương trình $y'' - 14y' + ky = 0$ có một nghiệm riêng dạng $y = e^{7x} (2\\cos x + 5\\sin x)$. Giá trị $k$ có thể là:",
+        "options": [
+          "A. 7",
+          "B. 50",
+          "C. 15",
+          "D. Không tồn tại $k$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Hàm số $y = e^{7x} (2\\cos x + 5\\sin x)$ là nghiệm của phương trình vi phân thuần nhất, điều này chứng tỏ phương trình đặc trưng $r^2 - 14r + k = 0$ phải nhận hai nghiệm phức liên hợp là $r = 7 \\pm i$.\nTheo định lý Viète về tích hai nghiệm:\n$$k = r_1 r_2 = (7 + i)(7 - i) = 7^2 - i^2 = 49 - (-1) = 50$$"
+      },
+      {
+        "id": "PTVP2_Q008",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Với một giá trị thực $m$, biết rằng phương trình $y'' - 22y' + my = 117x$ (1) có một nghiệm dạng $y = x + c$, với $c$ là hằng số nào đó. Nghiệm tổng quát của phương trình (1) là:",
+        "options": [
+          "A. $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$",
+          "B. $y = C_1 e^{13x} + C_2 x e^{9x} + x + \\frac{22}{117}$",
+          "C. $y = C_1 e^{-13x} + C_2 e^{-9x} + x + \\frac{22}{117}$",
+          "D. $y = C_1 e^{-13x} + C_2 x e^{-9x} + x + \\frac{22}{117}$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Vì $y = x + c$ là một nghiệm nên $y' = 1, y'' = 0$.\nThế vào phương trình (1):\n$0 - 22(1) + m(x + c) = 117x \\iff mx + (mc - 22) = 117x$\nĐồng nhất hệ số:\n$$\\begin{cases} m = 117 \\\\ mc - 22 = 0 \\end{cases} \\implies \\begin{cases} m = 117 \\\\ c = \\frac{22}{117} \\end{cases}$$\nPhương trình đặc trưng của phần thuần nhất: $r^2 - 22r + 117 = 0 \\implies r_1 = 13, r_2 = 9$.\nSuy ra $y_{tn} = C_1 e^{13x} + C_2 e^{9x}$.\nNghiệm tổng quát: $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$."
+      },
+      {
+        "id": "PTVP2_Q009",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' - 5y' - 24y = 2e^{3x}$ (1). Với $C_1, C_2$ là các hằng số tùy ý, nghiệm tổng quát của phương trình thuần nhất $y'' - 5y' - 24y = 0$ là:",
+        "options": [
+          "A. $y_{tn} = C_1 e^{-3x} + C_2 e^{8x}$",
+          "B. $y_{tn} = C_1 e^{3x} + C_2 e^{8x}$",
+          "C. $y_{tn} = (C_1 \\sin(8x) + C_2 \\cos(8x)) e^{3x}$",
+          "D. $y_{tn} = (C_1 + C_2 x) e^{-3x}$",
+          "E. $y_{tn} = C_1 e^{-3x} \\cos(-3x) + C_2 e^{8x} \\sin(8x)$"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $k^2 - 5k - 24 = 0 \\iff (k + 3)(k - 8) = 0 \\implies k_1 = -3, k_2 = 8$.\nDo đó nghiệm tổng quát thuần nhất là:\n$$y_{tn} = C_1 e^{-3x} + C_2 e^{8x}$$"
+      },
+      {
+        "id": "PTVP2_Q010",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' - 5y' - 24y = 2e^{3x}$ (1). Với $A, B$ là các hằng số nào đó, nghiệm riêng của phương trình (1) tìm bằng phương pháp hệ số bất định có dạng:",
+        "options": [
+          "A. $(Ax + B)e^{3x}$",
+          "B. $A e^{3x}$",
+          "C. $A x e^{-3x}$",
+          "D. $A e^{-3x}$",
+          "E. $A x e^{3x}$"
+        ],
+        "answer": "B",
+        "solution": "Vế phải $f(x) = 2e^{3x}$ có $\\alpha = 3$ và $P(x) = 2$ (bậc 0).\nSo sánh với nghiệm đặc trưng $k_1 = -3, k_2 = 8$, ta thấy $\\alpha = 3$ không trùng với nghiệm nào nên $s = 0$.\nVậy nghiệm riêng có dạng $y_r = A e^{3x}$."
+      },
+      {
+        "id": "PTVP2_Q011",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' - 5y' - 24y = 2e^{3x}$ (1). Với $C_1, C_2$ là các hằng số tùy ý, nghiệm tổng quát của phương trình (1) là:",
+        "options": [
+          "A. $y = e^{3x} (C_1 \\sin(8x) + C_2 \\cos(8x)) + \\frac{e^{3x}}{15}$",
+          "B. $y = C_1 e^{-3x} \\cos(-3x) + C_2 e^{8x} \\sin(8x) + \\frac{e^{3x}}{15}$",
+          "C. $y = C_1 e^{-3x} + C_2 x e^{-3x} + \\frac{e^{3x}}{15}$",
+          "D. $y = C_1 e^{3x} + C_2 e^{8x} - \\frac{e^{3x}}{15}$",
+          "E. $y = C_1 e^{-3x} + C_2 e^{8x} - \\frac{e^{3x}}{15}$"
+        ],
+        "answer": "E",
+        "solution": "Tìm nghiệm riêng dạng $y_r = A e^{3x}$:\n$y_r' = 3A e^{3x},\\quad y_r'' = 9A e^{3x}$\nThế vào (1):\n$9A e^{3x} - 5(3A e^{3x}) - 24(A e^{3x}) = 2e^{3x} \\iff -30A e^{3x} = 2e^{3x} \\implies A = -\\frac{2}{30} = -\\frac{1}{15}$\nVậy $y_r = -\\frac{e^{3x}}{15}$.\nNghiệm tổng quát:\n$$y = y_{tn} + y_r = C_1 e^{-3x} + C_2 e^{8x} - \\frac{e^{3x}}{15}$$"
+      },
+      {
+        "id": "PTVP2_Q012",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho phương trình vi phân $y'' - 10y' + (25 + a)y = 41x^2 - 20x + 2$. Biết phương trình có một nghiệm riêng dạng $x^2 + bx$, với $b$ là một hằng số nào đó. Tìm nghiệm tổng quát của phương trình.",
+        "options": [
+          "A. $C_1 e^{5x} \\cos(4x) + C_2 e^{5x} \\sin(4x) + x^2 - 2$",
+          "B. $C_1 e^{4x} \\cos(4x) + C_2 e^{4x} \\sin(5x) + x^2$",
+          "C. $C_1 e^{5x} \\cos(4x) + C_2 e^{5x} \\sin(4x) + x^2 - 25$",
+          "D. $C_1 e^{5x} \\cos(4x) + C_2 e^{5x} \\sin(4x) + x^2$",
+          "E. $C_1 e^{4x} \\cos(4x) + C_2 e^{4x} \\sin(4x) + x^2 - 20$"
+        ],
+        "answer": "D",
+        "solution": "Có $y_r = x^2 + bx \\implies y_r' = 2x + b,\\; y_r'' = 2$. Thế vào phương trình:\n$$2 - 10(2x + b) + (25 + a)(x^2 + bx) = 41x^2 - 20x + 2$$\nĐồng nhất hệ số hai vế:\n- Hệ số $x^2$: $25 + a = 41 \\implies a = 16$.\n- Hệ số $x$: $-20 + (25 + a)b = -20 \\implies 41b = 0 \\implies b = 0$.\n- Hệ số tự do: $2 - 10b = 2$ (thỏa mãn với $b = 0$).\nDo đó nghiệm riêng là $y_r = x^2$.\nPhương trình thuần nhất có $a = 16$: $y'' - 10y' + 41y = 0$.\nPhương trình đặc trưng: $r^2 - 10r + 41 = 0 \\implies r = 5 \\pm 4i$.\nSuy ra $y_{tn} = C_1 e^{5x} \\cos(4x) + C_2 e^{5x} \\sin(4x)$.\nNghiệm tổng quát là:\n$$y = C_1 e^{5x} \\cos(4x) + C_2 e^{5x} \\sin(4x) + x^2$$"
+      },
+      {
+        "id": "PTVP2_Q013",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho biết $y = 2x^2 e^{\\alpha x}$ là một nghiệm của phương trình vi phân $y'' - 4y' + 4y = 4e^{\\alpha x}$ (4). Tìm $\\alpha$.",
+        "options": [
+          "A. 1",
+          "B. 4",
+          "C. 5",
+          "D. 2",
+          "E. 3"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng: $k^2 - 4k + 4 = 0 \\iff (k - 2)^2 = 0 \\implies k = 2$ (nghiệm kép).\nVế phải $4e^{\\alpha x}$ có đa thức bậc 0. Nghiệm riêng có nhân tử $x^2$ ($y_r = 2x^2 e^{\\alpha x}$) khi và chỉ khi $\\alpha$ trùng với nghiệm kép của phương trình đặc trưng ($s = 2$). Do đó $\\alpha = 2$."
+      },
+      {
+        "id": "PTVP2_Q014",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho biết $y = 2x^2 e^{\\alpha x}$ là một nghiệm của phương trình vi phân $y'' - 4y' + 4y = 4e^{\\alpha x}$ (4). Tìm nghiệm tổng quát của phương trình (4).",
+        "options": [
+          "A. $y = C_1 + C_2 x e^{3x} + 2x^2 e^{3x}$",
+          "B. $y = C_1 + C_2 x e^{2x} + 2x^2 e^{2x}$",
+          "C. $y = C_1 + C_2 x e^{4x} + 2x^2 e^{4x}$",
+          "D. $y = C_1 + C_2 x e^{5x} + 2x^2 e^{5x}$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "E",
+        "solution": "Với $\\alpha = 2$, nghiệm thuần nhất là: $y_{tn} = (C_1 + C_2 x) e^{2x} = C_1 e^{2x} + C_2 x e^{2x}$.\nNghiệm riêng đã cho là $y_r = 2x^2 e^{2x}$.\nNghiệm tổng quát đúng phải là:\n$$y = C_1 e^{2x} + C_2 x e^{2x} + 2x^2 e^{2x}$$\nCác phương án A, B, C, D đều viết thiếu nhân tử $e^{2x}$ ở hằng số $C_1$ (chỉ ghi $C_1$), do đó đáp án chính xác là E (Các câu khác sai)."
+      },
+      {
+        "id": "PTVP2_Q015",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải các phương trình vi phân sau:\na) $y'' - 5y' + 6y = 0$\nb) $4y'' - 4y' + y = 0$\nc) $y'' - 2y' + 5y = 0$",
+        "solution": "**Đáp số:**\na) $y = C_1 e^{3x} + C_2 e^{2x}$\nb) $y = C_1 e^{x/2} + C_2 x e^{x/2}$\nc) $y = e^x (C_1 \\cos 2x + C_2 \\sin 2x)$\n\n**Lời giải chi tiết:**\na) Phương trình thuần nhất có phương trình đặc trưng $k^2 - 5k + 6 = 0 \\implies k_1 = 3, k_2 = 2$.\nVậy nghiệm là $y = C_1 e^{3x} + C_2 e^{2x}$.\n\nb) Phương trình đặc trưng $4k^2 - 4k + 1 = 0 \\iff (2k - 1)^2 = 0 \\implies k = 1/2$ (nghiệm kép).\nVậy nghiệm là $y = C_1 e^{x/2} + C_2 x e^{x/2}$.\n\nc) Phương trình đặc trưng $k^2 - 2k + 5 = 0 \\implies k = 1 \\pm 2i$.\nVậy nghiệm là $y = e^x (C_1 \\cos 2x + C_2 \\sin 2x)$."
+      },
+      {
+        "id": "PTVP2_Q016",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải các phương trình vi phân sau:\na) $y'' + 4y' - 5y = 1$\nb) $y'' - 3y' + 2y = x^2 + x + 1$\nc) $y'' + 4y' + 4y = e^{5x}$\nd) $y'' + y' - 2y = e^x$",
+        "solution": "**Đáp số:**\na) $y = C_1 e^x + C_2 e^{-5x} - \\frac{1}{5}$\nb) $y = C_1 e^{2x} + C_2 e^x + 0.5x^2 + 2x + 3$\nc) $y = C_1 e^{-2x} + C_2 x e^{-2x} + \\frac{1}{49} e^{5x}$\nd) $y = C_1 e^{-2x} + C_2 e^x + \\frac{1}{3} x e^x$\n\n**Lời giải chi tiết:**\na) $k^2 + 4k - 5 = 0 \\implies k = 1, k = -5 \\implies y_{tn} = C_1 e^x + C_2 e^{-5x}$. $f(x) = 1 \\implies y_r = A$, thế vào được $-5A = 1 \\implies A = -1/5$. Vậy $y = C_1 e^x + C_2 e^{-5x} - 1/5$.\n\nb) $k^2 - 3k + 2 = 0 \\implies k = 2, k = 1 \\implies y_{tn} = C_1 e^{2x} + C_2 e^x$. $y_r = Ax^2 + Bx + C$, thế vào đồng nhất hệ số tìm được $A = 0.5, B = 2, C = 3$. Vậy $y = C_1 e^{2x} + C_2 e^x + 0.5x^2 + 2x + 3$.\n\nc) $k^2 + 4k + 4 = 0 \\implies k = -2$ (kép) $\\implies y_{tn} = C_1 e^{-2x} + C_2 x e^{-2x}$. $y_r = A e^{5x}$, thế vào: $(25 + 20 + 4)A = 1 \\implies A = 1/49$. Vậy $y = C_1 e^{-2x} + C_2 x e^{-2x} + \\frac{1}{49}e^{5x}$.\n\nd) $k^2 + k - 2 = 0 \\implies k = -2, k = 1 \\implies y_{tn} = C_1 e^{-2x} + C_2 e^x$. Vì $\\alpha = 1$ là nghiệm đơn nên $y_r = A x e^x$, thế vào phương trình rút gọn được $3A = 1 \\implies A = 1/3$. Vậy $y = C_1 e^{-2x} + C_2 e^x + \\frac{1}{3}x e^x$."
+      },
+      {
+        "id": "PTVP2_Q017",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải các phương trình vi phân sau:\\ne) $y'' + 3y' + 2y = 5e^{-x}$\nf) $y'' + y = \\cos x$\\ng) $y'' - y = e^x (2x + 1)$\nh) $y'' - 2y' = e^x (x^2 + x - 3)$\\ni) $y'' - 4y' + 4y = x + e^{2x}$",
+        "solution": "**Đáp số:**\ne) $y = C_1 e^{-2x} + C_2 e^{-x} + 5x e^{-x}$\nf) $y = C_1 \\cos x + C_2 \\sin x + 0.5 x \\sin x$\\ng) $y = C_1 e^{-x} + C_2 e^x + 0.5x^2 e^x$\nh) $y = C_1 e^{2x} + C_2 + e^x (-x^2 - x + 1)$\\ni) $y = C_1 e^{2x} + C_2 x e^{2x} + \\frac{1}{4} x + \\frac{1}{4} + \\frac{1}{2} x^2 e^{2x}$\n\n**Lời giải chi tiết:**\ne) $k^2 + 3k + 2 = 0 \\implies k = -2, -1$. $\\alpha = -1$ là nghiệm đơn $\\implies y_r = Axe^{-x} \\implies A = 5$. Vậy $y = C_1 e^{-2x} + C_2 e^{-x} + 5x e^{-x}$.\n\nf) $k^2 + 1 = 0 \\implies k = \\pm i$. $\\pm i$ trùng nghiệm đặc trưng $\\implies y_r = x(A\\cos x + B\\sin x)$. Thế vào được $-2A\\sin x + 2B\\cos x = \\cos x \\implies A = 0, B = 0.5$. Vậy $y = C_1\\cos x + C_2\\sin x + 0.5x\\sin x$.\n\\ng) $k^2 - 1 = 0 \\implies k = \\pm 1$. $\\alpha = 1$ là nghiệm đơn $\\implies y_r = x e^x (Ax + B) = e^x (Ax^2 + Bx)$. Đồng nhất hệ số: $A = 0.5, B = 0$. Vậy $y = C_1 e^{-x} + C_2 e^x + 0.5x^2 e^x$.\n\nh) $k^2 - 2k = 0 \\implies k = 2, 0$. $\\alpha = 1$ không là nghiệm $\\implies y_r = e^x (Ax^2 + Bx + C)$. Thế vào tìm được $A = -1, B = -1, C = 1$. Vậy $y = C_1 e^{2x} + C_2 + e^x (-x^2 - x + 1)$.\n\\ni) $k^2 - 4k + 4 = 0 \\implies k = 2$ (kép). Dùng nguyên lý chồng chất nghiệm:\n- $f_1(x) = x \\implies y_{r1} = Ax + B = \\frac{1}{4}x + \\frac{1}{4}$.\n- $f_2(x) = e^{2x} \\implies y_{r2} = A x^2 e^{2x} = \\frac{1}{2} x^2 e^{2x}$.\nVậy $y = C_1 e^{2x} + C_2 x e^{2x} + \\frac{1}{4}x + \\frac{1}{4} + \\frac{1}{2}x^2 e^{2x}$."
+      },
+      {
+        "id": "PTVP2_Q018",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải các hệ phương trình vi phân sau:\na) $\\begin{cases} x' = -x + 8y \\\\ y' = x + y \\end{cases}$\nb) $\\begin{cases} x' = 2x - y \\\\ y' = y - 2x - 18t \\end{cases}$, biết $x(0) = 2, y(0) = -1$\nc) $\\begin{cases} x' = 4x - 3y + \\sin t \\\\ y' = 2x - y - 2\\cos t \\end{cases}$",
+        "solution": "**Đáp số:**\na) $x = 2C_1 e^{3t} - 4C_2 e^{-3t},\\; y = C_1 e^{3t} + C_2 e^{-3t}$\nb) $x = \\frac{7}{3}e^{3t} - \\frac{1}{3} - 3t^2 - 2t,\\; y = -\\frac{7}{3}e^{3t} - \\frac{2}{3} - 6t^2 + 2t + 2$\nc) $x = \\frac{3}{2}C_1 e^{2t} + C_2 e^t + \\cos t - 2\\sin t,\\; y = C_1 e^{2t} + C_2 e^t + 2\\cos t - 2\\sin t$\n\n**Lời giải chi tiết:**\na) Từ PT (2): $x = y' - y \\implies x' = y'' - y'$. Thay vào PT (1):\n$y'' - y' = -(y' - y) + 8y \\iff y'' - 9y = 0$.\n$k^2 - 9 = 0 \\implies y = C_1 e^{3t} + C_2 e^{-3t}$.\nSuy ra $x = y' - y = (3C_1 e^{3t} - 3C_2 e^{-3t}) - (C_1 e^{3t} + C_2 e^{-3t}) = 2C_1 e^{3t} - 4C_2 e^{-3t}$.\n\nb) Từ PT (1): $y = 2x - x' \\implies y' = 2x' - x''$. Thay vào PT (2):\n$2x' - x'' = (2x - x') - 2x - 18t \\iff x'' - 3x' = 18t$.\nGiải phương trình tìm được $x(t) = C_1 e^{3t} + C_2 - 3t^2 - 2t$ và $y = 2x - x' = -C_1 e^{3t} + 2C_2 - 6t^2 + 2t + 2$.\nTừ điều kiện đầu $x(0) = 2, y(0) = -1 \\implies C_1 = 7/3, C_2 = -1/3$.\n\nc) Từ PT (2): $x = \\frac{y' + y + 2\\cos t}{2}$. Thay vào PT (1) thu gọn được:\n$y'' - 3y' + 2y = 8\\cos t + 4\\sin t$.\nNghiệm thuần nhất: $y_{tn} = C_1 e^{2t} + C_2 e^t$. Nghiệm riêng: $y_r = 2\\cos t - 2\\sin t$.\nSuy ra $y(t) = C_1 e^{2t} + C_2 e^t + 2\\cos t - 2\\sin t$, và tìm được $x(t) = \\frac{3}{2}C_1 e^{2t} + C_2 e^t + \\cos t - 2\\sin t$."
+      },
+      {
+        "id": "PTVP2_Q019",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm nghiệm phương trình $3y'' + y' - 2y = 0$ thỏa điều kiện $y(0) = 0, y'(0) = 5/3$.",
+        "options": [
+          "A. $y = e^{3x/2} + e^{-x}$",
+          "B. $y = e^{2x/3} - e^{-x}$",
+          "C. Các câu khác sai",
+          "D. $y = e^{2x/3} + e^{-x}$",
+          "E. $y = e^{3x/2} - e^{-x}$"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng: $3k^2 + k - 2 = 0 \\implies k_1 = 2/3, k_2 = -1$.\nNghiệm tổng quát: $y = C_1 e^{2x/3} + C_2 e^{-x}$.\nĐiều kiện đầu:\n$$\\begin{cases} y(0) = C_1 + C_2 = 0 \\\\ y'(0) = \\frac{2}{3} C_1 - C_2 = \\frac{5}{3} \\end{cases} \\implies \\begin{cases} C_1 = 1 \\\\ C_2 = -1 \\end{cases}$$\nVậy nghiệm là $y = e^{2x/3} - e^{-x}$."
+      },
+      {
+        "id": "PTVP2_Q020",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho phương trình $y'' - 2y' + 5y = \\cos x$. Với $C_1, C_2$ là các hằng số tùy ý và $A, B$ là các số thực nào đó, nghiệm của phương trình có dạng:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $y = C_1 e^x \\cos 2x + C_2 e^x \\sin 2x + A\\cos x + B\\sin x$",
+          "C. $y = C_1 e^{2x} \\cos x + C_2 e^{2x} \\sin x + Ax\\cos 2x + Bx\\sin 2x$",
+          "D. $y = C_1 e^x \\cos 2x + C_2 e^x \\sin 2x + Ax\\cos x + Bx\\sin x$",
+          "E. $y = C_1 e^{2x} \\cos x + C_2 e^{2x} \\sin x + A\\cos x + B\\sin x$"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng: $k^2 - 2k + 5 = 0 \\implies k = 1 \\pm 2i$.\nSuy ra $y_{tn} = e^x (C_1 \\cos 2x + C_2 \\sin 2x)$.\nVế phải $f(x) = \\cos x$ có số phức $\\pm i$ không trùng nghiệm đặc trưng $1 \\pm 2i$ nên $s = 0$, nghiệm riêng có dạng $y_r = A\\cos x + B\\sin x$.\nVậy $y = e^x (C_1 \\cos 2x + C_2 \\sin 2x) + A\\cos x + B\\sin x$."
+      },
+      {
+        "id": "PTVP2_Q021",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho phương trình $y'' + 4y = 2xe^{2x}$, dạng nghiệm riêng của phương trình khi dùng phương pháp hệ số bất định là:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $y = (ax + b)e^{2x};\\; a, b \\in \\mathbb{R}$",
+          "C. $y = x(ax + b)e^{2x};\\; a, b \\in \\mathbb{R}$",
+          "D. $y = x^2(ax + b)e^{2x};\\; a, b \\in \\mathbb{R}$",
+          "E. $y = axe^{2x};\\; a \\in \\mathbb{R}$"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng: $k^2 + 4 = 0 \\implies k = \\pm 2i$.\nVế phải $2xe^{2x}$ có $\\alpha = 2$ không phải nghiệm đặc trưng $\\implies s = 0$.\nĐa thức bậc 1 nên dạng nghiệm riêng là $y_r = (ax + b)e^{2x}$."
+      },
+      {
+        "id": "PTVP2_Q022",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Hàm số nào là nghiệm của phương trình $y'' + 4y' = 0$ với điều kiện $y(1) = -3, y'(1) = 1$?",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $-\\frac{1}{4} e^{-4x} - \\frac{11}{4}$",
+          "C. $4e^{-4x} - \\frac{11}{4}$",
+          "D. $-\\frac{1}{4} e^{4-4x} - \\frac{11}{4}$",
+          "E. $-\\frac{1}{4} e^{4-4x} - \\frac{11}{4} e^4$"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng: $k^2 + 4k = 0 \\implies k = -4, k = 0 \\implies y = C_1 e^{-4x} + C_2$.\nĐạo hàm: $y' = -4C_1 e^{-4x}$.\nĐiều kiện đầu:\n$$\\begin{cases} y(1) = C_1 e^{-4} + C_2 = -3 \\\\ y'(1) = -4C_1 e^{-4} = 1 \\end{cases} \\implies \\begin{cases} C_1 = -\\frac{1}{4} e^4 \\\\ C_2 = -3 - \\left(-\\frac{1}{4}\\right) = -\\frac{11}{4} \\end{cases}$$\nSuy ra $y = -\\frac{1}{4} e^4 e^{-4x} - \\frac{11}{4} = -\\frac{1}{4} e^{4-4x} - \\frac{11}{4}$."
+      },
+      {
+        "id": "PTVP2_Q023",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Biết $e^{2x} \\left(\\frac{4}{5} x - \\frac{28}{25}\\right)$ là một nghiệm riêng của phương trình $2y'' - y' - y = 4xe^{2x}$, nghiệm tổng quát của phương trình này là:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $C_1 e^x + C_2 e^{2x} + e^{2x} \\left(\\frac{4}{5}x - \\frac{28}{25}\\right)$",
+          "C. $C_1 e^x + C_2 e^{-x/2} + e^{2x} \\left(\\frac{4}{5}x - \\frac{28}{25}\\right)$",
+          "D. $C_1 e^x + C_2 e^{-x/2} + e^{2x} \\left(4x - \\frac{28}{5}\\right)$",
+          "E. $C_1 e^x + C_2 e^{-x/2} + e^{2x} \\left(\\frac{4}{5}x - \\frac{28}{25}\\right)$"
+        ],
+        "answer": "E",
+        "solution": "Phương trình đặc trưng: $2k^2 - k - 1 = 0 \\implies k_1 = 1, k_2 = -1/2$.\nSuy ra nghiệm thuần nhất là: $y_{tn} = C_1 e^x + C_2 e^{-x/2}$.\nNghiệm tổng quát: $y = y_{tn} + y_r = C_1 e^x + C_2 e^{-x/2} + e^{2x} \\left(\\frac{4}{5}x - \\frac{28}{25}\\right)$."
+      },
+      {
+        "id": "PTVP2_Q024",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Hàm số $y = 2e^{5x}$ không phải là nghiệm của phương trình nào?",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $y'' - 9y' + 20y = 0$",
+          "C. $y'' + 7y' + 10y = 0$",
+          "D. $y'' - 25y = 0$",
+          "E. $2y'' - 13y' + 15y = 0$"
+        ],
+        "answer": "C",
+        "solution": "Với $y = 2e^{5x} \\implies y' = 10e^{5x}, y'' = 50e^{5x}$.\nThế vào từng phương án:\n- B: $50 - 9(10) + 20(2) = 0$ (thỏa)\n- C: $50 + 7(10) + 10(2) = 140 \\neq 0$ (không thỏa)\n- D: $50 - 25(2) = 0$ (thỏa)\n- E: $2(50) - 13(10) + 15(2) = 0$ (thỏa)\nVậy phương trình ở C không nhận $y = 2e^{5x}$ làm nghiệm."
+      },
+      {
+        "id": "PTVP2_Q025",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Nghiệm riêng của phương trình $y'' - 2y' - 8y = 3 - 32x$ được tìm bằng phương pháp hệ số bất định là:",
+        "options": [
+          "A. $4x - \\frac{11}{8}$",
+          "B. $\\frac{x}{2} - \\frac{11}{8}$",
+          "C. $2x + \\frac{5}{8}$",
+          "D. $-x - \\frac{5}{8}$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng $k^2 - 2k - 8 = 0 \\implies k = 4, k = -2$.\nVì $\\alpha = 0$ không là nghiệm đặc trưng nên $y_r = Ax + B$.\n$y_r' = A, y_r'' = 0$.\nThế vào phương trình:\n$-2A - 8(Ax + B) = -32x + 3 \\iff -8Ax - 2A - 8B = -32x + 3$\n$$\\implies \\begin{cases} -8A = -32 \\\\ -2A - 8B = 3 \\end{cases} \\implies \\begin{cases} A = 4 \\\\ B = -\\frac{11}{8} \\end{cases}$$\nVậy $y_r = 4x - \\frac{11}{8}$."
+      },
+      {
+        "id": "PTVP2_Q026",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Khi dùng phương pháp hệ số bất định tìm nghiệm riêng $y^*(x)$ của phương trình vi phân $y'' - 12y' - 13y = (2 - x)e^x$, ta được hàm số nào dưới đây?",
+        "options": [
+          "A. $e^x \\left(\\frac{1}{24} x - \\frac{29}{288}\\right)$",
+          "B. $e^x \\left(\\frac{1}{288} x - \\frac{19}{288}\\right)$",
+          "C. $-e^x \\left(\\frac{1}{24} x - \\frac{19}{288}\\right)$",
+          "D. $\\frac{1}{288} e^x$"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $k^2 - 12k - 13 = 0 \\implies k_1 = 13, k_2 = -1$.\nVế phải $f(x) = (2 - x)e^x$ có $\\alpha = 1$, không trùng với nghiệm đặc trưng nên $s = 0$.\nNghiệm riêng có dạng $y_r = e^x(Ax + B)$.\nĐạo hàm:\n$y_r' = e^x(Ax + A + B)$\n$y_r'' = e^x(Ax + 2A + B)$\nThế vào phương trình:\n$e^x(Ax + 2A + B) - 12e^x(Ax + A + B) - 13e^x(Ax + B) = (2 - x)e^x$\n$\\iff -24Ax + (-24B - 10A) = -x + 2$\nĐồng nhất hệ số:\n$$\\begin{cases} -24A = -1 \\\\ -24B - 10A = 2 \\end{cases} \\implies \\begin{cases} A = \\frac{1}{24} \\\\ B = -\\frac{29}{288} \\end{cases}$$\nVậy $y^*(x) = e^x\\left(\\frac{1}{24}x - \\frac{29}{288}\\right)$."
+      },
+      {
+        "id": "PTVP2_Q027",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $C_1, C_2$ là các hằng số tùy ý, công thức nào sau đây mô tả nghiệm tổng quát của phương trình vi phân $y'' - 3y' = 2x$?",
+        "options": [
+          "A. $C_1 + C_2 e^{3x} + Ax^2 + Bx$, với $A, B$ là các hằng số nào đó.",
+          "B. $C_1 + C_2 e^{-3x} + Ax^2$, với $A$ là hằng số nào đó.",
+          "C. $C_1 + C_2 e^{3x} + Ax + B$, với $A, B$ là các hằng số nào đó.",
+          "D. $C_1 + C_2 e^{-3x} + Ax^2 + B$, với $A, B$ là các hằng số nào đó."
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $k^2 - 3k = 0 \\implies k = 3$ hoặc $k = 0$.\nSuy ra nghiệm thuần nhất: $y_{tn} = C_1 + C_2 e^{3x}$.\nVế phải $f(x) = 2x = 2x e^{0x}$ có $\\alpha = 0$ là nghiệm đơn của phương trình đặc trưng ($s = 1$).\nDo đó nghiệm riêng có dạng:\n$$y_r = x(Ax + B) = Ax^2 + Bx$$\nNghiệm tổng quát: $y = y_{tn} + y_r = C_1 + C_2 e^{3x} + Ax^2 + Bx$."
+      },
+      {
+        "id": "PTVP2_Q028",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Hàm số $y = 3x e^{-2x}$ là nghiệm của phương trình vi phân nào dưới đây?",
+        "options": [
+          "A. $y'' + 5y' + 6y = 0$",
+          "B. $y' + xy = 0$",
+          "C. $y' - 3x e^{-2x} = 0$",
+          "D. $y'' + 4y' + 4y = 0$"
+        ],
+        "answer": "D",
+        "solution": "Hàm số $y = 3x e^{-2x}$ có dạng $C_2 x e^{kx}$ với $k = -2$. Dạng nghiệm này xuất hiện khi phương trình đặc trưng có nghiệm kép $k = -2$, tức $(k + 2)^2 = k^2 + 4k + 4 = 0$, tương ứng với phương trình vi phân $y'' + 4y' + 4y = 0$.\nThử lại trực tiếp:\n$y' = 3(e^{-2x} - 2xe^{-2x}) = 3e^{-2x}(1 - 2x)$\n$y'' = 3[-2e^{-2x}(1 - 2x) - 2e^{-2x}] = 3e^{-2x}(4x - 4)$\nThay vào D: $3e^{-2x}[(4x - 4) + 4(1 - 2x) + 4x] = 3e^{-2x}(0) = 0$ (thỏa mãn)."
+      },
+      {
+        "id": "PTVP2_Q029",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Hàm số $y = 2e^{-2x} + 3$ là nghiệm của phương trình nào dưới đây?",
+        "options": [
+          "A. $y'' + 2y' = 0$",
+          "B. $y'' + 2y = 0$",
+          "C. $y'' - 2y' = 0$",
+          "D. $y'' - 2y = 0$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Hàm $y = 2e^{-2x} + 3 = 2e^{-2x} + 3e^{0x}$ là tổ hợp tuyến tính của $e^{-2x}$ và $e^{0x}$, ứng với phương trình đặc trưng có 2 nghiệm $k_1 = -2$ và $k_2 = 0$:\n$$k(k + 2) = 0 \\iff k^2 + 2k = 0$$\nPhương trình vi phân tương ứng là $y'' + 2y' = 0$."
+      },
+      {
+        "id": "PTVP2_Q030",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Công thức nào sau đây mô tả đúng dạng nghiệm của phương trình $y'' - 14y' + 49y = xe^{7x}$ (ở đây $A, B$ là những hằng số nào đó và $C_1, C_2$ là những hằng số tùy ý)?",
+        "options": [
+          "A. $e^{7x}(C_1 + C_2 x + Ax^3 + Bx^2)$",
+          "B. $e^{7x}(C_1 + C_2 x + Ax^2 + Bx)$",
+          "C. $e^{7x}(C_1 + C_2 x + Ax + B)$",
+          "D. $e^{7x}(C_1 + C_2 x^2 + Ax^3 + Bx)$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $k^2 - 14k + 49 = 0 \\iff (k - 7)^2 = 0 \\implies k = 7$ (nghiệm kép).\nNghiệm thuần nhất: $y_{tn} = (C_1 + C_2 x)e^{7x}$.\nVế phải $f(x) = xe^{7x}$ có $\\alpha = 7$ là nghiệm kép của phương trình đặc trưng ($s = 2$) và $P(x) = x$ (bậc 1).\nNghiệm riêng có dạng:\n$$y_r = x^2 e^{7x} (Ax + B) = e^{7x}(Ax^3 + Bx^2)$$\nNghiệm tổng quát: $y = y_{tn} + y_r = e^{7x}(C_1 + C_2 x + Ax^3 + Bx^2)$."
+      },
+      {
+        "id": "PTVP2_Q031",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Khi sử dụng phương pháp hệ số bất định, hàm số nào sau đây là nghiệm riêng của phương trình $y'' + 4y = 2\\cos(3x) - \\sin(3x)$?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $-\\frac{1}{4}\\cos(3x) + \\frac{1}{8}\\sin(3x)$",
+          "C. $-\\frac{1}{4}\\cos(3x)$",
+          "D. $\\frac{1}{8}\\sin(3x)$",
+          "E. $-\\frac{1}{4}\\cos(3x) - \\frac{1}{8}\\sin(3x)$"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $k^2 + 4 = 0 \\implies k = \\pm 2i$.\nVế phải $f(x) = 2\\cos 3x - \\sin 3x$ có $\\pm 3i \\neq \\pm 2i$ nên $s = 0$.\nNghiệm riêng có dạng: $y_r = A\\cos 3x + B\\sin 3x$.\n$y_r' = -3A\\sin 3x + 3B\\cos 3x$\n$y_r'' = -9A\\cos 3x - 9B\\sin 3x$\nThế vào phương trình:\n$-9A\\cos 3x - 9B\\sin 3x + 4(A\\cos 3x + B\\sin 3x) = 2\\cos 3x - \\sin 3x$\n$\\iff -5A\\cos 3x - 5B\\sin 3x = 2\\cos 3x - \\sin 3x$\n$$\\implies \\begin{cases} -5A = 2 \\\\ -5B = -1 \\end{cases} \\implies \\begin{cases} A = -\\frac{2}{5} \\\\ B = \\frac{1}{5} \\end{cases}$$\nVậy $y_r = -\\frac{2}{5}\\cos 3x + \\frac{1}{5}\\sin 3x$. Kết quả này không trùng với bất kỳ phương án B, C, D, E nào nên chọn A."
+      },
+      {
+        "id": "PTVP2_Q032",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải phương trình vi phân: $y'' - 2y' + 2y = (2x - 3)\\cos(2x) + 3\\sin(2x)$.",
+        "solution": "**Đáp số:**\n$y = e^x(C_1 \\cos x + C_2 \\sin x) + \\left(-\\frac{1}{5}x + \\frac{23}{50}\\right)\\cos(2x) + \\left(-\\frac{2}{5}x + \\frac{11}{50}\\right)\\sin(2x)$\n\n**Lời giải chi tiết:**\n1. Phương trình thuần nhất: $y'' - 2y' + 2y = 0$.\nPhương trình đặc trưng: $k^2 - 2k + 2 = 0 \\implies k = 1 \\pm i$.\nSuy ra: $y_{tn} = e^x(C_1 \\cos x + C_2 \\sin x)$.\n\n2. Tìm nghiệm riêng $y_r$:\nVế phải có $\\alpha \\pm \\beta i = 0 \\pm 2i \\neq 1 \\pm i$, đa thức bậc 1 nhân hàm lượng giác nên:\n$$y_r = (Ax + B)\\cos(2x) + (Cx + D)\\sin(2x)$$\nĐạo hàm bậc 1 và 2:\n$y_r' = [A + 2(Cx + D)]\\cos 2x + [C - 2(Ax + B)]\\sin 2x$\n$y_r'' = [4C - 4(Ax + B)]\\cos 2x - [4A + 4(Cx + D)]\\sin 2x$\nThế vào phương trình $y_r'' - 2y_r' + 2y_r = (2x - 3)\\cos 2x + 3\\sin 2x$ và đồng nhất hệ số theo $x\\cos 2x, \\cos 2x, x\\sin 2x, \\sin 2x$:\n$$\\begin{cases} -2A - 4C = 2 \\\\ -4A + 4C = 0 \\\\ -2A - 2B + 4C - 4D = -3 \\\\ -4A + 4B - 2C - 2D = 3 \\end{cases} \\implies \\begin{cases} A = -\\frac{1}{5} \\\\ C = -\\frac{2}{5} \\\\ B = \\frac{23}{50} \\\\ D = \\frac{11}{50} \\end{cases}$$\nDo đó:\n$$y_r = \\left(-\\frac{1}{5}x + \\frac{23}{50}\\right)\\cos(2x) + \\left(-\\frac{2}{5}x + \\frac{11}{50}\\right)\\sin(2x)$$\nVậy nghiệm tổng quát là $y = y_{tn} + y_r$."
+      },
+      {
+        "id": "PTVP2_Q033",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải phương trình vi phân: $y'' + 6y' + 9y = 12e^{3x}(3x - 2)$.",
+        "solution": "**Đáp số:**\n$y = C_1 e^{-3x} + C_2 x e^{-3x} + e^{3x}(x - 1)$\n\n**Lời giải chi tiết:**\n1. Phương trình đặc trưng: $k^2 + 6k + 9 = 0 \\iff (k + 3)^2 = 0 \\implies k = -3$ (kép).\nNghiệm thuần nhất: $y_{tn} = C_1 e^{-3x} + C_2 x e^{-3x}$.\n\n2. Tìm nghiệm riêng $y_r$:\nVế phải $f(x) = e^{3x}(36x - 24)$ có $\\alpha = 3 \\neq -3$ nên $s = 0$.\nNghiệm riêng có dạng: $y_r = e^{3x}(Ax + B)$.\nĐạo hàm:\n$y_r' = e^{3x}[3Ax + (A + 3B)]$\n$y_r'' = e^{3x}[9Ax + (6A + 9B)]$\nThế vào phương trình:\n$e^{3x}[36Ax + (12A + 36B)] = e^{3x}(36x - 24)$\n$$\\implies \\begin{cases} 36A = 36 \\\\ 12A + 36B = -24 \\end{cases} \\implies \\begin{cases} A = 1 \\\\ B = -1 \\end{cases}$$\nVậy $y_r = e^{3x}(x - 1)$.\nNghiệm tổng quát: $y = C_1 e^{-3x} + C_2 x e^{-3x} + e^{3x}(x - 1)$."
+      },
+      {
+        "id": "PTVP2_Q034",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải hệ phương trình vi phân sau bằng phương pháp khử:\n$$\\begin{cases} x'(t) = x - 4y + t + 2 & (1) \\\\ y'(t) = 2x - 5y + 2t^2 & (2) \\end{cases}$$",
+        "solution": "**Đáp số:**\n$\\begin{cases} x(t) = C_1 e^{-3t} + C_2 e^{-t} - \\frac{8}{3}t^2 + \\frac{79}{9}t - \\frac{169}{27} \\\\ y(t) = C_1 e^{-3t} + \\frac{1}{2}C_2 e^{-t} - \\frac{2}{3}t^2 + \\frac{34}{9}t - \\frac{88}{27} \\end{cases}$\n\n**Lời giải chi tiết:**\nTừ (1) rút ra: $y = \\frac{x - x' + t + 2}{4} \\implies y' = \\frac{x' - x'' + 1}{4}$.\nThế vào (2):\n$$\\frac{x' - x'' + 1}{4} = 2x - 5\\left(\\frac{x - x' + t + 2}{4}\\right) + 2t^2$$\n$$\\iff x' - x'' + 1 = 8x - 5x + 5x' - 5t - 10 + 8t^2$$\n$$\\iff x'' + 4x' + 3x = -8t^2 + 5t + 11$$\nPhương trình đặc trưng: $k^2 + 4k + 3 = 0 \\implies k = -1, k = -3$.\n$x_{tn} = C_1 e^{-3t} + C_2 e^{-t}$.\nTìm nghiệm riêng $x_r = At^2 + Bt + C$:\n$2A + 4(2At + B) + 3(At^2 + Bt + C) = -8t^2 + 5t + 11$\n$$\\implies \\begin{cases} 3A = -8 \\\\ 8A + 3B = 5 \\\\ 2A + 4B + 3C = 11 \\end{cases} \\implies \\begin{cases} A = -\\frac{8}{3} \\\\ B = \\frac{79}{9} \\\\ C = -\\frac{169}{27} \\end{cases}$$\nDo đó $x(t) = C_1 e^{-3t} + C_2 e^{-t} - \\frac{8}{3}t^2 + \\frac{79}{9}t - \\frac{169}{27}$.\nThay $x(t)$ và $x'(t)$ vào công thức $y = \\frac{x - x' + t + 2}{4}$ ta được:\n$$y(t) = C_1 e^{-3t} + \\frac{1}{2}C_2 e^{-t} - \\frac{2}{3}t^2 + \\frac{34}{9}t - \\frac{88}{27}$$"
+      },
+      {
+        "id": "PTVP2_Q035",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $x(t), y(t)$ là cặp nghiệm của hệ phương trình $\\begin{cases} x'(t) = 2x(t) + 3y(t) \\\\ y'(t) = 4x(t) + 6y(t) \\end{cases}$. $x(t)$ là nghiệm của phương trình vi phân cấp hai nào sau đây?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $x''(t) + 8x'(t) = 0$",
+          "C. $x''(t) + 8x'(t) + 7x(t) = 0$",
+          "D. $x''(t) - 8x'(t) + 7x(t) = 0$",
+          "E. $x''(t) - 8x'(t) = 0$"
+        ],
+        "answer": "E",
+        "solution": "Từ phương trình (1): $y = \\frac{x' - 2x}{3} \\implies y' = \\frac{x'' - 2x'}{3}$.\nThế vào phương trình (2):\n$$\\frac{x'' - 2x'}{3} = 4x + 6\\left(\\frac{x' - 2x}{3}\\right) = 4x + 2x' - 4x = 2x'$$\n$$\\iff x'' - 2x' = 6x' \\iff x'' - 8x' = 0$$"
+      },
+      {
+        "id": "PTVP2_Q036",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm $x(t)$ ở dạng nghiệm tổng quát của phương trình vi phân cấp hai vừa tìm được ở Câu 20 ($x'' - 8x' = 0$).",
+        "options": [
+          "A. $x(t) = C_1 e^{-7t} + C_2 e^{-t}$",
+          "B. Các câu khác sai.",
+          "C. $x(t) = C_1 + C_2 e^{8t}$",
+          "D. $x(t) = C_1 + C_2 e^{-8t}$",
+          "E. $x(t) = C_1 e^{7t} + C_2 e^t$"
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng: $r^2 - 8r = 0 \\iff r = 0$ hoặc $r = 8$.\nVì vế phải bằng 0 nên nghiệm tổng quát là:\n$$x(t) = C_1 e^{0t} + C_2 e^{8t} = C_1 + C_2 e^{8t}$$"
+      },
+      {
+        "id": "PTVP2_Q037",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với $x(t) = C_1 + C_2 e^{8t}$ vừa tìm được, hãy tìm $y(t)$.",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $y(t) = -\\frac{2}{3} C_1 e^t + 2C_2 e^{7t}$",
+          "C. $y(t) = -\\frac{2}{3} C_1 + 2C_2 e^{8t}$",
+          "D. $y(t) = -\\frac{1}{3} C_1 e^{-t} - 2C_2 e^{-7t}$",
+          "E. $y(t) = -\\frac{1}{3} C_1 - 2C_2 e^{-8t}$"
+        ],
+        "answer": "C",
+        "solution": "Có $x(t) = C_1 + C_2 e^{8t} \\implies x'(t) = 8C_2 e^{8t}$.\nThế vào biểu thức của $y(t)$:\n$$y(t) = \\frac{x' - 2x}{3} = \\frac{8C_2 e^{8t} - 2(C_1 + C_2 e^{8t})}{3} = -\\frac{2}{3} C_1 + 2C_2 e^{8t}$$"
+      },
+      {
+        "id": "PTVP2_Q038",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho biết $y = 2x^2 e^{\\alpha x}$ là một nghiệm của phương trình vi phân $y'' - 4y' + 4y = 4e^{\\alpha x}$ (4). Tìm $\\alpha$.",
+        "options": [
+          "A. 1",
+          "B. 4",
+          "C. 5",
+          "D. 2",
+          "E. 3"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng: $k^2 - 4k + 4 = 0 \\iff (k - 2)^2 = 0 \\implies k = 2$ (nghiệm kép).\nNghiệm riêng có dạng $x^2 e^{\\alpha x}$ khi và chỉ khi $\\alpha$ trùng với nghiệm kép của phương trình đặc trưng ($s = 2$). Do đó $\\alpha = 2$."
+      },
+      {
+        "id": "PTVP2_Q039",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm nghiệm tổng quát của phương trình $y'' - 4y' + 4y = 4e^{2x}$.",
+        "options": [
+          "A. $y = C_1 + C_2 x e^{3x} + 2x^2 e^{3x}$",
+          "B. $y = C_1 + C_2 x e^{2x} + 2x^2 e^{2x}$",
+          "C. $y = C_1 + C_2 x e^{4x} + 2x^2 e^{4x}$",
+          "D. $y = C_1 + C_2 x e^{5x} + 2x^2 e^{5x}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "E",
+        "solution": "Với $\\alpha = 2$, nghiệm thuần nhất là $y_{tn} = (C_1 + C_2 x)e^{2x} = C_1 e^{2x} + C_2 x e^{2x}$.\nNghiệm riêng là $y_r = 2x^2 e^{2x}$.\nNghiệm tổng quát phải là:\n$$y = C_1 e^{2x} + C_2 x e^{2x} + 2x^2 e^{2x}$$\nCác phương án A, B, C, D đều viết thiếu nhân tử $e^{2x}$ ở hằng số $C_1$ (chỉ ghi $C_1$), do đó đáp án chính xác là E (Các câu khác sai)."
+      },
+      {
+        "id": "PTVP2_Q040",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $y(x)$ thỏa mãn phương trình $y'' - 5y' = 2x^2 + 3$, $y(0) = 0, y'(0) = 0$. Tính $y(2)$.",
+        "options": [
+          "A. 2779.3682",
+          "B. 2783.3682",
+          "C. 2781.3682",
+          "D. 2782.3682",
+          "E. 2780.3682"
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng: $k^2 - 5k = 0 \\implies k = 0, k = 5 \\implies y_{tn} = C_1 + C_2 e^{5x}$.\nVì $\\alpha = 0$ là nghiệm đơn nên nghiệm riêng có dạng: $y_r = x(Ax^2 + Bx + C) = Ax^3 + Bx^2 + Cx$.\n$y_r' = 3Ax^2 + 2Bx + C,\\; y_r'' = 6Ax + 2B$.\nThế vào: $y_r'' - 5y_r' = -15Ax^2 + (6A - 10B)x + (2B - 5C) = 2x^2 + 3$.\n$$\\implies \\begin{cases} -15A = 2 \\\\ 6A - 10B = 0 \\\\ 2B - 5C = 3 \\end{cases} \\implies \\begin{cases} A = -\\frac{2}{15} \\\\ B = -\\frac{2}{25} \\\\ C = -\\frac{79}{125} \\end{cases}$$\nĐiều kiện đầu: $y(0) = C_1 + C_2 = 0 \\implies C_1 = -C_2$.\n$y'(0) = 5C_2 + C = 5C_2 - \\frac{79}{125} = 0 \\implies C_2 = \\frac{79}{625}, C_1 = -\\frac{79}{625}$.\nThay $x = 2$:\n$$y(2) = -\\frac{79}{625} + \\frac{79}{625}e^{10} - \\frac{2}{15}(8) - \\frac{2}{25}(4) - \\frac{79}{125}(2) \\approx 2781.3682$$"
+      },
+      {
+        "id": "PTVP2_Q041",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $y(x)$ thỏa mãn phương trình $y'' - 5y' - 14y = 0$, $y(0) = 7, y'(0) = 22$. Tính $y(1.14)$.",
+        "options": [
+          "A. 11689.0311",
+          "B. 11686.0311",
+          "C. 11688.0311",
+          "D. 11690.0311",
+          "E. 11687.0311"
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng: $k^2 - 5k - 14 = 0 \\implies k = 7$ hoặc $k = -2$.\nNghiệm tổng quát: $y = C_1 e^{7x} + C_2 e^{-2x}$.\n$y'(x) = 7C_1 e^{7x} - 2C_2 e^{-2x}$.\nĐiều kiện đầu:\n$$\\begin{cases} y(0) = C_1 + C_2 = 7 \\\\ y'(0) = 7C_1 - 2C_2 = 22 \\end{cases} \\implies \\begin{cases} C_1 = 4 \\\\ C_2 = 3 \\end{cases}$$\nDo đó $y(x) = 4e^{7x} + 3e^{-2x}$.\nTại $x = 1.14$: $y(1.14) = 4e^{7 \\times 1.14} + 3e^{-2 \\times 1.14} = 4e^{7.98} + 3e^{-2.28} \\approx 11688.0311$."
+      },
+      {
+        "id": "PTVP2_Q042",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $y(x) = axe^{5x}$ thỏa mãn phương trình $y'' - 12y' + 35y = -5.92e^{5x}$. Tìm giá trị của $a$.",
+        "options": [
+          "A. 0.96",
+          "B. 2.96",
+          "C. 1.96",
+          "D. 4.96",
+          "E. 3.96"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm của $y(x) = axe^{5x}$:\n$y' = ae^{5x} + 5axe^{5x} = a(1 + 5x)e^{5x}$\n$y'' = 5ae^{5x} + 5ae^{5x} + 25axe^{5x} = a(10 + 25x)e^{5x}$\nThế vào vế trái:\n$$y'' - 12y' + 35y = ae^{5x}[(10 + 25x) - 12(1 + 5x) + 35x] = ae^{5x}(10 - 12) = -2ae^{5x}$$\nTheo đề bài: $-2ae^{5x} = -5.92e^{5x} \\implies -2a = -5.92 \\implies a = 2.96$."
+      },
+      {
+        "id": "PTVP2_Q043",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải phương trình vi phân $y'' - 3y' - 108y = 0$.",
+        "solution": "**Đáp số:**\n$y = C_1 e^{12x} + C_2 e^{-9x}$\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng: $k^2 - 3k - 108 = 0 \\iff (k - 12)(k + 9) = 0 \\implies k_1 = 12, k_2 = -9$.\nDo phương trình thuần nhất và có hai nghiệm thực phân biệt nên nghiệm tổng quát là:\n$$y = C_1 e^{12x} + C_2 e^{-9x}$$"
+      },
+      {
+        "id": "PTVP2_Q044",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải phương trình vi phân $y'' - 26y' + 269y = 0$.",
+        "solution": "**Đáp số:**\n$y = e^{13x}(C_1 \\cos 10x + C_2 \\sin 10x)$\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng: $k^2 - 26k + 269 = 0$.\nBiệt thức: $\\Delta' = (-13)^2 - 269 = 169 - 269 = -100 = (10i)^2$.\nNghiệm phức: $k = 13 \\pm 10i$.\nSuy ra nghiệm tổng quát:\n$$y = e^{13x}(C_1 \\cos 10x + C_2 \\sin 10x)$$"
+      },
+      {
+        "id": "PTVP2_Q045",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải phương trình vi phân $y'' - 13y' + 40y = 80e^{13x}$.",
+        "solution": "**Đáp số:**\n$y = C_1 e^{5x} + C_2 e^{8x} + 2e^{13x}$\n\n**Lời giải chi tiết:**\n1. Phương trình thuần nhất: $k^2 - 13k + 40 = 0 \\iff (k - 5)(k - 8) = 0 \\implies k_1 = 5, k_2 = 8$.\n$y_{tn} = C_1 e^{5x} + C_2 e^{8x}$.\n\n2. Tìm nghiệm riêng $y_r$:\nVế phải $f(x) = 80e^{13x}$ có $\\alpha = 13$ không là nghiệm của phương trình đặc trưng ($s = 0$).\nNghiệm riêng có dạng $y_r = Ae^{13x}$.\n$y_r' = 13Ae^{13x},\\; y_r'' = 169Ae^{13x}$.\nThế vào phương trình:\n$(169 - 13 \\times 13 + 40)Ae^{13x} = 80e^{13x} \\iff 40Ae^{13x} = 80e^{13x} \\implies A = 2$.\nVậy $y_r = 2e^{13x}$.\n\n3. Nghiệm tổng quát: $y = C_1 e^{5x} + C_2 e^{8x} + 2e^{13x}$."
+      },
+      {
+        "id": "PTVP2_Q046",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Gọi $y_p$ là nghiệm riêng của phương trình $y'' - 6y' - 16y = -160x - 108$. Tính $y_p(2.9)$.",
+        "solution": "**Đáp số:**\n32\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng: $k^2 - 6k - 16 = 0 \\implies k = 8$ hoặc $k = -2$.\nVế phải là đa thức bậc 1 và $\\alpha = 0$ không là nghiệm đặc trưng ($s = 0$).\nNghiệm riêng có dạng: $y_p = Ax + B$.\n$y_p' = A,\\; y_p'' = 0$.\nThế vào phương trình:\n$-6A - 16(Ax + B) = -160x - 108 \\iff -16Ax - (6A + 16B) = -160x - 108$\n$$\\implies \\begin{cases} -16A = -160 \\\\ 6A + 16B = 108 \\end{cases} \\implies \\begin{cases} A = 10 \\\\ B = 3 \\end{cases}$$\nDo đó $y_p(x) = 10x + 3$.\nTại $x = 2.9$: $y_p(2.9) = 10(2.9) + 3 = 29 + 3 = 32$."
+      },
+      {
+        "id": "PTVP2_Q047",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Mạch điện RLC nối tiếp có $R = 8\\,\\Omega, L = 5\\text{ H}, C = 0.2\\text{ F}$ nối với nguồn $E(t) = 132\\sin(15t)\\text{ V}$ thoả mãn phương trình $L I''(t) + R I'(t) + \\frac{1}{C} I(t) = E'(t) = 132\\omega\\cos(\\omega t)$. Cho điều kiện đầu $I(0) = 0, I'(0) = 0$. Tính giá trị dòng điện tại $t = 3.9\\text{ s}$.",
+        "solution": "**Đáp số:**\n0.6948 A\n\n**Lời giải chi tiết:**\nThay các thông số vào phương trình:\n$5I'' + 8I' + 5I = 132(15)\\cos(15t) = 1980\\cos(15t)$.\n1. Phương trình đặc trưng: $5k^2 + 8k + 5 = 0 \\implies k = -0.8 \\pm 0.6i$.\n$I_{tn}(t) = e^{-0.8t}(C_1 \\cos 0.6t + C_2 \\sin 0.6t)$.\n\n2. Nghiệm riêng dạng $I_p = P\\cos 15t + Q\\sin 15t$:\n$I_p' = -15P\\sin 15t + 15Q\\cos 15t$\n$I_p'' = -225P\\cos 15t - 225Q\\sin 15t$\nThế vào phương trình và đồng nhất hệ số:\n$$\\begin{cases} (5 - 5 \\times 225)P + 8(15)Q = 1980 \\\\ -8(15)P + (5 - 5 \\times 225)Q = 0 \\end{cases} \\iff \\begin{cases} -1120P + 120Q = 1980 \\\\ -120P - 1120Q = 0 \\end{cases}$$\n$$\\implies P \\approx -1.7478, \\quad Q \\approx 0.1873$$\n3. Áp dụng điều kiện đầu:\n$I(0) = C_1 + P = 0 \\implies C_1 = -P \\approx 1.7478$.\n$I'(0) = -0.8C_1 + 0.6C_2 + 15Q = 0 \\implies C_2 = \\frac{0.8C_1 - 15Q}{0.6} \\approx -2.3512$.\nTại $t = 3.9\\text{ s}$:\n$I(3.9) = e^{-0.8(3.9)}[1.7478\\cos(0.6 \\times 3.9) - 2.3512\\sin(0.6 \\times 3.9)] - 1.7478\\cos(15 \\times 3.9) + 0.1873\\sin(15 \\times 3.9) \\approx 0.6948\\text{ A}$."
+      },
+      {
+        "id": "PTVP2_Q048",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Con lắc lò xo có khối lượng $m = 1.9$, độ cứng $k = 32.2$ dao động thỏa mãn $m x''(t) + k x(t) = 0$. Cho điều kiện đầu $x(0) = 9.0, x'(0) = 3.9$. Tính li độ tại thời điểm $t = 2.9$.",
+        "solution": "**Đáp số:**\n6.7269\n\n**Lời giải chi tiết:**\nPhương trình vi phân: $1.9 x'' + 32.2 x = 0 \\iff x'' + \\frac{32.2}{1.9} x = 0$.\nTần số góc: $\\omega = \\sqrt{\\frac{32.2}{1.9}} \\approx 4.1167\\text{ rad/s}$.\nNghiệm tổng quát: $x(t) = C_1 \\cos(\\omega t) + C_2 \\sin(\\omega t)$.\n$x'(t) = -\\omega C_1 \\sin(\\omega t) + \\omega C_2 \\cos(\\omega t)$.\nĐiều kiện đầu:\n$x(0) = C_1 = 9.0$\n$x'(0) = \\omega C_2 = 3.9 \\implies C_2 = \\frac{3.9}{4.1167} \\approx 0.9474$.\nTại $t = 2.9$:\n$$x(2.9) = 9.0 \\cos(4.1167 \\times 2.9) + 0.9474 \\sin(4.1167 \\times 2.9) \\approx 6.7269$$"
+      },
+      {
+        "id": "PTVP2_Q049",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm nghiệm phương trình vi phân $y'' - 6y' - 16y = (12 - 20x)e^{-2x}$, thỏa điều kiện $y(0) = -3, y'(0) = -5$.",
+        "solution": "**Đáp số:**\n$y = (x^2 - x - 2)e^{-2x} - e^{8x}$\n\n**Lời giải chi tiết:**\n1. Phương trình đặc trưng: $k^2 - 6k - 16 = 0 \\implies k_1 = -2, k_2 = 8$.\n$y_{tn} = C_1 e^{-2x} + C_2 e^{8x}$.\n\n2. Tìm nghiệm riêng $y_r$:\nVế phải có $\\alpha = -2$ là nghiệm đơn của phương trình đặc trưng ($s = 1$).\nNghiệm riêng có dạng: $y_r = x(Ax + B)e^{-2x} = (Ax^2 + Bx)e^{-2x}$.\nĐạo hàm:\n$y_r' = [-2Ax^2 + (2A - 2B)x + B]e^{-2x}$\n$y_r'' = [4Ax^2 + (4B - 8A)x + 2A - 4B]e^{-2x}$\nThế vào phương trình:\n$y_r'' - 6y_r' - 16y_r = [-20Ax + (2A - 10B)]e^{-2x} = (12 - 20x)e^{-2x}$\n$$\\implies \\begin{cases} -20A = -20 \\\\ 2A - 10B = 12 \\end{cases} \\implies \\begin{cases} A = 1 \\\\ B = -1 \\end{cases}$$\nVậy $y_r = (x^2 - x)e^{-2x}$.\nNghiệm tổng quát: $y = C_1 e^{-2x} + C_2 e^{8x} + (x^2 - x)e^{-2x}$.\n\n3. Điều kiện đầu:\n$y(0) = C_1 + C_2 = -3$\n$y'(0) = -2C_1 + 8C_2 - 1 = -5 \\iff -2C_1 + 8C_2 = -4$\nGiải hệ ta được: $C_1 = -2, C_2 = -1$.\nVậy $y = -2e^{-2x} - e^{8x} + (x^2 - x)e^{-2x} = (x^2 - x - 2)e^{-2x} - e^{8x}$."
+      },
+      {
+        "id": "PTVP2_Q050",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm nghiệm $x(t), y(t)$ của hệ phương trình vi phân:\n$$\\begin{cases} x'(t) = 2x + y - 5t^2 + 1 & (1) \\\\ y'(t) = 4y - 2x + t - 1 & (2) \\end{cases}$$",
+        "solution": "**Đáp số:**\n$\\begin{cases} x(t) = \\frac{1}{2}e^{3t}[(C_1 - C_2)\\cos t + (C_1 + C_2)\\sin t] + 2t^2 + \\frac{3}{2}t \\\\ y(t) = e^{3t}(C_1 \\cos t + C_2 \\sin t) + t^2 + t + \\frac{1}{2} \\end{cases}$\n\n**Lời giải chi tiết:**\nTừ (2): $2x = 4y - y' + t - 1 \\implies x = \\frac{4y - y' + t - 1}{2} \\implies x' = \\frac{4y' - y'' + 1}{2}$.\nThế vào (1):\n$$\\frac{4y' - y'' + 1}{2} = (4y - y' + t - 1) + y - 5t^2 + 1$$\n$$\\iff 4y' - y'' + 1 = 10y - 2y' + 2t - 10t^2$$\n$$\\iff y'' - 6y' + 10y = 10t^2 - 2t + 1$$\nPhương trình đặc trưng: $k^2 - 6k + 10 = 0 \\implies k = 3 \\pm i$.\n$y_{tn} = e^{3t}(C_1 \\cos t + C_2 \\sin t)$.\nNghiệm riêng có dạng: $y_r = at^2 + bt + c$.\nThế vào và đồng nhất hệ số tìm được: $a = 1, b = 1, c = 1/2$.\nSuy ra: $y(t) = e^{3t}(C_1 \\cos t + C_2 \\sin t) + t^2 + t + \\frac{1}{2}$.\nThay ngược lại vào công thức $x = \\frac{4y - y' + t - 1}{2}$:\n$$x(t) = \\frac{1}{2}e^{3t}[(C_1 - C_2)\\cos t + (C_1 + C_2)\\sin t] + 2t^2 + \\frac{3}{2}t$$"
+      },
+      {
+        "id": "PTVP2_Q051",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm nghiệm phương trình vi phân $y'' = 2e^{-2x} - 4\\sin 2x + 8\\cos 2x - 4y$ với điều kiện đầu $y(0) = \\frac{5}{4}, y'(0) = \\frac{9}{2}$.",
+        "solution": "**Đáp số:**\n$y = \\cos 2x + 2\\sin 2x + \\frac{1}{4}e^{-2x} + x\\cos 2x + 2x\\sin 2x$\n\n**Lời giải chi tiết:**\nChuyển vế: $y'' + 4y = 2e^{-2x} - 4\\sin 2x + 8\\cos 2x$.\nPhương trình đặc trưng: $k^2 + 4 = 0 \\implies k = \\pm 2i \\implies y_{tn} = C_1 \\cos 2x + C_2 \\sin 2x$.\n1. Với $f_1(x) = 2e^{-2x}$: $\\alpha = -2$ không là nghiệm đặc trưng, đặt $y_{r1} = Ae^{-2x}$. Thay vào được $8A = 2 \\implies A = \\frac{1}{4}$.\n2. Với $f_2(x) = -4\\sin 2x + 8\\cos 2x$: $\\pm 2i$ trùng nghiệm đặc trưng, đặt $y_{r2} = x(B\\cos 2x + C\\sin 2x)$. Thay vào được $-4B\\sin 2x + 4C\\cos 2x = -4\\sin 2x + 8\\cos 2x \\implies B = 1, C = 2$.\nNghiệm tổng quát: $y = C_1 \\cos 2x + C_2 \\sin 2x + \\frac{1}{4}e^{-2x} + x\\cos 2x + 2x\\sin 2x$.\nTừ $y(0) = C_1 + \\frac{1}{4} = \\frac{5}{4} \\implies C_1 = 1$.\n$y'(0) = 2C_2 - \\frac{1}{2} + 1 = \\frac{9}{2} \\implies 2C_2 = 4 \\implies C_2 = 2$.\nVậy $y = \\cos 2x + 2\\sin 2x + \\frac{1}{4}e^{-2x} + x\\cos 2x + 2x\\sin 2x$."
+      },
+      {
+        "id": "PTVP2_Q052",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải hệ phương trình vi phân:\n$$\\begin{cases} x'(t) = -2x + 5y + e^{3t} & (1) \\\\ y'(t) = 2x + y + 8e^{3t} & (2) \\end{cases}$$",
+        "solution": "**Đáp số:**\n$\\begin{cases} x(t) = C_1 e^{3t} + C_2 e^{-4t} + 6t e^{3t} \\\\ y(t) = C_1 e^{3t} - \\frac{2}{5}C_2 e^{-4t} + 6t e^{3t} + e^{3t} \\end{cases}$\n\n**Lời giải chi tiết:**\nTừ (1): $y = \\frac{x' + 2x - e^{3t}}{5} \\implies y' = \\frac{x'' + 2x' - 3e^{3t}}{5}$.\nThế vào (2): $\\frac{x'' + 2x' - 3e^{3t}}{5} = 2x + \\frac{x' + 2x - e^{3t}}{5} + 8e^{3t} \\iff x'' + x' - 12x = 42e^{3t}$.\nPhương trình đặc trưng: $k^2 + k - 12 = 0 \\implies k = 3, k = -4 \\implies x_{tn} = C_1 e^{3t} + C_2 e^{-4t}$.\n$\\alpha = 3$ là nghiệm đơn nên $x_r = at e^{3t}$. Thế vào ta được $7a = 42 \\implies a = 6$.\nVậy $x(t) = C_1 e^{3t} + C_2 e^{-4t} + 6t e^{3t}$.\nThế vào $y(t)$: $y(t) = C_1 e^{3t} - \\frac{2}{5}C_2 e^{-4t} + 6t e^{3t} + e^{3t}$."
+      },
+      {
+        "id": "PTVP2_Q053",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải hệ phương trình vi phân sau bằng phương pháp khử:\n$$\\begin{cases} x'(t) = 3x - 2y & (1) \\\\ y'(t) = -3x + 8y - 2e^{2t} & (2) \\end{cases}$$",
+        "solution": "**Đáp số:**\n$\\begin{cases} x(t) = C_1 e^{9t} + C_2 e^{2t} - \\frac{4}{7}t e^{2t} \\\\ y(t) = -3C_1 e^{9t} + \\frac{1}{2}C_2 e^{2t} - \\frac{2}{7}t e^{2t} + \\frac{2}{7}e^{2t} \\end{cases}$\n\n**Lời giải chi tiết:**\nTừ (1): $y = \\frac{3x - x'}{2} \\implies y' = \\frac{3x' - x''}{2}$.\nThế vào (2): $\\frac{3x' - x''}{2} = -3x + 8\\left(\\frac{3x - x'}{2}\\right) - 2e^{2t} \\iff x'' - 11x' + 18x = 4e^{2t}$.\nPhương trình đặc trưng: $k^2 - 11k + 18 = 0 \\implies k = 9, k = 2 \\implies x_{tn} = C_1 e^{9t} + C_2 e^{2t}$.\n$\\alpha = 2$ là nghiệm đơn nên $x_r = At e^{2t}$. Thế vào tìm được $A = -\\frac{4}{7}$.\nDo đó $x(t) = C_1 e^{9t} + C_2 e^{2t} - \\frac{4}{7}t e^{2t}$.\nThế $x(t)$ vào biểu thức $y(t) = \\frac{3x - x'}{2}$ ta được:\n$y(t) = -3C_1 e^{9t} + \\frac{1}{2}C_2 e^{2t} - \\frac{2}{7}t e^{2t} + \\frac{2}{7}e^{2t}$."
+      },
+      {
+        "id": "PTVP2_Q054",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Nghiệm của phương trình vi phân $y'' - 4y' + 4y = 8$ là:",
+        "options": [
+          "A. $y(x) = C_1 e^{2x} + C_2 x e^{2x} + 2$",
+          "B. $y(x) = C_1 e^{-4x} + C_2 x e^{4x} + 2x$",
+          "C. $y(x) = C_1 e^{2x} + C_2 e^{2x}$",
+          "D. $y(x) = C_1 e^{2x} + C_2 x + 2$",
+          "E. Đáp án khác"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng $k^2 - 4k + 4 = 0 \\iff (k - 2)^2 = 0 \\implies k = 2$ (nghiệm kép).\nSuy ra $y_{tn} = C_1 e^{2x} + C_2 x e^{2x}$.\nVế phải $f(x) = 8 = 8e^{0x}$ có $\\alpha = 0$ không là nghiệm đặc trưng nên $y_r = A$.\nThế vào phương trình: $4A = 8 \\implies A = 2$.\nVậy nghiệm tổng quát là $y(x) = C_1 e^{2x} + C_2 x e^{2x} + 2$."
+      },
+      {
+        "id": "PTVP2_Q055",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Một nghiệm riêng của phương trình vi phân $y'' + y = (5x - 1)e^{2x}$ là:",
+        "options": [
+          "A. $y_r = (4x - 1)e^{2x}$",
+          "B. $y_r = (x - 1)e^{2x}$",
+          "C. $y_r = (2x - 3)e^{2x}$",
+          "D. $y_r = (3x + 5)e^{2x}$",
+          "E. Đáp án khác"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng: $k^2 + 1 = 0 \\implies k = \\pm i$.\nVế phải $f(x) = (5x - 1)e^{2x}$ có $\\alpha = 2$ không trùng nghiệm đặc trưng nên nghiệm riêng có dạng $y_r = (Ax + B)e^{2x}$.\nĐạo hàm: $y_r' = (2Ax + A + 2B)e^{2x}$, $y_r'' = (4Ax + 4A + 4B)e^{2x}$.\nThế vào: $y_r'' + y_r = (5Ax + 4A + 5B)e^{2x} = (5x - 1)e^{2x}$.\nĐồng nhất hệ số:\n$$\\begin{cases} 5A = 5 \\\\ 4A + 5B = -1 \\end{cases} \\implies \\begin{cases} A = 1 \\\\ B = -1 \\end{cases}$$\nVậy $y_r = (x - 1)e^{2x}$."
+      },
+      {
+        "id": "PTVP2_Q056",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $k$ là một hằng số. Biết rằng phương trình $y'' + 12y' + ky = 0$ có một nghiệm riêng dạng $y_r(x) = e^{3x}$. Tìm giá trị $k$.",
+        "options": [
+          "A. -45",
+          "B. -46",
+          "C. -49",
+          "D. -48",
+          "E. -47"
+        ],
+        "answer": "A",
+        "solution": "Vì $y_r = e^{3x}$ là nghiệm của phương trình vi phân thuần nhất nên $r = 3$ phải là một nghiệm của phương trình đặc trưng $r^2 + 12r + k = 0$.\nThay $r = 3$ vào:\n$$3^2 + 12(3) + k = 0 \\iff 9 + 36 + k = 0 \\implies k = -45$$"
+      },
+      {
+        "id": "PTVP2_Q057",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giả sử $k$ là một hằng số. Biết rằng phương trình $y'' - 22y' + ky = 117x$ có một nghiệm riêng dạng $y_r(x) = x + c$, với $c$ là một hằng số nào đó. Xác định công thức nghiệm tổng quát của phương trình.",
+        "options": [
+          "A. $y = C_1 e^{13x} + C_2 x e^{9x} + x + \\frac{22}{117}$",
+          "B. $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$",
+          "C. $y = C_1 e^{13x} + C_2 e^{14x} + x + \\frac{22}{117}$",
+          "D. $y = C_1 e^{13x} + C_2 e^{8x} + x + \\frac{22}{117}$",
+          "E. $y = C_1 e^{13x} + C_2 e^{12x} + x + \\frac{21}{117}$"
+        ],
+        "answer": "B",
+        "solution": "Có $y_r = x + c \\implies y_r' = 1, y_r'' = 0$. Thế vào phương trình:\n$$0 - 22(1) + k(x + c) = 117x \\iff kx + (kc - 22) = 117x$$\nĐồng nhất hệ số: $k = 117$ và $kc - 22 = 0 \\implies c = \\frac{22}{117}$.\nPhương trình đặc trưng của phần thuần nhất: $r^2 - 22r + 117 = 0 \\iff (r - 13)(r - 9) = 0 \\implies r_1 = 13, r_2 = 9$.\nSuy ra $y_{tn} = C_1 e^{13x} + C_2 e^{9x}$.\nNghiệm tổng quát: $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$."
+      },
+      {
+        "id": "PTVP2_Q058",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Xét hệ phương trình vi phân: $\\begin{cases} x'(t) = 5x(t) - 8y(t) + 3t \\\\ y'(t) = 8x(t) + 5y(t) + 11 \\end{cases}$. Hàm số $y(t)$ thoả mãn phương trình nào sau đây?",
+        "options": [
+          "A. $y'' - 10y' + 89y = 24t - 44$",
+          "B. $y'' + 10y' + 89y = 3t$",
+          "C. $y'' - 5y' + 89y = 24t$",
+          "D. $y'' - 10y' + 89y = 24t - 55$",
+          "E. $y'' + 10y' - 89y = 8t - 55$"
+        ],
+        "answer": "D",
+        "solution": "Từ phương trình thứ hai: $x = \\frac{y' - 5y - 11}{8} \\implies x' = \\frac{y'' - 5y'}{8}$.\nThế vào phương trình thứ nhất:\n$$\\frac{y'' - 5y'}{8} = 5\\left(\\frac{y' - 5y - 11}{8}\\right) - 8y + 3t$$\n$$\\iff y'' - 5y' = 5y' - 25y - 55 - 64y + 24t \\iff y'' - 10y' + 89y = 24t - 55$$"
+      },
+      {
+        "id": "PTVP2_Q059",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải phương trình vi phân: $y''(x) + y(x) = \\cos(x)$.",
+        "solution": "**Đáp số:**\n$y = C_1 \\cos x + C_2 \\sin x + \\frac{x}{2}\\sin x$\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng: $r^2 + 1 = 0 \\implies r = \\pm i \\implies y_{tn} = C_1 \\cos x + C_2 \\sin x$.\nVế phải $f(x) = \\cos x$ có $\\alpha \\pm \\beta i = \\pm i$ trùng với nghiệm đặc trưng ($s = 1$).\nNghiệm riêng có dạng: $y_r = x(A\\cos x + B\\sin x)$.\nĐạo hàm: $y_r' = A\\cos x + B\\sin x + x(-A\\sin x + B\\cos x)$, $y_r'' = -2A\\sin x + 2B\\cos x - x(A\\cos x + B\\sin x)$.\nThế vào phương trình: $y_r'' + y_r = -2A\\sin x + 2B\\cos x = \\cos x \\implies A = 0, B = \\frac{1}{2}$.\nVậy $y_r = \\frac{x}{2}\\sin x$.\nNghiệm tổng quát: $y = C_1 \\cos x + C_2 \\sin x + \\frac{x}{2}\\sin x$."
+      },
+      {
+        "id": "PTVP2_Q060",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $y = axe^{2x}$ là nghiệm của phương trình vi phân cấp hai $y'' - 6y' + 8y = -16e^{2x}$. Tìm giá trị của $a$.",
+        "options": [
+          "A. 8",
+          "B. 7",
+          "C. Các câu khác sai",
+          "D. -7",
+          "E. -8"
+        ],
+        "answer": "A",
+        "solution": "Đạo hàm: $y' = a(1 + 2x)e^{2x}$, $y'' = a(4 + 4x)e^{2x}$.\nThế vào phương trình:\n$$a(4 + 4x)e^{2x} - 6a(1 + 2x)e^{2x} + 8axe^{2x} = -16e^{2x}$$\n$$\\iff ae^{2x}[(4 - 6) + (4 - 12 + 8)x] = -16e^{2x} \\iff -2ae^{2x} = -16e^{2x} \\implies a = 8$$"
+      },
+      {
+        "id": "PTVP2_Q061",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Những hàm có dạng $y = ae^{8x} + be^{3x}$ là nghiệm của phương trình $y'' - 11y' + 24y = 0$. Tính giá trị của $14a + 17b$ biết rằng $y(0) = 29$ và $y(\\ln 4) = 852992$.",
+        "options": [
+          "A. 425",
+          "B. Các câu khác sai",
+          "C. 542",
+          "D. 454",
+          "E. 544"
+        ],
+        "answer": "D",
+        "solution": "Ta có $e^{8\\ln 4} = 4^8 = 65536$, $e^{3\\ln 4} = 4^3 = 64$.\nTừ hệ điều kiện:\n$$\\begin{cases} y(0) = a + b = 29 \\\\ y(\\ln 4) = 65536a + 64b = 852992 \\end{cases} \\implies \\begin{cases} a = 13 \\\\ b = 16 \\end{cases}$$\nTính $14a + 17b = 14(13) + 17(16) = 182 + 272 = 454$."
+      },
+      {
+        "id": "PTVP2_Q062",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho hệ phương trình vi phân: $\\begin{cases} x' = x + 2y & (1) \\\\ y' = 3x + 2y & (2) \\end{cases}$.\n1. Biến đổi hệ trên để được phương trình vi phân cấp 2 theo hàm $y(t)$.\n2. Giải phương trình vừa tìm.\n3. Tìm hàm $x(t)$.",
+        "solution": "**Đáp số:**\n1. $y'' - 3y' - 4y = 0$\n2. $y(t) = C_1 e^{4t} + C_2 e^{-t}$\n3. $x(t) = \\frac{2}{3}C_1 e^{4t} - C_2 e^{-t}$\n\n**Lời giải chi tiết:**\n1. Từ (2): $x = \\frac{y' - 2y}{3} \\implies x' = \\frac{y'' - 2y'}{3}$. Thế vào (1):\n$\\frac{y'' - 2y'}{3} = \\frac{y' - 2y}{3} + 2y \\iff y'' - 2y' = y' - 2y + 6y \\iff y'' - 3y' - 4y = 0$.\n2. Phương trình đặc trưng $r^2 - 3r - 4 = 0 \\implies r = 4, r = -1$.\nVậy $y(t) = C_1 e^{4t} + C_2 e^{-t}$.\n3. $x(t) = \\frac{y' - 2y}{3} = \\frac{(4C_1 e^{4t} - C_2 e^{-t}) - 2(C_1 e^{4t} + C_2 e^{-t})}{3} = \\frac{2}{3}C_1 e^{4t} - C_2 e^{-t}$."
+      },
+      {
+        "id": "PTVP2_Q063",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Xét phương trình vi phân: $y'' - 3y' + by = 0$. Với giá trị nào của $b$ thì phương trình có một nghiệm riêng $y_r = 7e^{-x} + 9e^{4x}$?",
+        "options": [
+          "A. -9",
+          "B. -3",
+          "C. -6",
+          "D. 0",
+          "E. -4"
+        ],
+        "answer": "E",
+        "solution": "Hàm $y_r = 7e^{-x} + 9e^{4x}$ là nghiệm riêng chứng tỏ $r_1 = -1$ và $r_2 = 4$ là hai nghiệm của phương trình đặc trưng $r^2 - 3r + b = 0$.\nTheo định lý Viète: $b = r_1 r_2 = (-1)(4) = -4$."
+      },
+      {
+        "id": "PTVP2_Q064",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho phương trình vi phân $y'' - 10y' + (25 + a)y = 41x^2 - 20x + 2$. Biết phương trình có một nghiệm riêng dạng $x^2 + bx$. Tìm nghiệm tổng quát của phương trình.",
+        "options": [
+          "A. $C_1 e^{5x}\\cos 4x + C_2 e^{5x}\\sin 4x + x^2 - 2$",
+          "B. $C_1 e^{4x}\\cos 4x + C_2 e^{4x}\\sin 5x + x^2$",
+          "C. $C_1 e^{5x}\\cos 4x + C_2 e^{5x}\\sin 4x + x^2 - 25$",
+          "D. $C_1 e^{5x}\\cos 4x + C_2 e^{5x}\\sin 4x + x^2$",
+          "E. $C_1 e^{4x}\\cos 4x + C_2 e^{4x}\\sin 4x + x^2 - 20$"
+        ],
+        "answer": "D",
+        "solution": "Thế $y_r = x^2 + bx \\implies y_r' = 2x + b, y_r'' = 2$ vào phương trình:\n$2 - 10(2x + b) + (25 + a)(x^2 + bx) = 41x^2 - 20x + 2$.\nĐồng nhất hệ số:\n- $x^2$: $25 + a = 41 \\implies a = 16$.\n- $x$: $-20 + 41b = -20 \\implies b = 0$.\n- Hệ số tự do: $2 - 10b = 2$ (thỏa mãn với $b = 0$).\nPhương trình thuần nhất: $r^2 - 10r + 41 = 0 \\implies r = 5 \\pm 4i$.\nNghiệm tổng quát: $y = C_1 e^{5x}\\cos 4x + C_2 e^{5x}\\sin 4x + x^2$."
+      },
+      {
+        "id": "PTVP2_Q065",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Xét hệ phương trình vi phân: $\\begin{cases} x'(t) = -x(t) - 2y(t) - 6t^2 \\\\ y'(t) = 6x(t) + 2y(t) + t \\end{cases}$. Hệ trên có thể được biến đổi để thu được phương trình vi phân nào dưới đây theo $y(t)$?",
+        "options": [
+          "A. $y'' + y' + 10y = -36t^2 - t + 1$",
+          "B. $y'' - y' + 10y = -36t^2 + t + 1$",
+          "C. $y'' - y' - 10y = -36t^2 + t + 1$",
+          "D. $y'' - y' - 10y = -36t^2 - t + 1$",
+          "E. $y'' + y' + 10y = -36t^2 + t + 1$"
+        ],
+        "answer": "B",
+        "solution": "Từ (2): $x = \\frac{y' - 2y - t}{6} \\implies x' = \\frac{y'' - 2y' - 1}{6}$.\nThế vào (1):\n$$\\frac{y'' - 2y' - 1}{6} = -\\frac{y' - 2y - t}{6} - 2y - 6t^2$$\n$$\\iff y'' - 2y' - 1 = -y' + 2y + t - 12y - 36t^2 \\iff y'' - y' + 10y = -36t^2 + t + 1$$"
+      },
+      {
+        "id": "PTVP2_Q066",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với $C_1, C_2$ là các hằng số tùy ý, nghiệm tổng quát của phương trình thuần nhất $y'' + 3y' - 4y = 0$ là:",
+        "options": [
+          "A. $y_{tn} = C_1 e^x + C_2 e^{-4x}$",
+          "B. $y_{tn} = (C_1 \\sin(-4x) + C_2 \\cos(-4x))e^{-x}$",
+          "C. $y_{tn} = C_1 e^{-x} + C_2 e^{-4x}$",
+          "D. $y_{tn} = C_1 e^x \\cos x + C_2 e^{-4x} \\sin(-4x)$",
+          "E. $y_{tn} = (C_1 + C_2 x)e^x$"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $r^2 + 3r - 4 = 0 \\iff (r - 1)(r + 4) = 0 \\implies r = 1, r = -4$.\nDo đó $y_{tn} = C_1 e^x + C_2 e^{-4x}$."
+      },
+      {
+        "id": "PTVP2_Q067",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với $A, B$ là các hằng số nào đó, nghiệm riêng của phương trình $y'' + 3y' - 4y = 2e^{-x}$ tìm bằng phương pháp hệ số bất định có dạng:",
+        "options": [
+          "A. $A e^x$",
+          "B. $A x e^{-x}$",
+          "C. $A e^{-x}$",
+          "D. $A x e^x$",
+          "E. $(Ax + B)e^{-x}$"
+        ],
+        "answer": "C",
+        "solution": "Vế phải $2e^{-x}$ có $\\alpha = -1$. Phương trình đặc trưng có nghiệm $r = 1, r = -4$.\nVì $\\alpha = -1$ không là nghiệm đặc trưng nên số mũ $s = 0$.\nVậy nghiệm riêng có dạng $y_r = A e^{-x}$."
+      },
+      {
+        "id": "PTVP2_Q068",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với $C_1, C_2$ là các hằng số tùy ý, nghiệm tổng quát của phương trình $y'' + 3y' - 4y = 2e^{-x}$ là:",
+        "options": [
+          "A. $y = C_1 e^x \\cos x + C_2 e^{-4x} \\sin(-4x) + \\frac{e^{-x}}{3}$",
+          "B. $y = C_1 e^{-x} + C_2 e^{-4x} - \\frac{e^{-x}}{3}$",
+          "C. $y = C_1 e^x + C_2 x e^x + \\frac{e^{-x}}{3}$",
+          "D. $y = e^{-x}(C_1 \\sin(-4x) + C_2 \\cos(-4x)) + \\frac{e^{-x}}{3}$",
+          "E. $y = C_1 e^x + C_2 e^{-4x} - \\frac{e^{-x}}{3}$"
+        ],
+        "answer": "E",
+        "solution": "Thế $y_r = A e^{-x}$ vào phương trình:\n$$A e^{-x} + 3(-A e^{-x}) - 4(A e^{-x}) = 2e^{-x} \\iff -6A = 2 \\implies A = -\\frac{1}{3}$$\nNghiệm tổng quát: $y = y_{tn} + y_r = C_1 e^x + C_2 e^{-4x} - \\frac{e^{-x}}{3}$."
+      },
+      {
+        "id": "PTVP2_Q069",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải hệ phương trình vi phân: $\\begin{cases} x'(t) = x(t) - 3y(t) & (1) \\\\ y'(t) = 3x(t) + 7y(t) & (2) \\end{cases}$",
+        "solution": "**Đáp số:**\n$\\begin{cases} x(t) = (C_1 + C_2 t)e^{4t} \\\\ y(t) = -\\left(C_1 + \\frac{C_2}{3} + C_2 t\\right)e^{4t} \\end{cases}$\n\n**Lời giải chi tiết:**\nTừ (1): $y = \\frac{x - x'}{3} \\implies y' = \\frac{x' - x''}{3}$.\nThế vào (2): $\\frac{x' - x''}{3} = 3x + 7\\left(\\frac{x - x'}{3}\\right) \\iff x'' - 8x' + 16x = 0$.\nPhương trình đặc trưng có nghiệm kép $r = 4 \\implies x(t) = (C_1 + C_2 t)e^{4t}$.\nĐạo hàm: $x'(t) = (4C_1 + C_2 + 4C_2 t)e^{4t}$.\nThay vào biểu thức $y$: $y(t) = \\frac{x - x'}{3} = -\\left(C_1 + \\frac{C_2}{3} + C_2 t\\right)e^{4t}$."
+      },
+      {
+        "id": "PTVP2_Q070",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho hàm số $y(x)$ thỏa mãn phương trình $y'' - 4y' - 32y = 0, y(0) = 7, y'(0) = 20$. Tính $y(0.47)$.",
+        "options": [
+          "A. Các câu kia sai",
+          "B. 172.3782",
+          "C. 171.6166",
+          "D. 172.3218",
+          "E. 172.2515"
+        ],
+        "answer": "E",
+        "solution": "Phương trình đặc trưng: $k^2 - 4k - 32 = 0 \\implies k = 8, k = -4 \\implies y = C_1 e^{8x} + C_2 e^{-4x}$.\nĐiều kiện đầu:\n$$\\begin{cases} C_1 + C_2 = 7 \\\\ 8C_1 - 4C_2 = 20 \\end{cases} \\implies \\begin{cases} C_1 = 4 \\\\ C_2 = 3 \\end{cases}$$\n$$y(0.47) = 4e^{8(0.47)} + 3e^{-4(0.47)} = 4e^{3.76} + 3e^{-1.88} \\approx 172.2515$$"
+      },
+      {
+        "id": "PTVP2_Q071",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho hàm số $y(x) = axe^{2x}$ thỏa mãn phương trình $y'' - 6y' + 8y = -9.5712e^{2x}$. Tìm số thực $a$.",
+        "options": [
+          "A. 5.2718",
+          "B. 4.1028",
+          "C. 5.7407",
+          "D. 4.7856",
+          "E. Các câu kia sai"
+        ],
+        "answer": "D",
+        "solution": "Đạo hàm: $y' = a(1 + 2x)e^{2x}$, $y'' = a(4 + 4x)e^{2x}$.\nThế vào phương trình:\n$$a(4 + 4x - 6 - 12x + 8x)e^{2x} = -2ae^{2x} = -9.5712e^{2x} \\implies a = \\frac{-9.5712}{-2} = 4.7856$$"
+      },
+      {
+        "id": "PTVP2_Q072",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Xét hệ phương trình vi phân: $\\begin{cases} x'(t) = 2x - 3y - t & (1) \\\\ y'(t) = 7x + 12y + (t - 1) & (2) \\end{cases}$ với điều kiện $x(0) = 3, y(0) = 3$. Tính $x(0.1)$ và $y(0.1)$.",
+        "solution": "**Đáp số:**\n$x(0.1) \\approx 1.3156;\\; y(0.1) \\approx 13.2799$\n\n**Lời giải chi tiết:**\nKhử $y$: từ (1) $y = \\frac{2x - t - x'}{3}$, thế vào (2) rút gọn được: $x'' - 14x' + 45x = 9t + 2$.\nNghiệm tổng quát: $x(t) = C_1 e^{5t} + C_2 e^{9t} + \\frac{t}{5} + \\frac{8}{75}$.\nTừ điều kiện đầu $x(0) = 3, x'(0) = -3 \\implies C_1 = 7.31, C_2 = -4.4167$.\nThay vào tìm được $x(t)$ và $y(t)$, từ đó tính được tại $t = 0.1$:\n$x(0.1) \\approx 1.3156,\\quad y(0.1) \\approx 13.2799$."
+      },
+      {
+        "id": "PTVP2_Q073",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong một mô hình hai loài cạnh tranh: $\\begin{cases} x_1'(t) = 2.5x_1(t) - 0.5x_2(t) \\\\ x_2'(t) = -1.5x_1(t) + 1.5x_2(t) \\end{cases}$. Dùng phương pháp khử để khử $x_2(t)$, ta được phương trình nào dưới đây?",
+        "options": [
+          "A. $x_1''(t) - 3x_1'(t) + 4x_1(t) = 0$",
+          "B. $x_1''(t) - 4x_1'(t) + 3x_1(t) = 0$",
+          "C. $x_1''(t) + 3x_1'(t) - 4x_1(t) = 0$",
+          "D. $x_1''(t) + 4x_1'(t) + 3x_1(t) = 0$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Từ PT 1: $x_2 = 5x_1 - 2x_1' \\implies x_2' = 5x_1' - 2x_1''$.\nThế vào PT 2:\n$$5x_1' - 2x_1'' = -1.5x_1 + 1.5(5x_1 - 2x_1') = 6x_1 - 3x_1'$$\n$$\\iff -2x_1'' + 8x_1' - 6x_1 = 0 \\iff x_1'' - 4x_1' + 3x_1 = 0$$"
+      },
+      {
+        "id": "PTVP2_Q074",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với mô hình ở Câu 58, tại $t = 0$ có $x_1(0) = 10, x_2(0) = 14$. Tại $t = 2$, số cá thể loài thứ nhất là bao nhiêu?",
+        "options": [
+          "A. 1546",
+          "B. 1630",
+          "C. Các câu khác sai",
+          "D. 1853",
+          "E. 1789"
+        ],
+        "answer": "C",
+        "solution": "Phương trình $x_1'' - 4x_1' + 3x_1 = 0$ có nghiệm $r = 1, r = 3 \\implies x_1(t) = C_1 e^t + C_2 e^{3t}$.\nĐiều kiện đầu: $x_1(0) = C_1 + C_2 = 10$.\n$x_1'(0) = 2.5(10) - 0.5(14) = 18 \\implies C_1 + 3C_2 = 18 \\implies C_1 = 6, C_2 = 4$.\nDo đó $x_1(2) = 6e^2 + 4e^6 \\approx 44.33 + 1613.71 \\approx 1658$.\nGiá trị 1658 không trùng với phương án A, B, D, E nên đáp án chính xác là C."
+      },
+      {
+        "id": "PTVP2_Q075",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho hệ phương trình vi phân: $\\begin{cases} x'(t) = 2x(t) - 30y(t) + t \\\\ y'(t) = x(t) - 9y(t) + 2t \\end{cases}$. Phương trình vi phân nào dưới đây dùng để tìm $x = x(t)$ sau khi khử $y(t)$?",
+        "options": [
+          "A. Các câu khác sai",
+          "B. $x'' + 4x' - 12x = -1 + 51t$",
+          "C. $x'' + 7x' - 9x = 2 - 51t$",
+          "D. $x'' + 7x' + 12x = 1 - 51t$",
+          "E. $x'' - 4x' + 12x = 0$"
+        ],
+        "answer": "D",
+        "solution": "Từ (1): $y = \\frac{2x + t - x'}{30} \\implies y' = \\frac{2x' + 1 - x''}{30}$.\nThế vào (2):\n$$\\frac{2x' + 1 - x''}{30} = x - 9\\left(\\frac{2x + t - x'}{30}\\right) + 2t$$\n$$\\iff 2x' + 1 - x'' = 30x - 18x - 9t + 9x' + 60t \\iff x'' + 7x' + 12x = 1 - 51t$$"
+      },
+      {
+        "id": "PTVP2_Q076",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với phương trình vi phân $x'' + 7x' + 12x = 1 - 51t$ tìm được trong Câu 60, nghiệm tổng quát $x_0 = x_0(t)$ của phương trình thuần nhất là:",
+        "options": [
+          "A. $C_1 e^{-4t} + C_2 e^{3t}$",
+          "B. $C_1 e^{2t} + C_2 e^{-3t}$",
+          "C. $C_1 e^{-4t} + C_2 e^{-3t}$",
+          "D. $C_1 e^{4t} + C_2 e^{-3t}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng của phần thuần nhất: $r^2 + 7r + 12 = 0 \\iff (r + 3)(r + 4) = 0 \\implies r_1 = -3, r_2 = -4$.\nDo đó nghiệm tổng quát của phương trình thuần nhất là:\n$$x_0(t) = C_1 e^{-4t} + C_2 e^{-3t}$$"
+      },
+      {
+        "id": "PTVP2_Q077",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với phương trình vi phân $x'' + 7x' + 12x = 1 - 51t$ trong Câu 60, một nghiệm riêng $x_r = x_r(t)$ là:",
+        "options": [
+          "A. $\\frac{17}{16}t + \\frac{41}{8}$",
+          "B. $\\frac{17}{8}t - \\frac{41}{16}$",
+          "C. $\\frac{17}{4}t + \\frac{127}{48}$",
+          "D. $-\\frac{17}{4}t + \\frac{41}{16}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "D",
+        "solution": "Vế phải $f(t) = 1 - 51t$ là đa thức bậc 1 và $\\alpha = 0$ không là nghiệm của phương trình đặc trưng ($s = 0$).\nNghiệm riêng có dạng $x_r = At + B \\implies x_r' = A, x_r'' = 0$.\nThế vào phương trình:\n$$0 + 7A + 12(At + B) = 1 - 51t \\iff 12At + (7A + 12B) = -51t + 1$$\nĐồng nhất hệ số:\n$$\\begin{cases} 12A = -51 \\\\ 7A + 12B = 1 \\end{cases} \\implies \\begin{cases} A = -\\frac{51}{12} = -\\frac{17}{4} \\\\ B = \\frac{1 - 7(-17/4)}{12} = \\frac{1 + 119/4}{12} = \\frac{123}{48} = \\frac{41}{16} \\end{cases}$$\nVậy $x_r(t) = -\\frac{17}{4}t + \\frac{41}{16}$."
+      },
+      {
+        "id": "PTVP2_Q078",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Hàm số $y = y(x)$ với $y(x)$ là biểu thức nào dưới đây KHÔNG là nghiệm của phương trình thuần nhất $y'' + y' - 30y = 0$?",
+        "options": [
+          "A. $29e^{5x}$",
+          "B. Các phương án khác đều thỏa mãn phương trình.",
+          "C. $3e^{-6x}$",
+          "D. $14e^{5x} - 9e^{-6x}$",
+          "E. $29e^{5x} - 9xe^{5x}$"
+        ],
+        "answer": "E",
+        "solution": "Phương trình đặc trưng: $r^2 + r - 30 = 0 \\iff (r - 5)(r + 6) = 0 \\implies r_1 = 5, r_2 = -6$.\nNghiệm tổng quát thuần nhất có dạng $y_{tn} = C_1 e^{5x} + C_2 e^{-6x}$.\nBiểu thức $29e^{5x} - 9xe^{5x}$ có chứa số hạng $xe^{5x}$ (dạng này chỉ xuất hiện khi $r = 5$ là nghiệm kép, trong khi ở đây $r = 5$ là nghiệm đơn).\nDo đó biểu thức ở E không thể là nghiệm của phương trình."
+      },
+      {
+        "id": "PTVP2_Q079",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Biết phương trình $y'' + y' - 30y = 14e^{-5x}$ có một nghiệm riêng dạng $y_r = Ae^{-5x}$. Giá trị của $A$ là:",
+        "options": [
+          "A. $-\\frac{3}{10}$",
+          "B. $-\\frac{7}{5}$",
+          "C. $\\frac{9}{10}$",
+          "D. Các câu khác sai.",
+          "E. $-\\frac{29}{10}$"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm: $y_r' = -5Ae^{-5x}, y_r'' = 25Ae^{-5x}$.\nThế vào phương trình:\n$$25Ae^{-5x} - 5Ae^{-5x} - 30Ae^{-5x} = 14e^{-5x} \\iff -10Ae^{-5x} = 14e^{-5x} \\implies A = -\\frac{14}{10} = -\\frac{7}{5}$$"
+      },
+      {
+        "id": "PTVP2_Q080",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cường độ dòng điện $I(t)$ trong mạch điện LC nối tiếp thỏa mãn phương trình $L I''(t) + \\frac{1}{C} I(t) = E'(t)$. Xét mạch với $L = 10\\text{ H}, C = 0.00625\\text{ F}$ nối với nguồn $E(t) = \\text{const}$. Khi đóng công tắc, biết $I(0) = 2, I'(0) = 1$. Tính $I(3)$.",
+        "options": [
+          "A. 2.5545 A",
+          "B. 0.5540 A",
+          "C. 0.4552 A",
+          "D. 1.5536 A"
+        ],
+        "answer": "D",
+        "solution": "Vì $E(t)$ không đổi nên $E'(t) = 0$.\nTa có $\\frac{1}{C} = \\frac{1}{0.00625} = 160$.\nPhương trình trở thành: $10I'' + 160I = 0 \\iff I'' + 16I = 0$.\nPhương trình đặc trưng: $k^2 + 16 = 0 \\implies k = \\pm 4i$.\nSuy ra: $I(t) = C_1 \\cos 4t + C_2 \\sin 4t$.\nTừ điều kiện đầu:\n- $I(0) = C_1 = 2$\n- $I'(t) = -4C_1 \\sin 4t + 4C_2 \\cos 4t \\implies I'(0) = 4C_2 = 1 \\implies C_2 = \\frac{1}{4}$.\nDo đó: $I(t) = 2\\cos 4t + \\frac{1}{4}\\sin 4t$.\nTại $t = 3$ (chú ý góc tính bằng radian):\n$$I(3) = 2\\cos(12) + 0.25\\sin(12) \\approx 2(0.84385) + 0.25(-0.53657) \\approx 1.6877 - 0.1341 = 1.5536\\text{ A}$$"
+      },
+      {
+        "id": "PTVP2_Q081",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Khi nối mạch LC ($L = 10\\text{ H}, C = 0.00625\\text{ F}$) với nguồn $E(t) = 110\\sin(20t)\\text{ V}$ và đóng công tắc, nghiệm riêng $I_{sp}$ (dòng dao động ổn định) của phương trình $L I''(t) + \\frac{1}{C} I(t) = E'(t)$ có dạng nào sau đây (với $A, B$ là các hằng số)?",
+        "options": [
+          "A. $t A\\sin(20t)$",
+          "B. $A\\sin(20t)$",
+          "C. $A\\cos(20t) + B\\sin(20t)$",
+          "D. $t(A\\cos(20t) + B\\sin(20t))$"
+        ],
+        "answer": "C",
+        "solution": "Đạo hàm điện áp: $E'(t) = 110 \\cdot 20\\cos(20t) = 2200\\cos(20t)$.\nPhương trình vi phân: $10I'' + 160I = 2200\\cos(20t) \\iff I'' + 16I = 220\\cos(20t)$.\nPhương trình thuần nhất có nghiệm đặc trưng $k = \\pm 4i$.\nVế phải chứa tần số $\\omega = 20$, tức $\\pm 20i \\neq \\pm 4i$ (không trùng nghiệm đặc trưng nên $s = 0$).\nDo đó nghiệm riêng có dạng đầy đủ: $I_{sp} = A\\cos(20t) + B\\sin(20t)$."
+      },
+      {
+        "id": "PTVP2_Q082",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với mạch LC và nguồn $E(t) = 110\\sin(20t)\\text{ V}$ ở Câu 66, hãy tính độ lớn của $|I_{sp}(1.5)|$.",
+        "options": [
+          "A. 0.8232 A",
+          "B. 0.0832 A",
+          "C. 0.0884 A",
+          "D. 0.0328 A"
+        ],
+        "answer": "C",
+        "solution": "Thế $I_{sp} = A\\cos(20t) + B\\sin(20t)$ vào $I'' + 16I = 220\\cos(20t)$:\n$$-400A\\cos 20t - 400B\\sin 20t + 16(A\\cos 20t + B\\sin 20t) = 220\\cos 20t$$\n$$\\iff -384A\\cos 20t - 384B\\sin 20t = 220\\cos 20t \\implies \\begin{cases} A = -\\frac{220}{384} = -\\frac{55}{96} \\\\ B = 0 \\end{cases}$$\nVậy $I_{sp}(t) = -\\frac{55}{96}\\cos(20t)$.\nTại $t = 1.5$ (góc $20 \\cdot 1.5 = 30\\text{ rad}$):\n$$|I_{sp}(1.5)| = \\left| -\\frac{55}{96}\\cos(30) \\right| \\approx \\frac{55}{96} \\cdot |0.15425| \\approx 0.08836\\text{ A} \\approx 0.0884\\text{ A}$$"
+      },
+      {
+        "id": "PTVP2_Q083",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Dao động $x(t)$ của một vật nặng gắn vào lò xo thỏa mãn $x''(t) + kx(t) = F(t)$ với $k = 9$. Khi không có ngoại lực ($F(t) = 0$) và biết $x(0) = 2, x'(0) = 1$, hãy tính $x(2)$.",
+        "options": [
+          "A. 1.8272",
+          "B. -0.2388",
+          "C. 2.2780",
+          "D. -2.8272"
+        ],
+        "answer": "A",
+        "solution": "Phương trình dao động tự do: $x'' + 9x = 0$.\nPhương trình đặc trưng: $r^2 + 9 = 0 \\implies r = \\pm 3i \\implies x(t) = C_1 \\cos 3t + C_2 \\sin 3t$.\nTừ điều kiện đầu:\n- $x(0) = C_1 = 2$\n- $x'(t) = -3C_1 \\sin 3t + 3C_2 \\cos 3t \\implies x'(0) = 3C_2 = 1 \\implies C_2 = \\frac{1}{3}$.\nDo đó: $x(t) = 2\\cos 3t + \\frac{1}{3}\\sin 3t$.\nTại $t = 2$:\n$$x(2) = 2\\cos(6) + \\frac{1}{3}\\sin(6) \\approx 2(0.96017) + \\frac{1}{3}(-0.27942) \\approx 1.92034 - 0.09314 = 1.8272$$"
+      },
+      {
+        "id": "PTVP2_Q084",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Xét hệ lò xo ở Câu 68 ($x'' + 9x = F(t)$). Khi có ngoại lực $F(t) = 13\\cos(2t)$, dạng nghiệm riêng $x_r(t)$ (dao động cưỡng bức) tìm bằng phương pháp hệ số bất định là:",
+        "options": [
+          "A. $t A\\cos(2t)$",
+          "B. $A\\cos(2t)$",
+          "C. $t(A\\cos(2t) + B\\sin(2t))$",
+          "D. $A\\cos(2t) + B\\sin(2t)$"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng có nghiệm $r = \\pm 3i$.\nVế phải $F(t) = 13\\cos(2t)$ có tần số $\\omega = 2$, ứng với $\\pm 2i \\neq \\pm 3i$ nên $s = 0$.\nDo đó dạng nghiệm riêng là $x_r(t) = A\\cos(2t) + B\\sin(2t)$."
+      },
+      {
+        "id": "PTVP2_Q085",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với phương trình $x'' + 9x = 13\\cos(2t)$ ở Câu 69, tính giá trị của $x_r(3)$.",
+        "options": [
+          "A. Các phương án khác sai",
+          "B. 2.4964",
+          "C. 1.9640",
+          "D. 1.4962"
+        ],
+        "answer": "B",
+        "solution": "Thế $x_r(t) = A\\cos(2t) + B\\sin(2t)$ vào $x'' + 9x = 13\\cos 2t$:\n$$-4A\\cos 2t - 4B\\sin 2t + 9(A\\cos 2t + B\\sin 2t) = 13\\cos 2t$$\n$$\\iff 5A\\cos 2t + 5B\\sin 2t = 13\\cos 2t \\implies A = \\frac{13}{5} = 2.6,\\; B = 0$$\nVậy $x_r(t) = 2.6\\cos(2t)$.\nTại $t = 3$:\n$$x_r(3) = 2.6\\cos(6) \\approx 2.6 \\cdot 0.96017 = 2.4964$$"
+      },
+      {
+        "id": "PTVP2_Q086",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Phương trình $y'' + 4y' + 3y = e^{-3x}(x^2 + 3)$ có một nghiệm riêng $y_r$. Chọn phát biểu đúng:",
+        "options": [
+          "A. $y_r = e^{-3x}(x^2 + 3)$",
+          "B. $y_r = e^{-3x}(a_2 x^2 + a_0)$",
+          "C. Một đáp án khác",
+          "D. $y_r = e^{-3x}(ax^3 + b)$",
+          "E. $y_r = e^{-3x}(a_2 x^2 + a_1 x + a_0)$"
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng: $r^2 + 4r + 3 = 0 \\iff (r + 1)(r + 3) = 0 \\implies r_1 = -1, r_2 = -3$.\nVế phải có $\\alpha = -3$, trùng với nghiệm đơn của phương trình đặc trưng ($s = 1$).\nĐa thức $P(x) = x^2 + 3$ là đa thức bậc 2.\nDo đó nghiệm riêng phải có dạng:\n$$y_r = x e^{-3x}(a_2 x^2 + a_1 x + a_0) = e^{-3x}(a_2 x^3 + a_1 x^2 + a_0 x)$$\nDạng nghiệm này không trùng với bất kỳ phương án A, B, D, E nào nên đáp án đúng là C (Một đáp án khác)."
+      },
+      {
+        "id": "PTVP2_Q087",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho cặp nghiệm $\\begin{cases} x(t) = 2C_1 + C_2 e^{-3t} - \\frac{e^t}{2} + 2t^2 - \\frac{t}{3} - \\frac{1}{3} \\\\ y(t) = C_1 + C_2 e^{-3t} + t^2 - \\frac{2t}{3} \\end{cases}$. Cặp nghiệm trên là nghiệm của hệ phương trình nào?",
+        "options": [
+          "A. $\\begin{cases} x'(t) = x(t) - 2y(t) + 3t \\\\ y'(t) = 2x(t) - 4y(t) + e^t \\end{cases}$",
+          "B. $\\begin{cases} x'(t) = x(t) - 2y(t) + 3t \\\\ y'(t) = 3x(t) - 4y(t) + e^t \\end{cases}$",
+          "C. $\\begin{cases} x'(t) = x(t) + 2y(t) + 3t \\\\ y'(t) = 2x(t) - 4y(t) + e^t \\end{cases}$",
+          "D. $\\begin{cases} x'(t) = x(t) - 2y(t) + 3t \\\\ y'(t) = 2x(t) + 4y(t) + e^t \\end{cases}$",
+          "E. $\\begin{cases} x'(t) = x(t) - 2y(t) + 3t \\\\ y'(t) = 2x(t) - 4y(t) + 3e^t \\end{cases}$"
+        ],
+        "answer": "A",
+        "solution": "Xét phần nghiệm riêng (không chứa $C_1, C_2$):\n$x_p = -\\frac{e^t}{2} + 2t^2 - \\frac{t}{3} - \\frac{1}{3} \\implies x_p' = -\\frac{e^t}{2} + 4t - \\frac{1}{3}$\n$y_p = t^2 - \\frac{2t}{3} \\implies y_p' = 2t - \\frac{2}{3}$\nKiểm tra hệ ở phương án A:\n- $x_p - 2y_p + 3t = \\left(-\\frac{e^t}{2} + 2t^2 - \\frac{t}{3} - \\frac{1}{3}\\right) - 2\\left(t^2 - \\frac{2t}{3}\\right) + 3t = -\\frac{e^t}{2} + 4t - \\frac{1}{3} = x_p'$ (thỏa mãn).\n- $2x_p - 4y_p + e^t = 2\\left(-\\frac{e^t}{2} + 2t^2 - \\frac{t}{3} - \\frac{1}{3}\\right) - 4\\left(t^2 - \\frac{2t}{3}\\right) + e^t = 2t - \\frac{2}{3} = y_p'$ (thỏa mãn).\nNgoài ra với phần thuần nhất: $(2C_1, C_1)$ thỏa mãn $x - 2y = 0$ và $2x - 4y = 0$.\nVậy hệ ở A là hệ chính xác."
+      },
+      {
+        "id": "PTVP2_Q088",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho hệ phương trình vi phân: $\\begin{cases} x'(t) = -x(t) + 3y(t) + 2te^{-2t} & (1) \\\\ y'(t) = 2x(t) + 4y(t) - e^{-2t} & (2) \\end{cases}$. Khử ẩn hàm $y(t)$ ta thu được phương trình nào sau đây?",
+        "options": [
+          "A. $x'' - 3x' - 10x = -(12t + 1)e^{-2t}$",
+          "B. $x'' - 3x' - 10x = -(12t + 1)e^{2t}$",
+          "C. $x'' - 3x' - 10x = -(12t - 1)e^{-2t}$",
+          "D. $x'' - 3x' - 10x = (12t + 1)e^{-2t}$",
+          "E. $x'' - 3x' + 10x = -(12t + 1)e^{-2t}$"
+        ],
+        "answer": "A",
+        "solution": "Từ (1): $y = \\frac{x' + x - 2te^{-2t}}{3} \\implies y' = \\frac{x'' + x' - 2e^{-2t} + 4te^{-2t}}{3}$.\nThế vào (2):\n$$\\frac{x'' + x' - 2e^{-2t} + 4te^{-2t}}{3} = 2x + 4\\left(\\frac{x' + x - 2te^{-2t}}{3}\\right) - e^{-2t}$$\nNhân cả hai vế với 3:\n$$x'' + x' - 2e^{-2t} + 4te^{-2t} = 6x + 4x' + 4x - 8te^{-2t} - 3e^{-2t}$$\nChuyển vế thu gọn:\n$$x'' - 3x' - 10x = -12te^{-2t} - e^{-2t} = -(12t + 1)e^{-2t}$$"
+      },
+      {
+        "id": "PTVP2_Q089",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm nghiệm tổng quát của hệ phương trình vi phân:\n$$\\begin{cases} x'(t) = x(t) + y(t) + 2e^t & (1) \\\\ y'(t) = 3x(t) - y(t) - 3t & (2) \\end{cases}$$",
+        "solution": "**Đáp số:**\n$\\begin{cases} x(t) = C_1 e^{2t} + C_2 e^{-2t} - \\frac{4}{3}e^t + \\frac{3}{4}t \\\\ y(t) = C_1 e^{2t} - 3C_2 e^{-2t} - 2e^t - \\frac{3}{4}t + \\frac{3}{4} \\end{cases}$\n\n**Lời giải chi tiết:**\nTừ (1): $y = x' - x - 2e^t \\implies y' = x'' - x' - 2e^t$.\nThế vào (2):\n$$x'' - x' - 2e^t = 3x - (x' - x - 2e^t) - 3t \\iff x'' - 4x = 4e^t - 3t$$\nPhương trình đặc trưng: $r^2 - 4 = 0 \\implies r = \\pm 2 \\implies x_{tn} = C_1 e^{2t} + C_2 e^{-2t}$.\nTìm nghiệm riêng:\n- Với $4e^t$: $x_{r1} = Ae^t \\implies A - 4A = 4 \\implies A = -\\frac{4}{3}$.\n- Với $-3t$: $x_{r2} = Bt + C \\implies -4(Bt + C) = -3t \\implies B = \\frac{3}{4}, C = 0$.\nSuy ra: $x(t) = C_1 e^{2t} + C_2 e^{-2t} - \\frac{4}{3}e^t + \\frac{3}{4}t$.\nThế vào $y = x' - x - 2e^t$ ta được:\n$$y(t) = C_1 e^{2t} - 3C_2 e^{-2t} - 2e^t - \\frac{3}{4}t + \\frac{3}{4}$$"
+      },
+      {
+        "id": "PTVP2_Q090",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với một giá trị thực $m$, biết rằng phương trình $y'' - 22y' + my = 117x$ có một nghiệm dạng $y = x + c$, với $c$ là hằng số nào đó. Nghiệm tổng quát của phương trình là:",
+        "options": [
+          "A. $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$",
+          "B. $y = C_1 e^{13x} + C_2 x e^{9x} + x + \\frac{22}{117}$",
+          "C. $y = C_1 e^{-13x} + C_2 e^{-9x} + x + \\frac{22}{117}$",
+          "D. $y = C_1 e^{-13x} + C_2 x e^{-9x} + x + \\frac{22}{117}$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Vì $y = x + c$ là nghiệm nên $y' = 1, y'' = 0$.\nThế vào phương trình: $-22 + m(x + c) = 117x \\iff mx + (mc - 22) = 117x \\implies m = 117, c = \\frac{22}{117}$.\nPhương trình đặc trưng thuần nhất: $r^2 - 22r + 117 = 0 \\implies r_1 = 13, r_2 = 9$.\nNghiệm tổng quát: $y = C_1 e^{13x} + C_2 e^{9x} + x + \\frac{22}{117}$."
+      },
+      {
+        "id": "PTVP2_Q091",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải các phương trình vi phân sau:\n1. $(2x - y^2)y' = 2y$\n2. $y'' - 4y' + 5y = e^{2x}(\\sin x + 2\\cos x)$",
+        "solution": "**Đáp số:**\n1. $x = Cy - \\frac{y^2}{2}$ (và $y = 0$)\n2. $y = e^{2x}(C_1 \\cos x + C_2 \\sin x) + x e^{2x}\\left(\\sin x - \\frac{1}{2}\\cos x\\right)$\n\n**Lời giải chi tiết:**\n1. Xét $y = 0$ là nghiệm. Với $y \\neq 0$, xem $x = x(y)$:\n$$\\frac{dx}{dy} = \\frac{2x - y^2}{2y} \\iff x' - \\frac{1}{y}x = -\\frac{y}{2}$$\nNhân hai vế với thừa số tích phân $\\frac{1}{y}$:\n$$\\left(\\frac{x}{y}\\right)' = -\\frac{1}{2} \\implies \\frac{x}{y} = -\\frac{y}{2} + C \\implies x = Cy - \\frac{y^2}{2}$$\n\n2. Phương trình đặc trưng: $k^2 - 4k + 5 = 0 \\implies k = 2 \\pm i \\implies y_{tn} = e^{2x}(C_1 \\cos x + C_2 \\sin x)$.\nVế phải có số phức $2 \\pm i$ trùng nghiệm đặc trưng ($s = 1$).\nNghiệm riêng có dạng $y_r = x e^{2x}(A\\cos x + B\\sin x)$.\nĐặt $y = u(x)e^{2x} \\implies y'' - 4y' + 5y = e^{2x}(u'' + u) = e^{2x}(\\sin x + 2\\cos x)$.\nSuy ra $u'' + u = \\sin x + 2\\cos x$.\nVới $u = x(A\\cos x + B\\sin x)$, ta có $u'' + u = -2A\\sin x + 2B\\cos x = \\sin x + 2\\cos x \\implies A = -\\frac{1}{2}, B = 1$.\nVậy $y = e^{2x}(C_1 \\cos x + C_2 \\sin x) + x e^{2x}\\left(\\sin x - \\frac{1}{2}\\cos x\\right)$."
+      },
+      {
+        "id": "PTVP2_Q092",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giải phương trình vi phân cấp hai tuyến tính hệ số hằng: $y'' - 4y' + 5y = e^{2x}(\\cos x + 2\\sin x)$.",
+        "solution": "**Đáp số:**\n$y = e^{2x}(C_1 \\cos x + C_2 \\sin x) + x e^{2x}\\left(\\frac{1}{2}\\sin x - \\cos x\\right)$\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng: $k^2 - 4k + 5 = 0 \\implies k = 2 \\pm i \\implies y_{tn} = e^{2x}(C_1 \\cos x + C_2 \\sin x)$.\nĐặt $y = u(x)e^{2x} \\implies y'' - 4y' + 5y = e^{2x}(u'' + u) = e^{2x}(\\cos x + 2\\sin x)$.\nSuy ra $u'' + u = \\cos x + 2\\sin x$.\nNghiệm riêng $u = x(A\\cos x + B\\sin x) \\implies u'' + u = -2A\\sin x + 2B\\cos x = \\cos x + 2\\sin x$.\nĐồng nhất hệ số: $-2A = 2 \\implies A = -1$ và $2B = 1 \\implies B = \\frac{1}{2}$.\nVậy nghiệm tổng quát là:\n$$y = e^{2x}(C_1 \\cos x + C_2 \\sin x) + x e^{2x}\\left(\\frac{1}{2}\\sin x - \\cos x\\right)$$"
+      },
+      {
+        "id": "PTVP2_Q093",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm các hàm $x(t), y(t)$ thỏa mãn hệ phương trình:\n$$\\begin{cases} x' = 7x + 3y - 2e^t & (1) \\\\ y' = 3x - y & (2) \\end{cases}$$",
+        "solution": "**Đáp số:**\n$\\begin{cases} x(t) = -\\frac{1}{3}C_1 e^{-2t} + 3C_2 e^{8t} + \\frac{4}{21}e^t \\\\ y(t) = C_1 e^{-2t} + C_2 e^{8t} + \\frac{2}{7}e^t \\end{cases}$\n\n**Lời giải chi tiết:**\nTừ (2): $x = \\frac{y' + y}{3} \\implies x' = \\frac{y'' + y'}{3}$.\nThế vào (1):\n$$\\frac{y'' + y'}{3} = 7\\left(\\frac{y' + y}{3}\\right) + 3y - 2e^t \\iff y'' - 6y' - 16y = -6e^t$$\nPhương trình đặc trưng: $k^2 - 6k - 16 = 0 \\implies k = -2, k = 8 \\implies y_{tn} = C_1 e^{-2t} + C_2 e^{8t}$.\n$\\alpha = 1$ không trùng nghiệm đặc trưng nên $y_r = Ae^t \\implies (1 - 6 - 16)A = -6 \\implies A = \\frac{2}{7}$.\nVậy $y(t) = C_1 e^{-2t} + C_2 e^{8t} + \\frac{2}{7}e^t$.\nThế $y(t)$ vào biểu thức của $x(t) = \\frac{y' + y}{3}$ ta được:\n$$x(t) = -\\frac{1}{3}C_1 e^{-2t} + 3C_2 e^{8t} + \\frac{4}{21}e^t$$"
+      },
+      {
+        "id": "PTVP2_Q094",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $k$ là một hằng số. Biết rằng phương trình $y'' + 23y' + ky = 0$ có một nghiệm riêng dạng $y_r(x) = xe^{cx}$, với $c$ là một hằng số nào đó. Tìm giá trị của $k$.",
+        "options": [
+          "A. $-\\frac{527}{4}$",
+          "B. $\\frac{529}{4}$",
+          "C. $-\\frac{23}{4}$",
+          "D. $\\frac{527}{4}$",
+          "E. $-\\frac{529}{4}$"
+        ],
+        "answer": "B",
+        "solution": "Nghiệm riêng có dạng $xe^{cx}$ chỉ xuất hiện khi phương trình đặc trưng $r^2 + 23r + k = 0$ có nghiệm kép $r_1 = r_2 = c$.\nĐiều kiện để có nghiệm kép là biệt thức $\\Delta = 0$:\n$$\\Delta = 23^2 - 4k = 0 \\iff 529 - 4k = 0 \\implies k = \\frac{529}{4}$$"
+      },
+      {
+        "id": "PTVP2_Q095",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Xét hệ phương trình vi phân: $\\begin{cases} x'(t) = 6x(t) - 10y(t) + 5t \\\\ y'(t) = 10x(t) + 6y(t) + 8 \\end{cases}$. Hàm số $y(t)$ thoả mãn phương trình nào sau đây?",
+        "options": [
+          "A. $y'' + 12y' + 136y = 5t$",
+          "B. $y'' - 12y' + 136y = 50t - 48$",
+          "C. $y'' - 6y' + 136y = 50t$",
+          "D. $y'' - 12y' + 136y = 50t - 40$",
+          "E. $y'' + 12y' - 136y = 10t - 48$"
+        ],
+        "answer": "B",
+        "solution": "Từ phương trình thứ hai: $x = \\frac{y' - 6y - 8}{10} \\implies x' = \\frac{y'' - 6y'}{10}$.\nThế vào phương trình thứ nhất:\n$$\\frac{y'' - 6y'}{10} = 6\\left(\\frac{y' - 6y - 8}{10}\\right) - 10y + 5t$$\n$$\\iff y'' - 6y' = 6y' - 36y - 48 - 100y + 50t \\iff y'' - 12y' + 136y = 50t - 48$$"
+      },
+      {
+        "id": "PTVP2_Q096",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho hệ phương trình vi phân: $\\begin{cases} x'(t) = x(t) + 4y(t) & (1) \\\\ y'(t) = 2x(t) + 3y(t) & (2) \\end{cases}$. Dùng phương pháp khử để khử ẩn hàm $y(t)$ từ hệ trên, ta được phương trình nào?",
+        "options": [
+          "A. $x''(t) - 5x'(t) + 4x(t) = 0$",
+          "B. Các câu khác sai.",
+          "C. $x''(t) - 4x'(t) + 3x(t) = 0$",
+          "D. $x''(t) - 4x'(t) - 5x(t) = 0$",
+          "E. $x''(t) - 5x'(t) + 6x(t) = 0$"
+        ],
+        "answer": "D",
+        "solution": "Từ (1): $y = \\frac{x' - x}{4} \\implies y' = \\frac{x'' - x'}{4}$.\nThế vào (2):\n$$\\frac{x'' - x'}{4} = 2x + 3\\left(\\frac{x' - x}{4}\\right) \\iff x'' - x' = 8x + 3x' - 3x \\iff x'' - 4x' - 5x = 0$$"
+      },
+      {
+        "id": "PTVP2_Q097",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Nghiệm của phương trình vi phân $x''(t) - 4x'(t) - 5x(t) = 0$ ở Câu 81 là:",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $x(t) = C_1 e^t + C_2 e^{4t}$",
+          "C. $x(t) = C_1 e^{3t} + C_2 e^t$",
+          "D. $x(t) = C_1 e^{2t} + C_2 e^{3t}$",
+          "E. $x(t) = C_1 e^{-t} + C_2 e^{5t}$"
+        ],
+        "answer": "E",
+        "solution": "Phương trình đặc trưng: $k^2 - 4k - 5 = 0 \\iff (k + 1)(k - 5) = 0 \\implies k = -1, k = 5$.\nDo đó nghiệm là: $x(t) = C_1 e^{-t} + C_2 e^{5t}$."
+      },
+      {
+        "id": "PTVP2_Q098",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Nghiệm của hệ phương trình đã cho ở Câu 81 là:",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $x(t) = C_1 e^t + C_2 e^{4t},\\; y(t) = 0.5C_1 e^{-t} - C_2 e^{5t}$",
+          "C. $x(t) = C_1 e^{-t} + C_2 e^{5t},\\; y(t) = -0.5C_1 e^{-t} + C_2 e^{5t}$",
+          "D. $x(t) = C_1 e^{3t} + C_2 e^t,\\; y(t) = 2C_1 e^{3t} + C_2 e^t$",
+          "E. $x(t) = C_1 e^{2t} + C_2 e^{3t},\\; y(t) = 0.5C_1 e^{-t} - C_2 e^{5t}$"
+        ],
+        "answer": "C",
+        "solution": "Với $x(t) = C_1 e^{-t} + C_2 e^{5t} \\implies x'(t) = -C_1 e^{-t} + 5C_2 e^{5t}$.\nThế vào $y(t) = \\frac{x' - x}{4}$:\n$$y(t) = \\frac{(-C_1 e^{-t} + 5C_2 e^{5t}) - (C_1 e^{-t} + C_2 e^{5t})}{4} = \\frac{-2C_1 e^{-t} + 4C_2 e^{5t}}{4} = -0.5C_1 e^{-t} + C_2 e^{5t}$$"
+      },
+      {
+        "id": "PTVP2_Q099",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho phương trình vi phân $y'' - 6y' + 9y = e^{3x}(x + \\sin x)$.\n1. Tìm nghiệm của phương trình thuần nhất.\n2. Tìm nghiệm riêng của phương trình $y'' - 6y' + 9y = x e^{3x}$.\n3. Tìm nghiệm riêng của phương trình $y'' - 6y' + 9y = e^{3x}\\sin x$.\n4. Tìm nghiệm của phương trình thỏa điều kiện $y(0) = 1, y'(0) = 1$.",
+        "solution": "**Đáp số:**\n1. $y_0 = (C_1 + C_2 x)e^{3x}$\n2. $y_1 = \\frac{1}{6}x^3 e^{3x}$\n3. $y_2 = -e^{3x}\\sin x$\n4. $y = (1 - x)e^{3x} + \\frac{1}{6}x^3 e^{3x} - e^{3x}\\sin x$\n\n**Lời giải chi tiết:**\n1. Phương trình đặc trưng: $k^2 - 6k + 9 = 0$ có nghiệm kép $k = 3 \\implies y_0 = (C_1 + C_2 x)e^{3x}$.\nNhận xét: Nếu đặt $y = u(x)e^{3x}$ thì $y'' - 6y' + 9y = u'' e^{3x}$.\n2. $u'' e^{3x} = x e^{3x} \\iff u'' = x \\implies u = \\frac{x^3}{6}$. Vậy $y_1 = \\frac{1}{6}x^3 e^{3x}$.\n3. $u'' e^{3x} = e^{3x}\\sin x \\iff u'' = \\sin x \\implies u = -\\sin x$. Vậy $y_2 = -e^{3x}\\sin x$.\n4. Nghiệm tổng quát: $y = (C_1 + C_2 x)e^{3x} + \\frac{1}{6}x^3 e^{3x} - e^{3x}\\sin x$.\n$y(0) = C_1 = 1$.\n$y'(x) = [C_2 + 3(C_1 + C_2 x)]e^{3x} + \\frac{1}{2}x^2 e^{3x} + \\frac{1}{2}x^3 e^{3x} - 3e^{3x}\\sin x - e^{3x}\\cos x$.\n$y'(0) = C_2 + 3C_1 - 1 = 1 \\implies C_2 + 3(1) - 1 = 1 \\implies C_2 = -1$.\nVậy $y(x) = (1 - x)e^{3x} + \\frac{1}{6}x^3 e^{3x} - e^{3x}\\sin x$."
+      },
+      {
+        "id": "PTVP2_Q100",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Biết rằng phương trình $y'' + ky' + 9y = \\cos 3x$ có một nghiệm riêng dạng $y_r(x) = x(a\\cos 3x + b\\sin 3x)$, với $a$ và $b$ là các số thực nào đó. Khi đó $k$ có thể là giá trị nào dưới đây?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. 6",
+          "C. -6",
+          "D. 0",
+          "E. 5"
+        ],
+        "answer": "D",
+        "solution": "Nghiệm riêng có thêm thừa số $x$ chứng tỏ $\\pm 3i$ là nghiệm của phương trình đặc trưng $r^2 + kr + 9 = 0$.\nThay $r = 3i$ vào phương trình đặc trưng:\n$$(3i)^2 + k(3i) + 9 = 0 \\iff -9 + 3ki + 9 = 0 \\iff 3ki = 0 \\implies k = 0$$"
+      },
+      {
+        "id": "PTVP2_Q101",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho hàm số $y(x)$ thỏa mãn phương trình $y'' - 6y' + 9y = 0$, $y(0) = 2, y'(0) = 7$. Tính $y(0.5)$.",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. 11.5311",
+          "C. 11.2042",
+          "D. 11.1123",
+          "E. 11.3121"
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng: $r^2 - 6r + 9 = 0$ có nghiệm kép $r = 3$.\nSuy ra: $y(x) = (C_1 + C_2 x)e^{3x}$ và $y'(x) = (3C_1 + C_2 + 3C_2 x)e^{3x}$.\nĐiều kiện đầu:\n- $y(0) = C_1 = 2$\n- $y'(0) = 3C_1 + C_2 = 7 \\implies 3(2) + C_2 = 7 \\implies C_2 = 1$.\nDo đó: $y(x) = (2 + x)e^{3x}$.\nTại $x = 0.5$:\n$$y(0.5) = (2 + 0.5)e^{3(0.5)} = 2.5e^{1.5} \\approx 2.5 \\cdot 4.481689 = 11.2042$$"
+      },
+      {
+        "id": "PTVP2_Q102",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Xét hệ phương trình vi phân: $\\begin{cases} x'(t) = -x(t) + 7y(t) - 5t^2 \\\\ y'(t) = 5x(t) + 6y(t) + t \\end{cases}$. Hệ trên có thể được biến đổi để thu được phương trình nào dưới đây theo $y(t)$?",
+        "options": [
+          "A. $y'' - 5y' - 41y = -25t^2 + t + 1$",
+          "B. $y'' + 5y' - 37y = -25t^2 - 2t + 1$",
+          "C. $y'' - 5y' + 45y = -25t^2 - t + 1$",
+          "D. $y'' + 5y' - 43y = -25t^2 + 2t + 1$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Từ phương trình thứ hai: $x = \\frac{y' - 6y - t}{5} \\implies x' = \\frac{y'' - 6y' - 1}{5}$.\nThế vào phương trình thứ nhất:\n$$\\frac{y'' - 6y' - 1}{5} = -\\frac{y' - 6y - t}{5} + 7y - 5t^2$$\n$$\\iff y'' - 6y' - 1 = -y' + 6y + t + 35y - 25t^2 \\iff y'' - 5y' - 41y = -25t^2 + t + 1$$"
+      },
+      {
+        "id": "PTVP2_Q103",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $k$ là một hằng số. Biết rằng phương trình $y'' - 14y' + ky = 0$ có một nghiệm riêng dạng $y = e^{7x}(2\\cos x + 5\\sin x)$. Giá trị $k$ có thể là:",
+        "options": [
+          "A. 7",
+          "B. 50",
+          "C. 15",
+          "D. Không tồn tại $k$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Hàm số $y = e^{7x}(2\\cos x + 5\\sin x)$ là nghiệm chứng tỏ phương trình đặc trưng $r^2 - 14r + k = 0$ có hai nghiệm phức liên hợp là $r = 7 \\pm i$.\nTheo định lý Viète về tích hai nghiệm:\n$$k = r_1 r_2 = (7 + i)(7 - i) = 7^2 - i^2 = 49 - (-1) = 50$$"
+      }
+    ]
+  }
+]

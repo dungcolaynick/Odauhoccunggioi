@@ -56,6 +56,9 @@ function formatFileGroupLabel(fileName) {
   if (/^de_on_tap_cuoi_ky$/i.test(base)) {
     return 'Ôn tập cuối kỳ';
   }
+  if (/^de_phuong_trinh_vi_phan_cap_2$/i.test(base)) {
+    return 'Bài Phương trình vi phân cấp 2';
+  }
   const simple = base.replace(/^de_/i, '').replace(/_/g, ' ');
   return `Đề ${simple}`;
 }
@@ -221,6 +224,7 @@ export function loadAllExamData() {
         termId,
         fileKey,
         fileLabel,
+        theory: exam.theory || null,
         questions,
       };
     });
