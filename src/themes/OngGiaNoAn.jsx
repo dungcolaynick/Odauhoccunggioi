@@ -104,19 +104,19 @@ const SEED_BOT_WISHES = [
  * Mỗi thẻ có chốt tròn vàng tại đúng (x%, y%) trên tán cây và rủ dây treo thẻ giấy xuống dưới!
  */
 const TREE_BRANCH_HOOKS = [
-  { x: 51, y: 21 }, // Ngay dưới ngôi sao đỉnh cây (Ngài Santa)
-  { x: 41, y: 31 }, // Dây ren tầng 1 bên trái
-  { x: 60, y: 32 }, // Dây ren tầng 1 bên phải
-  { x: 35, y: 44 }, // Cành tầng 2 trái
+  { x: 50, y: 17 }, // Ngay dưới ngôi sao đỉnh cây (Ngài Santa)
+  { x: 37, y: 30 }, // Dây ren tầng 1 trái
+  { x: 64, y: 31 }, // Dây ren tầng 1 phải
+  { x: 29, y: 44 }, // Cành tầng 2 trái
   { x: 51, y: 45 }, // Giữa tán tầng 2
-  { x: 67, y: 45 }, // Cành tầng 2 phải
-  { x: 29, y: 58 }, // Dây ren tầng 3 trái
-  { x: 45, y: 59 }, // Dây ren tầng 3 giữa-trái
+  { x: 73, y: 44 }, // Cành tầng 2 phải
+  { x: 23, y: 58 }, // Dây ren tầng 3 trái ngoài
+  { x: 42, y: 59 }, // Dây ren tầng 3 giữa-trái
   { x: 61, y: 59 }, // Dây ren tầng 3 giữa-phải
-  { x: 75, y: 60 }, // Dây ren tầng 3 phải
-  { x: 33, y: 71 }, // Tán lá dày tầng 4 trái
-  { x: 51, y: 71 }, // Tán lá dày tầng 4 giữa
-  { x: 69, y: 71 }, // Tán lá dày tầng 4 phải
+  { x: 80, y: 58 }, // Dây ren tầng 3 phải ngoài
+  { x: 31, y: 72 }, // Tán dưới trái (cho điều ước mới)
+  { x: 52, y: 73 }, // Tán dưới giữa
+  { x: 73, y: 72 }, // Tán dưới phải
 ];
 
 const ORNAMENT_CHOICES = [
@@ -349,9 +349,9 @@ function OngGiaNoAn({
                 </div>
 
                 {/* Cả cây VÀ toàn bộ thẻ điều ước nằm chung trong 1 khối animate-tree-wobble -> rung rinh cùng nhau 100%! */}
-                <div className="animate-tree-wobble relative mx-auto my-1 aspect-[323/506] w-full max-w-[345px] select-none">
+                <div className="animate-tree-wobble relative mx-auto my-1 aspect-[323/506] w-full max-w-[390px] select-none">
                   <img
-                    src="/images/noel/christmas-tree.png"
+                    src="/images/noel/christmas-tree.png?v=3"
                     alt="Cây Noel của Ông Già Nô Ân"
                     draggable={false}
                     className="h-full w-full object-contain"
@@ -363,7 +363,7 @@ function OngGiaNoAn({
                     if (!hook) return null;
                     const isSelected = selectedWishId === wish.id;
                     const shortName =
-                      wish.author.length > 9 ? `${wish.author.slice(0, 8)}…` : wish.author;
+                      wish.author.length > 7 ? `${wish.author.slice(0, 6)}…` : wish.author;
 
                     return (
                       <button
@@ -376,29 +376,28 @@ function OngGiaNoAn({
                           animationDelay: `${(idx % 5) * 0.5}s`,
                         }}
                         title={`${wish.author}: "${wish.text}"`}
-                        className={`animate-ornament-sway group absolute flex cursor-pointer flex-col items-center transition-transform duration-150 hover:z-30 hover:scale-110 focus:z-30 ${
-                          isSelected ? 'z-30 scale-110' : 'z-20'
+                        className={`animate-ornament-sway group absolute flex cursor-pointer flex-col items-center transition-transform duration-150 hover:z-30 hover:scale-112 focus:z-30 ${
+                          isSelected ? 'z-30 scale-112' : 'z-20'
                         }`}
                       >
                         {/* Đinh ghim vàng móc thẳng trên cành thông */}
                         <span className="h-2.5 w-2.5 rounded-full border-[1.8px] border-[#1E3528] bg-[#F6CE46] shadow-xs" />
                         {/* Sợi dây chỉ đỏ treo thẻ */}
-                        <span className="-mt-0.5 h-3 w-[2px] bg-[#8C1D1D]" />
-                        {/* Thẻ giấy điều ước treo đung đưa dưới cành */}
+                        <span className="-mt-0.5 h-2.5 w-[2px] bg-[#8C1D1D]" />
+                        {/* Thẻ giấy điều ước nhỏ gọn treo đung đưa dưới cành */}
                         <div
-                          className={`relative -mt-0.5 flex min-w-[64px] max-w-[82px] flex-col items-center rounded-md border-[1.8px] border-[#1E3528] bg-[#FFFDF7] px-1.5 pt-1 pb-1 shadow-[2px_2px_0px_#1E3528] ${
+                          className={`relative -mt-0.5 flex w-[58px] flex-col items-center rounded-md border-[1.8px] border-[#1E3528] bg-[#FFFDF7] px-1 pt-0.5 pb-1 shadow-[2px_2px_0px_#1E3528] ${
                             isSelected ? 'ring-2 ring-[#F6CE46]' : ''
                           }`}
                         >
-                          {/* Thanh nơ màu trên đầu thẻ giấy */}
                           <span
                             style={{ backgroundColor: wish.color || '#A61C1C' }}
                             className="mb-0.5 h-1.5 w-full rounded-xs"
                           />
-                          <span className="max-w-full truncate text-[9.5px] leading-tight font-extrabold text-[#1E3528]">
+                          <span className="w-full truncate text-center text-[9px] leading-tight font-extrabold text-[#1E3528]">
                             {wish.ornament} {shortName}
                           </span>
-                          <span className="mt-0.5 inline-flex items-center gap-0.5 rounded-sm bg-[#F8E2E2] px-1 text-[9px] font-extrabold text-[#A61C1C]">
+                          <span className="mt-0.5 inline-flex items-center gap-0.5 rounded-sm bg-[#F8E2E2] px-1 text-[8.5px] font-extrabold text-[#A61C1C]">
                             ❤️ {wish.hearts}
                           </span>
                         </div>

@@ -411,7 +411,7 @@ function NoelHomeStage({
               className="animate-tree-wobble pointer-events-auto block w-[320px] cursor-pointer select-none focus:outline-none sm:w-[390px] lg:w-[460px] xl:w-[495px]"
             >
               <img
-                src="/images/noel/christmas-tree.png"
+                src="/images/noel/christmas-tree.png?v=3"
                 alt="Cây thông Noel"
                 draggable={false}
                 className="h-auto w-full object-contain"
