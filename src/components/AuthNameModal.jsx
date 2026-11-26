@@ -37,6 +37,7 @@ import {
   subscribeAllUsersForAdmin,
 } from '../utils/rankSystem';
 import { subscribeNoelWishes, deleteNoelWishAsAdmin } from '../utils/noelWishService';
+import { subscribeGuestVisitorsForAdmin } from '../utils/visitorService';
 import UserAvatar from './UserAvatar';
 
 // Nén ảnh avatar tải lên về 128x128 JPEG nhẹ (<15KB) để đồng bộ nhanh lên Firestore
@@ -92,6 +93,7 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
   const [savedNotice, setSavedNotice] = useState(false);
   const [error, setError] = useState('');
   const fileInputRef = useRef(null);
+  const [adminGuests, setAdminGuests] = useState([]);
 
   // Dữ liệu quản trị riêng cho Admin
   const [adminUsers, setAdminUsers] = useState([]);
@@ -102,9 +104,11 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
   useEffect(() => {
     if (!isAdmin || activeTab !== 'admin') return;
     const unsubUsers = subscribeAllUsersForAdmin(setAdminUsers);
+    const unsubGuests = subscribeGuestVisitorsForAdmin(setAdminGuests);
     const unsubWishes = subscribeNoelWishes(setAdminWishes);
     return () => {
       if (unsubUsers) unsubUsers();
+      if (unsubGuests) unsubGuests();
       if (unsubWishes) unsubWishes();
     };
   }, [isAdmin, activeTab]);
@@ -214,15 +218,28 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
     onClose(null);
   };
 
-  // Thống kê cho Admin
+  // Thống kê cho Admin (gồm cả Tài khoản Google lẫn Khách truy cập ẩn danh)
   const adminStats = useMemo(() => {
     const now = Date.now();
     const totalUsers = adminUsers.length;
-    const totalVisits = adminUsers.reduce((sum, u) => sum + Math.max(1, Number(u.visitCount) || 1), 0);
-    const onlineCount = adminUsers.filter((u) => u.lastSeenAt && now - Number(u.lastSeenAt) < 600000).length;
+    const totalGuests = adminGuests.length;
+    const userVisits = adminUsers.reduce((sum, u) => sum + Math.max(1, Number(u.visitCount) || 1), 0);
+    const guestVisits = adminGuests.reduce((sum, g) => sum + Math.max(1, Number(g.visitCount) || 1), 0);
+    const onlineUsers = adminUsers.filter((u) => u.lastSeenAt && now - Number(u.lastSeenAt) < 600000).length;
+    const onlineGuests = adminGuests.filter((g) => g.lastSeenAt && now - Number(g.lastSeenAt) < 600000).length;
     const totalStudySec = adminUsers.reduce((sum, u) => sum + (Number(u.studySeconds) || 0), 0);
-    return { totalUsers, totalVisits, onlineCount, totalStudySec };
-  }, [adminUsers]);
+    return {
+      totalUsers,
+      totalGuests,
+      userVisits,
+      guestVisits,
+      totalVisits: userVisits + guestVisits,
+      onlineUsers,
+      onlineGuests,
+      onlineCount: onlineUsers + onlineGuests,
+      totalStudySec,
+    };
+  }, [adminUsers, adminGuests]);
 
   const filteredAdminUsers = useMemo(() => {
     const q = adminSearch.trim().toLowerCase();
@@ -768,50 +785,65 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 <div className="rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] p-3">
                   <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase text-[#4A5D23]">
-                    <Users className="h-3.5 w-3.5" /> Học viên
+                    <Users className="h-3.5 w-3.5" /> Tài khoản
                   </div>
                   <div className="font-display mt-1 text-2xl font-bold text-[#1E3528]">{adminStats.totalUsers}</div>
+                  <div className="text-[10px] font-semibold text-[#5C6352]">{adminStats.userVisits} lượt vào</div>
+                </div>
+                <div className="rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] p-3">
+                  <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase text-[#5C6352]">
+                    <UserCircle2 className="h-3.5 w-3.5" /> Khách ẩn danh
+                  </div>
+                  <div className="font-display mt-1 text-2xl font-bold text-[#1E3528]">{adminStats.totalGuests}</div>
+                  <div className="text-[10px] font-semibold text-[#5C6352]">{adminStats.guestVisits} lượt ghé</div>
                 </div>
                 <div className="rounded-xl border-2 border-[#1E3528] bg-[#F8E2E2] p-3">
                   <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase text-[#A61C1C]">
                     <Eye className="h-3.5 w-3.5" /> Tổng lượt vào
                   </div>
                   <div className="font-display mt-1 text-2xl font-bold text-[#A61C1C]">{adminStats.totalVisits}</div>
+                  <div className="text-[10px] font-semibold text-[#5C6352]">
+                    {formatStudyDuration(adminStats.totalStudySec)} học
+                  </div>
                 </div>
                 <div className="rounded-xl border-2 border-[#1E3528] bg-[#E2EFE4] p-3">
                   <div className="text-[10px] font-extrabold uppercase text-[#1E4620]">● Đang online</div>
                   <div className="font-display mt-1 text-2xl font-bold text-[#1E4620]">{adminStats.onlineCount}</div>
-                </div>
-                <div className="rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] p-3">
-                  <div className="flex items-center gap-1 text-[10px] font-extrabold uppercase text-[#5C6352]">
-                    <Clock className="h-3.5 w-3.5" /> Tổng giờ học
-                  </div>
-                  <div className="font-display mt-1 text-xl font-bold text-[#1E3528]">
-                    {formatStudyDuration(adminStats.totalStudySec)}
+                  <div className="text-[10px] font-semibold text-[#1E4620]">
+                    {adminStats.onlineUsers} TV • {adminStats.onlineGuests} khách
                   </div>
                 </div>
               </div>
 
-              {/* Chuyển mục Admin: Người dùng & Lượt truy cập / Kiểm duyệt Lời chúc */}
+              {/* Chuyển mục Admin: Người dùng / Khách ẩn danh / Kiểm duyệt Lời chúc */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] p-1">
+                <div className="inline-flex flex-wrap rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] p-1">
                   <button
                     type="button"
                     onClick={() => setAdminSubTab('users')}
-                    className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                       adminSubTab === 'users' ? 'bg-[#1E3528] text-[#FAF7F0]' : 'text-[#1E3528]'
                     }`}
                   >
-                    Người dùng &amp; Gmail ({adminUsers.length})
+                    Gmail ({adminUsers.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAdminSubTab('guests')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                      adminSubTab === 'guests' ? 'bg-[#4A5D23] text-[#FAF7F0]' : 'text-[#1E3528]'
+                    }`}
+                  >
+                    Khách ẩn danh ({adminGuests.length})
                   </button>
                   <button
                     type="button"
                     onClick={() => setAdminSubTab('wishes')}
-                    className={`rounded-lg px-3 py-1 text-xs font-bold transition ${
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                       adminSubTab === 'wishes' ? 'bg-[#A61C1C] text-[#FAF7F0]' : 'text-[#1E3528]'
                     }`}
                   >
-                    Duyệt lời chúc Noel ({adminWishes.length})
+                    Lời chúc ({adminWishes.length})
                   </button>
                 </div>
 
@@ -880,6 +912,55 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
                             <div className="border-l border-[#D5C7A9] pl-2.5">
                               <div className="font-bold text-[#1E3528]">{u.score || 0}đ</div>
                               <div className="text-[#5C6352]">{formatStudyDuration(u.studySeconds)}</div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              )}
+
+              {/* Danh sách khách truy cập ẩn danh (chưa đăng nhập Google) */}
+              {adminSubTab === 'guests' && (
+                <div className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
+                  {adminGuests.length === 0 ? (
+                    <div className="rounded-xl border-2 border-dashed border-[#C8B99B] bg-[#F4EFE2] py-8 text-center text-xs text-[#5C6352]">
+                      Chưa ghi nhận lượt khách ẩn danh nào (nhớ Publish firestore.rules mới để đồng bộ Online).
+                    </div>
+                  ) : (
+                    adminGuests.map((g, idx) => {
+                      const lastSeenText = formatLastSeen(g.lastSeenAt);
+                      const isOnline = lastSeenText === 'Đang online';
+                      const shortTag = String(g.guestId || '').slice(-5).toUpperCase();
+                      return (
+                        <div
+                          key={g.guestId || idx}
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#D5C7A9] bg-white px-3.5 py-2.5"
+                        >
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#1E3528] bg-[#EAE1CE] text-sm">
+                              👤
+                            </span>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-xs font-extrabold text-[#1E3528]">
+                                  Khách ẩn danh #{shortTag}
+                                </span>
+                                <span className="rounded bg-[#E5ECD8] px-1.5 py-0.5 text-[9.5px] font-bold text-[#2E5A36]">
+                                  {g.device || 'Trình duyệt'}
+                                </span>
+                              </div>
+                              <div className="text-[10.5px] text-[#5C6352]">Chưa đăng nhập Google</div>
+                            </div>
+                          </div>
+
+                          <div className="text-right text-[11px]">
+                            <div className="font-extrabold text-[#A61C1C]">
+                              {Math.max(1, Number(g.visitCount) || 1)} lượt ghé
+                            </div>
+                            <div className={isOnline ? 'font-bold text-[#2E5A36]' : 'text-[#5C6352]'}>
+                              {isOnline ? '● Đang online' : lastSeenText}
                             </div>
                           </div>
                         </div>

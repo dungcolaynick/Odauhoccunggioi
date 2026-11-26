@@ -124,6 +124,14 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // 6. Thống kê khách truy cập ẩn danh (chỉ Admin duncar1804@gmail.com được xem danh sách)
+    match /guest_visitors/{guestId} {
+      allow read, delete: if isAdmin();
+
+      allow create, update: if request.resource.data.guestId == guestId
+        && request.resource.data.lastSeenAt is number;
+    }
+
     // Chặn toàn bộ các collection lạ khác
     match /{document=**} {
       allow read, write: if false;

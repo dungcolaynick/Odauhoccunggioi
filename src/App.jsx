@@ -43,6 +43,7 @@ import {
   getStudyLevel,
   isAdminUser,
 } from './utils/rankSystem';
+import { trackAnonymousVisit } from './utils/visitorService';
 import QuestionCard from './components/QuestionCard';
 import TheoryCard from './components/TheoryCard';
 import MieuOngAn from './components/MieuOngAn';
@@ -220,6 +221,12 @@ export default function App() {
     });
     return () => unsub && unsub();
   }, []);
+
+  // Ghi nhận khách truy cập ẩn danh (chưa đăng nhập Google) để Admin theo dõi
+  useEffect(() => {
+    if (!authReady) return;
+    trackAnonymousVisit(user);
+  }, [authReady, user?.isGoogle]);
 
   // Cổng đăng nhập trước khi vào PK 1v1 hoặc PvP nhiều người để tránh đè cửa sổ
   const handleRequestPk = useCallback(
