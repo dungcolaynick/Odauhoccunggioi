@@ -114,6 +114,60 @@ export default function TheoryCard({ theory }) {
             </div>
           )}
 
+          {Array.isArray(theory.sections) && theory.sections.length > 0 && (
+            <div className="space-y-3">
+              {theory.sections.map((sec, sIdx) => (
+                <div key={sIdx} className="space-y-2.5 rounded-xl border border-[#D5C7A9] bg-white p-4">
+                  {sec.topic && (
+                    <div className="font-bold text-[#1E3528]">
+                      <MathText text={sec.topic} />
+                    </div>
+                  )}
+                  {sec.formula && (
+                    <div className="overflow-x-auto overflow-y-hidden rounded-lg border border-[#EAE1CE] bg-[#FAF7F0] px-3.5 py-2 font-medium text-[#1E3528]">
+                      <MathText text={sec.formula} />
+                    </div>
+                  )}
+                  {Array.isArray(sec.contents) && sec.contents.length > 0 && (
+                    <div className="space-y-2 pt-0.5">
+                      {sec.contents.map((item, cIdx) => (
+                        <div
+                          key={cIdx}
+                          className="space-y-1.5 rounded-lg border border-[#EAE1CE] bg-[#FAF7F0] px-3.5 py-2.5 text-xs sm:text-sm"
+                        >
+                          {item.case && (
+                            <div className="font-semibold text-[#4A5D23]">
+                              <MathText text={item.case} />
+                            </div>
+                          )}
+                          {item.formula && (
+                            <div className="overflow-x-auto overflow-y-hidden py-0.5 font-medium text-[#1E3528]">
+                              <MathText text={item.formula} />
+                            </div>
+                          )}
+                          {item.note && (
+                            <div className="overflow-x-auto overflow-y-hidden border-l-2 border-l-[#A61C1C] pl-2.5 text-[#3E4537]">
+                              <MathText text={item.note} />
+                            </div>
+                          )}
+                          {Array.isArray(item.subcases) && item.subcases.length > 0 && (
+                            <div className="space-y-1 pt-0.5 text-[#3E4537]">
+                              {item.subcases.map((sub, subIdx) => (
+                                <div key={subIdx} className="overflow-x-auto overflow-y-hidden py-0.5">
+                                  <MathText text={sub} />
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
           {Array.isArray(theory.important_notes) && theory.important_notes.length > 0 && (
             <div className="rounded-xl border-l-4 border-l-[#4A5D23] bg-[#EAE1CE] px-4 py-3 text-xs sm:text-sm">
               <div className="mb-1 font-bold uppercase tracking-wide text-[#1E3528]">Lưu ý quan trọng</div>

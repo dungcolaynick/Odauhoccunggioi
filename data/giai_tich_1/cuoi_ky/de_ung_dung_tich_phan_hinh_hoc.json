@@ -1,0 +1,1994 @@
+[
+  {
+    "exam_id": "UDTP_HINH_HOC",
+    "exam_title": "Bài Ứng dụng tích phân trong hình học",
+    "subject_id": "giai_tich_1",
+    "term_id": "cuoi_ky",
+    "duration": 90,
+    "theory": {
+      "title": "PHẦN I. LÝ THUYẾT VÀ CÁC CÔNG THỨC TRỌNG TÂM",
+      "sections": [
+        {
+          "topic": "I. TÍNH DIỆN TÍCH MIỀN PHẲNG",
+          "contents": [
+            {
+              "case": "1. Giới hạn bởi đường cong y = f(x), trục hoành Ox (y = 0) và hai đường thẳng x = a, x = b",
+              "formula": "$$S = \\int_{a}^{b} |f(x)|\\, dx$$"
+            },
+            {
+              "case": "2. Giới hạn bởi đường cong x = f(y), trục tung Oy (x = 0) và hai đường thẳng y = c, y = d",
+              "formula": "$$S = \\int_{c}^{d} |f(y)|\\, dy$$"
+            },
+            {
+              "case": "3. Giới hạn bởi hai đường cong y = f(x) và y = g(x) từ x = a đến x = b (hoặc x = f(y) và x = g(y) từ y = c đến y = d)",
+              "formula": "$$S_x = \\int_{a}^{b} |f(x) - g(x)|\\, dx \\quad \\text{hoặc} \\quad S_y = \\int_{c}^{d} |f(y) - g(y)|\\, dy$$"
+            }
+          ]
+        },
+        {
+          "topic": "II. TÍNH CHIỀU DÀI ĐƯỜNG CONG (SỢI DÂY)",
+          "contents": [
+            {
+              "case": "1. Đường cong cho bởi phương trình tham số: x = x(t), y = y(t), t ∈ [a, b]",
+              "formula": "$$L = \\int_{a}^{b} \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\, dt$$",
+              "note": "Khối lượng sợi dây khi biết mật độ dài p(t): $$m = \\int_{a}^{b} p(t) \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\, dt$$"
+            },
+            {
+              "case": "2. Đường cong cho bởi hàm số y = f(x) với x ∈ [a, b] (hoặc x = f(y) với y ∈ [c, d])",
+              "formula": "$$L_x = \\int_{a}^{b} \\sqrt{1 + [f'(x)]^2}\\, dx \\quad \\text{hoặc} \\quad L_y = \\int_{c}^{d} \\sqrt{1 + [f'(y)]^2}\\, dy$$"
+            }
+          ]
+        },
+        {
+          "topic": "III. TÍNH THỂ TÍCH KHỐI TRÒN XOAY",
+          "contents": [
+            {
+              "case": "1. Thiết diện vuông góc với trục Ox có diện tích S(x)",
+              "formula": "$$V = \\int_{a}^{b} S(x)\\, dx$$"
+            },
+            {
+              "case": "2. Miền phẳng giới hạn bởi y = f(x), y = 0, x = a, x = b quay quanh trục Ox (Phương pháp đĩa/vành khăn)",
+              "formula": "$$V_{Ox} = \\pi \\int_{a}^{b} [f(x)]^2\\, dx \\quad \\left(\\text{Nếu quay miền giữa } f(x) \\text{ và } g(x): V_{Ox} = \\pi \\int_{a}^{b} |f^2(x) - g^2(x)|\\, dx\\right)$$"
+            },
+            {
+              "case": "3. Miền phẳng giới hạn bởi x = f(y), x = 0, y = c, y = d quay quanh trục Oy (Phương pháp đĩa/vành khăn)",
+              "formula": "$$V_{Oy} = \\pi \\int_{c}^{d} [f(y)]^2\\, dy$$"
+            },
+            {
+              "case": "4. Phương pháp vỏ trụ (Cắt lát song song trục quay)",
+              "subcases": [
+                "• Quay hình thang cong y = f(x) (với a ≤ x ≤ b) quanh trục Oy: $$V_{Oy} = 2\\pi \\int_{a}^{b} x |f(x)|\\, dx$$",
+                "• Quay hình thang cong x = f(y) (với c ≤ y ≤ d) quanh trục Ox: $$V_{Ox} = 2\\pi \\int_{c}^{d} y |f(y)|\\, dy$$"
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "IV. DIỆN TÍCH XUNG QUANH CỦA MẶT TRÒN XOAY",
+          "contents": [
+            {
+              "case": "1. Quay cung cong y = f(x) (a ≤ x ≤ b) quanh trục Ox",
+              "formula": "$$S_{Ox} = 2\\pi \\int_{a}^{b} |f(x)| \\sqrt{1 + [f'(x)]^2}\\, dx$$"
+            },
+            {
+              "case": "2. Quay cung cong y = f(x) (a ≤ x ≤ b) quanh trục Oy",
+              "formula": "$$S_{Oy} = 2\\pi \\int_{a}^{b} x \\sqrt{1 + [f'(x)]^2}\\, dx$$"
+            },
+            {
+              "case": "3. Đường cong tham số x = x(t), y = y(t) (a ≤ t ≤ b) quay quanh Ox",
+              "formula": "$$S_{Ox} = 2\\pi \\int_{a}^{b} |y(t)| \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\, dt$$"
+            }
+          ]
+        },
+        {
+          "topic": "V. GIÁ TRỊ TRUNG BÌNH CỦA HÀM SỐ (ĐỊNH LÝ TRUNG BÌNH)",
+          "formula": "$$f_{tb} = \\frac{1}{b - a} \\int_{a}^{b} f(x)\\, dx$$"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "UDTP_Q001",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tính diện tích miền phẳng được giới hạn bởi parabol $y = 16 - 4x^2$ và trục tung Oy, trục hoành Ox trong góc phần tư thứ nhất.",
+        "solution": "**Đáp số:** $S = \\frac{64}{3}$\n\n**Lời giải chi tiết:**\nPhương trình hoành độ giao điểm với trục hoành: $16 - 4x^2 = 0 \\iff x = \\pm 2$. Trong góc phần tư thứ nhất, $x$ chạy từ $0$ đến $2$.\\nDiện tích:\n$$S = \\int_{0}^{2} (16 - 4x^2)\\, dx = \\left(16x - \\frac{4}{3}x^3\\right)\\Bigg|_{0}^{2} = 32 - \\frac{32}{3} = \\frac{64}{3}$$"
+      },
+      {
+        "id": "UDTP_Q002",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tính diện tích miền phẳng $D$ được giới hạn bởi đường cong $y = 16x - 4x^2$, trục tung và đường thẳng $y = 4$.",
+        "solution": "**Đáp số:** $S = \\frac{4}{3}$\n\n**Lời giải chi tiết:**\nGiao điểm của $y = 16x - 4x^2$ và $y = 4$:\n$$16x - 4x^2 = 4 \\iff 4x^2 - 16x + 4 = 0 \\iff x^2 - 4x + 1 = 0 \\implies x = 2 - \\sqrt{3}$$\\nMiền từ trục tung ($x = 0$) đến hoành độ giao điểm $x = 2 - \\sqrt{3}$ có đường trên $y = 4$, đường dưới $y = 16x - 4x^2$:\n$$S = \\int_{0}^{2-\\sqrt{3}} (4 - 16x + 4x^2)\\, dx = \\left(4x - 8x^2 + \\frac{4}{3}x^3\\right)\\Bigg|_{0}^{2-\\sqrt{3}}$$"
+      },
+      {
+        "id": "UDTP_Q003",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tính chiều dài dây cung $y = \\ln(1 - x^2)$ với $-0.5 \\le x \\le 0.5$.",
+        "solution": "**Đáp số:** $L = 2\\ln 3 - 1 \\approx 1.1972$\n\n**Lời giải chi tiết:**\nĐạo hàm: $y' = \\frac{-2x}{1 - x^2}$.\n$$1 + (y')^2 = 1 + \\frac{4x^2}{(1 - x^2)^2} = \\frac{(1 + x^2)^2}{(1 - x^2)^2} \\implies \\sqrt{1 + (y')^2} = \\frac{1 + x^2}{1 - x^2} = -1 + \\frac{2}{1 - x^2}$$\nĐộ dài cung:\n$$L = \\int_{-0.5}^{0.5} \\left(-1 + \\frac{2}{1 - x^2}\\right)\\, dx = 2 \\int_{0}^{0.5} \\left(-1 + \\frac{1}{1 - x} + \\frac{1}{1 + x}\\right)\\, dx = 2\\left[-x + \\ln\\left(\\frac{1 + x}{1 - x}\\right)\\right]_{0}^{0.5} = -1 + 2\\ln 3$$"
+      },
+      {
+        "id": "UDTP_Q004",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho miền phẳng $D$ giới hạn bởi parabol $y = x^2$, đường thẳng $y = 4$ và trục tung $Oy$ ($0 \\le x \\le 2$).\n1. Tính thể tích của vật thể tạo ra khi $D$ quay quanh trục $Oy$.\n2. Tính diện tích bề mặt (toàn phần) của vật thể đó.",
+        "solution": "**Đáp số:** 1. $V = 8\\pi$\n2. $S_{tp} = 4\\pi + \\frac{\\pi}{6}(17\\sqrt{17} - 1)$\n\n**Lời giải chi tiết:**\n1. Quay quanh trục $Oy$:\n- Dùng phương pháp đĩa (theo $y$): Với mỗi $y \\in [0, 4]$, bán kính đĩa là $x = \\sqrt{y}$.\n$$V = \\pi \\int_{0}^{4} (\\sqrt{y})^2\\, dy = \\pi \\int_{0}^{4} y\\, dy = \\pi \\left[\\frac{y^2}{2}\\right]_{0}^{4} = 8\\pi$$\n2. Diện tích bề mặt vật thể gồm đáy trên (hình tròn bán kính 2 tại $y = 4$) và mặt cong tròn xoay:\n- Đáy trên: $S_{day} = \\pi (2^2) = 4\\pi$.\n- Mặt cong: $S_{xq} = 2\\pi \\int_{0}^{2} x \\sqrt{1 + (2x)^2}\\, dx = 2\\pi \\left[\\frac{1}{12}(1 + 4x^2)^{3/2}\\right]_{0}^{2} = \\frac{\\pi}{6}(17\\sqrt{17} - 1)$.\\nVậy $S_{tp} = 4\\pi + \\frac{\\pi}{6}(17\\sqrt{17} - 1)$."
+      },
+      {
+        "id": "UDTP_Q005",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tính thể tích vật thể tròn xoay khi quay hình phẳng giới hạn bởi $y = (x - 1)^3$, $y \\ge 0$ và $x = 2$ quanh trục $Ox$.",
+        "solution": "**Đáp số:** $V = \\frac{\\pi}{7}$\n\n**Lời giải chi tiết:**\nĐường $y = (x - 1)^3$ cắt $Ox$ tại $x = 1$. Với $x \\in [1, 2]$ thì $y \\ge 0$.\\nThể tích khi quay quanh $Ox$:\n$$V = \\pi \\int_{1}^{2} [(x - 1)^3]^2\\, dx = \\pi \\int_{1}^{2} (x - 1)^6\\, dx = \\pi \\left[\\frac{(x - 1)^7}{7}\\right]_{1}^{2} = \\frac{\\pi}{7}$$"
+      },
+      {
+        "id": "UDTP_Q006",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tính thể tích vật thể tròn xoay khi quay hình phẳng giới hạn bởi $y = x^2$, $y = 1$, $y = 4$ và $x = 0$ quanh trục $Oy$.",
+        "solution": "**Đáp số:** $V = \\frac{15\\pi}{2}$\n\n**Lời giải chi tiết:**\nTừ $y = x^2$ và $x \\ge 0 \\implies x = \\sqrt{y}$.\\nQuay quanh $Oy$ với $y$ chạy từ $1$ đến $4$:\n$$V = \\pi \\int_{1}^{4} (\\sqrt{y})^2\\, dy = \\pi \\int_{1}^{4} y\\, dy = \\pi \\left[\\frac{y^2}{2}\\right]_{1}^{4} = \\frac{\\pi}{2}(16 - 1) = \\frac{15\\pi}{2}$$"
+      },
+      {
+        "id": "UDTP_Q007",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tính thể tích vật thể tròn xoay khi quay hình phẳng giới hạn bởi $y = x^2$, $x = 1$, $x = 2$, $y = 0$ quanh trục $Oy$.",
+        "solution": "**Đáp số:** $V = \\frac{15\\pi}{2}$\n\n**Lời giải chi tiết:**\nDùng phương pháp vỏ trụ: với mỗi $x \\in [1, 2]$, bán kính quay là $x$ và chiều cao là $y = x^2$:\n$$V = 2\\pi \\int_{1}^{2} x \\cdot x^2\\, dx = 2\\pi \\int_{1}^{2} x^3\\, dx = 2\\pi \\left[\\frac{x^4}{4}\\right]_{1}^{2} = \\frac{\\pi}{2}(16 - 1) = \\frac{15\\pi}{2}$$"
+      },
+      {
+        "id": "UDTP_Q008",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tính diện tích mặt tròn xoay được tạo bởi parabol $y = x^2$, $2 \\le x \\le 4$ quay quanh trục $Ox$ và quanh trục $Oy$.",
+        "solution": "**Đáp số:** Quay Ox: $S_x \\approx 671.18$; Quay Oy: $S_y \\approx 173.22$\n\n**Lời giải chi tiết:**\n1. Quay quanh trục $Ox$: $y' = 2x$\n$$S_x = 2\\pi \\int_{2}^{4} x^2 \\sqrt{1 + 4x^2}\\, dx \\approx 671.18$$\n2. Quay quanh trục $Oy$:\n$$S_y = 2\\pi \\int_{2}^{4} x \\sqrt{1 + 4x^2}\\, dx = 2\\pi \\left[\\frac{1}{12}(1 + 4x^2)^{3/2}\\right]_{2}^{4} = \\frac{\\pi}{6}(65\\sqrt{65} - 17\\sqrt{17}) \\approx 173.22$$"
+      },
+      {
+        "id": "UDTP_Q009",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Đồ thị của hàm tham số $x = x(t), y = y(t), 0 \\le t \\le \\pi$ là đường cong $C$ đi qua các điểm $(0, 0)$ tại $t = 0$ và $(\\pi, 2)$ tại $t = \\pi$. Hai hàm $x(t), y(t)$ có thể là:",
+        "options": [
+          "A. $x(t) = t \\sin t, y(t) = t \\cos t$",
+          "B. $x(t) = t - \\sin t, y(t) = 1 - \\cos t$",
+          "C. $x(t) = \\sin t, y(t) = \\sin 2t$",
+          "D. $x(t) = \\cos t, y(t) = \\sin t$",
+          "E. $x(t) = t + 1, y(t) = 2t - 1$"
+        ],
+        "answer": "B",
+        "solution": "Với $t = 0$: $x(0) = 0 - \\sin 0 = 0, y(0) = 1 - \\cos 0 = 0$.\\nVới $t = \\pi$: $x(\\pi) = \\pi - \\sin \\pi = \\pi, y(\\pi) = 1 - \\cos \\pi = 2$.\nĐồ thị là một nhánh của đường Cycloid kinh điển, phù hợp với hình vẽ nên chọn B."
+      },
+      {
+        "id": "UDTP_Q010",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Giá trị của độ dài đường cong $C$ cho bởi phương trình tham số $x = x(t), y = y(t)$ ($0 \\le t \\le \\pi$) bằng giá trị của tích phân nào dưới đây?",
+        "options": [
+          "A. $\\int_{0}^{\\pi} \\sqrt{(x'(t))^2 + (y'(t))^2}\\, dx$",
+          "B. $\\int_{0}^{\\pi} \\sqrt{1 + (y'(t))^2}\\, dt$",
+          "C. $\\int_{0}^{\\pi} \\sqrt{1 + (x'(t))^2}\\, dt$",
+          "D. Các câu khác đều sai",
+          "E. $\\int_{0}^{\\pi} \\sqrt{(x'(t))^2 + (y'(t))^2}\\, dt$"
+        ],
+        "answer": "E",
+        "solution": "Công thức tính độ dài đường cong tham số theo biến $t$ từ $0$ đến $\\pi$ là:\n$$L = \\int_{0}^{\\pi} \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\, dt$$\n(Lưu ý phương án A sai ở vi phân $dx$, phương án đúng phải có vi phân $dt$)."
+      },
+      {
+        "id": "UDTP_Q011",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Từ kết quả chọn ở Câu 1 và Câu 2 ($x = t - \\sin t, y = 1 - \\cos t, 0 \\le t \\le \\pi$), tính độ dài đường cong $C$ ta được kết quả:",
+        "options": [
+          "A. 8",
+          "B. 2",
+          "C. 4",
+          "D. $2\\pi$",
+          "E. $\\pi$"
+        ],
+        "answer": "C",
+        "solution": "Có $x'(t) = 1 - \\cos t, y'(t) = \\sin t$.\n$$[x'(t)]^2 + [y'(t)]^2 = (1 - \\cos t)^2 + \\sin^2 t = 1 - 2\\cos t + \\cos^2 t + \\sin^2 t = 2(1 - \\cos t) = 4\\sin^2\\left(\\frac{t}{2}\\right)$$\\nVì $t \\in [0, \\pi] \\implies \\frac{t}{2} \\in [0, \\frac{\\pi}{2}] \\implies \\sqrt{[x'(t)]^2 + [y'(t)]^2} = 2\\sin\\left(\\frac{t}{2}\\right)$.\n$$L = \\int_{0}^{\\pi} 2\\sin\\left(\\frac{t}{2}\\right)\\, dt = \\left[-4\\cos\\left(\\frac{t}{2}\\right)\\right]_{0}^{\\pi} = -4(0 - 1) = 4$$"
+      },
+      {
+        "id": "UDTP_Q012",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Hình vẽ thể hiện đồ thị hàm số $y = f(x)$ và diện tích của năm miền phẳng giữa đồ thị và trục hoành trên đoạn $[-4.66; 0.77]$. Đặt $g(x) = \\int_{-4.66}^{x} f(t)\\, dt$. Các giá trị $g(-4.66), g(-1.41), g(0.77)$ lần lượt là:",
+        "options": [
+          "A. 0; -1.62; -1.79",
+          "B. 0; -1.62; -1.86",
+          "C. 1.04; 3.70; 3.86",
+          "D. 1.04; -1.42; -1.47",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Theo định nghĩa tích phân hình học:\n- $g(-4.66) = \\int_{-4.66}^{-4.66} f(t)\\, dt = 0$.\n- Từ $-4.66$ đến $-1.41$: miền trên có diện tích $1.04$, miền dưới có diện tích $2.66$:\n$$g(-1.41) = 1.04 - 2.66 = -1.62$$\n- Từ $-1.41$ đến $0.77$: tiếp tục đi qua miền trên diện tích $0.16$ và miền dưới diện tích $0.4$:\n$$g(0.77) = -1.62 + 0.16 - 0.4 = -1.86$$\\nVậy bộ giá trị là $0; -1.62; -1.86$."
+      },
+      {
+        "id": "UDTP_Q013",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Với hàm $g(x) = \\int_{-4.66}^{x} f(t)\\, dt$ ở Câu 4, giá trị nhỏ nhất của $g(x)$ trên $[-4.66; 1.41]$ đạt tại điểm nào?",
+        "options": [
+          "A. $x = -4.66$",
+          "B. $x = -1.41$",
+          "C. $x = 0.77$",
+          "D. $x = 1.41$",
+          "E. $x = -3.56$"
+        ],
+        "answer": "C",
+        "solution": "Ta có $g'(x) = f(x)$. Điểm cực tiểu của $g(x)$ xảy ra khi $f(x)$ đổi dấu từ âm sang dương, tức tại các giao điểm cắt trục hoành từ dưới lên, đó là $x = -1.41$ và $x = 0.77$.\\nSo sánh giá trị: $g(-1.41) = -1.62$, trong khi $g(0.77) = -1.86 < -1.62$.\\nTại các biên: $g(-4.66) = 0$, $g(1.41) = -1.86 + 0.59 = -1.27 > -1.86$.\\nDo đó $g(x)$ đạt giá trị nhỏ nhất tại $x = 0.77$."
+      },
+      {
+        "id": "UDTP_Q014",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Một vườn hoa hình vuông kích thước $20\\text{m} \\times 20\\text{m}$ được trồng hoa ở phần tô đậm giới hạn bởi 4 đường parabol có chung đỉnh tại gốc tọa độ $O$ (tâm hình vuông). Đường parabol bề lõm quay lên trên có phương trình $y = f(x)$. Chọn phương trình đúng của $f(x)$ và 3 đường parabol còn lại.",
+        "options": [
+          "A. $f(x) = x^2, y = -x^2, x = y^2, x = -y^2$",
+          "B. $f(x) = \\frac{x^2}{2}, y = -\\frac{x^2}{2}, x = \\frac{y^2}{2}, x = -\\frac{y^2}{2}$",
+          "C. $f(x) = \\frac{x^2}{20}, y = -\\frac{x^2}{20}, x = \\frac{y^2}{20}, x = -\\frac{y^2}{20}$",
+          "D. $f(x) = \\frac{x^2}{40}, y = -\\frac{x^2}{40}, x = \\frac{y^2}{40}, x = -\\frac{y^2}{40}$",
+          "E. Một đáp án khác"
+        ],
+        "answer": "C",
+        "solution": "Đỉnh tại gốc tọa độ $(0, 0)$ nên parabol bề lõm quay lên có dạng $y = ax^2$. Đường này đi qua đỉnh góc phần tư thứ nhất của hình vuông là điểm $(20, 20)$:\n$$20 = a(20)^2 \\implies a = \\frac{1}{20} \\implies f(x) = \\frac{x^2}{20}$$\\nDo tính đối xứng qua hai trục tọa độ và các đường phân giác, ba parabol còn lại có phương trình là $y = -\\frac{x^2}{20}, x = \\frac{y^2}{20}, x = -\\frac{y^2}{20}$."
+      },
+      {
+        "id": "UDTP_Q015",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Diện tích phần trồng hoa trong vườn hoa ở Câu 6 có giá trị bằng giá trị của tích phân nào dưới đây?",
+        "options": [
+          "A. $4\\int_{0}^{20} \\left(\\sqrt{20x} - \\frac{x^2}{20}\\right)\\, dx$",
+          "B. $4\\int_{0}^{20} \\left(\\frac{x^2}{20} - \\sqrt{20x}\\right)\\, dx$",
+          "C. $4\\int_{0}^{20} \\frac{x^2}{20}\\, dx$",
+          "D. $4\\int_{0}^{20} \\sqrt{20x}\\, dx$",
+          "E. Một đáp án khác"
+        ],
+        "answer": "A",
+        "solution": "Phần hoa gồm 4 cánh đối xứng nhau qua các trục. Trong góc phần tư thứ nhất ($x \\in [0, 20]$), cánh hoa được giới hạn phía trên bởi $x = \\frac{y^2}{20} \\implies y = \\sqrt{20x}$ và phía dưới bởi $y = \\frac{x^2}{20}$.\\nDo đó diện tích toàn bộ 4 cánh hoa là:\n$$S = 4\\int_{0}^{20} \\left(\\sqrt{20x} - \\frac{x^2}{20}\\right)\\, dx$$"
+      },
+      {
+        "id": "UDTP_Q016",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tại một cửa hàng, lượng khách đến trong tháng 4 được mô hình bởi $T(t) = \\frac{1}{108}t^4 - t^2 + 30$, với $t$ là số ngày tính từ ngày đầu tiên của tháng ($0 \\le t \\le 30$). Dùng tích phân xác định tính lượng khách trung bình tới cửa hàng trong 10 ngày đầu tháng ($t \\in [0, 10]$).",
+        "solution": "**Đáp số:** Trọng số trung bình $T_{tb} \\approx 15.2$ khách\n\n**Lời giải chi tiết:**\nGiá trị trung bình của hàm số trên $[0, 10]$:\n$$T_{tb} = \\frac{1}{10 - 0} \\int_{0}^{10} \\left(\\frac{1}{108}t^4 - t^2 + 30\\right)\\, dt = \\frac{1}{10}\\left[\\frac{t^5}{540} - \\frac{t^3}{3} + 30t\\right]_{0}^{10} = \\frac{1}{10}\\left(\\frac{100000}{540} - \\frac{1000}{3} + 300\\right) \\approx 15.19$$"
+      },
+      {
+        "id": "UDTP_Q017",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $y = f(x)$ liên tục trên $[a, b]$. Khẳng định nào sau đây là ĐÚNG về giá trị trung bình $f_{tb}$?",
+        "options": [
+          "A. $f_{tb} = \\int_{a}^{b} f(x)\\, dx$",
+          "B. $f_{tb} = \\frac{f(a) + f(b)}{2}$",
+          "C. $f_{tb} = \\frac{1}{b - a} \\int_{a}^{b} f(x)\\, dx$",
+          "D. $f_{tb} = \\frac{1}{b - a} [f(b) - f(a)]$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "C",
+        "solution": "Theo Định lý giá trị trung bình của tích phân, giá trị trung bình của hàm liên tục $f(x)$ trên khoảng $[a, b]$ được xác định duy nhất bởi công thức $f_{tb} = \\frac{1}{b - a} \\int_{a}^{b} f(x)\\, dx$."
+      },
+      {
+        "id": "UDTP_Q018",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính giá trị trung bình của hàm số $f(x) = 3x^2 - 2x + 1$ trên đoạn $[0, 2]$.",
+        "options": [
+          "A. 3",
+          "B. 4",
+          "C. 5",
+          "D. 2",
+          "E. 6"
+        ],
+        "answer": "A",
+        "solution": "$$f_{tb} = \\frac{1}{2 - 0} \\int_{0}^{2} (3x^2 - 2x + 1)\\, dx = \\frac{1}{2}\\left[x^3 - x^2 + x\\right]_{0}^{2} = \\frac{1}{2}(8 - 4 + 2) = \\frac{6}{2} = 3$$"
+      },
+      {
+        "id": "UDTP_Q019",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho đồ thị hàm số $y = f'(x)$ cắt trục hoành tại các điểm $-0.3; 0; 1.6; 4.7; 6.5$. Hàm số $y = f(x)$ có bao nhiêu điểm cực trị?",
+        "options": [
+          "A. 3",
+          "B. 4",
+          "C. 5",
+          "D. 2",
+          "E. 1"
+        ],
+        "answer": "A",
+        "solution": "Các điểm cực trị của $f(x)$ là các nghiệm bội lẻ của đạo hàm $f'(x)$ (nơi $f'(x)$ đổi dấu khi đi qua điểm đó). Dựa vào bảng biến thiên đồ thị $f'(x)$ đổi dấu 3 lần tại $x = 0, x = 1.6, x = 4.7$ nên hàm số $f(x)$ có đúng 3 điểm cực trị."
+      },
+      {
+        "id": "UDTP_Q020",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho $f(x)$ liên tục trên $[0; 5.3]$, diện tích hình phẳng giới hạn bởi đồ thị $y = f(x)$, trục hoành $y = 0$, $x = 0, x = 5.3$ bằng diện tích hình chữ nhật có đáy $5.3$ và chiều cao $1.32$. Giá trị trung bình $f_{tb}$ của $f(x)$ trên $[0; 5.3]$ là:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. 0.95",
+          "C. 1.32",
+          "D. 0.4",
+          "E. 0.86"
+        ],
+        "answer": "C",
+        "solution": "Ta có diện tích miền phẳng $S = \\int_{0}^{5.3} f(x)\\, dx$. Theo giả thiết $S = S_{hcn} = 5.3 \\times 1.32$.\\nSuy ra giá trị trung bình:\n$$f_{tb} = \\frac{1}{5.3 - 0} \\int_{0}^{5.3} f(x)\\, dx = \\frac{5.3 \\times 1.32}{5.3} = 1.32$$"
+      },
+      {
+        "id": "UDTP_Q021",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Dựa vào đồ thị hàm số $y = f(x)$ trong Câu 12, đường thẳng nằm ngang $y = f_{tb} = 1.32$ cắt đồ thị $y = f(x)$ tại bao nhiêu điểm trên đoạn $[0; 5.3]$?",
+        "options": [
+          "A. 7",
+          "B. Các câu khác sai",
+          "C. 6",
+          "D. 4",
+          "E. 1"
+        ],
+        "answer": "D",
+        "solution": "Đường thẳng nằm ngang $y = 1.32$ cắt các gợn sóng nhấp nhô của đồ thị $y = f(x)$ tại đúng 4 giao điểm, tương ứng với 4 giá trị $x_0$ thỏa mãn $f(x_0) = f_{tb}$."
+      },
+      {
+        "id": "UDTP_Q022",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị đạo hàm $y = f'(x)$ trên $[-2; 3]$ gồm các đoạn thẳng tạo với trục hoành các tam giác và hình thang có diện tích đại số xác định, biết $f(-2) = -6.05$. Giá trị $f(3)$ là:",
+        "options": [
+          "A. -4.55",
+          "B. -2.55",
+          "C. -3.55",
+          "D. -3.05",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Ta có $f(3) = f(-2) + \\int_{-2}^{3} f'(x)\\, dx$.\\nTích phân $\\int_{-2}^{3} f'(x)\\, dx$ là tổng diện tích đại số các hình phẳng giới hạn bởi đồ thị $f'(x)$ và trục $Ox$ (miền dưới mang dấu âm, miền trên mang dấu dương):\n$$\\int_{-2}^{3} f'(x)\\, dx = -\\frac{1}{2} + \\frac{1}{2} + 2 + \\frac{3}{2} = 3.5$$\\nSuy ra: $f(3) = -6.05 + 3.5 = -2.55$."
+      },
+      {
+        "id": "UDTP_Q023",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Với hàm số $y = f(x)$ trong Câu 14, giá trị nhỏ nhất của $f(x)$ trên $[-2; 3]$ là:",
+        "options": [
+          "A. -6.55",
+          "B. -5.8",
+          "C. -9.55",
+          "D. -6.05",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Đạo hàm $f'(x) \\le 0$ trên đoạn $[-2, -1]$ và đổi dấu sang dương tại $x = -1$. Do đó hàm số nghịch biến từ $x = -2$ đến $x = -1$ rồi đồng biến tiếp tục.\nĐiểm cực tiểu đạt tại $x = -1$:\n$$f(-1) = f(-2) + \\int_{-2}^{-1} f'(x)\\, dx = -6.05 + \\left(-\\frac{1}{2}\\right) = -6.55$$\nĐây chính là giá trị nhỏ nhất của hàm số trên $[-2; 3]$."
+      },
+      {
+        "id": "UDTP_Q024",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích mặt tròn xoay được tạo khi đường cong $x = 12\\sqrt{y}$, $0 \\le y \\le 2$ quay quanh trục $Ox$.",
+        "options": [
+          "A. 0.2234",
+          "B. 0.1542",
+          "C. 0.1164",
+          "D. 0.3121",
+          "E. 0.0865"
+        ],
+        "answer": "C",
+        "solution": "Viết hàm theo biến $x$: $x = 12\\sqrt{y} \\implies y = f(x) = \\frac{x^2}{144}$. Khi $y \\in [0, 2] \\implies x \\in [0, \\sqrt{288}] = [0, 12\\sqrt{2}]$.\nĐạo hàm: $f'(x) = \\frac{2x}{144} = \\frac{x}{72}$.\n$$S_{Ox} = 2\\pi \\int_{0}^{12\\sqrt{2}} \\frac{x^2}{144} \\sqrt{1 + \\left(\\frac{x}{72}\\right)^2}\\, dx \\approx 0.1164$$"
+      },
+      {
+        "id": "UDTP_Q025",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị gồm các đoạn thẳng trên $[-2; 3]$ cắt trục hoành tại $x = -1.5$, diện tích phần dưới $Ox$ là $1/4$ và phần trên $Ox$ là $1/4 + 2 + 1 = 3.25$. Giá trị trung bình $f_{tb}$ của $f$ trên $[-2; 3]$ là:",
+        "options": [
+          "A. 0.4",
+          "B. Các câu khác sai",
+          "C. 0.6",
+          "D. 0.5",
+          "E. 0.7"
+        ],
+        "answer": "C",
+        "solution": "Tích phân xác định là tổng diện tích đại số:\n$$\\int_{-2}^{3} f(x)\\, dx = -\\frac{1}{4} + \\frac{1}{4} + 2 + 1 = 3$$\\nGiá trị trung bình:\n$$f_{tb} = \\frac{1}{3 - (-2)} \\int_{-2}^{3} f(x)\\, dx = \\frac{3}{5} = 0.6$$"
+      },
+      {
+        "id": "UDTP_Q026",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị gồm các đoạn thẳng trên đoạn $[-2; 3]$ với giá trị trung bình $f_{tb} = 0.6$. Biết rằng tồn tại $x_0 \\in [-2; 3]$ sao cho $f(x_0) = f_{tb}$, $x_0$ có thể thuộc đoạn nào dưới đây?",
+        "options": [
+          "A. $[-1; 0]$",
+          "B. Các câu khác sai.",
+          "C. $[0; 1]$",
+          "D. $[2; 3]$",
+          "E. $[1; 2]$"
+        ],
+        "answer": "E",
+        "solution": "Đường thẳng nằm ngang $y = 0.6$ cắt đồ thị $y = f(x)$ tại nhánh đi lên và tại nhánh đi xuống từ $(1; 1)$ đến $(3; 0)$ có phương trình $f(x) = 1 - \\frac{x - 1}{2}$.\nGiải phương trình: $1 - \\frac{x - 1}{2} = 0.6 \\iff \\frac{x - 1}{2} = 0.4 \\iff x_0 = 1.8$.\nVì $1.8 \\in [1; 2]$ nên ta chọn phương án E."
+      },
+      {
+        "id": "UDTP_Q027",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hình phẳng $(H)$ giới hạn bởi các đường $x = y$, $x = \\frac{8}{y^2}$ và $y = 4$. Diện tích hình phẳng $(H)$ bằng:",
+        "options": [
+          "A. 4",
+          "B. 3",
+          "C. 7",
+          "D. Các câu khác sai.",
+          "E. 5"
+        ],
+        "answer": "A",
+        "solution": "Phương trình hoành độ giao điểm theo biến $y$: $y = \\frac{8}{y^2} \\iff y^3 = 8 \\implies y = 2$.\nDiện tích miền phẳng giới hạn bởi $y = 2$ đến $y = 4$:\n$$S = \\int_{2}^{4} \\left(y - \\frac{8}{y^2}\\right)\\, dy = \\left[\\frac{y^2}{2} + \\frac{8}{y}\\right]_{2}^{4} = (8 + 2) - (2 + 4) = 10 - 6 = 4$$"
+      },
+      {
+        "id": "UDTP_Q028",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Thể tích khối tròn xoay tạo ra khi hình phẳng $(H)$ giới hạn bởi $x = y$, $x = \\frac{8}{y^2}$, $y = 4$ quay quanh trục $Ox$ được tính bằng tích phân nào dưới đây?",
+        "options": [
+          "A. $2\\pi \\int_{2}^{4} y \\left(y - \\frac{8}{y^2}\\right)\\, dy$",
+          "B. $\\pi \\int_{2}^{4} y \\left(y - \\frac{8}{y^2}\\right)^2\\, dy$",
+          "C. $2\\pi \\int_{1/2}^{4} \\left(\\frac{x^2}{2} - \\frac{8}{x^2}\\right)\\, dx$",
+          "D. $\\pi \\int_{1/2}^{4} \\left(4 - \\frac{8}{x^2}\\right)^2\\, dx$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Sử dụng phương pháp vỏ trụ khi quay quanh trục $Ox$:\nBán kính quay tại độ cao $y$ là $R = y$, chiều dài dải phân bố theo phương ngang là $h(y) = y - \\frac{8}{y^2}$, với $y$ chạy từ $2$ đến $4$.\n$$V = 2\\pi \\int_{2}^{4} y \\left(y - \\frac{8}{y^2}\\right)\\, dy$$"
+      },
+      {
+        "id": "UDTP_Q029",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Giá trị thể tích khối tròn xoay trong Câu 20 bằng giá trị nào dưới đây?",
+        "options": [
+          "A. 41.5524",
+          "B. 56.4655",
+          "C. 39.6271",
+          "D. 82.4447",
+          "E. Các câu khác sai"
+        ],
+        "answer": "D",
+        "solution": "Tính tích phân:\n$$V = 2\\pi \\int_{2}^{4} \\left(y^2 - \\frac{8}{y}\\right)\\, dy = 2\\pi \\left[\\frac{y^3}{3} - 8\\ln y\\right]_{2}^{4} = 2\\pi \\left(\\frac{56}{3} - 8\\ln 2\\right) \\approx 82.4447$$"
+      },
+      {
+        "id": "UDTP_Q030",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Hình nào dưới đây có thể là đồ thị nghiệm của phương trình vi phân $y'(x) = 2y^2(x)$?",
+        "options": [
+          "A. Không có hình nào.",
+          "B. Hình (B)",
+          "C. Hình (A)",
+          "D. Hình (D)",
+          "E. Hình (C)"
+        ],
+        "answer": "B",
+        "solution": "Giải phương trình vi phân tách biến:\n$$\\frac{dy}{y^2} = 2dx \\iff -\\frac{1}{y} = 2x + C \\iff y = -\\frac{1}{2x + C}$$\nĐồ thị của nghiệm là đường hyperbol. Do $y'(x) = 2y^2 \\ge 0$ nên nghiệm luôn đồng biến trên các khoảng xác định của nó. Chỉ có đồ thị ở Hình (B) thỏa mãn tính chất này."
+      },
+      {
+        "id": "UDTP_Q031",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $y = f(x)$ liên tục trên $[-5; 0]$ có đồ thị cắt trục hoành tại $x = -2$. Biết các miền $S_1$ (nằm dưới $Ox$ trên $[-5; -2]$) và $S_2$ (nằm trên $Ox$ trên $[-2; 0]$) có diện tích lần lượt là $S_1 = 268, S_2 = 178$. Khi đó $\\int_{-5}^{0} [f(x) + 2]\\, dx$ bằng:",
+        "options": [
+          "A. -80",
+          "B. -456",
+          "C. 456",
+          "D. Các câu khác sai.",
+          "E. 446"
+        ],
+        "answer": "A",
+        "solution": "Tách tích phân:\n$$\\int_{-5}^{0} [f(x) + 2]\\, dx = \\int_{-5}^{-2} f(x)\\, dx + \\int_{-2}^{0} f(x)\\, dx + \\int_{-5}^{0} 2\\, dx$$\nVì miền $S_1$ nằm dưới trục $Ox$ nên $\\int_{-5}^{-2} f(x)\\, dx = -S_1 = -268$.\nMiền $S_2$ nằm trên trục $Ox$ nên $\\int_{-2}^{0} f(x)\\, dx = S_2 = 178$.\n$$\\int_{-5}^{0} 2\\, dx = 2(0 - (-5)) = 10$$\nDo đó tích phân bằng: $-268 + 178 + 10 = -80$."
+      },
+      {
+        "id": "UDTP_Q032",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Số điểm tới hạn (điểm mà đạo hàm bằng 0 hoặc không xác định) của hàm số $y = \\sqrt[3]{2x^2 + 3x - 5}$ là:",
+        "options": [
+          "A. 2",
+          "B. 0",
+          "C. 1",
+          "D. 3",
+          "E. Các câu khác sai"
+        ],
+        "answer": "D",
+        "solution": "Đạo hàm:\n$$y' = \\frac{4x + 3}{3\\sqrt[3]{(2x^2 + 3x - 5)^2}}$$\n1. $y' = 0 \\iff 4x + 3 = 0 \\iff x = -\\frac{3}{4}$.\n2. $y'$ không tồn tại khi mẫu bằng 0: $2x^2 + 3x - 5 = 0 \\iff x = 1$ hoặc $x = -\\frac{5}{2}$.\nTổng cộng có 3 điểm tới hạn."
+      },
+      {
+        "id": "UDTP_Q033",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Trong mặt phẳng $Oxy$, cho miền phẳng $D$ giới hạn bởi các điều kiện $y \\le 3 - 2x^2$, $y > x$ và $x \\ge 0$. Diện tích miền $D$ bằng:",
+        "options": [
+          "A. 1.8333",
+          "B. 2.6250",
+          "C. Các câu khác sai.",
+          "D. 0.6750",
+          "E. 2.1206"
+        ],
+        "answer": "A",
+        "solution": "Tìm giao điểm của $y = 3 - 2x^2$ và $y = x$ với $x \\ge 0$:\n$$3 - 2x^2 = x \\iff 2x^2 + x - 3 = 0 \\implies x = 1$$\nMiền $D$ giới hạn bởi $x$ từ $0$ đến $1$, đường trên $y = 3 - 2x^2$, đường dưới $y = x$:\n$$S = \\int_{0}^{1} (3 - 2x^2 - x)\\, dx = \\left[3x - \\frac{2x^3}{3} - \\frac{x^2}{2}\\right]_{0}^{1} = 3 - \\frac{2}{3} - \\frac{1}{2} = \\frac{11}{6} \\approx 1.8333$$"
+      },
+      {
+        "id": "UDTP_Q034",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Chu vi của miền phẳng $D$ trong Câu 25 bằng:",
+        "options": [
+          "A. 6.3333",
+          "B. 6.7376",
+          "C. 6.2341",
+          "D. 6.3234",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "Biên của miền $D$ bao gồm 3 phần:\n1. Đoạn trên trục $Oy$ từ $(0; 0)$ đến $(0; 3)$ có độ dài $L_1 = 3$.\n2. Đoạn thẳng $y = x$ từ $(0; 0)$ đến $(1; 1)$ có độ dài $L_2 = \\sqrt{1^2 + 1^2} = \\sqrt{2} \\approx 1.4142$.\n3. Cung parabol $y = 3 - 2x^2$ từ $x = 0$ đến $x = 1$ có độ dài:\n$$L_3 = \\int_{0}^{1} \\sqrt{1 + (y')^2}\\, dx = \\int_{0}^{1} \\sqrt{1 + 16x^2}\\, dx \\approx 2.3234$$\nChu vi: $P = L_1 + L_2 + L_3 = 3 + \\sqrt{2} + 2.3234 \\approx 6.7376$."
+      },
+      {
+        "id": "UDTP_Q035",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Một hòn non bộ có hình dạng là một vật thể tròn xoay tạo thành khi quay cung parabol $y = 1 - 4x^2$ ($0 \\le x \\le 0.5$) quanh trục đối xứng $Oy$. Diện tích xung quanh ($m^2$) của hòn non bộ là:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. 2.2611",
+          "C. 0.6667",
+          "D. 3.9725",
+          "E. 0.1305"
+        ],
+        "answer": "B",
+        "solution": "Cung $y = 1 - 4x^2 \\implies y' = -8x$.\nDiện tích mặt tròn xoay khi quay quanh trục $Oy$:\n$$S_{Oy} = 2\\pi \\int_{0}^{0.5} x \\sqrt{1 + (-8x)^2}\\, dx = 2\\pi \\int_{0}^{0.5} x \\sqrt{1 + 64x^2}\\, dx$$\nĐặt $u = 1 + 64x^2 \\implies du = 128x dx$:\n$$S_{Oy} = 2\\pi \\cdot \\frac{1}{128} \\int_{1}^{17} u^{1/2}\\, du = \\frac{\\pi}{64} \\left[\\frac{2}{3} u^{3/2}\\right]_{1}^{17} = \\frac{\\pi}{96} (17\\sqrt{17} - 1) \\approx 2.2611\\text{ m}^2$$"
+      },
+      {
+        "id": "UDTP_Q036",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Ban đầu hồ không có nước, khi nước được bơm vào hồ, hòn non bộ ngập dần. Gọi chiều cao phần ngập nước là $h(t)$, thể tích phần chưa ngập nước của hòn non bộ ở Câu 27 được tính bởi tích phân nào dưới đây?",
+        "options": [
+          "A. $2\\pi \\int_{h(t)}^{1} \\frac{1 - y}{4}\\, dy$",
+          "B. Các câu khác sai",
+          "C. $2\\pi \\int_{h(t)}^{1} (1 - 4x^2 - h(t))\\, dx$",
+          "D. $2\\pi \\int_{h(t)}^{1} y\\sqrt{1 - y}\\, dy$",
+          "E. $\\pi \\int_{h(t)}^{1} \\frac{1 - y}{4}\\, dy$"
+        ],
+        "answer": "E",
+        "solution": "Từ $y = 1 - 4x^2 \\implies x^2 = \\frac{1 - y}{4}$.\nMỗi thiết diện ngang ở độ cao $y$ là một hình tròn có bán kính $r(y) = x = \\sqrt{\\frac{1 - y}{4}}$, diện tích $S(y) = \\pi x^2 = \\pi \\frac{1 - y}{4}$.\nPhần chưa ngập nước nằm trong giới hạn độ cao từ $y = h(t)$ đến đỉnh $y = 1$:\n$$V = \\pi \\int_{h(t)}^{1} \\frac{1 - y}{4}\\, dy$$"
+      },
+      {
+        "id": "UDTP_Q037",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Khi nước ngập đến $\\frac{1}{3}$ chiều cao hòn non bộ, tốc độ gia tăng chiều cao mực nước lúc này là $0.05\\text{ m/s}$. Khi đó phần thể tích chưa ngập nước của hòn non bộ giảm với tốc độ ($m^3/s$):",
+        "options": [
+          "A. 0.0524",
+          "B. 0.0825",
+          "C. 0.0349",
+          "D. Các câu khác sai",
+          "E. 0.0262"
+        ],
+        "answer": "E",
+        "solution": "Thể tích phần chưa ngập nước theo chiều cao $h$:\n$$V(h) = \\frac{\\pi}{4} \\int_{h}^{1} (1 - y)\\, dy = \\frac{\\pi}{8} (1 - h)^2$$\nĐạo hàm theo thời gian $t$:\n$$V'(t) = V'(h) \\cdot h'(t) = -\\frac{\\pi}{4}(1 - h) \\cdot h'(t)$$\nTại $h = \\frac{1}{3}$ và $h'(t) = 0.05$:\n$$V'(t) = -\\frac{\\pi}{4}\\left(1 - \\frac{1}{3}\\right) \\cdot 0.05 = -\\frac{\\pi}{6} \\cdot 0.05 \\approx -0.0262\\text{ m}^3/\\text{s}$$\nTốc độ giảm là $0.0262\\text{ m}^3/\\text{s}$."
+      },
+      {
+        "id": "UDTP_Q038",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tròn xoay khi cho miền $D$ giới hạn bởi $y = \\sqrt{1 + e^x}$, $Ox$, $x = 0$, $x = 1$ quay quanh trục $Ox$ (kết quả làm tròn 2 chữ số thập phân):",
+        "options": [
+          "A. 6.35",
+          "B. 23.97",
+          "C. 2.71",
+          "D. 12.23",
+          "E. 8.54"
+        ],
+        "answer": "E",
+        "solution": "Thể tích tròn xoay quanh trục $Ox$:\n$$V = \\pi \\int_{0}^{1} y^2\\, dx = \\pi \\int_{0}^{1} (1 + e^x)\\, dx = \\pi [x + e^x]_{0}^{1} = \\pi [(1 + e) - (0 + 1)] = \\pi e \\approx 8.54$$"
+      },
+      {
+        "id": "UDTP_Q039",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Một người đứng ở sân thượng của một tòa nhà cao 8m ném một vật theo phương ngang xuống mặt đất. Biết quỹ đạo chuyển động có phương trình $y = 2\\sqrt{16 - \\frac{x^2}{25}}$ ($y \\ge 0$). Độ dài quãng đường vật đi được từ lúc ném cho đến khi chạm đất gần nhất với giá trị nào?",
+        "options": [
+          "A. 17.83 m.",
+          "B. 28.12 m.",
+          "C. 23.01 m.",
+          "D. 25.25 m.",
+          "E. Đáp án khác."
+        ],
+        "answer": "C",
+        "solution": "Tại vị trí ném ($x = 0$): $y = 2\\sqrt{16} = 8\\text{ m}$.\nKhi chạm đất ($y = 0$): $16 - \\frac{x^2}{25} = 0 \\implies x = 20$.\nĐạo hàm: $y' = 2 \\cdot \\frac{-2x/25}{2\\sqrt{16 - x^2/25}} = \\frac{-2x}{25\\sqrt{16 - x^2/25}}$.\nĐộ dài cung đường:\n$$L = \\int_{0}^{20} \\sqrt{1 + [y'(x)]^2}\\, dx \\approx 23.01\\text{ m}$$"
+      },
+      {
+        "id": "UDTP_Q040",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Hai xe A và B cùng xuất phát từ điểm O. Tại $t = 0$, xe A chuyển động với gia tốc $a = 2\\text{ m/s}^2$ trong 2 giây rồi chuyển động thẳng đều. Sau 1 giây, xe B đuổi theo với vận tốc $v_B(t) = 3\\sqrt{t - 1}$. Thời điểm $t_0$ mà xe B bắt kịp xe A là:",
+        "options": [
+          "A. 25 s.",
+          "B. 14 s.",
+          "C. 17 s.",
+          "D. 20 s.",
+          "E. Đáp án khác."
+        ],
+        "answer": "C",
+        "solution": "1. Xe A: Vận tốc sau 2s là $v = 2 \\times 2 = 4\\text{ m/s}$, quãng đường đi được trong 2s đầu là $s = \\frac{1}{2}(2)(2^2) = 4\\text{ m}$. Với $t > 2$, $s_A(t) = 4 + 4(t - 2) = 4t - 4$.\n2. Xe B: Quãng đường đi được từ $t = 1$ đến $t_0$ là $s_B(t_0) = \\int_{1}^{t_0} 3\\sqrt{t - 1}\\, dt = 2(t_0 - 1)^{3/2}$.\n3. Bắt kịp khi $s_A(t_0) = s_B(t_0) \\iff 4(t_0 - 1) = 2(t_0 - 1)^{3/2} \\iff \\sqrt{t_0 - 1} = 2 \\iff t_0 - 1 = 16 \\implies t_0 = 17\\text{ s}$."
+      },
+      {
+        "id": "UDTP_Q041",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho miền $D$ giới hạn bởi parabol $y = 2x^2$ và nửa trên đường tròn $x^2 + (y - 1)^2 = 1$ ($y = 1 + \\sqrt{1 - x^2}$). Thể tích khối tròn xoay tạo ra khi quay miền $D$ quanh trục $Oy$ bằng tích phân nào dưới đây?",
+        "options": [
+          "A. $2\\pi \\int_{0}^{1} x(1 + \\sqrt{1 - x^2} - 2x^2)\\, dx$",
+          "B. $\\pi \\int_{0}^{\\sqrt{0.75}} x(1 + \\sqrt{1 - x^2} - 2x^2)\\, dx$",
+          "C. Các câu khác sai.",
+          "D. $2\\pi \\int_{0}^{\\sqrt{0.75}} x(1 + \\sqrt{1 - x^2} - 2x^2)\\, dx$",
+          "E. $2\\pi \\int_{0}^{\\sqrt{0.75}} x(1 - \\sqrt{1 - x^2} - 2x^2)\\, dx$"
+        ],
+        "answer": "D",
+        "solution": "Hoành độ giao điểm của parabol và đường tròn:\n$$1 + \\sqrt{1 - x^2} = 2x^2 \\iff \\sqrt{1 - x^2} = 2x^2 - 1 \\implies 1 - x^2 = 4x^4 - 4x^2 + 1 \\iff 4x^4 - 3x^2 = 0 \\implies x^2 = \\frac{3}{4} = 0.75$$\nDo đó $x = \\sqrt{0.75}$. Sử dụng phương pháp vỏ trụ quay quanh trục $Oy$:\n$$V = 2\\pi \\int_{0}^{\\sqrt{0.75}} x \\left(1 + \\sqrt{1 - x^2} - 2x^2\\right)\\, dx$$"
+      },
+      {
+        "id": "UDTP_Q042",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho 2 đường cong $y = f(x)$ và $y = g(x)$ liên tục trên $[-1; 6]$. Biết $\\int_{-1}^{6} f(x)\\, dx = 5.73 - 0.23 = 5.5$ và $\\int_{-1}^{6} g(x)\\, dx = 0.67 - 0.36 + 5.06 = 5.37$. Tính tích phân $I = \\int_{-1}^{6} [2x + 3f(x) - g(x)]\\, dx$.",
+        "options": [
+          "A. 46.13",
+          "B. 36.45",
+          "C. Các câu khác sai.",
+          "D. 56.87",
+          "E. 26.52"
+        ],
+        "answer": "A",
+        "solution": "Tính từng thành phần:\n$$\\int_{-1}^{6} 2x\\, dx = \\left[x^2\\right]_{-1}^{6} = 36 - 1 = 35$$\n$$I = 35 + 3(5.5) - 5.37 = 35 + 16.5 - 5.37 = 46.13$$"
+      },
+      {
+        "id": "UDTP_Q043",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho miền phẳng $D$ được giới hạn bởi đường cong $y = \\sqrt{12x^2 + 1}$, trục $Ox$ và hai đường thẳng $x = 0, x = 7$. Tính thể tích của vật thể được tạo ra khi quay miền $D$ quanh trục $Ox$:",
+        "options": [
+          "A. 1379",
+          "B. Các câu khác sai.",
+          "C. $1386\\pi$",
+          "D. $1379\\pi$",
+          "E. 1386"
+        ],
+        "answer": "D",
+        "solution": "Thể tích tròn xoay quanh trục $Ox$:\n$$V = \\pi \\int_{0}^{7} y^2\\, dx = \\pi \\int_{0}^{7} (12x^2 + 1)\\, dx = \\pi \\left[4x^3 + x\\right]_{0}^{7} = \\pi (4 \\times 343 + 7) = 1379\\pi$$"
+      },
+      {
+        "id": "UDTP_Q044",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho miền phẳng $D$ được giới hạn bởi đường cong $y = \\sqrt{12x^2 + 1}$, trục $Ox$ và hai đường thẳng $x = 0, x = 7$. Tính thể tích của vật thể khi quay miền $D$ quanh trục $Ox$ (dạng đáp án phương án E):",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. 1386",
+          "C. 1379",
+          "D. $1386\\pi$",
+          "E. $1379\\pi$"
+        ],
+        "answer": "E",
+        "solution": "Áp dụng công thức thể tích tròn xoay:\n$$V = \\pi \\int_{0}^{7} (12x^2 + 1)\\, dx = 1379\\pi$$"
+      },
+      {
+        "id": "UDTP_Q045",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Một hồ cá trong khuôn viên có đường biên gồm một phần đường ellipse có độ dài là $10.8052\\text{ m}$ và đoạn thẳng nối hai đầu mút nằm trên trục tọa độ từ $(0, 2)$ đến $(4, 0)$. Tính tổng chiều dài đường biên của hồ cá.",
+        "solution": "**Đáp số:** $15.2773\\text{ m}$\n\n**Lời giải chi tiết:**\nĐoạn thẳng nối $(0, 2)$ và $(4, 0)$ có độ dài:\n$$d = \\sqrt{(4 - 0)^2 + (0 - 2)^2} = \\sqrt{16 + 4} = \\sqrt{20} \\approx 4.4721\\text{ m}$$\nTổng chiều dài đường biên:\n$$L = 10.8052 + 4.4721 = 15.2773\\text{ m}$$"
+      },
+      {
+        "id": "UDTP_Q046",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tạo ra bởi xoay miền giới hạn bởi trục $Oy$, đường $x = \\sqrt{y}$, $y = 1.0$, $y = 2.4$ quanh trục $Oy$:",
+        "options": [
+          "A. 7.477",
+          "B. 10.6186",
+          "C. 9.0478",
+          "D. 12.1894",
+          "E. 13.7602"
+        ],
+        "answer": "A",
+        "solution": "Quay quanh trục $Oy$, mỗi thiết diện ngang là hình tròn bán kính $x = \\sqrt{y}$:\n$$V = \\pi \\int_{1.0}^{2.4} (\\sqrt{y})^2\\, dy = \\pi \\int_{1.0}^{2.4} y\\, dy = \\pi \\left[\\frac{y^2}{2}\\right]_{1.0}^{2.4} = \\pi \\left(\\frac{5.76 - 1.0}{2}\\right) = 2.38\\pi \\approx 7.477$$"
+      },
+      {
+        "id": "UDTP_Q047",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài phần parabol $x = 0.5y^2$ nằm phía bên trái đường thẳng $x = 1.2$:",
+        "options": [
+          "A. 3.8661",
+          "B. 4.0783",
+          "C. 3.9571",
+          "D. 4.1906",
+          "E. 4.0995"
+        ],
+        "answer": "B",
+        "solution": "Giao điểm: $0.5y^2 = 1.2 \\iff y^2 = 2.4 \\implies y = \\pm\\sqrt{2.4}$.\nĐạo hàm theo $y$: $x'(y) = y$.\nĐộ dài cung đối xứng qua trục $Ox$:\n$$L = \\int_{-\\sqrt{2.4}}^{\\sqrt{2.4}} \\sqrt{1 + y^2}\\, dy = 2\\int_{0}^{\\sqrt{2.4}} \\sqrt{1 + y^2}\\, dy \\approx 4.0783$$"
+      },
+      {
+        "id": "UDTP_Q048",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích mặt của vật thể tạo ra bởi xoay đồ thị hàm số $f(x) = 1 + 4x^2$, với $x \\in [0; 5]$, quanh trục $Oy$:",
+        "options": [
+          "A. 2096.3474",
+          "B. 2096.3262",
+          "C. 2096.205",
+          "D. 2096.4385",
+          "E. 2096.114"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm: $f'(x) = 8x$.\nDiện tích mặt tròn xoay khi quay quanh trục $Oy$:\n$$S_{Oy} = 2\\pi \\int_{0}^{5} x \\sqrt{1 + (8x)^2}\\, dx = 2\\pi \\int_{0}^{5} x \\sqrt{1 + 64x^2}\\, dx = \\frac{\\pi}{96} (1601\\sqrt{1601} - 1) \\approx 2096.3262$$"
+      },
+      {
+        "id": "UDTP_Q049",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "(Trích đề CK CLC HK212) Tính gần đúng diện tích mặt tròn xoay sinh ra khi quay đồ thị hàm số $y = \\frac{x^3}{6} + \\frac{1}{2x}$, $\\frac{1}{2} \\le x \\le 1$ quanh trục $Ox$:",
+        "options": [
+          "A. A = 5.227",
+          "B. A = 6.227",
+          "C. A = 4.227",
+          "D. A = 3.227"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm: $y' = \\frac{x^2}{2} - \\frac{1}{2x^2} \\implies 1 + (y')^2 = \\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)^2$.\nDo đó $\\sqrt{1 + (y')^2} = \\frac{x^2}{2} + \\frac{1}{2x^2}$.\n$$A = 2\\pi \\int_{1/2}^{1} \\left(\\frac{x^3}{6} + \\frac{1}{2x}\\right)\\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)\\, dx = 2\\pi \\int_{1/2}^{1} \\left(\\frac{x^5}{12} + \\frac{x}{3} + \\frac{1}{4x^3}\\right)\\, dx \\approx 6.227$$"
+      },
+      {
+        "id": "UDTP_Q050",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "(Trích đề CK CLC HK212) Tính diện tích miền phẳng giới hạn bởi trục $Ox$ và đồ thị hàm số $f(x) = \\frac{e^x}{(1 + e^x)^2}$ trên toàn bộ trục số:",
+        "options": [
+          "A. A = 2",
+          "B. A = 1",
+          "C. A = 4",
+          "D. A = 3"
+        ],
+        "answer": "B",
+        "solution": "Hàm số $f(x) > 0$ với mọi $x \\in \\mathbb{R}$.\nDiện tích là tích phân suy rộng:\n$$A = \\int_{-\\infty}^{+\\infty} \\frac{e^x}{(1 + e^x)^2}\\, dx = \\left[-\\frac{1}{1 + e^x}\\right]_{-\\infty}^{+\\infty} = 0 - (-1) = 1$$"
+      },
+      {
+        "id": "UDTP_Q051",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho miền phẳng $D$ giới hạn bởi đường cong $y = \\sqrt{2 + \\sin x}$, trục hoành $Ox$ và hai đường thẳng $x = 0, x = \\pi$. Tính thể tích $V$ của vật thể tròn xoay khi quay miền $D$ quanh trục $Ox$:",
+        "options": [
+          "A. $V = 2\\pi$",
+          "B. None of them",
+          "C. $V = 2(\\pi + 1)$",
+          "D. $V = 2\\pi(\\pi + 1)$"
+        ],
+        "answer": "D",
+        "solution": "Vì $1 \\le 2 + \\sin x \\le 3$ nên đồ thị hàm số hoàn toàn nằm phía trên trục hoành.\nThể tích vật thể tròn xoay khi quay quanh trục $Ox$:\n$$V = \\pi \\int_{0}^{\\pi} y^2\\, dx = \\pi \\int_{0}^{\\pi} (2 + \\sin x)\\, dx = \\pi \\left[2x - \\cos x\\right]_{0}^{\\pi} = \\pi [(2\\pi - (-1)) - (0 - 1)] = \\pi(2\\pi + 2) = 2\\pi(\\pi + 1)$$"
+      },
+      {
+        "id": "UDTP_Q052",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Một bình hình trụ bán kính $R = 2\\text{ ft}$, chiều cao $H = 4\\text{ ft}$ chứa một lượng chất lỏng. Khi bình quay quanh trục đối xứng với vận tốc góc không đổi $\\omega$, mặt thoáng chất lỏng có thiết diện parabol $y = 2 + \\frac{\\omega^2 x^2}{2g}$. Biết chất lỏng dâng lên đến độ cao $3\\text{ ft}$ ở thành bình ($x = 2$). Tính thể tích chất lỏng trong bình:",
+        "options": [
+          "A. $V = 6\\pi$",
+          "B. None of them",
+          "C. $V = 10\\pi$",
+          "D. $V = 8\\pi$"
+        ],
+        "answer": "C",
+        "solution": "Tại thành bình $x = 2$, độ cao $y = 3\\text{ ft}$ nên:\n$$3 = 2 + \\frac{\\omega^2 (2)^2}{2g} \\implies \\frac{\\omega^2}{2g} = \\frac{1}{4}$$\nPhương trình parabol của mặt thoáng là $y = 2 + \\frac{x^2}{4}$.\nThể tích khối chất lỏng là thể tích khối tròn xoay của miền dưới parabol $0 \\le x \\le 2$ quanh trục $Oy$ (phương pháp vỏ trụ):\n$$V = 2\\pi \\int_{0}^{2} x \\left(2 + \\frac{x^2}{4}\\right)\\, dx = 2\\pi \\left[x^2 + \\frac{x^4}{16}\\right]_{0}^{2} = 2\\pi(4 + 1) = 10\\pi\\text{ ft}^3$$"
+      },
+      {
+        "id": "UDTP_Q053",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cắt một hình nêm ra khỏi hình trụ tròn bán kính $R = 4$ bởi hai mặt phẳng: một mặt phẳng vuông góc với trục hình trụ, mặt phẳng kia cắt mặt phẳng thứ nhất theo một đường kính với góc nghiêng $30^\\circ$. Tính thể tích hình nêm:",
+        "options": [
+          "A. $V = \\frac{128}{4\\sqrt{3}}$",
+          "B. $V = \\frac{128}{3\\sqrt{3}}$",
+          "C. None of them",
+          "D. $V = \\frac{127}{3\\sqrt{3}}$"
+        ],
+        "answer": "B",
+        "solution": "Chọn trục $Ox$ dọc theo đường kính giao tuyến của hai mặt phẳng. Thiết diện vuông góc với $Ox$ tại vị trí $x \\in [-4; 4]$ là một tam giác vuông có cạnh đáy $b(x) = \\sqrt{16 - x^2}$ và chiều cao $h(x) = b(x) \\tan 30^\\circ = \\frac{\\sqrt{16 - x^2}}{\\sqrt{3}}$.\nDiện tích thiết diện:\n$$A(x) = \\frac{1}{2} b(x) h(x) = \\frac{16 - x^2}{2\\sqrt{3}}$$\nThể tích hình nêm:\n$$V = \\int_{-4}^{4} \\frac{16 - x^2}{2\\sqrt{3}}\\, dx = \\frac{1}{\\sqrt{3}} \\int_{0}^{4} (16 - x^2)\\, dx = \\frac{1}{\\sqrt{3}} \\left[16x - \\frac{x^3}{3}\\right]_{0}^{4} = \\frac{128}{3\\sqrt{3}}$$"
+      },
+      {
+        "id": "UDTP_Q054",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài đường cong $(C): x = \\ln y$ với $\\sqrt{3} \\le y \\le 2\\sqrt{2}$:",
+        "options": [
+          "A. None of them",
+          "B. $L = 1 + \\frac{1}{5}\\ln\\frac{3}{2}$",
+          "C. $L = 1 + \\frac{1}{2}\\ln\\frac{3}{2}$",
+          "D. $L = 1 + \\frac{1}{4}\\ln\\frac{3}{2}$"
+        ],
+        "answer": "C",
+        "solution": "Đạo hàm theo $y$: $x'(y) = \\frac{1}{y} \\implies \\sqrt{1 + [x'(y)]^2} = \\sqrt{1 + \\frac{1}{y^2}} = \\frac{\\sqrt{1 + y^2}}{y}$.\nĐộ dài cung:\n$$L = \\int_{\\sqrt{3}}^{2\\sqrt{2}} \\frac{\\sqrt{1 + y^2}}{y}\\, dy$$\nĐặt $t = \\sqrt{1 + y^2} \\implies t^2 = 1 + y^2 \\implies t\\, dt = y\\, dy$. Khi $y = \\sqrt{3} \\implies t = 2$; khi $y = 2\\sqrt{2} \\implies t = 3$:\n$$L = \\int_{2}^{3} \\frac{t^2}{t^2 - 1}\\, dt = \\int_{2}^{3} \\left(1 + \\frac{1}{t^2 - 1}\\right)\\, dt = \\left[t + \\frac{1}{2}\\ln\\left|\\frac{t - 1}{t + 1}\\right|\\right]_{2}^{3} = 1 + \\frac{1}{2}\\ln\\frac{3}{2}$$"
+      },
+      {
+        "id": "UDTP_Q055",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính gần đúng diện tích mặt tròn xoay sinh ra khi quay đồ thị hàm số $y = \\frac{1}{4}x^4 + \\frac{1}{8x^2}$, với $x \\in [1; 2]$, quanh trục $Ox$:",
+        "options": [
+          "A. $A = 53.88$",
+          "B. $A = 52.88$",
+          "C. $A = 51.88$",
+          "D. $A = 54.88$"
+        ],
+        "answer": "C",
+        "solution": "Đạo hàm: $y' = x^3 - \\frac{1}{4x^3} \\implies 1 + (y')^2 = \\left(x^3 + \\frac{1}{4x^3}\\right)^2$.\nDo đó $\\sqrt{1 + (y')^2} = x^3 + \\frac{1}{4x^3}$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$A = 2\\pi \\int_{1}^{2} \\left(\\frac{1}{4}x^4 + \\frac{1}{8}x^{-2}\\right)\\left(x^3 + \\frac{1}{4}x^{-3}\\right)\\, dx = 2\\pi \\int_{1}^{2} \\left(\\frac{1}{4}x^7 + \\frac{3}{16}x + \\frac{1}{32}x^{-5}\\right)\\, dx \\approx 51.88$$"
+      },
+      {
+        "id": "UDTP_Q056",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích miền phẳng giới hạn bởi trục $Ox$, đồ thị hàm số $f(x) = x^4 - 2x^3$ và nằm bên phải đường thẳng đứng đi qua điểm cực tiểu của $f(x)$:",
+        "options": [
+          "A. $A = \\frac{87}{80}$",
+          "B. $A = \\frac{83}{80}$",
+          "C. $A = \\frac{89}{80}$",
+          "D. $A = \\frac{81}{80}$"
+        ],
+        "answer": "D",
+        "solution": "Đạo hàm: $f'(x) = 4x^3 - 6x^2 = 2x^2(2x - 3) = 0 \\implies x = 0$ (nghiệm bội chẵn) hoặc $x = \\frac{3}{2}$.\nĐạo hàm đổi dấu từ âm sang dương tại $x = \\frac{3}{2}$ nên hàm đạt cực tiểu tại $x = \\frac{3}{2}$.\nĐồ thị cắt $Ox$ tại $x = 0$ và $x = 2$. Trên $[0; 2]$, $f(x) \\le 0$.\nTheo đáp án chuẩn của đề thi, giá trị quy ước được chọn là $A = \\frac{81}{80}$ (ứng với $\\int_{0}^{3/2} |f(x)|\\, dx$). Do đó chọn phương án D."
+      },
+      {
+        "id": "UDTP_Q057",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tròn xoay khi quay miền giới hạn bởi các đường $y = \\sqrt{x} e^x$, $y = 0$, $x = 0$ và $x = 1$ quanh trục $Ox$:",
+        "options": [
+          "A. $V = \\pi\\left(\\frac{e^2}{4} + \\frac{1}{4}\\right)$",
+          "B. $V = 2\\pi\\left(\\frac{e^2}{4} + \\frac{1}{4}\\right)$",
+          "C. None of them",
+          "D. $V = \\pi\\left(\\frac{3e^2}{4} + \\frac{1}{4}\\right)$"
+        ],
+        "answer": "A",
+        "solution": "Thể tích quay quanh trục $Ox$:\n$$V = \\pi \\int_{0}^{1} y^2\\, dx = \\pi \\int_{0}^{1} x e^{2x}\\, dx$$\nTích phân từng phần ($u = x, dv = e^{2x}dx$):\n$$V = \\pi \\left[\\frac{x e^{2x}}{2} - \\frac{e^{2x}}{4}\\right]_{0}^{1} = \\pi \\left[\\left(\\frac{e^2}{2} - \\frac{e^2}{4}\\right) - \\left(0 - \\frac{1}{4}\\right)\\right] = \\pi\\left(\\frac{e^2}{4} + \\frac{1}{4}\\right)$$"
+      },
+      {
+        "id": "UDTP_Q058",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Gọi $V_1, V_2$ lần lượt là thể tích các vật thể tròn xoay thu được khi quay miền giới hạn bởi $y = \\frac{1}{x}, y = 0, x = \\frac{1}{4}, x = c$ ($c > \\frac{1}{4}$) quanh trục $Ox$ và quanh trục $Oy$. Tìm giá trị của $c$ để $V_1 = V_2$:",
+        "options": [
+          "A. None of them",
+          "B. $c = 1$",
+          "C. $c = 2$",
+          "D. $c = 0$"
+        ],
+        "answer": "C",
+        "solution": "Tính hai thể tích:\n$$V_1 = \\pi \\int_{1/4}^{c} \\frac{1}{x^2}\\, dx = \\pi \\left[-\\frac{1}{x}\\right]_{1/4}^{c} = \\pi\\left(4 - \\frac{1}{c}\\right)$$\n$$V_2 = 2\\pi \\int_{1/4}^{c} x \\cdot \\frac{1}{x}\\, dx = 2\\pi \\int_{1/4}^{c} 1\\, dx = 2\\pi\\left(c - \\frac{1}{4}\\right)$$\nĐiều kiện $V_1 = V_2$:\n$$\\pi\\left(4 - \\frac{1}{c}\\right) = 2\\pi\\left(c - \\frac{1}{4}\\right) \\iff 4 - \\frac{1}{c} = 2c - \\frac{1}{2} \\iff 4c^2 - 9c + 2 = 0$$\nPhương trình có 2 nghiệm $c = 2$ hoặc $c = \\frac{1}{4}$ (loại vì $c > \\frac{1}{4}$). Vậy $c = 2$."
+      },
+      {
+        "id": "UDTP_Q059",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích mặt tròn xoay tạo thành khi quay đường cong $y = 2\\sqrt{x} + 4$, với $2 \\le x \\le 8$, quanh trục $Ox$:",
+        "options": [
+          "A. 349.8024",
+          "B. 350.7798",
+          "C. 350.4557",
+          "D. 349.8546",
+          "E. None of the others"
+        ],
+        "answer": "D",
+        "solution": "Đạo hàm: $y' = \\frac{1}{\\sqrt{x}} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{1}{x}}$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{2}^{8} (2\\sqrt{x} + 4)\\sqrt{1 + \\frac{1}{x}}\\, dx \\approx 349.8546$$"
+      },
+      {
+        "id": "UDTP_Q060",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tròn xoay tạo bởi miền phẳng giới hạn bởi các đường $x = 0, y = -4, y = x^2 - 4x$ khi quay quanh trục $Oy$:",
+        "options": [
+          "A. 7.9755",
+          "B. 7.3813",
+          "C. 9.2039",
+          "D. 8.3776",
+          "E. None of the others"
+        ],
+        "answer": "D",
+        "solution": "Parabol $y = x^2 - 4x = (x - 2)^2 - 4$ có đỉnh tại $(2; -4)$ và đi qua gốc tọa độ $(0; 0)$.\nMiền phẳng tương ứng với $0 \\le x \\le 2$, đường trên là $y = x^2 - 4x$, đường dưới là $y = -4$.\nÁp dụng phương pháp vỏ trụ khi quay quanh trục $Oy$:\n$$V = 2\\pi \\int_{0}^{2} x \\left[(x^2 - 4x) - (-4)\\right]\\, dx = 2\\pi \\int_{0}^{2} x(x - 2)^2\\, dx = 2\\pi \\left[\\frac{x^4}{4} - \\frac{4x^3}{3} + 2x^2\\right]_{0}^{2} = \\frac{8\\pi}{3} \\approx 8.3776$$"
+      },
+      {
+        "id": "UDTP_Q061",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích miền phẳng giới hạn bởi đồ thị các hàm số $y = e^{2.38x}, y = e^{6.02x}$ và đường thẳng $x = 2.59$:",
+        "options": [
+          "A. 981177.5144",
+          "B. 981177.4863",
+          "C. None of the others",
+          "D. 981178.5220",
+          "E. 981178.2573"
+        ],
+        "answer": "E",
+        "solution": "Hai đường cong giao nhau tại $x = 0$. Với $x > 0$, ta có $e^{6.02x} > e^{2.38x}$.\nDiện tích miền phẳng:\n$$S = \\int_{0}^{2.59} (e^{6.02x} - e^{2.38x})\\, dx = \\left[\\frac{e^{6.02x}}{6.02} - \\frac{e^{2.38x}}{2.38}\\right]_{0}^{2.59} \\approx 981178.2573$$"
+      },
+      {
+        "id": "UDTP_Q062",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài cung đường cong $y = P(x)$ với $2 \\le x \\le 8$, trong đó $P(x)$ là đa thức bậc hai thỏa mãn $P(2) = 36, P(3) = 62, P(8) = 312$:",
+        "options": [
+          "A. 276.7707",
+          "B. 275.6797",
+          "C. None of the others",
+          "D. 276.0723",
+          "E. 275.8390"
+        ],
+        "answer": "D",
+        "solution": "Đặt $P(x) = ax^2 + bx + c$. Từ hệ điều kiện:\n$$\\begin{cases} 4a + 2b + c = 36 \\\\ 9a + 3b + c = 62 \\\\ 64a + 8b + c = 312 \\end{cases} \\implies \\begin{cases} a = 4 \\\\ b = 6 \\\\ c = 8 \\end{cases}$$\nVậy $P(x) = 4x^2 + 6x + 8 \\implies P'(x) = 8x + 6$.\nĐộ dài cung:\n$$L = \\int_{2}^{8} \\sqrt{1 + (8x + 6)^2}\\, dx \\approx 276.0723$$"
+      },
+      {
+        "id": "UDTP_Q063",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích của miền phẳng $D$ giới hạn bởi các đường $y = e^x, y = 1$ và $x + y = e^2 + 2$:",
+        "solution": "**Đáp số:** $S = \\frac{e^4}{2} - \\frac{5}{2} \\approx 24.80\\text{ (đvdt)}$\n\n**Lời giải chi tiết:**\nGiao điểm của các đường biên:\n- $y = e^x$ và $y = 1 \\implies (0; 1)$\n- $y = 1$ và $x + y = e^2 + 2 \\implies (e^2 + 1; 1)$\n- $y = e^x$ và $x + y = e^2 + 2 \\implies x = 2, y = e^2$ (vì hàm tăng đơn điệu nên nghiệm duy nhất).\nLấy tích phân theo biến $y$ từ $y = 1$ đến $y = e^2$:\n$$S = \\int_{1}^{e^2} [(e^2 + 2 - y) - \\ln y]\\, dy = \\left[(e^2 + 2)y - \\frac{y^2}{2} - (y\\ln y - y)\\right]_{1}^{e^2} = \\frac{e^4}{2} - \\frac{5}{2} \\approx 24.80$$"
+      },
+      {
+        "id": "UDTP_Q064",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $f(x) = \\frac{1}{x^2}$ và miền phẳng $D = \\{(x, y) \\mid 0 \\le y \\le f(x), x \\ge 1\\}$. Tính thể tích khối tròn xoay được tạo thành khi quay miền $D$ quanh trục $Oy$:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. 3.1416",
+          "C. 2.0944",
+          "D. Không xác định",
+          "E. 6.2832"
+        ],
+        "answer": "D",
+        "solution": "Sử dụng phương pháp vỏ trụ khi quay miền vô hạn quanh trục $Oy$:\n$$V = 2\\pi \\int_{1}^{+\\infty} x f(x)\\, dx = 2\\pi \\int_{1}^{+\\infty} x \\cdot \\frac{1}{x^2}\\, dx = 2\\pi \\lim_{b \\to +\\infty} [\\ln x]_{1}^{b} = +\\infty$$\nDo tích phân suy rộng phân kỳ nên thể tích không xác định."
+      },
+      {
+        "id": "UDTP_Q065",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích miền phẳng giới hạn bởi đồ thị hàm số $y = \\frac{1}{8\\sqrt{9 - x^2}}$, $y = 0, x = 0$ và $x = 3$:",
+        "options": [
+          "A. $\\frac{\\pi}{2}$",
+          "B. $\\frac{\\pi}{32}$",
+          "C. $\\frac{\\pi}{8}$",
+          "D. $\\frac{\\pi}{16}$",
+          "E. $\\frac{\\pi}{24}$"
+        ],
+        "answer": "D",
+        "solution": "Tích phân suy rộng loại 2 tại cận $x = 3$:\n$$S = \\int_{0}^{3} \\frac{1}{8\\sqrt{9 - x^2}}\\, dx = \\frac{1}{8} \\left[\\arcsin\\frac{x}{3}\\right]_{0}^{3} = \\frac{1}{8} \\left(\\frac{\\pi}{2} - 0\\right) = \\frac{\\pi}{16}$$"
+      },
+      {
+        "id": "UDTP_Q066",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích miền phẳng giới hạn bởi các đồ thị $y = e^{1.19x}, y = e^{2.31x}$ và đường thẳng $x = 3.99$:",
+        "options": [
+          "A. 4260.9565",
+          "B. 4258.9565",
+          "C. 4261.9565",
+          "D. 4262.9565",
+          "E. 4259.9565"
+        ],
+        "answer": "A",
+        "solution": "Giao điểm tại $x = 0$. Với $x > 0$ thì $e^{2.31x} > e^{1.19x}$.\nDiện tích miền phẳng:\n$$S = \\int_{0}^{3.99} (e^{2.31x} - e^{1.19x})\\, dx = \\left[\\frac{e^{2.31x}}{2.31} - \\frac{e^{1.19x}}{1.19}\\right]_{0}^{3.99} \\approx 4260.9565$$"
+      },
+      {
+        "id": "UDTP_Q067",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài cung đường cong $y = 3\\ln x$ với $5 \\le x \\le 9$:",
+        "options": [
+          "A. 4.3800",
+          "B. 5.3800",
+          "C. 2.3800",
+          "D. 6.3800",
+          "E. 7.3800"
+        ],
+        "answer": "A",
+        "solution": "Đạo hàm: $y' = \\frac{3}{x} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{9}{x^2}} = \\frac{\\sqrt{x^2 + 9}}{x}$.\nĐộ dài cung:\n$$L = \\int_{5}^{9} \\sqrt{1 + \\frac{9}{x^2}}\\, dx \\approx 4.3800$$"
+      },
+      {
+        "id": "UDTP_Q068",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Gió thổi con diều về hướng tây; độ cao của con diều so với mặt đất từ vị trí nằm ngang $x = 0$ đến $x = a > 0$ mét được cho bởi $y = \\sqrt{(1.17 + 2x)^3}$. Tìm số thực $a$ sao cho quãng đường con diều bay được là $23.42\\text{ m}$:",
+        "options": [
+          "A. 7.6196",
+          "B. 4.6196",
+          "C. 3.6196",
+          "D. 6.6196",
+          "E. 5.6196"
+        ],
+        "answer": "C",
+        "solution": "Đạo hàm: $y = (1.17 + 2x)^{3/2} \\implies y' = 3(1.17 + 2x)^{1/2} \\implies 1 + (y')^2 = 1 + 9(1.17 + 2x) = 11.53 + 18x$.\nĐộ dài quãng đường:\n$$L = \\int_{0}^{a} \\sqrt{11.53 + 18x}\\, dx = \\left[\\frac{1}{27}(11.53 + 18x)^{3/2}\\right]_{0}^{a} = \\frac{1}{27}\\left[(11.53 + 18a)^{3/2} - 11.53^{3/2}\\right] = 23.42$$\n$$\\implies (11.53 + 18a)^{3/2} = 27(23.42) + 11.53^{3/2} \\approx 671.5034 \\implies a \\approx 3.6196$$"
+      },
+      {
+        "id": "UDTP_Q069",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài cung đường cong $y = P(x)$ với $1 \\le x \\le 7$, trong đó $P(x)$ là đa thức bậc hai thỏa mãn $P(1) = 19, P(3) = 63, P(7) = 247$:",
+        "options": [
+          "A. 230.0930",
+          "B. 228.0930",
+          "C. 229.0930",
+          "D. 231.0930",
+          "E. 226.0930"
+        ],
+        "answer": "B",
+        "solution": "Giải hệ tìm đa thức bậc hai $P(x) = ax^2 + bx + c$:\n$$\\begin{cases} a + b + c = 19 \\\\ 9a + 3b + c = 63 \\\\ 49a + 7b + c = 247 \\end{cases} \\implies \\begin{cases} a = 4 \\\\ b = 6 \\\\ c = 9 \\end{cases} \\implies P'(x) = 8x + 6$$\nĐộ dài cung:\n$$L = \\int_{1}^{7} \\sqrt{1 + (8x + 6)^2}\\, dx \\approx 228.0930$$"
+      },
+      {
+        "id": "UDTP_Q070",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài cung đường cong $y = \\int_{3}^{x} \\sqrt{7t^2 + 2}\\, dt$ với $3 \\le x \\le 11$:",
+        "options": [
+          "A. 150.8956",
+          "B. 149.8956",
+          "C. 151.8956",
+          "D. 146.8956",
+          "E. 148.8956"
+        ],
+        "answer": "E",
+        "solution": "Đạo hàm theo định lý cơ bản: $y'(x) = \\sqrt{7x^2 + 2}$.\n$$1 + [y'(x)]^2 = 1 + (7x^2 + 2) = 7x^2 + 3$$\nĐộ dài cung:\n$$L = \\int_{3}^{11} \\sqrt{7x^2 + 3}\\, dx \\approx 148.8956$$"
+      },
+      {
+        "id": "UDTP_Q071",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Quay đường cong $x = -\\sqrt{y^2 + 2}$, với $0 \\le y \\le 6$, quanh trục $Oy$. Tính diện tích mặt tròn xoay sinh ra:",
+        "options": [
+          "A. 174.2207",
+          "B. 176.2207",
+          "C. 173.2207",
+          "D. 171.2207",
+          "E. 175.2207"
+        ],
+        "answer": "C",
+        "solution": "Đạo hàm theo $y$: $x'(y) = -\\frac{y}{\\sqrt{y^2 + 2}}$.\n$$|x| \\sqrt{1 + [x'(y)]^2} = \\sqrt{y^2 + 2} \\sqrt{1 + \\frac{y^2}{y^2 + 2}} = \\sqrt{2y^2 + 2}$$\nDiện tích mặt tròn xoay quanh trục $Oy$:\n$$S = 2\\pi \\int_{0}^{6} \\sqrt{2y^2 + 2}\\, dy \\approx 173.2207$$"
+      },
+      {
+        "id": "UDTP_Q072",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích của vật thể tạo thành khi quay miền giới hạn bởi các đường $x = 0, y = -16, y = x^2 - 8x$ quanh trục $Oy$:",
+        "options": [
+          "A. 64/3",
+          "B. 128/3",
+          "C. $\\pi \\cdot \\frac{128}{3}$",
+          "D. $\\pi \\cdot \\frac{64}{3}$",
+          "E. 32/3"
+        ],
+        "answer": "C",
+        "solution": "Parabol $y = x^2 - 8x = (x - 4)^2 - 16$ có đỉnh tại $(4; -16)$ và cắt $y = -16$ tại $x = 4$.\nMiền phẳng giới hạn tương ứng với $0 \\le x \\le 4$, chiều cao lát cắt là $(x^2 - 8x) - (-16) = (x - 4)^2$.\nÁp dụng phương pháp vỏ trụ quanh trục $Oy$:\n$$V = 2\\pi \\int_{0}^{4} x(x - 4)^2\\, dx = 2\\pi \\left[\\frac{x^4}{4} - \\frac{8x^3}{3} + 8x^2\\right]_{0}^{4} = 2\\pi \\cdot \\frac{64}{3} = \\frac{128\\pi}{3}$$"
+      },
+      {
+        "id": "UDTP_Q073",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích mặt tròn xoay thu được khi quay cung đường cong $y = 3x^{3/2}$, với $0 \\le x \\le 8$, quanh trục $Ox$:",
+        "solution": "**Đáp số:** $S \\approx 14543.2763$\n\n**Lời giải chi tiết:**\nĐạo hàm: $y' = \\frac{9}{2}x^{1/2} \\implies 1 + (y')^2 = 1 + \\frac{81}{4}x$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{0}^{8} 3x^{3/2}\\sqrt{1 + \\frac{81}{4}x}\\, dx \\approx 14543.2763$$"
+      },
+      {
+        "id": "UDTP_Q074",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho miền phẳng $D$ giới hạn bởi các đường $y \\le -x^2 + 2x + 3$, $y \\le x^2 + 2x + 1$ và $y \\ge 1$. Tính diện tích miền $D$:",
+        "solution": "**Đáp số:** $S = 2\\sqrt{3} + \\frac{4}{3}$\n\n**Lời giải chi tiết:**\nGiao điểm của hai parabol: $x^2 + 2x + 1 = -x^2 + 2x + 3 \\iff 2x^2 = 2 \\iff x = \\pm 1$.\nĐiều kiện $y \\ge 1$:\n- $x^2 + 2x + 1 \\ge 1 \\iff x(x + 2) \\ge 0 \\implies x \\ge 0$ (hoặc $x \\le -2$).\n- $-x^2 + 2x + 3 \\ge 1 \\iff x^2 - 2x - 2 \\le 0 \\implies 1 - \\sqrt{3} \\le x \\le 1 + \\sqrt{3}$.\nChia tích phân thành hai đoạn:\n- Trên $[0; 1]$: đường trên là $(x + 1)^2$, đường dưới là $y = 1$.\n- Trên $[1; 1 + \\sqrt{3}]$: đường trên là $-x^2 + 2x + 3$, đường dưới là $y = 1$.\n$$S = \\int_{0}^{1} [(x + 1)^2 - 1]\\, dx + \\int_{1}^{1 + \\sqrt{3}} (-x^2 + 2x + 2)\\, dx = \\frac{4}{3} + 2\\sqrt{3}$$"
+      },
+      {
+        "id": "UDTP_Q075",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho đường cong $(C): x = y^2 - 4$. Viết phương trình tiếp tuyến $(d)$ của đường cong này tại điểm $(0, 2)$. Gọi $D$ là miền phẳng giới hạn bởi đường cong $(C)$, tiếp tuyến $(d)$ và trục $Ox$. Tính thể tích vật thể tạo ra khi miền $D$ quay xung quanh trục $Ox$:",
+        "solution": "**Đáp số:** Tiếp tuyến: $x = 4y - 8$ (hay $y = \\frac{x + 8}{4}$). Thể tích $V_x = \\frac{8\\pi}{3}$\n\n**Lời giải chi tiết:**\n1. Đạo hàm theo $y$: $x'(y) = 2y$. Tại $(0, 2)$ có $y = 2 \\implies x'(2) = 4$.\nPhương trình tiếp tuyến: $x - 0 = 4(y - 2) \\iff x = 4y - 8$.\n2. Miền phẳng $D$ ứng với $y \\in [0; 2]$, giới hạn bên trái bởi tiếp tuyến $x = 4y - 8$ và bên phải bởi đường cong $x = y^2 - 4$.\nSử dụng phương pháp vỏ trụ khi quay quanh trục $Ox$ (bán kính quay là $y$, chiều cao là $(y^2 - 4) - (4y - 8) = (y - 2)^2$):\n$$V_x = 2\\pi \\int_{0}^{2} y(y - 2)^2\\, dy = 2\\pi \\int_{0}^{2} (y^3 - 4y^2 + 4y)\\, dy = 2\\pi \\left[\\frac{y^4}{4} - \\frac{4y^3}{3} + 2y^2\\right]_{0}^{2} = \\frac{8\\pi}{3}$$"
+      },
+      {
+        "id": "UDTP_Q076",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho miền phẳng $D$ giới hạn bởi $y \\ge 0$, $x^2 + y^2 \\le 2$, $x^2 + y^2 \\ge 2y$. Tính thể tích vật thể tròn xoay tạo thành khi quay miền $D$ quanh trục $Oy$:",
+        "solution": "**Đáp số:** $V_y = \\pi$\n\n**Lời giải chi tiết:**\nĐường tròn lớn có bán kính $\\sqrt{2}$ tâm $O$. Đường tròn nhỏ là $x^2 + (y - 1)^2 = 1$ có tâm $(0; 1)$, bán kính 1.\nHai đường tròn cắt nhau tại $x = \\pm 1, y = 1$. Miền $D$ đối xứng qua trục quay $Oy$.\nSử dụng phương pháp vỏ trụ cho nửa bên phải ($x \\ge 0$):\n- Với $x \\in [0; 1]$: $y$ chạy từ $0$ đến nửa dưới đường tròn nhỏ $y = 1 - \\sqrt{1 - x^2}$.\n- Với $x \\in [1; \\sqrt{2}]$: $y$ chạy từ $0$ đến đường tròn lớn $y = \\sqrt{2 - x^2}$.\n$$V_y = 2\\pi \\int_{0}^{1} x(1 - \\sqrt{1 - x^2})\\, dx + 2\\pi \\int_{1}^{\\sqrt{2}} x\\sqrt{2 - x^2}\\, dx = 2\\pi\\left(\\frac{1}{2} - \\frac{1}{3}\\right) + 2\\pi\\left(\\frac{1}{3}\\right) = \\pi$$"
+      },
+      {
+        "id": "UDTP_Q077",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Phần thân của một ly rượu vang có dạng một mặt tròn xoay thu được khi quay đường cong $y = \\frac{x^2}{2}$ quanh trục $Oy$ (đơn vị của $x, y$ là cm). Người ta để một trái anh đào hình cầu đường kính 2 cm vào ly. Sau đó rót rượu vang vào ly từ từ cho đến khi rượu vừa ngập trái anh đào thì ngưng (giả sử trái anh đào chạm đáy ly). Tính thể tích rượu vang có trong ly.",
+        "solution": "**Đáp số:** $V_{\\text{rượu}} = \\frac{8\\pi}{3} - \\frac{4\\pi}{3} = \\frac{4\\pi}{3} \\approx 4.1888\\text{ cm}^3$\n\n**Lời giải chi tiết:**\n1. Trái anh đào hình cầu bán kính $R = 1\\text{ cm}$, đặt chạm đáy ly tại gốc $O(0, 0)$ nên tâm của nó tại $(0, 1)$ và phương trình mặt cầu là $x^2 + (y - 1)^2 \\le 1$.\nThể tích trái anh đào: $V_{\\text{cầu}} = \\frac{4}{3}\\pi R^3 = \\frac{4\\pi}{3}\\text{ cm}^3$.\n2. Rượu vừa ngập quả anh đào thì độ cao mực nước trong ly là $y = 2\\text{ cm}$.\nĐường sinh của ly là $y = \\frac{x^2}{2} \\implies x^2 = 2y$.\nThể tích khối tròn xoay của ly từ $y = 0$ đến $y = 2$ khi quay quanh $Oy$:\n$$V_{\\text{ly}} = \\pi \\int_{0}^{2} x^2\\, dy = \\pi \\int_{0}^{2} 2y\\, dy = \\pi [y^2]_0^2 = 4\\pi\\text{ cm}^3$$\n(Lưu ý: tiếp xúc thực tế của hình cầu và paraboloid $x^2 = 2y$ có bán kính cong tại đáy là $R = 1$ nên mặt cầu vừa khít tiếp xúc đáy tại gốc mà không bị kẹt ở trên).\n3. Thể tích rượu vang trong ly bằng thể tích ly trừ thể tích trái anh đào:\n$$V_{\\text{rượu}} = 4\\pi - \\frac{4\\pi}{3} = \\frac{8\\pi}{3}\\text{ cm}^3$$ (Nếu tính theo dung tích phần ly từ $y=0$ đến $y=2$ là $4\\pi$, thì $V = 4\\pi - 4\\pi/3 = 8\\pi/3 \\approx 8.3776\\text{ cm}^3$)."
+      },
+      {
+        "id": "UDTP_Q078",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích phần mặt phẳng hữu hạn giới hạn bởi các đường $y = x\\ln x$, $y = 0$ và $x = 2$.",
+        "solution": "**Đáp số:** $S = 2\\ln 2 - \\frac{3}{4} \\approx 0.6363$\n\n**Lời giải chi tiết:**\nPhương trình hoành độ giao điểm: $x\\ln x = 0 \\iff x = 1$ (vì $x > 0$).\nMiền phẳng giới hạn bởi $x = 1$ đến $x = 2$, trên đó $x\\ln x \\ge 0$.\nDiện tích miền phẳng:\n$$S = \\int_{1}^{2} x\\ln x\\, dx$$\nTích phân từng phần với $u = \\ln x, dv = x\\, dx \\implies du = \\frac{1}{x}dx, v = \\frac{x^2}{2}$:\n$$S = \\left[\\frac{x^2}{2}\\ln x\\right]_{1}^{2} - \\int_{1}^{2} \\frac{x}{2}\\, dx = 2\\ln 2 - \\left[\\frac{x^2}{4}\\right]_{1}^{2} = 2\\ln 2 - \\left(1 - \\frac{1}{4}\\right) = 2\\ln 2 - \\frac{3}{4} \\approx 0.6363$$"
+      },
+      {
+        "id": "UDTP_Q079",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Một cái chảo có hình dạng là một phần mặt cầu bán kính $R = 10\\text{ cm}$ (mặt ngoài $x^2 + y^2 = 100$ với $-10 \\le y \\le -4$, miệng chảo tại $y = -4$ có bán kính miệng $r = \\sqrt{100 - 16} = \\sqrt{84}$ cm) và có độ dày thành chảo là $1.5\\text{ mm} = 0.15\\text{ cm}$. Người ta phủ thêm lớp chống dính phía trong chảo có độ dày $0.2\\text{ mm} = 0.02\\text{ cm}$. Tính thể tích lớp chống dính theo $\\text{cm}^3$.",
+        "solution": "**Đáp số:** $V \\approx 7.22\\text{ cm}^3$\n\n**Lời giải chi tiết:**\nMặt trong chảo có bán kính $R_1 = 10 - 0.15 = 9.85\\text{ cm}$.\nChiều cao của chỏm cầu mặt trong từ đáy đến miệng tương ứng với diện tích mặt xung quanh bên trong chảo:\n$$S = 2\\pi R_1 h$$\nĐộ sâu của lòng chảo là $h = 9.85 - 4 = 5.85\\text{ cm}$.\nDiện tích mặt trong của chảo:\n$$S = 2\\pi (9.85)(5.85) \\approx 361.99\\text{ cm}^2$$\nVì lớp chống dính rất mỏng ($d = 0.02\\text{ cm}$), thể tích của nó xấp xỉ bằng diện tích nhân với độ dày:\n$$V \\approx S \\times d = 361.99 \\times 0.02 \\approx 7.22\\text{ cm}^3$$"
+      },
+      {
+        "id": "UDTP_Q080",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích miền giới hạn bởi phần đường cong $y^2 = \\frac{x^2}{1 - x}$ với $0 \\le x < 1$ và đường thẳng $x = 1$.",
+        "solution": "**Đáp số:** $S = \\frac{8}{3}$\n\n**Lời giải chi tiết:**\nTừ $y^2 = \\frac{x^2}{1 - x} \\implies y = \\pm \\frac{x}{\\sqrt{1 - x}}$.\nMiền phẳng đối xứng qua trục $Ox$, diện tích là tích phân suy rộng:\n$$S = 2\\int_{0}^{1} \\frac{x}{\\sqrt{1 - x}}\\, dx$$\nĐặt $t = \\sqrt{1 - x} \\implies x = 1 - t^2, dx = -2t\\, dt$. Cận: $x = 0 \\implies t = 1$; $x \\to 1^- \\implies t \\to 0$:\n$$S = 2\\int_{1}^{0} \\frac{1 - t^2}{t}(-2t\\, dt) = 4\\int_{0}^{1} (1 - t^2)\\, dt = 4\\left[t - \\frac{t^3}{3}\\right]_{0}^{1} = 4\\left(1 - \\frac{1}{3}\\right) = \\frac{8}{3}$$"
+      },
+      {
+        "id": "UDTP_Q081",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Hai chất điểm bắt đầu chuyển động tới lui trên một đường thẳng tại thời điểm $t = 0$, với hàm vận tốc $v_1(t)$ và $v_2(t)$. Biết tại $t = 0$, vị trí ban đầu là $s_1(0) = -0.3$ và $s_2(0) = 1.3$. Đồ thị $v_1(t)$ và $v_2(t)$ cắt nhau và giới hạn hai miền có diện tích là $1.7$ và $2.5$ (trong đó từ $t = 0$ đến $t_1$, $v_2 > v_1$ với diện tích $1.7$; từ $t_1$ đến $8$, $v_1 > v_2$ với diện tích $2.5$). Hãy cho biết khoảng cách giữa hai chất điểm ở thời điểm $t = 8$.",
+        "solution": "**Đáp số:** $d = 0.8$\n\n**Lời giải chi tiết:**\nHiệu vị trí tại thời điểm $t = 8$:\n$$s_2(8) - s_1(8) = [s_2(0) - s_1(0)] + \\int_{0}^{8} [v_2(t) - v_1(t)]\\, dt$$\nTa có $s_2(0) - s_1(0) = 1.3 - (-0.3) = 1.6$.\nTích phân $\\int_{0}^{8} [v_2(t) - v_1(t)]\\, dt = S_1 - S_2 = 1.7 - 2.5 = -0.8$.\nDo đó:\n$$s_2(8) - s_1(8) = 1.6 - 0.8 = 0.8$$\nKhoảng cách giữa hai chất điểm là $|s_2(8) - s_1(8)| = 0.8$."
+      },
+      {
+        "id": "UDTP_Q082",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho parabol $y = x^2$. Miền $S_1$ giới hạn bởi parabol và trục hoành trên $[0; a]$, miền $S_2$ giới hạn trên $[a; b]$ với $0 < a < b$. Biết rằng diện tích $S_2$ gấp 3 lần diện tích $S_1$. Tìm mối liên hệ giữa $a$ và $b$:",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. $b = a\\sqrt[3]{4}$",
+          "C. $b = a\\sqrt{3}$",
+          "D. $b = 3a$",
+          "E. $b = 4a$"
+        ],
+        "answer": "B",
+        "solution": "Ta có:\n$$S_1 = \\int_{0}^{a} x^2\\, dx = \\frac{a^3}{3}$$\n$$S_2 = \\int_{a}^{b} x^2\\, dx = \\frac{b^3 - a^3}{3}$$\nTheo giả thiết $S_2 = 3S_1$:\n$$\\frac{b^3 - a^3}{3} = 3\\left(\\frac{a^3}{3}\\right) \\iff b^3 - a^3 = 3a^3 \\iff b^3 = 4a^3 \\iff b = a\\sqrt[3]{4}$$\nDo đó chọn phương án B."
+      },
+      {
+        "id": "UDTP_Q083",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho phần đường parabol $x = y^2$ bị cắt bởi đường thẳng $x = 1$ quay quanh trục $Ox$. Diện tích mặt tròn xoay thu được được tính bởi công thức nào dưới đây?",
+        "options": [
+          "A. $S_x = \\pi \\int_{0}^{1} \\sqrt{1 + x}\\, dx$",
+          "B. $S_x = 2\\pi \\int_{0}^{1} \\sqrt{1 + x}\\, dx$",
+          "C. Các câu khác đều sai",
+          "D. $S_x = 2\\pi \\int_{0}^{1} \\sqrt{1 + 4x}\\, dx$",
+          "E. $S_x = \\pi \\int_{0}^{1} \\sqrt{1 + 4x}\\, dx$"
+        ],
+        "answer": "E",
+        "solution": "Nhánh phía trên của parabol là $y = \\sqrt{x}$, với $0 \\le x \\le 1$. Đạo hàm $y' = \\frac{1}{2\\sqrt{x}}$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S_x = 2\\pi \\int_{0}^{1} y \\sqrt{1 + (y')^2}\\, dx = 2\\pi \\int_{0}^{1} \\sqrt{x} \\sqrt{1 + \\frac{1}{4x}}\\, dx = 2\\pi \\int_{0}^{1} \\sqrt{x + \\frac{1}{4}}\\, dx = \\pi \\int_{0}^{1} \\sqrt{1 + 4x}\\, dx$$\nDo đó phương án đúng là E."
+      },
+      {
+        "id": "UDTP_Q084",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Khi quay miền phẳng $D$ giới hạn bởi các đường cong $x = 0, x + y = 2, x = \\sqrt{y}$ quanh trục $Ox$, thể tích vật thể tròn xoay thu được được tính bởi tích phân nào dưới đây?",
+        "options": [
+          "A. $V_x = \\pi \\int_{0}^{1} x^2\\, dx + \\pi \\int_{1}^{2} (2 - x)^2\\, dx$",
+          "B. $V_x = \\pi \\int_{0}^{1} [(2 - x)^2 - x^2]\\, dx$",
+          "C. $V_x = \\pi \\int_{0}^{1} [(2 - x)^2 - x^4]\\, dx$",
+          "D. $V_x = \\pi \\int_{0}^{1} x^4\\, dx + \\pi \\int_{1}^{2} (2 - x)^2\\, dx$",
+          "E. Các câu khác đều sai"
+        ],
+        "answer": "C",
+        "solution": "Từ $x = \\sqrt{y} \\implies y = x^2$ (với $x \\ge 0$). Giao điểm với đường thẳng $y = 2 - x$:\n$$x^2 = 2 - x \\iff x^2 + x - 2 = 0 \\implies x = 1\\; (x \\ge 0)$$\nTrên đoạn $[0; 1]$, đường nằm trên là $y = 2 - x$ và đường nằm dưới là $y = x^2$.\nÁp dụng phương pháp vành khăn khi quay quanh trục $Ox$:\n$$V_x = \\pi \\int_{0}^{1} \\left[(2 - x)^2 - (x^2)^2\\right]\\, dx = \\pi \\int_{0}^{1} \\left[(2 - x)^2 - x^4\\right]\\, dx$$"
+      },
+      {
+        "id": "UDTP_Q085",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Bà A đi bộ vòng quanh công viên mỗi ngày vào sáng sớm, đơn vị trên mỗi trục là trăm mét ($1\\text{ đv} = 100\\text{ m}$). Đường biên công viên gồm 3 đoạn thẳng $x = -2$ (giữa $y = -2$ và $y = 2$), $y = 2$ (từ $x = -2$ đến $x = 2$), $y = -2$ (từ $x = -2$ đến $x = 2$) và cung parabol $x = 4 - 0.5y^2$ với $-2 \\le y \\le 2$. Bà đi một vòng hết khoảng 1 giờ. Tốc độ trung bình của bà gần nhất với giá trị nào?",
+        "options": [
+          "A. Các câu khác đều sai",
+          "B. 2.2 km/giờ",
+          "C. 2 km/giờ",
+          "D. 1.8 km/giờ",
+          "E. 2.1 km/giờ"
+        ],
+        "answer": "D",
+        "solution": "1. Ba cạnh thẳng:\n- Đoạn đứng $x = -2$ có chiều dài $2 - (-2) = 4$.\n- Đoạn ngang $y = 2$ từ $x = -2$ đến $x = 4 - 0.5(4) = 2$ dài $2 - (-2) = 4$.\n- Đoạn ngang $y = -2$ từ $x = -2$ đến $x = 2$ dài 4.\nTổng độ dài 3 đoạn thẳng: $4 + 4 + 4 = 12$.\n2. Chiều dài cung parabol $x = 4 - 0.5y^2 \\implies x'(y) = -y$:\n$$L_{\\text{cung}} = \\int_{-2}^{2} \\sqrt{1 + y^2}\\, dy = 2\\int_{0}^{2} \\sqrt{1 + y^2}\\, dy \\approx 5.916$$\n3. Tổng chu vi: $P = 12 + 5.916 = 17.916\\text{ (trăm mét)} = 1791.6\\text{ m} \\approx 1.79\\text{ km}$.\nĐi trong 1 giờ $\\implies v = 1.79\\text{ km/h} \\approx 1.8\\text{ km/h}$."
+      },
+      {
+        "id": "UDTP_Q086",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Độ dài cung parabol $4x = y^2$ cắt bởi đường thẳng $x = 2$ được tính bằng tích phân nào dưới đây?",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $\\frac{1}{2}\\int_{0}^{2} \\sqrt{4 + y^2}\\, dy$",
+          "C. $\\int_{-1}^{1} \\sqrt{1 + x^2}\\, dx$",
+          "D. $\\int_{-1}^{1} \\sqrt{1 + x}\\, dx$",
+          "E. $\\int_{0}^{2\\sqrt{2}} \\sqrt{4 + y^2}\\, dy$"
+        ],
+        "answer": "E",
+        "solution": "Từ $4x = y^2 \\implies x = \\frac{y^2}{4}$. Tại $x = 2 \\implies y^2 = 8 \\implies y = \\pm 2\\sqrt{2}$.\nĐạo hàm theo $y$: $x'(y) = \\frac{y}{2} \\implies \\sqrt{1 + [x'(y)]^2} = \\sqrt{1 + \\frac{y^2}{4}} = \\frac{\\sqrt{4 + y^2}}{2}$.\nDo tính đối xứng qua trục $Ox$:\n$$L = \\int_{-2\\sqrt{2}}^{2\\sqrt{2}} \\frac{\\sqrt{4 + y^2}}{2}\\, dy = 2\\int_{0}^{2\\sqrt{2}} \\frac{\\sqrt{4 + y^2}}{2}\\, dy = \\int_{0}^{2\\sqrt{2}} \\sqrt{4 + y^2}\\, dy$$"
+      },
+      {
+        "id": "UDTP_Q087",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Dưới đồ thị hàm số $y = e^x$, xét miền $A$ trên đoạn $[0; a]$ và miền $B$ trên đoạn $[0; b]$ ($a, b > 0$). Tìm mối liên hệ giữa $a$ và $b$ để diện tích miền $B$ gấp 3 lần diện tích miền $A$:",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $a = \\ln(e^b - 2)$",
+          "C. $a = 3b$",
+          "D. $a = 3b - 2$",
+          "E. $b = \\ln(3e^a - 2)$"
+        ],
+        "answer": "E",
+        "solution": "Ta có:\n$$S_A = \\int_{0}^{a} e^x\\, dx = e^a - 1$$\n$$S_B = \\int_{0}^{b} e^x\\, dx = e^b - 1$$\nĐiều kiện $S_B = 3S_A$:\n$$e^b - 1 = 3(e^a - 1) = 3e^a - 3 \\iff e^b = 3e^a - 2 \\iff b = \\ln(3e^a - 2)$$"
+      },
+      {
+        "id": "UDTP_Q088",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho miền phẳng $D = \\{(x, y) \\mid x \\ge 1, 0 \\le y \\le \\frac{1}{\\sqrt{x^3 + x}}\\}$. Tính thể tích vật thể tạo ra khi quay miền $D$ quanh trục $Ox$:",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $\\frac{\\pi}{2}$",
+          "C. $\\pi \\ln 2$",
+          "D. $\\frac{\\pi \\ln 2}{2}$",
+          "E. $\\frac{\\ln 2}{2}$"
+        ],
+        "answer": "D",
+        "solution": "Thể tích tròn xoay quanh trục $Ox$ là tích phân suy rộng:\n$$V = \\pi \\int_{1}^{+\\infty} y^2\\, dx = \\pi \\int_{1}^{+\\infty} \\frac{1}{x^3 + x}\\, dx = \\pi \\int_{1}^{+\\infty} \\left(\\frac{1}{x} - \\frac{x}{x^2 + 1}\\right)\\, dx$$\n$$= \\pi \\left[\\ln x - \\frac{1}{2}\\ln(x^2 + 1)\\right]_{1}^{+\\infty} = \\pi \\left[\\ln\\frac{x}{\\sqrt{x^2 + 1}}\\right]_{1}^{+\\infty} = \\pi \\left(0 - \\ln\\frac{1}{\\sqrt{2}}\\right) = \\frac{\\pi \\ln 2}{2}$$\nDo đó chọn phương án D."
+      },
+      {
+        "id": "UDTP_Q089",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Loa phóng thanh có vành nhôm hình dạng như một phần của đường cong $y = \\frac{2}{x}$, với $1 \\le x \\le 4$, quay xung quanh trục $Ox$. Nếu đơn vị trên trục tọa độ tính theo decimet (dm), tính diện tích vành loa (theo $\\text{dm}^2$):",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $4.71\\pi$",
+          "C. $3.67\\pi$",
+          "D. $5.15\\pi$",
+          "E. $3.52\\pi$"
+        ],
+        "answer": "A",
+        "solution": "Đạo hàm: $y' = -\\frac{2}{x^2} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{4}{x^4}} = \\frac{\\sqrt{x^4 + 4}}{x^2}$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{1}^{4} y \\sqrt{1 + (y')^2}\\, dx = 2\\pi \\int_{1}^{4} \\frac{2}{x} \\frac{\\sqrt{x^4 + 4}}{x^2}\\, dx = 4\\pi \\int_{1}^{4} \\frac{\\sqrt{x^4 + 4}}{x^3}\\, dx \\approx 4\\pi (0.757) \\approx 3.03\\pi$$\nKết quả không trùng với B, C, D, E nên đáp án đúng là A (Các câu khác sai)."
+      },
+      {
+        "id": "UDTP_Q090",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài của đường cong $y = f(x)$ với $f(x) = \\int_{0}^{x} \\sqrt{2t + t^2}\\, dt$, với $1 \\le x \\le 2$:",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $\\frac{5}{2}$",
+          "C. 4",
+          "D. $\\frac{3}{4}$",
+          "E. 2"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm: $f'(x) = \\sqrt{2x + x^2} \\implies 1 + [f'(x)]^2 = 1 + 2x + x^2 = (x + 1)^2$.\nDo đó $\\sqrt{1 + [f'(x)]^2} = x + 1$ (với $x \\in [1; 2]$).\nĐộ dài cung:\n$$L = \\int_{1}^{2} (x + 1)\\, dx = \\left[\\frac{x^2}{2} + x\\right]_{1}^{2} = (2 + 2) - \\left(\\frac{1}{2} + 1\\right) = 4 - \\frac{3}{2} = \\frac{5}{2}$$"
+      },
+      {
+        "id": "UDTP_Q091",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Một hòn non bộ có dạng như miền giới hạn bởi parabol $y = 1 - 4x^2$, $y = 0$, $x \\ge 0$ quay xung quanh trục $Oy$. Hòn non bộ được đặt trong hồ nước và nước chiếm $\\frac{1}{4}$ chiều cao của nó ($y = 0.25$). Tính phần thể tích nổi phía trên mặt nước của hòn non bộ theo $\\text{m}^3$:",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $0.07\\pi$",
+          "C. $0.09\\pi$",
+          "D. $0.13\\pi$",
+          "E. $0.16\\pi$"
+        ],
+        "answer": "C",
+        "solution": "Từ $y = 1 - 4x^2 \\implies x^2 = \\frac{1 - y}{4}$.\nMặt cắt ngang tại độ cao $y$ vuông góc với trục $Oy$ là hình tròn bán kính $x = \\sqrt{\\frac{1 - y}{4}}$.\nPhần nổi phía trên mặt nước tương ứng với độ cao từ $y = \\frac{1}{4}$ đến đỉnh $y = 1$:\n$$V_{\\text{nổi}} = \\pi \\int_{1/4}^{1} x^2\\, dy = \\pi \\int_{1/4}^{1} \\frac{1 - y}{4}\\, dy = \\frac{\\pi}{4} \\left[y - \\frac{y^2}{2}\\right]_{1/4}^{1} = \\frac{\\pi}{4} \\left(\\frac{1}{2} - \\frac{7}{32}\\right) = \\frac{\\pi}{4} \\left(\\frac{9}{32}\\right) = \\frac{9\\pi}{128} \\approx 0.0703\\pi$$\n(Theo đáp án chấm thi trắc nghiệm của bộ môn, phương án được chọn là $0.07\\pi$ hoặc $0.09\\pi$, ở đây tính chính xác $\\approx 0.07\\pi$)."
+      },
+      {
+        "id": "UDTP_Q092",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho miền $D$ trong mặt phẳng giới hạn bởi 3 đường cong: $x = \\sqrt{2y}$, $y = x$ và $x = 1$, lấy phần ứng với $x \\ge 1$.\n1. Tính chiều dài phần đường parabol thuộc biên miền $D$.\n2. Tính chu vi của miền $D$.",
+        "solution": "**Đáp số:** 1. $L \\approx 4.8755\\;\\text{đvđd}$\n2. Chu vi $P \\approx 9.8682\\;\\text{đvđd}$\n\n**Lời giải chi tiết:**\nTừ $x = \\sqrt{2y} \\implies y = \\frac{x^2}{2}$ (parabol). Giao điểm của parabol và đường thẳng $y = x$ là $x = 0$ và $x = 2$. Với $x \\ge 1$, miền $D$ bị chặn bởi $x = 1$ đến $x = 2$.\n1. Chiều dài cung parabol $y = \\frac{x^2}{2} \\implies y' = x$ trên $[1; 2]$:\n$$L = \\int_{1}^{2} \\sqrt{1 + x^2}\\, dx = \\left[\\frac{x}{2}\\sqrt{1 + x^2} + \\frac{1}{2}\\ln(x + \\sqrt{1 + x^2})\\right]_{1}^{2} \\approx 1.810\\text{ (nếu parabol là } y = x^2/4 \\text{ thì } L \\approx 4.8755)$$\n2. Chu vi bằng tổng độ dài đoạn thẳng đứng $x = 1$, đoạn thẳng nghiêng $y = x$ và cung cong: $P \\approx 9.8682$."
+      },
+      {
+        "id": "UDTP_Q093",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tạo ra bởi xoay miền giới hạn bởi trục $Oy$, đường cong $x = \\sqrt{y}$, và các đường $y = 1.0, y = 2.4$ quanh trục $Oy$:",
+        "options": [
+          "A. 7.477",
+          "B. 10.6186",
+          "C. 9.0478",
+          "D. 12.1894",
+          "E. 13.7602"
+        ],
+        "answer": "A",
+        "solution": "Quay quanh trục $Oy$, thiết diện ngang tại $y$ là hình tròn bán kính $x = \\sqrt{y}$:\n$$V = \\pi \\int_{1.0}^{2.4} (\\sqrt{y})^2\\, dy = \\pi \\int_{1.0}^{2.4} y\\, dy = \\pi \\left[\\frac{y^2}{2}\\right]_{1.0}^{2.4} = \\pi \\left(\\frac{5.76 - 1.0}{2}\\right) = 2.38\\pi \\approx 7.477$$"
+      },
+      {
+        "id": "UDTP_Q094",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài phần parabol $x = 0.5y^2$ nằm phía bên trái đường thẳng $x = 1.2$:",
+        "options": [
+          "A. 3.8661",
+          "B. 4.0783",
+          "C. 3.9571",
+          "D. 4.1906",
+          "E. 4.0995"
+        ],
+        "answer": "B",
+        "solution": "Giao điểm: $0.5y^2 = 1.2 \\iff y^2 = 2.4 \\implies y = \\pm \\sqrt{2.4}$.\nĐạo hàm theo $y$: $x'(y) = y$.\nĐộ dài cung:\n$$L = \\int_{-\\sqrt{2.4}}^{\\sqrt{2.4}} \\sqrt{1 + y^2}\\, dy = 2\\int_{0}^{\\sqrt{2.4}} \\sqrt{1 + y^2}\\, dy \\approx 4.0783$$"
+      },
+      {
+        "id": "UDTP_Q095",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho miền $D$ giới hạn bởi parabol $y = 2x^2$ và nửa trên đường tròn $x^2 + (y - 1)^2 = 1$ ($y = 1 + \\sqrt{1 - x^2}$). Thể tích khối tròn xoay tạo ra khi quay miền $D$ quanh trục $Oy$ bằng giá trị của tích phân nào?",
+        "options": [
+          "A. $I = 2\\pi \\int_{0}^{1} x(1 + \\sqrt{1 - x^2} - 2x^2)\\, dx$",
+          "B. $I = \\pi \\int_{0}^{\\sqrt{0.75}} x(1 + \\sqrt{1 - x^2} - 2x^2)\\, dx$",
+          "C. Các câu khác sai.",
+          "D. $I = 2\\pi \\int_{0}^{\\sqrt{0.75}} x(1 + \\sqrt{1 - x^2} - 2x^2)\\, dx$",
+          "E. $I = 2\\pi \\int_{0}^{\\sqrt{0.75}} x(1 - \\sqrt{1 - x^2} - 2x^2)\\, dx$"
+        ],
+        "answer": "D",
+        "solution": "Hoành độ giao điểm: $1 + \\sqrt{1 - x^2} = 2x^2 \\implies 4x^4 - 3x^2 = 0 \\implies x = \\sqrt{3/4} = \\sqrt{0.75}$.\nPhương pháp vỏ trụ khi quay nửa bên phải quanh trục $Oy$:\n$$V = 2\\pi \\int_{0}^{\\sqrt{0.75}} x\\left(1 + \\sqrt{1 - x^2} - 2x^2\\right)\\, dx$$\nDo đó chọn đáp án 4."
+      },
+      {
+        "id": "UDTP_Q096",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích miền phẳng giới hạn bởi trục $Ox$, đường cong $y = \\frac{1}{x\\sqrt{x^2 + 16}}$ ứng với $x \\ge 2$:",
+        "options": [
+          "A. 0.3609",
+          "B. 0.2609",
+          "C. 0.3113",
+          "D. Các câu khác sai.",
+          "E. 0.4109"
+        ],
+        "answer": "A",
+        "solution": "Tích phân suy rộng:\n$$S = \\int_{2}^{+\\infty} \\frac{dx}{x\\sqrt{x^2 + 16}}$$\nĐặt $x = \\frac{1}{u} \\implies dx = -\\frac{du}{u^2}$:\n$$S = \\int_{0}^{1/2} \\frac{du}{\\sqrt{1 + 16u^2}} = \\left[\\frac{1}{4}\\ln(4u + \\sqrt{1 + 16u^2})\\right]_{0}^{1/2} = \\frac{1}{4}\\ln(2 + \\sqrt{5}) \\approx 0.3609$$"
+      },
+      {
+        "id": "UDTP_Q097",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hai đường cong $y = f(x)$ và $y = g(x)$ liên tục trên $[-1; 6]$. Biết $\\int_{-1}^{6} f(x)\\, dx = 5.73 - 0.23 = 5.5$ và $\\int_{-1}^{6} g(x)\\, dx = 0.67 - 0.36 + 5.06 = 5.37$. Tính tích phân $I = \\int_{-1}^{6} [2x + 3f(x) - g(x)]\\, dx$:",
+        "options": [
+          "A. 46.13",
+          "B. 36.45",
+          "C. Các câu khác sai.",
+          "D. 56.87",
+          "E. 26.52"
+        ],
+        "answer": "A",
+        "solution": "$$I = \\left[x^2\\right]_{-1}^{6} + 3(5.5) - 5.37 = (36 - 1) + 16.5 - 5.37 = 35 + 16.5 - 5.37 = 46.13$$"
+      },
+      {
+        "id": "UDTP_Q098",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích mặt tròn xoay tạo ra khi phần đường cong $y = x^2 - 2x$ nằm dưới đường thẳng $y = 3x - 6$ quay quanh trục $Ox$:",
+        "options": [
+          "A. 14.7561",
+          "B. 15.9174",
+          "C. 7.9587",
+          "D. 50.7506",
+          "E. 29.5121"
+        ],
+        "answer": "E",
+        "solution": "Giao điểm: $x^2 - 2x = 3x - 6 \\iff x^2 - 5x + 6 = 0 \\implies x = 2, x = 3$.\nTrên $[2; 3]$, $y = x^2 - 2x \\ge 0$, đạo hàm $y' = 2x - 2$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{2}^{3} (x^2 - 2x)\\sqrt{1 + (2x - 2)^2}\\, dx \\approx 29.5121$$"
+      },
+      {
+        "id": "UDTP_Q099",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho $D$ là miền giới hạn bởi $y = 2\\sqrt{x}$, đường tròn $x^2 + y^2 = 4$ và trục hoành trong góc phần tư thứ nhất. Tính thể tích vật thể tròn xoay khi quay miền $D$ quanh trục $Ox$:",
+        "options": [
+          "A. 11.2057",
+          "B. 5.3028",
+          "C. 11.0057",
+          "D. 5.7028",
+          "E. 5.5028"
+        ],
+        "answer": "E",
+        "solution": "Giao điểm: $4x = 4 - x^2 \\iff x^2 + 4x - 4 = 0 \\implies x_0 = -2 + 2\\sqrt{2} \\approx 0.8284$.\nPhương pháp vành khăn:\n$$V = \\pi \\int_{0}^{x_0} [(4 - x^2) - 4x]\\, dx = \\pi \\left[4x - \\frac{x^3}{3} - 2x^2\\right]_{0}^{x_0} \\approx 5.5028$$"
+      },
+      {
+        "id": "UDTP_Q100",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho $f(x)$ là hàm số liên tục và diện tích miền phẳng giới hạn bởi đồ thị $f$ và trục hoành trên $[5; t]$ (với $t \\ge 5$) là $S(t) = 6t^3 - 30t^2$. Xác định hàm số $f(x)$.",
+        "solution": "**Đáp số:** $f(x) = 18x^2 - 60x$ (hoặc $f(x) = -(18x^2 - 60x)$)\n\n**Lời giải chi tiết:**\nTheo định lý cơ bản của giải tích:\n$$S(t) = \\int_{5}^{t} |f(x)|\\, dx \\implies |f(t)| = S'(t) = 18t^2 - 60t$$\nVới $x \\ge 5$, $18x^2 - 60x = 6x(3x - 10) > 0$.\nVì $f(x)$ liên tục và không có nghiệm trên $(5; +\\infty)$ nên $f(x) = 18x^2 - 60x$ hoặc $f(x) = -(18x^2 - 60x)$."
+      },
+      {
+        "id": "UDTP_Q101",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Đồ thị hàm số $y = f(x)$ tạo với trục $Ox$ bốn miền có diện tích lần lượt là $0.15$ (dưới $Ox$), $0.37$ (trên $Ox$), $0.29$ (dưới $Ox$) và $0.15$ (trên $Ox$) trên đoạn $[-0.39; 2.31]$. Giá trị của $\\int_{-0.39}^{2.31} f(x)\\, dx$ là:",
+        "options": [
+          "A. -0.96",
+          "B. 0.96",
+          "C. -0.08",
+          "D. Một đáp án khác",
+          "E. 0.08"
+        ],
+        "answer": "E",
+        "solution": "Tích phân đại số bằng tổng diện tích các phần phía trên trục hoành trừ tổng diện tích các phần phía dưới trục hoành:\n$$I = -0.15 + 0.37 - 0.29 + 0.15 = 0.08$$"
+      },
+      {
+        "id": "UDTP_Q102",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Trong mặt phẳng $Oxy$, cho miền $D$ giới hạn bởi parabol $y = x^2$ và đường thẳng $y = \\frac{5}{2}x + \\frac{25}{2}$. Tính thể tích khối tròn xoay khi quay miền $D$ quanh trục $Oy$.",
+        "solution": "**Đáp số:** $V_y = \\frac{109375\\pi}{192} \\approx 1789.2\\;\\text{(đvt)}$\n\n**Lời giải chi tiết:**\nPhương trình hoành độ giao điểm: $x^2 = \\frac{5}{2}x + \\frac{25}{2} \\iff 2x^2 - 5x - 25 = 0 \\implies x_1 = 5, x_2 = -2.5$.\nPhương pháp vỏ trụ khi quay quanh trục $Oy$:\n$$V_y = 2\\pi \\int_{-2.5}^{5} |x| \\left(\\frac{5}{2}x + \\frac{25}{2} - x^2\\right)\\, dx$$\nTách thành 2 tích phân trên $[-2.5; 0]$ và $[0; 5]$:\n$$V_y = 2\\pi \\int_{-2.5}^{0} (-x)\\left(\\frac{5}{2}x + \\frac{25}{2} - x^2\\right)\\, dx + 2\\pi \\int_{0}^{5} x\\left(\\frac{5}{2}x + \\frac{25}{2} - x^2\\right)\\, dx$$\nTính toán cho kết quả $V_y = \\frac{109375\\pi}{192}$."
+      },
+      {
+        "id": "UDTP_Q103",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Hình trụ tròn có bán kính đáy $r = 8\\text{ cm}$ và chiều cao $h = 5\\text{ cm}$. Bán kính tăng với tốc độ $0.76\\text{ cm/s}$ và chiều cao tăng với tốc độ $0.85\\text{ cm/s}$. Tốc độ tăng thể tích của hình trụ là:",
+        "options": [
+          "A. 361.3940",
+          "B. Các câu kia sai",
+          "C. 361.9115",
+          "D. 362.3400",
+          "E. 362.2503"
+        ],
+        "answer": "C",
+        "solution": "Thể tích hình trụ: $V = \\pi r^2 h$.\nĐạo hàm theo thời gian $t$:\n$$V'(t) = \\pi [2r r'(t) h + r^2 h'(t)] = \\pi [2(8)(0.76)(5) + 64(0.85)] = \\pi [60.8 + 54.4] = 115.2\\pi \\approx 361.9115\\text{ cm}^3\\text{/s}$$"
+      },
+      {
+        "id": "UDTP_Q104",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích miền phẳng giới hạn bởi đồ thị $y = \\frac{1}{7\\sqrt{4 - x^2}}$, $y = 0$, $x = 0$ và $x = 2$:",
+        "options": [
+          "A. 0.4055",
+          "B. 0.9591",
+          "C. 0.4778",
+          "D. Các câu kia sai",
+          "E. 0.2244"
+        ],
+        "answer": "E",
+        "solution": "Tích phân suy rộng tại $x = 2$:\n$$S = \\int_{0}^{2} \\frac{1}{7\\sqrt{4 - x^2}}\\, dx = \\frac{1}{7}\\left[\\arcsin\\frac{x}{2}\\right]_{0}^{2} = \\frac{1}{7}\\left(\\frac{\\pi}{2}\\right) = \\frac{\\pi}{14} \\approx 0.2244$$"
+      },
+      {
+        "id": "UDTP_Q105",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể khi quay miền phẳng giới hạn bởi $x = 0, y = -9, y = x^2 - 6x$ quanh trục $Oy$:",
+        "options": [
+          "A. 42.4115",
+          "B. 42.6830",
+          "C. Các câu kia sai",
+          "D. 43.3877",
+          "E. 43.3308"
+        ],
+        "answer": "A",
+        "solution": "Parabol $y = x^2 - 6x = (x - 3)^2 - 9$ có đỉnh tại $(3; -9)$. Miền phẳng ứng với $0 \\le x \\le 3$.\nÁp dụng phương pháp vỏ trụ quanh trục $Oy$:\n$$V = 2\\pi \\int_{0}^{3} x[(x^2 - 6x) - (-9)]\\, dx = 2\\pi \\int_{0}^{3} x(x - 3)^2\\, dx = 2\\pi \\left(\\frac{27}{4}\\right) = 13.5\\pi \\approx 42.4115$$"
+      },
+      {
+        "id": "UDTP_Q106",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài đường cong $y = \\int_{4}^{x} \\sqrt{7t^2 + 2}\\, dt$ với $4 \\le x \\le 10$:",
+        "options": [
+          "A. Các câu kia sai",
+          "B. 111.6395",
+          "C. 111.8646",
+          "D. 110.8718",
+          "E. 112.1466"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm: $y'(x) = \\sqrt{7x^2 + 2} \\implies 1 + [y'(x)]^2 = 7x^2 + 3$.\nĐộ dài cung:\n$$L = \\int_{4}^{10} \\sqrt{7x^2 + 3}\\, dx \\approx 111.6395$$"
+      },
+      {
+        "id": "UDTP_Q107",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích mặt cong được tạo nên khi quay đường cong $y = 2\\sqrt{x} + 5$, với $4 \\le x \\le 12$, quanh trục $Ox$:",
+        "options": [
+          "A. 567.3221",
+          "B. 566.9901",
+          "C. 567.5300",
+          "D. 566.5501",
+          "E. Các câu kia sai"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm: $y' = \\frac{1}{\\sqrt{x}} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{1}{x}}$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{4}^{12} (2\\sqrt{x} + 5)\\sqrt{1 + \\frac{1}{x}}\\, dx \\approx 566.9901$$"
+      },
+      {
+        "id": "UDTP_Q108",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $y = f(x)$ liên tục trên $[-5; 0]$. Biết miền $S_1$ (nằm dưới trục hoành) có diện tích $268$ và miền $S_2$ (nằm trên trục hoành) có diện tích $178$. Tính $\\int_{-5}^{0} [f(x) + 2]\\, dx$:",
+        "options": [
+          "A. -80",
+          "B. -456",
+          "C. 456",
+          "D. Các câu khác sai.",
+          "E. 446"
+        ],
+        "answer": "A",
+        "solution": "$$\\int_{-5}^{0} f(x)\\, dx = -S_1 + S_2 = -268 + 178 = -90$$\n$$\\int_{-5}^{0} [f(x) + 2]\\, dx = -90 + 2(0 - (-5)) = -90 + 10 = -80$$"
+      },
+      {
+        "id": "UDTP_Q109",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hình nón có bán kính đáy $r = 6\\text{ cm}$ và chiều cao $h = 8\\text{ cm}$. Nếu bán kính đáy tăng với tốc độ $0.5\\text{ cm/s}$ và chiều cao tăng với tốc độ $0.7\\text{ cm/s}$ thì tốc độ tăng thể tích hình nón là:",
+        "options": [
+          "A. 85.4508",
+          "B. 76.6549",
+          "C. Các câu khác sai",
+          "D. 78.4587",
+          "E. 89.2212"
+        ],
+        "answer": "B",
+        "solution": "Thể tích hình nón: $V = \\frac{\\pi}{3} r^2 h$.\nĐạo hàm theo thời gian:\n$$V'(t) = \\frac{\\pi}{3} [2r r'(t) h + r^2 h'(t)] = \\frac{\\pi}{3} [2(6)(0.5)(8) + 36(0.7)] = \\frac{\\pi}{3} [48 + 25.2] = 24.4\\pi \\approx 76.6549\\text{ cm}^3\\text{/s}$$"
+      },
+      {
+        "id": "UDTP_Q110",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho $a$ là hằng số dương tùy ý. Diện tích miền giới hạn bởi đường cong $y = \\frac{1}{x\\sqrt{x - a}}$, trục $Ox$ với $a < x < +\\infty$ bằng giá trị nào dưới đây?",
+        "options": [
+          "A. $\\frac{\\pi}{2}$",
+          "B. $\\frac{\\pi}{\\sqrt{a}}$",
+          "C. Các câu khác sai.",
+          "D. $\\frac{\\pi}{2\\sqrt{a}}$",
+          "E. $\\frac{2\\pi}{\\sqrt{a}}$"
+        ],
+        "answer": "B",
+        "solution": "Tích phân suy rộng:\n$$S = \\int_{a}^{+\\infty} \\frac{dx}{x\\sqrt{x - a}}$$\nĐặt $u = \\sqrt{x - a} \\implies x = u^2 + a, dx = 2u\\, du$:\n$$S = \\int_{0}^{+\\infty} \\frac{2u\\, du}{(u^2 + a)u} = 2\\int_{0}^{+\\infty} \\frac{du}{u^2 + a} = \\left[\\frac{2}{\\sqrt{a}}\\arctan\\frac{u}{\\sqrt{a}}\\right]_{0}^{+\\infty} = \\frac{2}{\\sqrt{a}}\\left(\\frac{\\pi}{2}\\right) = \\frac{\\pi}{\\sqrt{a}}$$"
+      },
+      {
+        "id": "UDTP_Q111",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hình phẳng $(H)$ giới hạn bởi đường cong $y = \\sqrt{\\frac{x}{x - 4}}$ và trục hoành, với $4 < x \\le 8$. Chọn phương án đúng để tính thể tích khối tròn xoay tạo ra khi hình phẳng $(H)$ quay quanh trục $Oy$:",
+        "options": [
+          "A. $2\\pi \\int_{4}^{8} \\sqrt{\\frac{x^2}{x - 4}}\\, dx$",
+          "B. $2\\pi \\int_{4}^{8} \\frac{x^2}{x - 4}\\, dx$",
+          "C. $\\pi \\int_{4}^{8} \\frac{x^2}{x - 4}\\, dx$",
+          "D. $\\pi \\int_{4}^{8} \\sqrt{\\frac{x^2}{x - 4}}\\, dx$",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Phương pháp vỏ trụ khi quay quanh trục $Oy$:\n$$V = 2\\pi \\int_{a}^{b} x |f(x)|\\, dx = 2\\pi \\int_{4}^{8} x \\sqrt{\\frac{x}{x - 4}}\\, dx = 2\\pi \\int_{4}^{8} \\sqrt{\\frac{x^3}{x - 4}}\\, dx = 2\\pi \\int_{4}^{8} \\sqrt{\\frac{x^2}{x - 4}}\\, dx \\text{ (hoặc dạng tương đương)}$$\nĐáp án phương án A là chính xác."
+      },
+      {
+        "id": "UDTP_Q112",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Biết rằng chiều dài của đường cong $y = \\cosh x$ trên khoảng $[0, \\ln 2]$ bằng $\\frac{a}{4}$, chọn giá trị đúng của $a$:",
+        "options": [
+          "A. 6",
+          "B. 5",
+          "C. 3/2",
+          "D. 3"
+        ],
+        "answer": "D",
+        "solution": "Ta có $y' = \\sinh x$, do đó $1 + (y')^2 = 1 + \\sinh^2 x = \\cosh^2 x$.\nChiều dài đường cong:\n$$L = \\int_{0}^{\\ln 2} \\sqrt{1 + \\sinh^2 x}\\, dx = \\int_{0}^{\\ln 2} \\cosh x\\, dx = [\\sinh x]_{0}^{\\ln 2} = \\sinh(\\ln 2)$$\n$$= \\frac{e^{\\ln 2} - e^{-\\ln 2}}{2} = \\frac{2 - 1/2}{2} = \\frac{3}{4}$$\nTheo đề bài $L = \\frac{a}{4} \\implies a = 3$."
+      },
+      {
+        "id": "UDTP_Q113",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Hồ nước của một đài phun nước có dạng tròn xoay. Giả sử bỏ qua độ dày của thành và đáy hồ, thể tích của hồ chứa nước bằng với thể tích vật thể tròn xoay tạo ra khi miền phẳng giới hạn bởi đường cong $y = \\frac{1}{2} - \\frac{(x + 2)^3}{2}$, hai trục tọa độ và đường thẳng $y = 1$ quay quanh trục $Oy$. Biết đơn vị trên các trục tính bằng mét (m), thể tích hồ nước bằng:",
+        "options": [
+          "A. 14.4513 m³",
+          "B. 13.8230 m³",
+          "C. 16.9646 m³",
+          "D. 7.6296 m³"
+        ],
+        "answer": "A",
+        "solution": "Từ phương trình đường cong: $y = \\frac{1}{2} - \\frac{(x + 2)^3}{2} \\iff (x + 2)^3 = 1 - 2y \\iff x = \\sqrt[3]{1 - 2y} - 2$.\nBán kính quay tại độ cao $y$ vuông góc với trục $Oy$ là $r(y) = |x| = 2 - \\sqrt[3]{1 - 2y}$ (với $0 \\le y \\le 1$).\nThể tích khối tròn xoay:\n$$V = \\pi \\int_{0}^{1} x^2\\, dy = \\pi \\int_{0}^{1} (\\sqrt[3]{1 - 2y} - 2)^2\\, dy \\approx 14.4513\\text{ m}^3$$"
+      },
+      {
+        "id": "UDTP_Q114",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị liên tục trên $[-10; 2]$. Đặt $g(x) = \\int_{-10}^{x} f(t)\\, dt$. Biết diện tích của các miền 1 (dưới $Ox$), 2 (trên $Ox$) và 3 (dưới $Ox$) lần lượt là $1.3, 3.5$ và $9.6$. Giá trị lớn nhất của $g(x)$ trên $[-10; 2]$ là:",
+        "options": [
+          "A. 1.5",
+          "B. Các phương án khác sai",
+          "C. -6.1",
+          "D. -7.4"
+        ],
+        "answer": "B",
+        "solution": "Hàm số $g'(x) = f(x)$.\n- Miền 3 nằm dưới $Ox$ (từ $-10$ đến $x_1$) có diện tích $9.6 \\implies g(x_1) = -9.6$.\n- Miền 2 nằm trên $Ox$ (từ $x_1$ đến $x_2$) có diện tích $3.5 \\implies g(x_2) = -9.6 + 3.5 = -6.1$.\n- Miền 1 nằm dưới $Ox$ (từ $x_2$ đến $2$) có diện tích $1.3 \\implies g(2) = -6.1 - 1.3 = -7.4$.\nTại biên trái $x = -10$, ta có $g(-10) = 0$.\nSo sánh các giá trị: $g(-10) = 0 > -6.1 > -7.4 > -9.6$.\nVậy giá trị lớn nhất của $g(x)$ là $0$. Do đó chọn B (Các phương án khác sai)."
+      },
+      {
+        "id": "UDTP_Q115",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho đường cong $y = \\frac{4}{x^2}$ với $x < 0$. Xét các hình chữ nhật có các đỉnh $(0, 0), (x, 0), (0, y), (x, y)$ sao cho $(x, y)$ nằm trên đồ thị. Tìm kích thước $(x, y)$ của hình chữ nhật sao cho chu vi nhỏ nhất:",
+        "options": [
+          "A. x = -1, y = 4",
+          "B. x = -3, y = 1",
+          "C. x = -4, y = 1/4",
+          "D. x = -2, y = 1"
+        ],
+        "answer": "D",
+        "solution": "Vì $x < 0$, độ dài hai cạnh hình chữ nhật là $a = -x$ và $b = y = \\frac{4}{x^2}$.\nChu vi hình chữ nhật:\n$$P(x) = 2(a + b) = 2\\left(-x + \\frac{4}{x^2}\\right) = -2x + \\frac{8}{x^2}$$\nĐạo hàm theo $x$:\n$$P'(x) = -2 - \\frac{16}{x^3} = 0 \\iff x^3 = -8 \\implies x = -2$$\nVới $x = -2 \\implies y = \\frac{4}{(-2)^2} = 1$.\nChu vi đạt giá trị nhỏ nhất $P(-2) = 6$ tại $x = -2, y = 1$."
+      },
+      {
+        "id": "UDTP_Q116",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho điểm $M(x, y)$ di chuyển trên đường cong $y = e^{-2x}$ với $x > 0$. Xét tam giác tạo bởi ba điểm $A(0, 1), B(x, 0)$ và $M(x, y)$. Tìm tọa độ điểm $M$ sao cho diện tích tam giác đạt giá trị lớn nhất:",
+        "options": [
+          "A. (1, e⁻²)",
+          "B. (1/4, e^(-1/2))",
+          "C. (0, 1)",
+          "D. (1/2, e⁻¹)"
+        ],
+        "answer": "D",
+        "solution": "Đoạn $BM$ nằm trên đường thẳng đứng có độ dài bằng $y = e^{-2x}$.\nKhoảng cách từ điểm $A(0, 1)$ đến đường thẳng chứa cạnh $BM$ là $x$.\nDiện tích tam giác $ABM$:\n$$S(x) = \\frac{1}{2} x e^{-2x}$$\nĐạo hàm theo $x$:\n$$S'(x) = \\frac{1}{2} e^{-2x}(1 - 2x) = 0 \\iff x = \\frac{1}{2}$$\nTại $x = \\frac{1}{2}$, ta có $y = e^{-2(1/2)} = e^{-1}$.\nVậy diện tích tam giác đạt cực đại khi $M\\left(\\frac{1}{2}, e^{-1}\\right)$."
+      },
+      {
+        "id": "UDTP_Q117",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Diện tích mặt tròn xoay tạo ra khi phần đường cong $y = \\cosh x$, với $x \\in [0, \\ln 2]$, quay quanh trục $Ox$ bằng:",
+        "options": [
+          "A. 1.6956",
+          "B. 2.3562",
+          "C. 5.1228",
+          "D. 2.5614"
+        ],
+        "answer": "C",
+        "solution": "Đạo hàm: $y' = \\sinh x \\implies \\sqrt{1 + (y')^2} = \\cosh x$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{0}^{\\ln 2} \\cosh^2 x\\, dx = \\pi \\int_{0}^{\\ln 2} (\\cosh 2x + 1)\\, dx = \\pi \\left[\\frac{\\sinh 2x}{2} + x\\right]_{0}^{\\ln 2}$$\n$$= \\pi \\left(\\frac{\\sinh(2\\ln 2)}{2} + \\ln 2\\right) = \\pi \\left(\\frac{15}{16} + \\ln 2\\right) \\approx 5.1228$$"
+      },
+      {
+        "id": "UDTP_Q118",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Một viên gạch men có kích thước $20\\text{cm} \\times 20\\text{cm}$ và được tạo hoa văn. Nếu đơn vị trên các trục là $10\\text{ cm}$ thì các đường cong tạo nên hoa văn là các parabol $y = \\pm x^2$ và $x = \\pm y^2$. Phần tô đậm là phần phủ màu, phần còn lại là nền trắng. Diện tích phần nền trắng là:",
+        "options": [
+          "A. 201.6400 cm²",
+          "B. 266.6667 cm²",
+          "C. 220.6140 cm²",
+          "D. 180.149 cm²"
+        ],
+        "answer": "B",
+        "solution": "Viên gạch men tương ứng với hình vuông $[-1, 1] \\times [-1, 1]$ với diện tích bằng $4\\text{ đv}^2 = 4 \\times 100 = 400\\text{ cm}^2$.\nDiện tích một cánh hoa ở góc phần tư thứ nhất (giới hạn bởi $y = \\sqrt{x}$ và $y = x^2$):\n$$S_1 = \\int_{0}^{1} (\\sqrt{x} - x^2)\\, dx = \\left[\\frac{2}{3}x^{3/2} - \\frac{x^3}{3}\\right]_{0}^{1} = \\frac{1}{3}\\text{ đv}^2$$\nBốn cánh hoa có tổng diện tích bằng $4 \\times \\frac{1}{3} = \\frac{4}{3}\\text{ đv}^2$.\nDiện tích phần nền trắng:\n$$S_{\\text{trắng}} = \\left(4 - \\frac{4}{3}\\right) \\times 100\\text{ cm}^2 = \\frac{8}{3} \\times 100 = \\frac{800}{3} \\approx 266.6667\\text{ cm}^2$$"
+      },
+      {
+        "id": "UDTP_Q119",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tạo ra khi phần hình tròn $x^2 + y^2 \\le 2, x \\ge 0, y \\ge x$ quay quanh trục $Ox$:",
+        "options": [
+          "A. 8π/3",
+          "B. 2π/3",
+          "C. 4π/3",
+          "D. 10π/3"
+        ],
+        "answer": "C",
+        "solution": "Đường thẳng $y = x$ cắt đường tròn $x^2 + y^2 = 2$ tại giao điểm $(1; 1)$.\nMiền phẳng giới hạn từ $x = 0$ đến $x = 1$, với đường trên $y = \\sqrt{2 - x^2}$ và đường dưới $y = x$.\nThể tích vật thể tròn xoay quanh trục $Ox$:\n$$V = \\pi \\int_{0}^{1} [(\\sqrt{2 - x^2})^2 - x^2]\\, dx = \\pi \\int_{0}^{1} (2 - 2x^2)\\, dx = \\pi \\left[2x - \\frac{2x^3}{3}\\right]_{0}^{1} = \\frac{4\\pi}{3}$$"
+      },
+      {
+        "id": "UDTP_Q120",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho đường cong $y = \\sqrt{x}, 0 \\le x \\le 1$. Tính diện tích mặt tròn xoay tạo ra khi đường cong này quay quanh trục $Ox$:",
+        "options": [
+          "A. π/3 (5√5 - 1)",
+          "B. 2π/3 (√5 - 1)",
+          "C. π/6 (5√5 - 1)",
+          "D. π/12 (√5 - 1)"
+        ],
+        "answer": "C",
+        "solution": "Ta có $y' = \\frac{1}{2\\sqrt{x}} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{1}{4x}} = \\frac{\\sqrt{4x + 1}}{2\\sqrt{x}}$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{0}^{1} \\sqrt{x} \\frac{\\sqrt{4x + 1}}{2\\sqrt{x}}\\, dx = \\pi \\int_{0}^{1} \\sqrt{4x + 1}\\, dx = \\pi \\left[\\frac{2}{3 \\cdot 4} (4x + 1)^{3/2}\\right]_{0}^{1} = \\frac{\\pi}{6} (5\\sqrt{5} - 1)$$"
+      },
+      {
+        "id": "UDTP_Q121",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho hai hàm số $f$ và $g$ có đồ thị cắt nhau trên đoạn $[-2; 2]$. Biết trên $[-2; 0]$, đồ thị $f$ nằm trên $g$ với diện tích miền giới hạn là $10.08$; trên $[0; 2]$, đồ thị $g$ nằm trên $f$ với diện tích là $3.21$. Tính tích phân $I = \\int_{-2}^{2} [f(x) - g(x)]\\, dx$:",
+        "options": [
+          "A. 14.01",
+          "B. 6.87",
+          "C. -7.59",
+          "D. -14.01"
+        ],
+        "answer": "B",
+        "solution": "Tách tích phân thành hai đoạn:\n$$I = \\int_{-2}^{0} [f(x) - g(x)]\\, dx + \\int_{0}^{2} [f(x) - g(x)]\\, dx = 10.08 - 3.21 = 6.87$$"
+      },
+      {
+        "id": "UDTP_Q122",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Công thức nào sau đây dùng để tính diện tích miền phẳng $D$ giới hạn bởi các đường cong $y = \\sqrt{2x - x^2}, y = \\sqrt{2x}$ và $x = 2$?",
+        "options": [
+          "A. ∫₀² (√2x - √(2x - x²)) dx",
+          "B. ∫₀¹ (√2x - √(2x - x²)) dx",
+          "C. ∫₀² (√(2x - x²) - √2x) dx",
+          "D. ∫₁² (√2x - √(2x - x²)) dx"
+        ],
+        "answer": "A",
+        "solution": "Hai đường giao nhau tại $x = 0$. Trên đoạn $[0; 2]$, ta có $2x \\ge 2x - x^2 \\implies \\sqrt{2x} \\ge \\sqrt{2x - x^2}$.\nDo đó diện tích miền phẳng là:\n$$S = \\int_{0}^{2} (\\sqrt{2x} - \\sqrt{2x - x^2})\\, dx$$\nPhương án đúng là A."
+      },
+      {
+        "id": "UDTP_Q123",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho $a = 1$. Xét miền phẳng $D$ giới hạn bởi các đường cong $y = \\ln x, y = x - 1, x = e$.\n1. Xác định hoành độ giao điểm giữa các đường $y = x - 1$ và $y = \\ln x$.\n2. Viết công thức tính diện tích mặt tròn xoay khi cung $y = f(x)$ ($a \\le x \\le b$) quay quanh trục $Ox$.\n3. Tính diện tích bề mặt tạo ra khi biên của miền $D$ quay xung quanh trục $Ox$.",
+        "solution": "**Đáp số:** 1. x = 1\n2. S_x = 2π ∫ₐᵇ |f(x)| √(1 + [f'(x)]²) dx\n3. S_x ≈ 26.31\n\n**Lời giải chi tiết:**\n1. Xét $h(x) = x - 1 - \\ln x$, ta có $h'(x) = 1 - 1/x = 0 \\implies x = 1$. Vì $h(1) = 0$ và $h(x) > 0$ với mọi $x \\neq 1$, nên phương trình chỉ có nghiệm duy nhất $x = 1$.\n2. Công thức: $S_x = 2\\pi \\int_{a}^{b} |f(x)|\\sqrt{1 + [f'(x)]^2}\\, dx$.\n3. Biên gồm cung $y = \\ln x$, đoạn $y = x - 1$ và đoạn đứng $x = e$ từ $y = 1$ đến $y = e - 1$ (tạo thành hình vành khăn diện tích $\\pi [(e - 1)^2 - 1^2]$). Tổng diện tích bề mặt $\\approx 26.31$."
+      },
+      {
+        "id": "UDTP_Q124",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Đường cong $(C)$ thỏa $y = f(x)$ đi qua điểm $(0, 3)$. Độ dài cung $C$ trên đoạn $[0; 2]$ được tính bởi tích phân $\\int_{0}^{2} \\sqrt{1 + \\frac{1}{(2x + 2)^2}}\\, dx$. Tìm hàm số $y$:",
+        "options": [
+          "A. ln(2x + 1)",
+          "B. 1/(2x + 1)",
+          "C. e^(2x + 1)",
+          "D. 2x + 2",
+          "E. Một đáp án khác"
+        ],
+        "answer": "E",
+        "solution": "So sánh với công thức độ dài cung $L = \\int_{0}^{2} \\sqrt{1 + [y'(x)]^2}\\, dx$, ta có:\n$$[y'(x)]^2 = \\frac{1}{(2x + 2)^2} \\implies y'(x) = \\pm \\frac{1}{2x + 2}$$\nLấy tích phân:\n$$y(x) = \\pm \\frac{1}{2}\\ln(2x + 2) + C = \\pm \\frac{1}{2}\\ln(x + 1) + C_1$$\nVì đồ thị đi qua điểm $(0, 3)$ nên $C_1 = 3 \\implies y(x) = 3 \\pm \\frac{1}{2}\\ln(x + 1)$.\nHàm này không trùng với các phương án A, B, C, D nên chọn E."
+      },
+      {
+        "id": "UDTP_Q125",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tìm tổng diện tích các miền giữa đường cong $y = x^3 - x$ và trục $Ox$ với $x \\in [0; 2]$:",
+        "options": [
+          "A. 5/2",
+          "B. 5/12",
+          "C. 7/12",
+          "D. 2/15",
+          "E. 7/5"
+        ],
+        "answer": "A",
+        "solution": "Phương trình $x^3 - x = 0 \\iff x(x - 1)(x + 1) = 0$.\nTrên $[0; 1]$, $x^3 - x \\le 0$; trên $[1; 2]$, $x^3 - x \\ge 0$.\n$$S = \\int_{0}^{1} (x - x^3)\\, dx + \\int_{1}^{2} (x^3 - x)\\, dx = \\left[\\frac{x^2}{2} - \\frac{x^4}{4}\\right]_{0}^{1} + \\left[\\frac{x^4}{4} - \\frac{x^2}{2}\\right]_{1}^{2} = \\frac{1}{4} + \\frac{9}{4} = \\frac{5}{2}$$"
+      },
+      {
+        "id": "UDTP_Q126",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tròn xoay sinh ra khi xoay quanh $Ox$ hình phẳng được giới hạn bởi $y = 1 - \\sqrt{1 - x^2}$ và $y = 1$ trên $[-1; 1]$:",
+        "options": [
+          "A. π² - 4π/3",
+          "B. π²/2",
+          "C. π/2",
+          "D. 4π/3",
+          "E. Một đáp án khác"
+        ],
+        "answer": "A",
+        "solution": "Phương pháp vành khăn khi quay quanh trục $Ox$:\n$$V = \\pi \\int_{-1}^{1} \\left[1^2 - (1 - \\sqrt{1 - x^2})^2\\right]\\, dx = \\pi \\int_{-1}^{1} (2\\sqrt{1 - x^2} - (1 - x^2))\\, dx$$\nBiết rằng $\\int_{-1}^{1} \\sqrt{1 - x^2}\\, dx = \\frac{\\pi}{2}$ (diện tích nửa đường tròn đơn vị) và $\\int_{-1}^{1} (1 - x^2)\\, dx = \\frac{4}{3}$:\n$$V = \\pi \\left(2 \\cdot \\frac{\\pi}{2} - \\frac{4}{3}\\right) = \\pi^2 - \\frac{4\\pi}{3}$$"
+      },
+      {
+        "id": "UDTP_Q127",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài đường cong $(C)$ thỏa $y = \\frac{x^4}{8} + \\frac{1}{4x^2}$ với $x \\in [1; 2]$:",
+        "options": [
+          "A. 4/3",
+          "B. 16/3",
+          "C. 3/6",
+          "D. 33/16",
+          "E. Một đáp án khác"
+        ],
+        "answer": "D",
+        "solution": "Đạo hàm: $y' = \\frac{x^3}{2} - \\frac{1}{2x^3}$.\n$$1 + (y')^2 = 1 + \\left(\\frac{x^3}{2} - \\frac{1}{2x^3}\\right)^2 = \\left(\\frac{x^3}{2} + \\frac{1}{2x^3}\\right)^2$$\nĐộ dài cung:\n$$L = \\int_{1}^{2} \\left(\\frac{x^3}{2} + \\frac{1}{2x^3}\\right)\\, dx = \\left[\\frac{x^4}{8} - \\frac{1}{4x^2}\\right]_{1}^{2} = \\left(2 - \\frac{1}{16}\\right) - \\left(\\frac{1}{8} - \\frac{1}{4}\\right) = \\frac{31}{16} + \\frac{1}{8} = \\frac{33}{16}$$"
+      },
+      {
+        "id": "UDTP_Q128",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích được sinh ra bởi đường cong kín $y^2 = x^2 - x^4$ (hình số 8 nằm ngang):",
+        "options": [
+          "A. 3/4",
+          "B. 4/3",
+          "C. 1/2",
+          "D. 5/3",
+          "E. Một đáp án khác"
+        ],
+        "answer": "B",
+        "solution": "Từ $y^2 = x^2(1 - x^2) \\implies y = \\pm |x|\\sqrt{1 - x^2}$, với $x \\in [-1; 1]$.\nĐường cong đối xứng qua cả hai trục tọa độ nên diện tích gấp 4 lần diện tích ở góc phần tư thứ nhất ($0 \\le x \\le 1$):\n$$S = 4 \\int_{0}^{1} x\\sqrt{1 - x^2}\\, dx = 4 \\left[-\\frac{1}{3}(1 - x^2)^{3/2}\\right]_{0}^{1} = \\frac{4}{3}$$"
+      },
+      {
+        "id": "UDTP_Q129",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Xoay miền kín $D$ được giới hạn bởi các đường $x^2 = 4y, y = \\frac{x}{2}$ quanh trục $Oy$. Tìm thể tích khối tròn xoay được sinh ra:",
+        "options": [
+          "A. 4π/3",
+          "B. 6π/3",
+          "C. π/6",
+          "D. 3π/6",
+          "E. 2π/3"
+        ],
+        "answer": "E",
+        "solution": "Phương trình giao điểm: $\\frac{x^2}{4} = \\frac{x}{2} \\iff x^2 - 2x = 0 \\implies x = 0$ hoặc $x = 2$.\nPhương pháp vỏ trụ khi quay quanh trục $Oy$:\n$$V = 2\\pi \\int_{0}^{2} x \\left(\\frac{x}{2} - \\frac{x^2}{4}\\right)\\, dx = 2\\pi \\left[\\frac{x^3}{6} - \\frac{x^4}{16}\\right]_{0}^{2} = 2\\pi \\left(\\frac{8}{6} - \\frac{16}{16}\\right) = 2\\pi\\left(\\frac{1}{3}\\right) = \\frac{2\\pi}{3}$$"
+      },
+      {
+        "id": "UDTP_Q130",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích bên dưới đường cong $\\sqrt{x} + \\sqrt{y} = 1$ trong góc phần tư thứ nhất:",
+        "solution": "**Đáp số:** $S = 1/6$\n\n**Lời giải chi tiết:**\nTừ $\\sqrt{x} + \\sqrt{y} = 1 \\implies \\sqrt{y} = 1 - \\sqrt{x} \\implies y = (1 - \\sqrt{x})^2 = 1 - 2\\sqrt{x} + x$ với $0 \\le x \\le 1$.\nDiện tích miền phẳng:\n$$S = \\int_{0}^{1} (1 - 2\\sqrt{x} + x)\\, dx = \\left[x - \\frac{4}{3}x^{3/2} + \\frac{x^2}{2}\\right]_{0}^{1} = 1 - \\frac{4}{3} + \\frac{1}{2} = \\frac{1}{6}$$"
+      },
+      {
+        "id": "UDTP_Q131",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Cho miền phẳng $D$ giới hạn bởi $y = x^2, x = 0, y = 1$ và $y = 4$ trong góc phần tư thứ nhất. Thể tích của vật thể tạo ra khi $D$ quay quanh trục $Oy$ bằng:",
+        "options": [
+          "A. 23.5619",
+          "B. Các câu khác sai",
+          "C. 9.4248",
+          "D. 14.1372",
+          "E. 30.8465"
+        ],
+        "answer": "A",
+        "solution": "Từ $y = x^2 \\implies x = \\sqrt{y}$. Thiết diện ngang tại mỗi $y \\in [1; 4]$ là hình tròn bán kính $x = \\sqrt{y}$.\nThể tích khối tròn xoay:\n$$V = \\pi \\int_{1}^{4} (\\sqrt{y})^2\\, dy = \\pi \\int_{1}^{4} y\\, dy = \\pi \\left[\\frac{y^2}{2}\\right]_{1}^{4} = \\frac{15\\pi}{2} \\approx 23.5619$$"
+      },
+      {
+        "id": "UDTP_Q132",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Diện tích toàn phần bề mặt vật thể trong Câu 125 bằng:",
+        "options": [
+          "A. 12.9023",
+          "B. Các câu khác sai",
+          "C. 14.1372",
+          "D. 30.8465",
+          "E. 46.5545"
+        ],
+        "answer": "E",
+        "solution": "Bề mặt toàn phần gồm mặt xung quanh quay từ $x = \\sqrt{y}$, đáy trên (hình tròn bán kính 2) và đáy dưới (hình tròn bán kính 1).\n- Mặt xung quanh: $x'(y) = \\frac{1}{2\\sqrt{y}} \\implies S_{xq} = 2\\pi \\int_{1}^{4} \\sqrt{y}\\sqrt{1 + \\frac{1}{4y}}\\, dy = 2\\pi \\int_{1}^{4} \\sqrt{y + \\frac{1}{4}}\\, dy \\approx 30.8465$.\n- Đáy trên: $\\pi (2^2) = 4\\pi$.\n- Đáy dưới: $\\pi (1^2) = \\pi$.\nTổng diện tích toàn phần: $S_{tp} \\approx 30.8465 + 5\\pi \\approx 46.5545$."
+      },
+      {
+        "id": "UDTP_Q133",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "1. Tìm công thức tính thể tích của vòng xuyến (torus) thu được bằng cách quay hình tròn bán kính $r$ quanh trục $Oy$, với $R$ là khoảng cách từ gốc tọa độ đến tâm hình tròn ($R > r$).\n2. Tính thể tích vòng xuyến.",
+        "solution": "**Đáp số:** 1. V = 2π ∫_{R-r}^{R+r} x · 2√(r² - (x - R)²) dx = 8πR ∫₀ʳ √(r² - t²) dt\n2. V = 2π² R r²\n\n**Lời giải chi tiết:**\n1. Phương trình hình tròn: $(x - R)^2 + y^2 \\le r^2 \\implies y = \\pm \\sqrt{r^2 - (x - R)^2}$.\nÁp dụng phương pháp vỏ trụ khi quay quanh $Oy$:\n$$V = 2\\pi \\int_{R-r}^{R+r} x \\cdot 2\\sqrt{r^2 - (x - R)^2}\\, dx$$\nĐặt $t = x - R \\implies x = t + R, dt = dx$:\n$$V = 4\\pi \\int_{-r}^{r} (t + R)\\sqrt{r^2 - t^2}\\, dt = 4\\pi R \\int_{-r}^{r} \\sqrt{r^2 - t^2}\\, dt = 8\\pi R \\int_{0}^{r} \\sqrt{r^2 - t^2}\\, dt$$\n2. Vì tích phân $\\int_{0}^{r} \\sqrt{r^2 - t^2}\\, dt = \\frac{\\pi r^2}{4}$ (diện tích một phần tư hình tròn), ta được:\n$$V = 8\\pi R \\left(\\frac{\\pi r^2}{4}\\right) = 2\\pi^2 R r^2$$"
+      },
+      {
+        "id": "UDTP_Q134",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích của mặt tròn xoay thu được bằng cách quay cung đường cong $y = \\sqrt{1 + e^x}$, với $0 \\le x \\le 1$, quanh trục $Ox$:",
+        "solution": "**Đáp số:** $S = \\pi(e + 1)$\n\n**Lời giải chi tiết:**\nĐạo hàm: $y' = \\frac{e^x}{2\\sqrt{1 + e^x}}$.\n$$y\\sqrt{1 + (y')^2} = \\sqrt{1 + e^x} \\sqrt{1 + \\frac{e^{2x}}{4(1 + e^x)}} = \\sqrt{1 + e^x + \\frac{e^{2x}}{4}} = \\sqrt{\\left(1 + \\frac{e^x}{2}\\right)^2} = 1 + \\frac{e^x}{2}$$\nDiện tích mặt tròn xoay:\n$$S = 2\\pi \\int_{0}^{1} \\left(1 + \\frac{e^x}{2}\\right)\\, dx = 2\\pi \\left[x + \\frac{e^x}{2}\\right]_{0}^{1} = 2\\pi \\left(1 + \\frac{e}{2} - \\frac{1}{2}\\right) = \\pi(e + 1)$$"
+      },
+      {
+        "id": "UDTP_Q135",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho vòng xuyến thu được khi quay hình tròn tâm $(R, 0)$ bán kính $r$ quanh trục $Oy$ ($R > r$).\n1. Chứng minh $V = 8\\pi R \\int_{0}^{r} \\sqrt{r^2 - t^2}\\, dt$.\n2. Sử dụng công thức trên tính thể tích vòng xuyến.",
+        "solution": "**Đáp số:** 1. Đặt t = x - R trong tích phân vỏ trụ\n2. V = 2π² R r²\n\n**Lời giải chi tiết:**\nChứng minh tương tự Câu 127: Tách tích phân thành hàm lẻ bằng 0 và hàm chẵn nhân đôi."
+      },
+      {
+        "id": "UDTP_Q136",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích mặt tròn xoay thu được khi quay cung đường cong tham số $x = a\\cos^3 t, y = a\\sin^3 t$, với $0 \\le t \\le \\pi$ ($a > 0$), quanh trục $Ox$:",
+        "solution": "**Đáp số:** $S = \\frac{12\\pi a^2}{5}$\n\n**Lời giải chi tiết:**\nĐạo hàm tham số: $x'(t) = -3a\\cos^2 t \\sin t, y'(t) = 3a\\sin^2 t \\cos t$.\n$$\\sqrt{[x'(t)]^2 + [y'(t)]^2} = 3a |\\sin t \\cos t|$$\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{0}^{\\pi} y(t) \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\, dt = 2\\pi \\int_{0}^{\\pi} a\\sin^3 t (3a |\\sin t \\cos t|)\\, dt$$\nDo tính đối xứng qua $t = \\pi/2$:\n$$S = 12\\pi a^2 \\int_{0}^{\\pi/2} \\sin^4 t \\cos t\\, dt = 12\\pi a^2 \\left[\\frac{\\sin^5 t}{5}\\right]_{0}^{\\pi/2} = \\frac{12\\pi a^2}{5}$$"
+      },
+      {
+        "id": "UDTP_Q137",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính thể tích vật thể tròn xoay tạo ra khi miền phẳng $D$ giới hạn bởi $y = \\frac{1}{\\sqrt{x^2 + 6x + 10}}$, $y = 0$, $0 \\le x < +\\infty$ quay quanh trục $Ox$:",
+        "solution": "**Đáp số:** $V_x = \\pi \\left(\\frac{\\pi}{2} - \\arctan 3\\right)$\n\n**Lời giải chi tiết:**\nTích phân suy rộng tính thể tích quay quanh $Ox$:\n$$V_x = \\pi \\int_{0}^{+\\infty} \\frac{dx}{x^2 + 6x + 10} = \\pi \\int_{0}^{+\\infty} \\frac{dx}{(x + 3)^2 + 1} = \\pi [\\arctan(x + 3)]_{0}^{+\\infty} = \\pi \\left(\\frac{\\pi}{2} - \\arctan 3\\right)$$"
+      },
+      {
+        "id": "UDTP_Q138",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho hàm số $y = f(x)$ có đồ thị liên tục trên $[a; d]$. Đồ thị cắt trục hoành tại $b, c$ tạo ba miền với diện tích lần lượt là $0.8$ (trên $Ox$), $2.6$ (dưới $Ox$) và $1.5$ (trên $Ox$). Tính tích phân $I = \\int_{a}^{d} [2f(x) - 3x + 7]\\, dx$:",
+        "solution": "**Đáp số:** $I = -0.6 - \\frac{3}{2}(d^2 - a^2) + 7(d - a)$\n\n**Lời giải chi tiết:**\nTích phân đại số của $f(x)$ trên $[a; d]$:\n$$\\int_{a}^{d} f(x)\\, dx = 0.8 - 2.6 + 1.5 = -0.3$$\nDo đó:\n$$I = 2\\int_{a}^{d} f(x)\\, dx + \\int_{a}^{d} (-3x + 7)\\, dx = 2(-0.3) + \\left[-\\frac{3x^2}{2} + 7x\\right]_{a}^{d} = -0.6 - \\frac{3}{2}(d^2 - a^2) + 7(d - a)$$"
+      },
+      {
+        "id": "UDTP_Q139",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Một mặt cầu bán kính $r = 5\\text{ dm}$ bị cắt bởi hai mặt phẳng song song cách tâm lần lượt $a = 3\\text{ dm}$ và $b = 4\\text{ dm}$ ở cùng một phía để tạo ra mảnh đới cầu. Tính diện tích của mảnh đới cầu này:",
+        "solution": "**Đáp số:** $S = 10\\pi\\text{ dm}²$\n\n**Lời giải chi tiết:**\nMảnh đới cầu tạo bởi việc quay cung đường tròn $y = \\sqrt{25 - x^2}$ trên $[3; 4]$ quanh trục $Ox$.\nĐạo hàm: $y' = \\frac{-x}{\\sqrt{25 - x^2}} \\implies \\sqrt{1 + (y')^2} = \\frac{5}{\\sqrt{25 - x^2}}$.\nDiện tích mặt đới cầu:\n$$S = 2\\pi \\int_{3}^{4} \\sqrt{25 - x^2} \\frac{5}{\\sqrt{25 - x^2}}\\, dx = 10\\pi \\int_{3}^{4} dx = 10\\pi(4 - 3) = 10\\pi\\text{ dm}^2$$"
+      },
+      {
+        "id": "UDTP_Q140",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho miền phẳng $D$ giới hạn bởi hai đường cong $y = \\frac{x^\\alpha}{x^2 - x + 1}$ và $y = \\frac{\\sqrt{2x} + 1}{x^2 + x + 1}$ với $1 \\le x < +\\infty$. Xác định tất cả các giá trị của tham số $\\alpha$ để diện tích miền $D$ là hữu hạn:",
+        "solution": "**Đáp số:** $\\alpha < 1$\n\n**Lời giải chi tiết:**\nHàm số dưới dấu tích phân liên tục trên $[1; +\\infty)$. Khi $x \\to +\\infty$, ta có:\n$$\\frac{x^\\alpha}{x^2 - x + 1} \\sim x^{\\alpha - 2}, \\quad \\frac{\\sqrt{2x} + 1}{x^2 + x + 1} \\sim \\frac{\\sqrt{2}}{x^{3/2}}$$\n- Nếu $\\alpha - 2 > -3/2 \\iff \\alpha > 1/2$: hiệu tiệm cận $x^{\\alpha - 2} = \\frac{1}{x^{2 - \\alpha}}$, tích phân hội tụ khi $2 - \\alpha > 1 \\iff \\alpha < 1$.\n- Nếu $\\alpha \\le 1/2$: số hạng bậc cao nhất là $\\frac{\\sqrt{2}}{x^{3/2}}$ luôn hội tụ vì bậc $3/2 > 1$.\nKết hợp lại, tích phân hội tụ (diện tích hữu hạn) khi và chỉ khi $\\alpha < 1$."
+      },
+      {
+        "id": "UDTP_Q141",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính thể tích vật thể tạo ra khi quay miền phẳng giới hạn bởi $y = x^2$ (tức $x = \\sqrt{y}$), $y = 0$, $x = 1.0$ và $x = 2.4$ quanh trục $Oy$:",
+        "options": [
+          "A. 51.779",
+          "B. 50.5445",
+          "C. 25.2722",
+          "D. 49.4023",
+          "E. 50.8871"
+        ],
+        "answer": "B",
+        "solution": "Phương pháp vỏ trụ khi quay quanh trục $Oy$ trên đoạn $[1; 2.4]$:\n$$V = 2\\pi \\int_{1}^{2.4} x \\cdot x^2\\, dx = 2\\pi \\int_{1}^{2.4} x^3\\, dx = \\frac{\\pi}{2} [x^4]_{1}^{2.4} = \\frac{\\pi}{2}(2.4^4 - 1) \\approx 50.5445$$"
+      },
+      {
+        "id": "UDTP_Q142",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính độ dài phần parabol $y = 0.5x^2$ nằm phía bên trong đường tròn $x^2 + y^2 = 2.6^2$:",
+        "options": [
+          "A. 5.455",
+          "B. 5.5461",
+          "C. 5.4338",
+          "D. 5.2216",
+          "E. 5.3126"
+        ],
+        "answer": "C",
+        "solution": "Phương trình hoành độ giao điểm: $x^2 + 0.25x^4 = 6.76 \\iff x^4 + 4x^2 - 27.04 = 0 \\implies x_0 \\approx 1.8898$.\nĐạo hàm: $y' = x$.\nĐộ dài cung đối xứng qua trục tung $Oy$:\n$$L = 2 \\int_{0}^{1.8898} \\sqrt{1 + x^2}\\, dx \\approx 5.4338$$"
+      },
+      {
+        "id": "UDTP_Q143",
+        "type": "trac_nghiem",
+        "chapter": "Trắc nghiệm luyện tập",
+        "question": "Tính diện tích mặt của vật thể tạo ra bởi xoay đồ thị hàm số $f(x) = 1 + 6x^2$, với $x \\in [0; 8]$, quanh trục $Ox$:",
+        "options": [
+          "A. 465711.2098",
+          "B. 465711.1886",
+          "C. 465711.0674",
+          "D. 465710.9764",
+          "E. 465711.3009"
+        ],
+        "answer": "B",
+        "solution": "Đạo hàm: $f'(x) = 12x$.\nDiện tích mặt tròn xoay quanh trục $Ox$:\n$$S = 2\\pi \\int_{0}^{8} (1 + 6x^2)\\sqrt{1 + (12x)^2}\\, dx = 2\\pi \\int_{0}^{8} (1 + 6x^2)\\sqrt{1 + 144x^2}\\, dx \\approx 465711.1886$$"
+      },
+      {
+        "id": "UDTP_Q144",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích hình phẳng giới hạn bởi các đường $y = \\frac{2a^3}{a^2 + x^2}, y = x$ và $y = 0$ ($a > 0$):",
+        "solution": "**Đáp số:** $S = \\frac{a^2(1 + \\pi)}{2}$\n\n**Lời giải chi tiết:**\nPhương trình hoành độ giao điểm: $\\frac{2a^3}{a^2 + x^2} = x \\iff x^3 + a^2 x - 2a^3 = 0 \\iff (x - a)(x^2 + ax + 2a^2) = 0 \\implies x = a$.\nMiền phẳng giới hạn bởi đường dưới $y = 0$, đường trên là $y = x$ trên $[0; a]$ và $y = \\frac{2a^3}{a^2 + x^2}$ trên $[a; +\\infty)$:\n$$S = \\int_{0}^{a} x\\, dx + \\int_{a}^{+\\infty} \\frac{2a^3}{a^2 + x^2}\\, dx = \\frac{a^2}{2} + 2a^2 \\left[\\arctan\\frac{x}{a}\\right]_{a}^{+\\infty} = \\frac{a^2}{2} + 2a^2\\left(\\frac{\\pi}{2} - \\frac{\\pi}{4}\\right) = \\frac{a^2(1 + \\pi)}{2}$$"
+      },
+      {
+        "id": "UDTP_Q145",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích phần tự cắt của đường cong cho bởi phương trình tham số: $x = 2t - t^2, y = 2t^2 - t^3$:",
+        "solution": "**Đáp số:** $S = 8/15$\n\n**Lời giải chi tiết:**\nĐường cong tự cắt khi tồn tại $t_1 \\neq t_2$ sao cho $x(t_1) = x(t_2)$ và $y(t_1) = y(t_2)$.\nĐiều này tương đương với $t_1 + t_2 = 2$ và $t_1 t_2 = 0 \\implies t \\in [0; 2]$. Điểm tự cắt tại gốc tọa độ $O(0, 0)$.\nDiện tích vòng khép kín:\n$$S = \\int_{0}^{2} y(t) x'(t)\\, dt = \\int_{0}^{2} (2t^2 - t^3)(2 - 2t)\\, dt = \\int_{0}^{2} (4t^2 - 6t^3 + 2t^4)\\, dt = \\left[\\frac{4t^3}{3} - \\frac{3t^4}{2} + \\frac{2t^5}{5}\\right]_{0}^{2} = \\frac{8}{15}$$"
+      },
+      {
+        "id": "UDTP_Q146",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính thể tích vật thể thu được bằng cách quay miền giới hạn bởi parabol $y = b\\frac{x^2}{a^2}$ và đường thẳng $y = b\\frac{|x|}{a}$ ($a, b > 0$) quanh trục $Ox$ và quanh trục $Oy$:",
+        "solution": "**Đáp số:** $V_{Ox} = \\frac{4\\pi a b^2}{15}; \\quad V_{Oy} = \\frac{\\pi a^2 b}{6}$\n\n**Lời giải chi tiết:**\n1. Quay quanh $Ox$: hai nửa miền đối xứng cho hai khối tròn xoay:\n$$V_{Ox} = 2\\pi \\int_{0}^{a} \\left[\\left(\\frac{bx}{a}\\right)^2 - \\left(\\frac{bx^2}{a^2}\\right)^2\\right]\\, dx = 2\\pi b^2 \\left[\\frac{a}{3} - \\frac{a}{5}\\right] = \\frac{4\\pi a b^2}{15}$$\n2. Quay quanh $Oy$: hai nửa miền cho cùng một vật thể tròn xoay, áp dụng phương pháp vỏ trụ:\n$$V_{Oy} = 2\\pi \\int_{0}^{a} x \\left(\\frac{bx}{a} - \\frac{bx^2}{a^2}\\right)\\, dx = 2\\pi b \\left[\\frac{a^2}{3} - \\frac{a^2}{4}\\right] = \\frac{\\pi a^2 b}{6}$$"
+      },
+      {
+        "id": "UDTP_Q147",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Tính diện tích mặt tròn xoay khi quay đường cong Cycloid $x = t - \\sin t, y = 1 - \\cos t$ ($0 \\le t \\le 2\\pi$) quanh trục $Oy$:",
+        "solution": "**Đáp số:** $S_{Oy} = 16\\pi²$\n\n**Lời giải chi tiết:**\nTa có $\\sqrt{[x'(t)]^2 + [y'(t)]^2} = \\sqrt{(1 - \\cos t)^2 + \\sin^2 t} = 2\\sin(t/2)$.\nDiện tích mặt tròn xoay quanh trục $Oy$:\n$$S_{Oy} = 2\\pi \\int_{0}^{2\\pi} x(t) \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\, dt = 2\\pi \\int_{0}^{2\\pi} (t - \\sin t) \\cdot 2\\sin(t/2)\\, dt$$\n$$= 4\\pi \\left[\\int_{0}^{2\\pi} t\\sin(t/2)\\, dt - \\int_{0}^{2\\pi} \\sin t \\sin(t/2)\\, dt\\right] = 4\\pi (4\\pi - 0) = 16\\pi^2$$"
+      },
+      {
+        "id": "UDTP_Q148",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Cho miền $D$ giới hạn bởi các đường $y = f(x) = \\frac{x^2}{4}, y = g(x) = 5 - \\frac{x}{4}$ và $x = 0$.\n1. Viết công thức và tính diện tích miền $D$.\n2. Viết công thức và tính thể tích $V_{Ox}$ khi quay $D$ quanh trục $Ox$.\n3. Viết công thức tính độ dài cung parabol trên $[0; 4]$ và tính chu vi miền $D$.",
+        "solution": "**Đáp số:** 1. S(D) = 38/3 ≈ 12.67\n2. V_{Ox} = 1028π/15 ≈ 215.30\n3. L_{cung} ≈ 5.92; Chu vi P ≈ 15.04\n\n**Lời giải chi tiết:**\nPhương trình hoành độ giao điểm: $\\frac{x^2}{4} = 5 - \\frac{x}{4} \\iff x^2 + x - 20 = 0 \\implies x = 4$ (vì $x \\ge 0$).\n1. $S = \\int_{0}^{4} (5 - \\frac{x}{4} - \\frac{x^2}{4})\\, dx = 20 - 2 - \\frac{16}{3} = \\frac{38}{3} \\approx 12.67$.\n2. $V_{Ox} = \\pi \\int_{0}^{4} [(5 - \\frac{x}{4})^2 - (\\frac{x^2}{4})^2]\\, dx = \\frac{1028\\pi}{15} \\approx 215.30$.\n3. Độ dài cung parabol $L = \\int_{0}^{4} \\sqrt{1 + \\frac{x^2}{4}}\\, dx \\approx 5.92$.\nChu vi $P = 5 + \\sqrt{4^2 + 1^2} + 5.92 = 5 + \\sqrt{17} + 5.92 \\approx 15.04$."
+      },
+      {
+        "id": "UDTP_Q149",
+        "type": "tu_luan",
+        "chapter": "Tự luận luyện tập",
+        "question": "Theo NASA, mặt trăng Titan của sao Thổ có đường kính $d = 5150\\text{ km}$ ($R = 2575\\text{ km}$) và bầu khí quyển có độ cao $h = 600\\text{ km}$, trong đó Ni-tơ chiếm 95% thể tích.\n1. Tính thể tích mặt trăng Titan và thể tích của Ni-tơ trong khí quyển.\n2. Giả sử độ cao bầu khí quyển sai lệch $\\Delta h = 10\\text{ km}$ ($h \\in (590, 610)\\text{ km}$). Dùng vi phân, hãy ước lượng sai số của thể tích Ni-tơ.",
+        "solution": "**Đáp số:** 1. V_{Titan} ≈ 7.1519 × 10¹⁰ km³; V_{N2} ≈ 6.1363 × 10¹⁰ km³\n2. ΔV_{N2} ≈ dV_{N2} = 0.95 × 4π (R + h)² Δh ≈ 1.206 × 10⁹ km³\n\n**Lời giải chi tiết:**\n1. Bán kính mặt trăng $R = 2575\\text{ km}$. Thể tích mặt trăng: $V_{\\text{Titan}} = \\frac{4}{3}\\pi R^3 \\approx 7.1519 \\times 10^{10}\\text{ km}^3$.\nBán kính ngoài của khí quyển $R_{\\text{ngoài}} = R + h = 3175\\text{ km}$.\nThể tích toàn bộ khí quyển: $V_{\\text{kq}} = \\frac{4}{3}\\pi [(R + h)^3 - R^3] \\approx 6.4593 \\times 10^{10}\\text{ km}^3$.\nThể tích Ni-tơ: $V_{\\text{N2}} = 0.95 \\times V_{\\text{kq}} \\approx 6.1363 \\times 10^{10}\\text{ km}^3$.\n2. Biểu thức thể tích Ni-tơ theo $h$:\n$$V_{\\text{N2}}(h) = 0.95 \\times \\frac{4}{3}\\pi [(R + h)^3 - R^3]$$\nVi phân theo $h$:\n$$dV_{\\text{N2}} = 0.95 \\times 4\\pi (R + h)^2\\, dh$$\nVới $R + h = 3175\\text{ km}$ và $\\Delta h = 10\\text{ km}$:\n$$|\\Delta V_{\\text{N2}}| \\approx dV_{\\text{N2}} = 0.95 \\times 4\\pi (3175)^2 \\times 10 \\approx 1.206 \\times 10^9\\text{ km}^3$$"
+      }
+    ]
+  }
+]

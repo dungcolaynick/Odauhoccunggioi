@@ -59,6 +59,9 @@ function formatFileGroupLabel(fileName) {
   if (/^de_phuong_trinh_vi_phan_cap_2$/i.test(base)) {
     return 'Bài Phương trình vi phân cấp 2';
   }
+  if (/^de_ung_dung_tich_phan_hinh_hoc$/i.test(base)) {
+    return 'Bài Ứng dụng tích phân trong hình học';
+  }
   const simple = base.replace(/^de_/i, '').replace(/_/g, ' ');
   return `Đề ${simple}`;
 }
