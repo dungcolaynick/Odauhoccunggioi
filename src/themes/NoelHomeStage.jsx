@@ -367,10 +367,10 @@ function NoelHomeStage({
               ))}
             </div>
 
-            {/* Dây xoắn đỏ + sao xanh + bông tuyết trang trí bên phải cây giống đúc bản mẫu */}
+            {/* Dây xoắn đỏ + sao xanh + bông tuyết trang trí bên phải cây (hạ thấp để không đè vào câu truyền cảm hứng) */}
             <svg
               viewBox="0 0 150 260"
-              className="pointer-events-none hidden lg:block absolute top-28 -right-8 h-60 w-36"
+              className="pointer-events-none hidden lg:block absolute top-44 -right-14 h-56 w-36"
               aria-hidden="true"
             >
               <path

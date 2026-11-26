@@ -1,5 +1,6 @@
 import { memo, useState, useEffect } from 'react';
 import { isEventActive } from './seasonalConfig';
+import SantaSleighScene from './SantaSleighScene';
 
 const SNOWFLAKES = [
   { id: 1, left: '5%', size: 12, delay: '0s', dur: '14s', opacity: 0.38 },
@@ -88,50 +89,36 @@ export const CatTreeMascot = memo(function CatTreeMascot({
 });
 
 /**
- * Dải Banner Noel trên cùng dùng ĐÚNG 100% ảnh gốc (header-banner-bg.png + santa-sleigh.png + cat-mascot.png):
- * - Giữ nguyên 100% nét vẽ tay dây lụa đỏ, tất Noel, kẹo gậy, quả châu, hoa tuyết của ảnh gốc
- * - Bé Mèo Cây Thông gốc ở bên trái chớp mắt & lạch bạch
- * - Ông Già Noel cưỡi tuần lộc + bụi sao vàng gốc bay 1 vòng ngang bầu trời rồi đậu đúng vị trí chuẩn mẫu!
+ * Dải Banner Noel trên cùng đồng bộ 100% một màu nền xanh rêu đậm toàn màn hình máy tính:
+ * - Dây lụa đỏ, tất Noel, kẹo gậy, quả châu lặp nối liền mạch 100% chiều ngang (không bị lệch màu 2 đầu)
+ * - Bé Mèo Cây Thông bên trái chớp mắt & lạch bạch
+ * - Ông Già Noel vector sắc nét cưỡi 3 chú tuần lộc phi nước đại cử động khớp chân tự nhiên
  */
 export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner() {
-  const [flyReplayKey, setFlyReplayKey] = useState(0);
-
   if (!isEventActive('noel')) return null;
 
   return (
     <div
-      className="relative w-full overflow-hidden border-b-2 border-[#14251B] bg-[#133A29] select-none"
+      className="relative h-[126px] w-full overflow-hidden border-b-2 border-[#14251B] bg-[#0F3F2E] select-none sm:h-[156px] lg:h-[184px]"
       aria-label="Banner Giáng Sinh"
     >
-      {/* Giữ nguyên đúng tỉ lệ gốc 1024x192 để dây lụa đỏ, tất Noel, kẹo gậy không bao giờ bị cắt mất mép */}
-      <div className="relative mx-auto aspect-[1024/192] max-h-[210px] min-h-[104px] w-full max-w-[1360px]">
-        {/* Nền dây lụa, tất, kẹo gậy, quả châu từ đúng ảnh gốc */}
-        <img
-          src="/images/noel/header-banner-bg.png"
-          alt=""
-          draggable={false}
-          className="pointer-events-none h-full w-full object-fill"
-        />
+      {/* Dải dây lụa & quả châu nền trong suốt nối liền mạch từ mép trái sang mép phải trên mọi độ phân giải */}
+      <div
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        style={{
+          backgroundImage: "url('/images/noel/header-banner-bg.png')",
+          backgroundRepeat: 'repeat-x',
+          backgroundSize: 'auto 100%',
+          backgroundPosition: 'top center',
+        }}
+      />
 
-        {/* Bé Mèo Cây Thông nét vẽ gốc chớp mắt & nhún nhảy ở góc trái dưới giống đúc bản mẫu */}
-        <div className="absolute -bottom-[4%] left-[7.5%] z-20 w-[16.5%] min-w-[92px] max-w-[195px]">
-          <CatTreeMascot className="w-full" />
-        </div>
+      {/* Ông Già Noel cưỡi đàn 3 chú tuần lộc chạy khớp chân tự nhiên ngang bầu trời */}
+      <SantaSleighScene />
 
-        {/* Ông Già Noel cưỡi tuần lộc + vệt sao vàng nét vẽ gốc */}
-        <div
-          key={flyReplayKey}
-          onClick={() => setFlyReplayKey((k) => k + 1)}
-          title="Bấm để Ông Già Noel cưỡi tuần lộc bay thêm vòng nữa!"
-          className="animate-santa-cruise absolute bottom-[3%] left-0 z-10 w-[55%] min-w-[290px] max-w-[680px] cursor-pointer"
-        >
-          <img
-            src="/images/noel/santa-sleigh.png"
-            alt="Ông Già Noel cưỡi tuần lộc"
-            draggable={false}
-            className="h-auto w-full"
-          />
-        </div>
+      {/* Bé Mèo Cây Thông chớp mắt & nhún nhảy ở góc trái dưới */}
+      <div className="absolute -bottom-[6px] left-[4%] z-20 w-[108px] sm:left-[7%] sm:w-[146px] lg:left-[10%] lg:w-[178px]">
+        <CatTreeMascot className="w-full" />
       </div>
     </div>
   );
