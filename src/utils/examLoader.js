@@ -53,6 +53,9 @@ function formatFileGroupLabel(fileName) {
   if (chMatch) {
     return `Ôn tập Chương ${chMatch[1].replace(/_/g, ', ')}`;
   }
+  if (/^de_on_tap_cuoi_ky$/i.test(base)) {
+    return 'Ôn tập cuối kỳ';
+  }
   const simple = base.replace(/^de_/i, '').replace(/_/g, ' ');
   return `Đề ${simple}`;
 }
