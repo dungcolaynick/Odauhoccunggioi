@@ -534,3 +534,127 @@
 .animate-heart-pop {
   animation: heartPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* =========================================================
+   CHẾ ĐỘ NỀN TỐI (DARK MODE) — PHẲNG PHONG CÁCH CỘNG BAN ĐÊM
+   Không gradient, độ tương phản dịu mắt khi cày đề ban đêm
+   ========================================================= */
+html.dark-mode {
+  background-color: #121915;
+  color: #EDE6D6;
+  color-scheme: dark;
+}
+
+html.dark-mode body {
+  background-color: #121915;
+  color: #EDE6D6;
+}
+
+/* Bề mặt nền chính & giấy kem */
+html.dark-mode .bg-\[\#F4EFE2\],
+html.dark-mode .bg-\[\#F6F1E4\] {
+  background-color: #121915 !important;
+}
+
+html.dark-mode .bg-\[\#FAF7F0\],
+html.dark-mode .bg-white {
+  background-color: #1A241E !important;
+}
+
+html.dark-mode .bg-\[\#EAE1CE\],
+html.dark-mode .bg-\[\#DFD3BA\] {
+  background-color: #233128 !important;
+}
+
+html.dark-mode .bg-\[\#E5ECD8\],
+html.dark-mode .bg-\[\#F4F8EC\] {
+  background-color: #1E2E22 !important;
+}
+
+html.dark-mode .bg-\[\#FFF2E5\],
+html.dark-mode .bg-\[\#FDE4CA\] {
+  background-color: #2D2118 !important;
+}
+
+html.dark-mode .bg-\[\#F8E2E2\] {
+  background-color: #341D1D !important;
+}
+
+/* Văn bản chính & phụ */
+html.dark-mode .text-\[\#1F241D\],
+html.dark-mode .text-\[\#1E3528\],
+html.dark-mode .text-\[\#173B2A\],
+html.dark-mode .text-\[\#2B3329\] {
+  color: #EDE6D6 !important;
+}
+
+html.dark-mode .text-\[\#3E4537\],
+html.dark-mode .text-\[\#5C6352\],
+html.dark-mode .text-\[\#6A705E\],
+html.dark-mode .text-\[\#7A806E\] {
+  color: #A8B3A0 !important;
+}
+
+html.dark-mode .text-\[\#A61C1C\] {
+  color: #F07A7A !important;
+}
+
+html.dark-mode .text-\[\#2E5A36\],
+html.dark-mode .text-\[\#4A5D23\],
+html.dark-mode .text-\[\#2F3E12\] {
+  color: #9ED38C !important;
+}
+
+html.dark-mode .text-\[\#C2410C\] {
+  color: #F6A654 !important;
+}
+
+/* Giữ nguyên chữ sáng trên nút nhấn đặc (Đỏ / Xanh Rêu / Ô-liu) và chữ tối trên nền Vàng */
+html.dark-mode .bg-\[\#1E3528\] .text-\[\#FAF7F0\],
+html.dark-mode .bg-\[\#A61C1C\] .text-\[\#FAF7F0\],
+html.dark-mode .bg-\[\#4A5D23\] .text-\[\#FAF7F0\],
+html.dark-mode .bg-\[\#1E3528\].text-\[\#FAF7F0\],
+html.dark-mode .bg-\[\#A61C1C\].text-\[\#FAF7F0\],
+html.dark-mode .bg-\[\#4A5D23\].text-\[\#FAF7F0\] {
+  color: #FAF7F0 !important;
+}
+
+html.dark-mode .bg-\[\#F6CE46\],
+html.dark-mode .bg-\[\#F6CE46\] * {
+  color: #1E3528 !important;
+}
+
+html.dark-mode .bg-\[\#D9BE87\],
+html.dark-mode .bg-\[\#D9BE87\] * {
+  color: #1E3528 !important;
+}
+
+/* Viền & khung phẳng */
+html.dark-mode .border-\[\#D5C7A9\],
+html.dark-mode .border-\[\#C8B99B\],
+html.dark-mode .border-\[\#E2D8C3\] {
+  border-color: #32463A !important;
+}
+
+html.dark-mode .border-\[\#1E3528\] {
+  border-color: #4A6655 !important;
+}
+
+/* Input & Select ban đêm */
+html.dark-mode input,
+html.dark-mode textarea,
+html.dark-mode select {
+  background-color: #141D18 !important;
+  color: #EDE6D6 !important;
+  border-color: #3C5446 !important;
+}
+
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+  color: #7D8B77 !important;
+}
+
+/* Công thức toán KaTeX rõ nét trên nền tối */
+html.dark-mode .katex {
+  color: #F3EDE0;
+}

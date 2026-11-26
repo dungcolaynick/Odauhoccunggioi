@@ -50,15 +50,15 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
         />
       </svg>
 
-      {/* Tất Giáng Sinh đỏ cổ trắng treo lủng lẳng bên trái thẻ */}
+      {/* Tất Giáng Sinh đỏ cổ trắng móc trực tiếp vào góc trên trái mép tuyết của thẻ */}
       {leftDecor === 'stocking' && (
         <svg
           viewBox="0 0 52 74"
-          className="animate-ornament-sway pointer-events-none absolute top-6 -left-6 z-20 h-16 w-12"
-          style={{ transformOrigin: '30px 4px', animationDuration: '5.2s' }}
+          className="pointer-events-none absolute top-1 -left-3.5 z-20 h-16 w-11"
           aria-hidden="true"
         >
-          <line x1="28" y1="0" x2="28" y2="18" stroke="#1D241E" strokeWidth="2.5" />
+          <path d="M29,0 L29,15" stroke="#1D241E" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="29" cy="2.5" r="2.8" fill="#F4C430" stroke="#1D241E" strokeWidth="1.6" />
           <path
             d="M18,22 L38,22 L34,47 C42,50 42,61 32,65 L12,65 C4,65 3,56 9,49 L17,38 Z"
             fill="#C92525"
@@ -71,14 +71,15 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
         </svg>
       )}
 
-      {/* Quả châu hoa văn treo bên trái thẻ Anh văn 1 */}
+      {/* Quả châu hoa văn móc vào góc trên trái thẻ Anh văn 1 */}
       {leftDecor === 'ornament' && (
         <svg
           viewBox="0 0 42 66"
-          className="pointer-events-none absolute top-6 -left-5 z-20 h-15 w-10"
+          className="pointer-events-none absolute top-1.5 -left-3 z-20 h-15 w-9"
           aria-hidden="true"
         >
           <line x1="21" y1="0" x2="21" y2="25" stroke="#1D241E" strokeWidth="2.4" />
+          <circle cx="21" cy="2" r="2.5" fill="#F4C430" stroke="#1D241E" strokeWidth="1.5" />
           <rect x="16" y="23" width="10" height="5" rx="1.5" fill="#F4C430" stroke="#1D241E" strokeWidth="2" />
           <circle cx="21" cy="41" r="14" fill="#C92525" stroke="#1D241E" strokeWidth="2.6" />
           <path d="M8 38 Q21 44 34 38 M8 44 Q21 50 34 44" fill="none" stroke="#6AA84F" strokeWidth="2.6" />
@@ -86,14 +87,15 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
         </svg>
       )}
 
-      {/* Quả châu treo bên phải thẻ (đỏ / xanh ngọc / hoa văn kem-đỏ) */}
+      {/* Quả châu móc vào góc trên phải thẻ (đỏ / xanh ngọc / hoa văn kem-đỏ) */}
       {rightOrnament && (
         <svg
           viewBox="0 0 42 68"
-          className="pointer-events-none absolute top-4 -right-4 z-20 h-16 w-10"
+          className="pointer-events-none absolute top-1.5 -right-3 z-20 h-15 w-9"
           aria-hidden="true"
         >
           <line x1="21" y1="0" x2="21" y2="27" stroke="#1D241E" strokeWidth="2.4" />
+          <circle cx="21" cy="2" r="2.5" fill="#F4C430" stroke="#1D241E" strokeWidth="1.5" />
           <rect x="16" y="25" width="10" height="5" rx="1.5" fill="#F4C430" stroke="#1D241E" strokeWidth="2" />
           <circle
             cx="21"

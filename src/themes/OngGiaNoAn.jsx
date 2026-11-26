@@ -1,103 +1,16 @@
 import { memo, useState, useEffect, useMemo } from 'react';
-import { X, Heart, Send, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Heart, Send, Sparkles, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
 import { CatTreeMascot } from './SeasonalDecorations';
-
-const WISHES_STORAGE_KEY = 'ong_gia_no_an_wishes_v2';
-const LIKED_STORAGE_KEY = 'ong_gia_no_an_liked_v2';
-
-// Lời chúc tự nhiên, hài hước chuẩn sinh viên từ các biệt danh vui nhộn (buff sẵn tim)
-const SEED_BOT_WISHES = [
-  {
-    id: 'bot_v2_1',
-    author: 'Ngài Santa',
-    ornament: '🎅',
-    color: '#A61C1C',
-    text: 'Ngài santa chúc các em thi tốt, cố gắng lấy điểm 666 diệt quỷ',
-    hearts: 99,
-    createdAt: 'Đinh ghim đỉnh cây',
-  },
-  {
-    id: 'bot_v2_2',
-    author: 'beau',
-    ornament: '⭐',
-    color: '#D49B27',
-    text: 'xin vía ông già Nô Ân cho con lụi câu nào dính câu đó, vô phòng thi đọc đề không bị sang chấn tâm lý',
-    hearts: 88,
-    createdAt: '2 ngày trước',
-  },
-  {
-    id: 'bot_v2_3',
-    author: 'bí đè',
-    ornament: '🎄',
-    color: '#2E5A36',
-    text: 'ước gì giải tích không giải tán cuộc đời em, qua môn phát em hứa ngoan hết năm luôn',
-    hearts: 82,
-    createdAt: '2 ngày trước',
-  },
-  {
-    id: 'bot_v2_4',
-    author: 'EnthusiasticCorgi367',
-    ornament: '🎁',
-    color: '#A61C1C',
-    text: 'all in đêm cuối trước ngày thi, cầu ông Nô Ân gánh còng lưng pha này chứ con hết cứu nổi rồi',
-    hearts: 76,
-    createdAt: '1 ngày trước',
-  },
-  {
-    id: 'bot_v2_5',
-    author: 'linh dương đầu bò',
-    ornament: '🔔',
-    color: '#4A5D23',
-    text: 'vật lý 1 đừng vật con nữa, cho con 5.0 tròn trĩnh qua môn cũng được con đội ơn suốt đời',
-    hearts: 71,
-    createdAt: '1 ngày trước',
-  },
-  {
-    id: 'bot_v2_6',
-    author: 'mèo mập ngủ gật',
-    ornament: '🧦',
-    color: '#8C2323',
-    text: 'noel người ta có bồ chở đi chơi, tui có đống đề đại cương ôm ngủ ấm quá trời ấm',
-    hearts: 67,
-    createdAt: '16 giờ trước',
-  },
-  {
-    id: 'bot_v2_7',
-    author: 'chúa tể bấm nhầm dấu',
-    ornament: '⛄',
-    color: '#1E3528',
-    text: 'xin chừa cái tật tính nhẩm 2 nhân 3 bằng 5 trong phòng thi, độ con tỉnh táo nha ông Nô Ân ơi',
-    hearts: 63,
-    createdAt: '11 giờ trước',
-  },
-  {
-    id: 'bot_v2_8',
-    author: 'cá mập cạn tiền',
-    ornament: '⭐',
-    color: '#D49B27',
-    text: 'ước không phải đóng tiền học lại môn nào, để dành tiền đi uống trà sữa ăn mừng qua môn',
-    hearts: 58,
-    createdAt: '8 giờ trước',
-  },
-  {
-    id: 'bot_v2_9',
-    author: 'thợ săn điểm D',
-    ornament: '🎄',
-    color: '#2E5A36',
-    text: 'mục tiêu đầu kỳ săn học bổng, mục tiêu cuối kỳ qua môn là cười tươi rói rồi',
-    hearts: 54,
-    createdAt: '5 giờ trước',
-  },
-  {
-    id: 'bot_v2_10',
-    author: 'chim cánh cụt sợ lạnh',
-    ornament: '🎁',
-    color: '#A61C1C',
-    text: 'ai thả tim điều ước này chúc người đó vô phòng thi trúng tủ nguyên đề luôn nha!',
-    hearts: 49,
-    createdAt: '2 giờ trước',
-  },
-];
+import { isAdminUser } from '../utils/rankSystem';
+import {
+  subscribeNoelWishes,
+  addNoelWish,
+  updateNoelWishHearts,
+  deleteNoelWishAsAdmin,
+  loadLikedWishMap,
+  saveLikedWishMap,
+  loadLocalWishes,
+} from '../utils/noelWishService';
 
 /**
  * Tọa độ điểm móc (x%, y%) nằm CHÍNH XÁC trên các cành thông & dây ren của christmas-tree.png (323x506).
@@ -128,29 +41,6 @@ const ORNAMENT_CHOICES = [
   { icon: '⛄', color: '#1E3528', label: 'Người tuyết' },
 ];
 
-function loadSavedWishes() {
-  try {
-    const raw = localStorage.getItem(WISHES_STORAGE_KEY);
-    if (!raw) return SEED_BOT_WISHES;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) return SEED_BOT_WISHES;
-    const existingIds = new Set(parsed.map((w) => w.id));
-    const missingSeeds = SEED_BOT_WISHES.filter((s) => !existingIds.has(s.id));
-    return [...parsed, ...missingSeeds];
-  } catch {
-    return SEED_BOT_WISHES;
-  }
-}
-
-function loadLikedMap() {
-  try {
-    const raw = localStorage.getItem(LIKED_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
-}
-
 function OngGiaNoAn({
   user,
   externalOpen = false,
@@ -159,9 +49,10 @@ function OngGiaNoAn({
   incomingQuickWish = null,
   onQuickWishConsumed,
 }) {
+  const isAdmin = isAdminUser(user);
   const [open, setOpen] = useState(false);
-  const [wishes, setWishes] = useState(() => loadSavedWishes());
-  const [likedMap, setLikedMap] = useState(() => loadLikedMap());
+  const [wishes, setWishes] = useState(() => loadLocalWishes());
+  const [likedMap, setLikedMap] = useState(() => loadLikedWishMap());
   const [selectedWishId, setSelectedWishId] = useState(null);
   const [heartBurstId, setHeartBurstId] = useState(null);
 
@@ -169,6 +60,11 @@ function OngGiaNoAn({
   const [authorName, setAuthorName] = useState('');
   const [pickedOrnament, setPickedOrnament] = useState(ORNAMENT_CHOICES[0]);
   const [justPosted, setJustPosted] = useState(false);
+
+  useEffect(() => {
+    const unsub = subscribeNoelWishes(setWishes);
+    return () => unsub && unsub();
+  }, []);
 
   useEffect(() => {
     if (externalOpen) setOpen(true);
@@ -184,37 +80,25 @@ function OngGiaNoAn({
   useEffect(() => {
     if (!incomingQuickWish?.text) return;
     const cleanAuthor = authorName.trim() || user?.displayName || 'ẩn danh săn A+';
-    const newWish = {
-      id: `user_${incomingQuickWish.ts || Date.now()}`,
+    addNoelWish({
       author: cleanAuthor,
+      authorEmail: user?.email || '',
+      isAdmin,
       ornament: '🌟',
       color: '#A61C1C',
       text: incomingQuickWish.text,
-      hearts: 1,
-      createdAt: 'Vừa treo lên cây',
-    };
-    setWishes((prev) => [newWish, ...prev]);
-    setLikedMap((prev) => ({ ...prev, [newWish.id]: true }));
-    setOpen(true);
-    setSelectedWishId(newWish.id);
+    }).then((newWish) => {
+      setWishes((prev) => (prev.some((w) => w.id === newWish.id) ? prev : [newWish, ...prev]));
+      setLikedMap((prev) => {
+        const next = { ...prev, [newWish.id]: true };
+        saveLikedWishMap(next);
+        return next;
+      });
+      setOpen(true);
+      setSelectedWishId(newWish.id);
+    });
     if (onQuickWishConsumed) onQuickWishConsumed();
   }, [incomingQuickWish]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [wishes]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify(likedMap));
-    } catch {
-      // Ignore
-    }
-  }, [likedMap]);
 
   const handleClose = () => {
     setOpen(false);
@@ -237,37 +121,52 @@ function OngGiaNoAn({
 
   const handleToggleHeart = (wishId, e) => {
     if (e) e.stopPropagation();
+    const target = wishes.find((w) => w.id === wishId);
+    if (!target) return;
     const alreadyLiked = Boolean(likedMap[wishId]);
-    setLikedMap((prev) => ({ ...prev, [wishId]: !alreadyLiked }));
-    setWishes((prev) =>
-      prev.map((w) =>
-        w.id === wishId ? { ...w, hearts: Math.max(0, (w.hearts || 0) + (alreadyLiked ? -1 : 1)) } : w
-      )
-    );
+    const nextHearts = Math.max(0, (target.hearts || 0) + (alreadyLiked ? -1 : 1));
+    setLikedMap((prev) => {
+      const next = { ...prev, [wishId]: !alreadyLiked };
+      saveLikedWishMap(next);
+      return next;
+    });
+    setWishes((prev) => prev.map((w) => (w.id === wishId ? { ...w, hearts: nextHearts } : w)));
+    updateNoelWishHearts(target, nextHearts);
     if (!alreadyLiked) {
       setHeartBurstId(wishId);
       setTimeout(() => setHeartBurstId((cur) => (cur === wishId ? null : cur)), 650);
     }
   };
 
-  const handleSubmitWish = (e) => {
+  const handleAdminDeleteWish = async (wishId, e) => {
+    if (e) e.stopPropagation();
+    if (!isAdmin) return;
+    await deleteNoelWishAsAdmin(wishId);
+    setWishes((prev) => prev.filter((w) => w.id !== wishId));
+    if (selectedWishId === wishId) setSelectedWishId(null);
+  };
+
+  const handleSubmitWish = async (e) => {
     e.preventDefault();
     const cleanText = wishText.trim();
     if (!cleanText) return;
     const cleanAuthor = authorName.trim() || user?.displayName || 'ẩn danh săn A+';
 
-    const newWish = {
-      id: `user_${Date.now()}`,
+    const newWish = await addNoelWish({
       author: cleanAuthor,
+      authorEmail: user?.email || '',
+      isAdmin,
       ornament: pickedOrnament.icon,
       color: pickedOrnament.color,
       text: cleanText,
-      hearts: 1,
-      createdAt: 'Vừa treo lên cây',
-    };
+    });
 
-    setWishes((prev) => [newWish, ...prev]);
-    setLikedMap((prev) => ({ ...prev, [newWish.id]: true }));
+    setWishes((prev) => (prev.some((w) => w.id === newWish.id) ? prev : [newWish, ...prev]));
+    setLikedMap((prev) => {
+      const next = { ...prev, [newWish.id]: true };
+      saveLikedWishMap(next);
+      return next;
+    });
     setWishText('');
     setJustPosted(true);
     setSelectedWishId(newWish.id);
@@ -516,28 +415,47 @@ function OngGiaNoAn({
                               {w.ornament || '🎁'}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <span className="block truncate text-xs font-extrabold text-[#1E3528]">
-                                {w.author}
-                              </span>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="truncate text-xs font-extrabold text-[#1E3528]">
+                                  {w.author}
+                                </span>
+                                {w.isAdmin && (
+                                  <span className="rounded bg-[#F6CE46] px-1.5 py-0.2 text-[9px] font-black text-[#1E3528]">
+                                    ADMIN
+                                  </span>
+                                )}
+                              </div>
                               <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#3E4537]">
                                 {w.text}
                               </p>
                             </div>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={(e) => handleToggleHeart(w.id, e)}
-                            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-xs font-extrabold transition ${
-                              isLiked
-                                ? 'border-[#A61C1C] bg-[#A61C1C] text-[#FAF7F0]'
-                                : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#A61C1C] hover:border-[#A61C1C]'
-                            }`}
-                            title="Thả tim lời chúc này"
-                          >
-                            <Heart className={`h-3.5 w-3.5 ${isLiked ? 'fill-current' : ''}`} />
-                            <span>{w.hearts}</span>
-                          </button>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={(e) => handleToggleHeart(w.id, e)}
+                              className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-extrabold transition ${
+                                isLiked
+                                  ? 'border-[#A61C1C] bg-[#A61C1C] text-[#FAF7F0]'
+                                  : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#A61C1C] hover:border-[#A61C1C]'
+                              }`}
+                              title="Thả tim lời chúc này"
+                            >
+                              <Heart className={`h-3.5 w-3.5 ${isLiked ? 'fill-current' : ''}`} />
+                              <span>{w.hearts}</span>
+                            </button>
+                            {isAdmin && (
+                              <button
+                                type="button"
+                                onClick={(e) => handleAdminDeleteWish(w.id, e)}
+                                className="rounded-lg border border-[#A61C1C] bg-[#F8E2E2] p-1.5 text-[#A61C1C] transition hover:bg-[#A61C1C] hover:text-[#FAF7F0]"
+                                title="Admin: Xóa lời chúc này"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       );
                     })}
@@ -609,22 +527,35 @@ function OngGiaNoAn({
                       </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => handleToggleHeart(selectedWish.id, e)}
-                      className={`relative inline-flex items-center gap-2 rounded-xl border-2 border-[#1E3528] px-5 py-2.5 text-sm font-extrabold shadow-[3px_3px_0px_#1E3528] transition active:translate-y-0.5 ${
-                        likedMap[selectedWish.id]
-                          ? 'bg-[#A61C1C] text-[#FAF7F0]'
-                          : 'bg-[#EAE1CE] text-[#A61C1C] hover:bg-[#F8E2E2]'
-                      }`}
-                    >
-                      <Heart
-                        className={`h-5 w-5 ${likedMap[selectedWish.id] ? 'fill-current' : ''} ${
-                          heartBurstId === selectedWish.id ? 'animate-heart-pop' : ''
+                    <div className="flex items-center gap-2">
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          onClick={(e) => handleAdminDeleteWish(selectedWish.id, e)}
+                          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#A61C1C] bg-[#F8E2E2] px-3.5 py-2.5 text-xs font-extrabold text-[#A61C1C] transition hover:bg-[#A61C1C] hover:text-[#FAF7F0]"
+                          title="Admin: Xóa lời chúc này"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                          Xóa
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => handleToggleHeart(selectedWish.id, e)}
+                        className={`relative inline-flex items-center gap-2 rounded-xl border-2 border-[#1E3528] px-5 py-2.5 text-sm font-extrabold shadow-[3px_3px_0px_#1E3528] transition active:translate-y-0.5 ${
+                          likedMap[selectedWish.id]
+                            ? 'bg-[#A61C1C] text-[#FAF7F0]'
+                            : 'bg-[#EAE1CE] text-[#A61C1C] hover:bg-[#F8E2E2]'
                         }`}
-                      />
-                      <span>{selectedWish.hearts} tim</span>
-                    </button>
+                      >
+                        <Heart
+                          className={`h-5 w-5 ${likedMap[selectedWish.id] ? 'fill-current' : ''} ${
+                            heartBurstId === selectedWish.id ? 'animate-heart-pop' : ''
+                          }`}
+                        />
+                        <span>{selectedWish.hearts} tim</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

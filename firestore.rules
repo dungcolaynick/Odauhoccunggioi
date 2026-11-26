@@ -2,9 +2,15 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 1. Hồ sơ & Bảng xếp hạng người dùng
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'duncar1804@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // 1. Hồ sơ, cấp độ học tập, tùy chỉnh cá nhân & Bảng xếp hạng người dùng
     match /users/{uid} {
-      // Mọi người có thể xem bảng xếp hạng
+      // Mọi người có thể xem bảng xếp hạng (Admin xem thêm được thông tin quản trị)
       allow read: if true;
 
       // Chỉ chủ tài khoản Google mới được tạo hồ sơ của chính mình
@@ -20,8 +26,9 @@ service cloud.firestore {
         && request.resource.data.studySeconds >= 0
         && request.resource.data.studySeconds <= 600;
 
-      // Chỉ chủ tài khoản được cập nhật hồ sơ của mình + chống hack nhảy điểm bất thường
-      allow update: if request.auth != null
+      // Chủ tài khoản được cập nhật hồ sơ/avatar/trang trí + chống hack nhảy điểm bất thường; Admin có toàn quyền
+      allow update: if isAdmin() || (
+        request.auth != null
         && request.auth.uid == uid
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() >= 1
@@ -34,13 +41,36 @@ service cloud.firestore {
         && request.resource.data.studySeconds <= resource.data.studySeconds + 600
         && request.resource.data.pkWins <= resource.data.pkWins + 1
         && request.resource.data.pkLosses <= resource.data.pkLosses + 1
-        && request.resource.data.pkDraws <= resource.data.pkDraws + 1;
+        && request.resource.data.pkDraws <= resource.data.pkDraws + 1
+      );
 
-      // Cấm xóa tài khoản trên database
-      allow delete: if false;
+      allow delete: if isAdmin();
     }
 
-    // 2. Phòng PK 1v1 (tính xếp hạng)
+    // 2. Cây Noel Ông Già Nô Ân — Lời chúc đồng bộ Online (Chỉ Admin được phép xóa lời chúc bậy bạ)
+    match /noel_wishes/{wishId} {
+      allow read: if true;
+
+      allow create: if request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 240
+        && request.resource.data.author is string
+        && request.resource.data.author.size() >= 1
+        && request.resource.data.author.size() <= 40;
+
+      // Cho phép thả tim (+1 / -1) hoặc Admin chỉnh sửa
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hearts'])
+        && request.resource.data.hearts is number
+        && request.resource.data.hearts >= 0
+        && request.resource.data.hearts <= resource.data.hearts + 1
+      );
+
+      // Quyền kiểm duyệt: CHỈ Admin (duncar1804@gmail.com) được xóa lời chúc
+      allow delete: if isAdmin();
+    }
+
+    // 3. Phòng PK 1v1 (tính xếp hạng)
     match /pk_rooms/{roomCode} {
       allow read: if request.auth != null;
 
@@ -54,10 +84,10 @@ service cloud.firestore {
           || resource.data.guest.uid == request.auth.uid
         );
 
-      allow delete: if false;
+      allow delete: if isAdmin();
     }
 
-    // 3. Phòng PvP nhóm (tối đa 10 người, không tính xếp hạng)
+    // 4. Phòng PvP nhóm (tối đa 10 người, không tính xếp hạng)
     match /pvp_rooms/{roomCode} {
       allow read: if request.auth != null;
 
@@ -74,7 +104,24 @@ service cloud.firestore {
           || resource.data.players.size() < resource.data.maxPlayers
         );
 
-      allow delete: if false;
+      allow delete: if isAdmin();
+    }
+
+    // 5. Phòng Hợp sức nhóm (tối đa 5 người chung đội, tính Rank Hợp Tác riêng)
+    match /coop_rooms/{roomCode} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.hostUid == request.auth.uid;
+
+      allow update: if request.auth != null
+        && (
+          resource.data.hostUid == request.auth.uid
+          || request.auth.uid in resource.data.members
+          || resource.data.members.size() < 5
+        );
+
+      allow delete: if isAdmin();
     }
 
     // Chặn toàn bộ các collection lạ khác

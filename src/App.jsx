@@ -24,17 +24,29 @@ import {
   Swords,
   Users,
   UserCircle2,
+  ShieldCheck,
+  Flame,
+  ShoppingBag,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { loadAllExamData, SUBJECTS, TERMS } from './utils/examLoader';
 import {
   POINTS,
+  DAILY_QUESTS,
+  CAT_STICKERS,
   subscribeCurrentUser,
   recordUserStats,
+  recordDailyQuestionActivity,
+  getDailyProgressState,
   getRankTier,
+  getStudyLevel,
+  isAdminUser,
 } from './utils/rankSystem';
 import QuestionCard from './components/QuestionCard';
 import TheoryCard from './components/TheoryCard';
 import MieuOngAn from './components/MieuOngAn';
+import UserAvatar from './components/UserAvatar';
 import { isEventActive } from './themes/seasonalConfig';
 import {
   SeasonalHeaderBanner,
@@ -47,8 +59,11 @@ const AuthNameModal = lazy(() => import('./components/AuthNameModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
 const PkBattleModal = lazy(() => import('./components/PkBattleModal'));
 const PvpArenaModal = lazy(() => import('./components/PvpArenaModal'));
+const CoopArenaModal = lazy(() => import('./components/CoopArenaModal'));
+const StreakShopModal = lazy(() => import('./components/StreakShopModal'));
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
+const THEME_STORAGE_KEY = 'odauhoccunggioi_theme_v1';
 
 // Hệ màu phẳng Cộng Cà Phê: Xanh Rêu Đậm (#1E3528) - Xanh Ô-liu (#4A5D23) - Đỏ Gạch (#A61C1C) - Kem Be (#FAF7F0 / #EAE1CE)
 // Tuyệt đối không dùng gradient.
@@ -163,15 +178,38 @@ export default function App() {
   userRef.current = user;
   const [authReady, setAuthReady] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authInitialTab, setAuthInitialTab] = useState('profile');
   const [pendingArena, setPendingArena] = useState(null); // 'pk' | 'pvp' | null
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
   const [showPkModal, setShowPkModal] = useState(false);
   const [initialPkCode, setInitialPkCode] = useState('');
   const [showPvpModal, setShowPvpModal] = useState(false);
   const [initialPvpCode, setInitialPvpCode] = useState('');
+  const [showCoopModal, setShowCoopModal] = useState(false);
+  const [initialCoopCode, setInitialCoopCode] = useState('');
   const [openNoAnModal, setOpenNoAnModal] = useState(false);
   const [quickWishPayload, setQuickWishPayload] = useState(null);
+  const [showStreakShopModal, setShowStreakShopModal] = useState(false);
+  const [streakShopInitialTab, setStreakShopInitialTab] = useState('streak');
+  const [showExamConfirmModal, setShowExamConfirmModal] = useState(false);
+  const [vipExam, setVipExam] = useState(null);
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+    } catch {
+      return false;
+    }
+  });
   const isNoelMode = isEventActive('noel');
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark-mode', darkMode);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore
+    }
+  }, [darkMode]);
 
   const deepLinkCheckedRef = useRef(false);
 
@@ -210,7 +248,20 @@ export default function App() {
     [user]
   );
 
-  // Tự mở phòng PK hoặc PvP từ link mời (?pk=CODE hoặc ?pvp=CODE), hỏi đăng nhập trước nếu chưa có user
+  const handleRequestCoop = useCallback(
+    (roomCode = '') => {
+      if (roomCode) setInitialCoopCode(roomCode.toUpperCase());
+      if (!user) {
+        setPendingArena('coop');
+        setShowAuthModal(true);
+      } else {
+        setShowCoopModal(true);
+      }
+    },
+    [user]
+  );
+
+  // Tự mở phòng PK, PvP hoặc Hợp sức từ link mời (?pk=CODE, ?pvp=CODE, ?coop=CODE)
   useEffect(() => {
     if (!authReady || deepLinkCheckedRef.current) return;
     deepLinkCheckedRef.current = true;
@@ -218,6 +269,7 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const pkCode = params.get('pk');
     const pvpCode = params.get('pvp');
+    const coopCode = params.get('coop');
     if (pkCode) {
       setInitialPkCode(pkCode.toUpperCase());
       if (user) {
@@ -232,6 +284,14 @@ export default function App() {
         setShowPvpModal(true);
       } else {
         setPendingArena('pvp');
+        setShowAuthModal(true);
+      }
+    } else if (coopCode) {
+      setInitialCoopCode(coopCode.toUpperCase());
+      if (user) {
+        setShowCoopModal(true);
+      } else {
+        setPendingArena('coop');
         setShowAuthModal(true);
       }
     }
@@ -266,46 +326,57 @@ export default function App() {
     }
   }, [progress]);
 
-  const activeSubject = useMemo(
-    () => SUBJECTS.find((s) => s.id === selectedSubjectId) || null,
-    [selectedSubjectId]
-  );
+  const activeSubject = useMemo(() => {
+    if (selectedSubjectId === 'vip_mix' && vipExam) {
+      return {
+        id: 'vip_mix',
+        name: 'Bộ Đề Tổng Hợp VIP',
+        description: '25 câu trắc nghiệm tổng lực trộn ngẫu nhiên từ tất cả các môn đại cương',
+        accent: 'amber',
+      };
+    }
+    return SUBJECTS.find((s) => s.id === selectedSubjectId) || null;
+  }, [selectedSubjectId, vipExam]);
 
   const termFileGroups = useMemo(
     () =>
-      selectedSubjectId
+      selectedSubjectId && selectedSubjectId !== 'vip_mix'
         ? fileGroups.filter((g) => g.subjectId === selectedSubjectId && g.termId === selectedTermId)
         : [],
     [fileGroups, selectedSubjectId, selectedTermId]
   );
 
-  const termExams = useMemo(
-    () =>
-      selectedSubjectId
-        ? exams.filter((e) => e.subjectId === selectedSubjectId && e.termId === selectedTermId)
-        : [],
-    [exams, selectedSubjectId, selectedTermId]
-  );
+  const termExams = useMemo(() => {
+    if (selectedSubjectId === 'vip_mix' && vipExam) return [vipExam];
+    return selectedSubjectId
+      ? exams.filter((e) => e.subjectId === selectedSubjectId && e.termId === selectedTermId)
+      : [];
+  }, [exams, selectedSubjectId, selectedTermId, vipExam]);
 
   const visibleExams = useMemo(() => {
+    if (selectedSubjectId === 'vip_mix' && vipExam) return [vipExam];
     if (selectedFileKey === 'all') return termExams;
     return termExams.filter((e) => e.fileKey === selectedFileKey);
-  }, [termExams, selectedFileKey]);
+  }, [termExams, selectedFileKey, selectedSubjectId, vipExam]);
 
   const activeExam = useMemo(() => {
+    if (selectedSubjectId === 'vip_mix' && vipExam) return vipExam;
     return visibleExams.find((e) => e.uid === selectedExamUid) || visibleExams[0] || null;
-  }, [visibleExams, selectedExamUid]);
+  }, [visibleExams, selectedExamUid, selectedSubjectId, vipExam]);
 
-  // Ghi nhận thời gian học thực tế khi đang ở chế độ Thi thử (mỗi 15 giây lưu 1 lần)
+  // Ghi nhận thời gian học thực tế (Thi thử: mỗi 15s; Ôn tập: mỗi 30s) để học lâu leo lên nhiều cấp độ
   useEffect(() => {
-    if (mode !== 'exam' || examSubmitted || !activeExam || !selectedSubjectId || !user) return;
+    if (!activeExam || !selectedSubjectId || !user) return;
+    if (mode === 'exam' && examSubmitted) return;
+    const stepSeconds = mode === 'exam' ? 15 : 30;
     const id = setInterval(() => {
-      recordUserStats(user, { deltaStudySeconds: 15 }).then((u) => {
+      if (document.hidden) return;
+      recordUserStats(userRef.current, { deltaStudySeconds: stepSeconds }).then((u) => {
         if (u) setUser(u);
       });
-    }, 15000);
+    }, stepSeconds * 1000);
     return () => clearInterval(id);
-  }, [mode, examSubmitted, activeExam?.uid, selectedSubjectId, user]);
+  }, [mode, examSubmitted, activeExam?.uid, selectedSubjectId, Boolean(user)]);
 
   useEffect(() => {
     if (termFileGroups.length === 1) {
@@ -436,55 +507,126 @@ export default function App() {
     [exams]
   );
 
-  const handleSelectOption = useCallback((qUid, optionKey, correctAnswer) => {
-    const isNowCorrect = optionKey === correctAnswer;
-    const isPractice = modeRef.current === 'practice';
-    const currentUser = userRef.current;
-
-    setProgress((prev) => {
-      const wasAlreadyRewarded = Boolean(prev[qUid]?.rewarded);
-      if (isPractice && isNowCorrect && !wasAlreadyRewarded && currentUser) {
-        recordUserStats(currentUser, { deltaScore: POINTS.PRACTICE_CORRECT }).then((u) => {
-          if (u) setUser(u);
-        });
+  const handleLaunchVipExam = useCallback(() => {
+    const pool = [];
+    for (const ex of exams) {
+      for (const q of ex.questions || []) {
+        if (q.type === 'trac_nghiem' && Array.isArray(q.options) && q.options.length >= 2) {
+          pool.push(q);
+        }
       }
-      return {
-        ...prev,
-        [qUid]: {
-          ...prev[qUid],
-          selected: optionKey,
-          isCorrect: isNowCorrect,
-          rewarded: wasAlreadyRewarded || (isPractice && isNowCorrect),
-        },
-      };
-    });
-  }, []);
+    }
+    if (pool.length === 0) return;
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 25);
+    const vipQuestions = shuffled.map((q, idx) => ({
+      ...q,
+      uid: `vip_${Date.now().toString(36)}_${idx}`,
+      number: idx + 1,
+    }));
+    const generated = {
+      uid: `vip_exam_${Date.now().toString(36)}`,
+      subjectId: 'vip_mix',
+      termId: 'cuoi_ky',
+      fileKey: 'vip',
+      title: 'Đề Tổng Hợp VIP — 25 Câu Liên Môn',
+      subtitle: 'Trộn ngẫu nhiên từ Giải tích 1, Vật lý 1, Đại số tuyến tính & Anh văn 1',
+      duration: 45,
+      questions: vipQuestions,
+      theorySections: [],
+    };
+    setVipExam(generated);
+    setSelectedSubjectId('vip_mix');
+    setSelectedExamUid(generated.uid);
+    setMode('practice');
+    setExamSubmitted(false);
+    setStatusFilter('all');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [exams]);
+
+  const handleSelectOption = useCallback(
+    (qUid, optionKey, correctAnswer) => {
+      const isNowCorrect = optionKey === correctAnswer;
+      const isPractice = modeRef.current === 'practice';
+      const currentUser = userRef.current;
+
+      setProgress((prev) => {
+        const wasAnswered = Boolean(prev[qUid]?.selected);
+        const wasAlreadyRewarded = Boolean(prev[qUid]?.rewarded);
+        const nextProgress = {
+          ...prev,
+          [qUid]: {
+            ...prev[qUid],
+            selected: optionKey,
+            isCorrect: isNowCorrect,
+            rewarded: wasAlreadyRewarded || (isPractice && isNowCorrect),
+          },
+        };
+
+        if (currentUser && (!wasAnswered || (isPractice && isNowCorrect && !wasAlreadyRewarded))) {
+          // Kiểm tra điều kiện mở khóa Huy hiệu hoàn thành 100% ngân hàng môn học
+          const vl1Qs = exams.filter((e) => e.subjectId === 'vat_ly_1').flatMap((e) => e.questions);
+          const gt1Qs = exams.filter((e) => e.subjectId === 'giai_tich_1').flatMap((e) => e.questions);
+          const vl1Completed = vl1Qs.length > 0 && vl1Qs.every((q) => Boolean(nextProgress[q.uid]?.selected));
+          const gt1Completed = gt1Qs.length > 0 && gt1Qs.every((q) => Boolean(nextProgress[q.uid]?.selected));
+          const totalLocalAnswered = Object.values(nextProgress).filter((r) => Boolean(r?.selected)).length;
+          const badgeFlags = { vl1Completed, gt1Completed, totalLocalAnswered };
+
+          (async () => {
+            let u = currentUser;
+            if (isPractice && isNowCorrect && !wasAlreadyRewarded) {
+              const updatedStats = await recordUserStats(u, {
+                deltaScore: POINTS.PRACTICE_CORRECT,
+                extraBadgeFlags: badgeFlags,
+              });
+              if (updatedStats) u = updatedStats;
+            }
+            if (!wasAnswered) {
+              const updatedDaily = await recordDailyQuestionActivity(u, 1, badgeFlags);
+              if (updatedDaily) u = updatedDaily;
+            }
+            if (u) setUser(u);
+          })();
+        }
+
+        return nextProgress;
+      });
+    },
+    [exams]
+  );
+
+  const startExamModeNow = useCallback(() => {
+    setShowExamConfirmModal(false);
+    setExamSubmitted(false);
+    setStatusFilter('all');
+    setGlobalShowSolutions(false);
+    setTimeLeft(((activeExam?.duration) || 70) * 60);
+    setMode('exam');
+  }, [activeExam]);
 
   const handleSwitchMode = (nextMode) => {
     if (nextMode === mode) return;
+    if (nextMode === 'exam') {
+      setShowExamConfirmModal(true);
+      return;
+    }
     setExamSubmitted(false);
     setStatusFilter('all');
-    if (nextMode === 'exam') {
-      setGlobalShowSolutions(false);
-      setTimeLeft(((activeExam?.duration) || 70) * 60);
-      setMode('exam');
-    } else {
-      setGlobalShowSolutions(null);
-      setMode('practice');
-    }
+    setGlobalShowSolutions(null);
+    setMode('practice');
   };
 
   const handleSubmitExam = () => {
     setExamSubmitted(true);
     if (user && activeExam) {
-      const correctCount = activeExam.questions.filter(
-        (q) => q.type === 'trac_nghiem' && progress[q.uid]?.selected === q.answer
-      ).length;
-      if (correctCount > 0) {
-        recordUserStats(user, { deltaScore: correctCount * POINTS.EXAM_CORRECT }).then((u) => {
-          if (u) setUser(u);
-        });
-      }
+      const mcqQuestions = activeExam.questions.filter((q) => q.type === 'trac_nghiem');
+      const correctCount = mcqQuestions.filter((q) => progress[q.uid]?.selected === q.answer).length;
+      const examScore10 = mcqQuestions.length > 0 ? Math.round((correctCount / mcqQuestions.length) * 100) / 10 : 0;
+      recordUserStats(user, {
+        deltaScore: correctCount * POINTS.EXAM_CORRECT,
+        extraBadgeFlags: { examScore10 },
+      }).then((u) => {
+        if (u) setUser(u);
+      });
     }
   };
   submitExamRef.current = handleSubmitExam;
@@ -598,6 +740,17 @@ export default function App() {
               <span>PvP (10)</span>
             </button>
 
+            {/* Nút Hợp sức (5) — Xanh Rêu Hợp Tác (Rank Hợp Tác riêng) */}
+            <button
+              type="button"
+              onClick={() => handleRequestCoop('')}
+              className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#2E5A36] px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#23472A] active:translate-y-0"
+              title="Hợp sức nhóm tối đa 5 người cùng làm bài — Tính điểm Rank Hợp Tác riêng!"
+            >
+              <span>🤝</span>
+              <span>Hợp sức (5)</span>
+            </button>
+
             {/* Bảng xếp hạng */}
             <button
               type="button"
@@ -608,29 +761,99 @@ export default function App() {
               <span className="hidden sm:inline">Xếp hạng</span>
             </button>
 
+            {/* Chuỗi ngày học & Nhiệm vụ ngày */}
+            {(() => {
+              const dailyState = getDailyProgressState(user);
+              const hasClaimableQuest = DAILY_QUESTS.some(
+                (q) => dailyState.dailyQuestionsToday >= q.target && !dailyState.dailyClaimedQuests.includes(q.id)
+              );
+              return (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStreakShopInitialTab('streak');
+                    setShowStreakShopModal(true);
+                  }}
+                  className="relative inline-flex items-center gap-1 rounded-lg border-2 border-[#1E3528] bg-[#FFF2E5] px-2.5 py-1.5 text-xs font-extrabold text-[#C2410C] transition hover:bg-[#FDE4CA]"
+                  title="Chuỗi ngày học liên tiếp (Daily Streak) & Nhiệm vụ ngày"
+                >
+                  <Flame className="h-3.5 w-3.5 text-[#D9531E]" />
+                  <span>{dailyState.currentStreak}</span>
+                  {hasClaimableQuest && (
+                    <span className="absolute -right-1 -top-1 flex h-2.5 w-2.5 rounded-full border border-[#FAF7F0] bg-[#A61C1C]" />
+                  )}
+                </button>
+              );
+            })()}
+
+            {/* Cửa hàng đổi thưởng (Point Shop) */}
+            <button
+              type="button"
+              onClick={() => {
+                setStreakShopInitialTab('shop');
+                setShowStreakShopModal(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#E5ECD8] px-2.5 py-1.5 text-xs font-bold text-[#1E3528] transition hover:bg-[#D7E3C3]"
+              title="Cửa hàng Đổi thưởng (Khung Avatar, Danh hiệu BXH & Đề VIP)"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 text-[#4A5D23]" />
+              <span className="hidden md:inline">Cửa hàng</span>
+            </button>
+
+            {/* Nút Chế độ Nền tối (Dark Mode) */}
+            <button
+              type="button"
+              onClick={() => setDarkMode((prev) => !prev)}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] text-[#1E3528] transition hover:bg-[#EAE1CE]"
+              title={darkMode ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang Chế độ Nền tối (Dark Mode)'}
+              aria-label="Chuyển chế độ Sáng/Tối"
+            >
+              {darkMode ? <Sun className="h-4 w-4 text-[#E8A317]" /> : <Moon className="h-4 w-4 text-[#1E3528]" />}
+            </button>
+
+            {/* Nút Quản trị nhanh — CHỈ HIỆN VỚI ADMIN (duncar1804@gmail.com) */}
+            {isAdminUser(user) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setPendingArena(null);
+                  setAuthInitialTab('admin');
+                  setShowAuthModal(true);
+                }}
+                className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1E3528] bg-[#F6CE46] px-2.5 py-1.5 text-xs font-black uppercase tracking-wide text-[#1E3528] shadow-[2px_2px_0px_#1E3528] transition hover:-translate-y-0.5"
+                title="Bảng điều khiển Admin (Lượt truy cập, Gmail & Duyệt lời chúc)"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-[#A61C1C]" />
+                <span>Admin</span>
+              </button>
+            )}
+
             {/* Hồ sơ / Đăng nhập */}
             <button
               type="button"
               onClick={() => {
                 setPendingArena(null);
+                setAuthInitialTab('profile');
                 setShowAuthModal(true);
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] px-2.5 py-1.5 text-xs font-bold text-[#1E3528] transition hover:bg-[#EAE1CE]"
             >
-              {user?.photoURL ? (
-                <img src={user.photoURL} alt={user.displayName} className="h-5 w-5 rounded-full border border-[#1E3528]" />
-              ) : (
-                <UserCircle2 className="h-4 w-4 text-[#1E3528]" />
-              )}
               {user ? (
                 <>
+                  <UserAvatar user={user} size="xs" />
                   <span className="max-w-[95px] truncate">{user.displayName}</span>
+                  <span className="hidden rounded border border-[#1E3528]/30 bg-[#E5ECD8] px-1.5 py-0.5 text-[10px] font-extrabold text-[#1E3528] sm:inline">
+                    Lv.{getStudyLevel(user.studySeconds).level}
+                  </span>
                   <span className="rounded border border-[#1E3528]/30 bg-[#EAE1CE] px-1.5 py-0.5 text-[10px] font-extrabold text-[#1E3528]">
                     {getRankTier(user.score).emoji} {user.score || 0}đ
                   </span>
                 </>
               ) : (
-                <span>Đăng nhập</span>
+                <>
+                  <UserCircle2 className="h-4 w-4 text-[#1E3528]" />
+                  <span>Đăng nhập</span>
+                </>
               )}
             </button>
 
@@ -1165,10 +1388,27 @@ export default function App() {
                     />
                   ))
                 )}
+
+                {/* Nút Nộp bài nằm ở dưới cùng góc phải ngay dưới bài thi (chế độ Thi thử) */}
+                {mode === 'exam' && !examSubmitted && filteredQuestions.length > 0 && (
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9]">
+                    <div className="text-xs font-semibold text-[#5C6352]">
+                      Đã hoàn thành <strong className="text-[#1E3528]">{stats.answered}/{stats.total}</strong> câu • Kiểm tra kỹ trước khi nộp bài nhé!
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleSubmitExam}
+                      className="ml-auto inline-flex items-center gap-2 rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-6 py-2.5 text-sm font-black uppercase tracking-wide text-[#FAF7F0] shadow-[3px_3px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#8E1616] active:translate-y-0"
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      <span>Nộp bài ({stats.answered}/{stats.total})</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Cột phải: Bảng điều hướng */}
-              <aside className="order-first lg:order-last lg:sticky lg:top-20">
+              <aside className="order-first space-y-4 lg:order-last lg:sticky lg:top-20">
                 <div className="rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9] sm:p-5">
                   <div className="mb-3 flex items-center justify-between">
                     <h3 className="font-display flex items-center gap-1.5 text-base font-bold uppercase tracking-wide text-[#1E3528]">
@@ -1271,10 +1511,111 @@ export default function App() {
                     </span>
                   </div>
                 </div>
+
+                {/* Góc Sticker Mèo trang trí khung làm bài (Trang bị từ Túi đồ) */}
+                {(() => {
+                  const equippedSticker = CAT_STICKERS.find((s) => s.id === user?.equippedSticker);
+                  if (equippedSticker) {
+                    return (
+                      <div className="flex items-center gap-3 rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-3.5 shadow-[4px_4px_0px_#D5C7A9]">
+                        <img
+                          src={equippedSticker.image}
+                          alt={equippedSticker.name}
+                          className="h-16 w-16 shrink-0 rounded-xl border-2 border-[#1E3528] bg-[#F4EFE2] object-contain p-0.5"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="truncate text-xs font-extrabold text-[#1E3528]">
+                              {equippedSticker.name}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setStreakShopInitialTab('inventory');
+                                setShowStreakShopModal(true);
+                              }}
+                              className="shrink-0 rounded border border-[#D5C7A9] bg-[#EAE1CE] px-1.5 py-0.5 text-[10px] font-bold text-[#1E3528] hover:bg-[#DFD3BA]"
+                            >
+                              Đổi mèo
+                            </button>
+                          </div>
+                          <p className="mt-1 text-[11px] font-semibold italic leading-snug text-[#5C6352]">
+                            “{mode === 'exam' && !examSubmitted ? 'Bình tĩnh tự tin, đừng bấm nhầm nha sen!' : equippedSticker.quote}”
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  }
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStreakShopInitialTab('shop');
+                        setShowStreakShopModal(true);
+                      }}
+                      className="flex w-full items-center justify-between gap-2 rounded-2xl border-2 border-dashed border-[#C8B99B] bg-[#FAF7F0] px-4 py-3 text-left transition hover:border-[#1E3528] hover:bg-[#EAE1CE]"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl">🐱</span>
+                        <div>
+                          <div className="text-xs font-extrabold text-[#1E3528]">Gắn Sticker Mèo đồng hành</div>
+                          <div className="text-[11px] text-[#5C6352]">Mở Cửa hàng Sticker Mèo để trang trí góc bài làm</div>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#A61C1C]" />
+                    </button>
+                  );
+                })()}
               </aside>
             </div>
           )}
         </main>
+      )}
+
+      {/* Hộp thoại xác nhận "Vào thi?" trước khi bắt đầu chế độ Thi thử */}
+      {showExamConfirmModal && activeExam && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3528]/70 p-4 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowExamConfirmModal(false);
+          }}
+        >
+          <div className="animate-modal-pop w-full max-w-md overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] shadow-[6px_6px_0px_#1E3528]">
+            <div className="border-b-2 border-[#1E3528] bg-[#1E3528] px-5 py-3.5 text-[#FAF7F0]">
+              <h3 className="font-display text-xl font-bold uppercase tracking-wider">Vào thi?</h3>
+              <p className="text-xs text-[#D5C7A9]">Xác nhận bắt đầu làm bài ở chế độ Thi thử</p>
+            </div>
+            <div className="space-y-3 p-5 text-sm text-[#1F241D]">
+              <div className="rounded-xl border border-[#D5C7A9] bg-[#F4EFE2] p-3.5 text-xs space-y-1.5">
+                <div className="font-extrabold text-[#1E3528]">{activeExam.title}</div>
+                <div className="flex flex-wrap gap-3 text-[#5C6352]">
+                  <span>• Số câu: <strong className="text-[#1E3528]">{activeExam.questions.length} câu</strong></span>
+                  <span>• Thời gian: <strong className="text-[#A61C1C]">{activeExam.duration || 70} phút</strong></span>
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed text-[#5C6352]">
+                Khi bấm <strong>Bắt đầu thi</strong>, đồng hồ sẽ bắt đầu đếm ngược và toàn bộ đáp án / lời giải sẽ tạm ẩn cho đến khi bạn bấm nút <strong>Nộp bài</strong> ở cuối đề thi.
+              </p>
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowExamConfirmModal(false)}
+                  className="rounded-xl border-2 border-[#D5C7A9] bg-[#EAE1CE] px-4 py-2 text-xs font-extrabold text-[#1E3528] hover:bg-[#DFD3BA]"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="button"
+                  onClick={startExamModeNow}
+                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-5 py-2 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#8E1616]"
+                >
+                  <Clock className="h-3.5 w-3.5" />
+                  Bắt đầu thi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Cửa sổ Đăng nhập / Đặt tên & các Modal tải lười (lazy-load) */}
@@ -1282,12 +1623,15 @@ export default function App() {
         {showAuthModal && (
           <AuthNameModal
             user={user}
+            initialTab={authInitialTab}
             pendingActionLabel={
               pendingArena === 'pk'
                 ? 'Đấu trường PK 1v1'
                 : pendingArena === 'pvp'
                   ? 'Phòng PvP Nhóm'
-                  : ''
+                  : pendingArena === 'coop'
+                    ? 'Đấu trường Hợp sức (5 người)'
+                    : ''
             }
             onUserChange={(u) => setUser(u)}
             onClose={(loggedInProfile) => {
@@ -1299,6 +1643,8 @@ export default function App() {
                 setShowPkModal(true);
               } else if (activeProfile && target === 'pvp') {
                 setShowPvpModal(true);
+              } else if (activeProfile && target === 'coop') {
+                setShowCoopModal(true);
               }
             }}
           />
@@ -1306,6 +1652,21 @@ export default function App() {
 
         {showLeaderboardModal && (
           <LeaderboardModal currentUser={user} onClose={() => setShowLeaderboardModal(false)} />
+        )}
+
+        {showStreakShopModal && (
+          <StreakShopModal
+            user={user}
+            initialTab={streakShopInitialTab}
+            onUserChange={(u) => setUser(u)}
+            onNeedAuth={() => {
+              setShowStreakShopModal(false);
+              setAuthInitialTab('profile');
+              setShowAuthModal(true);
+            }}
+            onLaunchVipExam={handleLaunchVipExam}
+            onClose={() => setShowStreakShopModal(false)}
+          />
         )}
 
         {showPkModal && (
@@ -1335,6 +1696,21 @@ export default function App() {
             }}
             onUserUpdated={(u) => setUser(u)}
             onClose={() => setShowPvpModal(false)}
+          />
+        )}
+
+        {showCoopModal && (
+          <CoopArenaModal
+            user={user}
+            exams={exams}
+            initialRoomCode={initialCoopCode}
+            onNeedAuth={() => {
+              setShowCoopModal(false);
+              setPendingArena('coop');
+              setShowAuthModal(true);
+            }}
+            onUserUpdated={(u) => setUser(u)}
+            onClose={() => setShowCoopModal(false)}
           />
         )}
       </Suspense>

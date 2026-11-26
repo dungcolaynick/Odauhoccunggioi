@@ -1,0 +1,807 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  X,
+  Users,
+  Copy,
+  Check,
+  Play,
+  Clock,
+  CheckCircle2,
+  XCircle,
+  Trophy,
+  Bot,
+  Sparkles,
+  LogIn,
+  ArrowRight,
+} from 'lucide-react';
+import MathText from './MathText';
+import UserAvatar from './UserAvatar';
+import { SUBJECTS } from '../utils/examLoader';
+import { getCoopRankTier, recordCoopResult } from '../utils/rankSystem';
+import {
+  MAX_COOP_PLAYERS,
+  createCoopRoom,
+  joinCoopRoom,
+  addCoopBotTeammate,
+  startCoopMatch,
+  submitCoopAnswer,
+  finishCoopMatch,
+  subscribeCoopRoom,
+  calculateCoopRankBreakdown,
+} from '../utils/coopService';
+
+const SUBJECT_CHOICES = [
+  { id: 'all', name: 'Tổng hợp liên môn' },
+  ...SUBJECTS.map((s) => ({ id: s.id, name: s.name })),
+];
+
+export default function CoopArenaModal({
+  user,
+  exams,
+  initialRoomCode = '',
+  onNeedAuth,
+  onUserUpdated,
+  onClose,
+}) {
+  const [room, setRoom] = useState(null);
+  const [roomCodeInput, setRoomCodeInput] = useState(initialRoomCode || '');
+  const [selectedSubject, setSelectedSubject] = useState('all');
+  const [questionCount, setQuestionCount] = useState(10);
+  const [durationMin, setDurationMin] = useState(10);
+  const [activeQIdx, setActiveQIdx] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [awardedInfo, setAwardedInfo] = useState(null);
+
+  const rewardedRef = useRef(false);
+  const roomRef = useRef(room);
+  roomRef.current = room;
+
+  const coopTier = useMemo(() => getCoopRankTier(user?.coopScore || 0), [user?.coopScore]);
+
+  // Đăng ký đồng bộ phòng Hợp sức real-time
+  useEffect(() => {
+    if (!room?.code) return undefined;
+    const unsub = subscribeCoopRoom(room.code, room.isCloud, (updated) => {
+      setRoom(updated);
+    });
+    return () => unsub && unsub();
+  }, [room?.code, room?.isCloud]);
+
+  // Tự động join nếu vào từ link mời (?coop=CODE)
+  useEffect(() => {
+    if (!initialRoomCode || !user || room) return;
+    handleJoinRoom(initialRoomCode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialRoomCode, user?.uid]);
+
+  // Đếm ngược thời gian khi đang làm bài
+  useEffect(() => {
+    if (!room || room.status !== 'playing' || !room.startedAt) return undefined;
+    const tick = () => {
+      const elapsed = Math.floor((Date.now() - room.startedAt) / 1000);
+      const rem = Math.max(0, (room.durationSec || 600) - elapsed);
+      setTimeLeft(rem);
+      if (rem <= 0 && room.hostUid === user?.uid) {
+        finishCoopMatch({ roomCode: room.code, isCloud: room.isCloud });
+      }
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [room?.status, room?.startedAt, room?.durationSec, room?.code, room?.isCloud, room?.hostUid, user?.uid]);
+
+  // Bot đồng đội hỗ trợ giải các câu chưa có người làm (chỉ chạy trên máy Đội trưởng)
+  useEffect(() => {
+    if (!room || room.status !== 'playing' || room.hostUid !== user?.uid) return undefined;
+    const bots = Object.values(room.members || {}).filter((m) => m.isBot);
+    if (bots.length === 0) return undefined;
+
+    const id = setInterval(() => {
+      const curr = roomRef.current;
+      if (!curr || curr.status !== 'playing') return;
+      const unsolved = (curr.questions || []).filter((q) => !curr.teamAnswers?.[q.idx]?.isCorrect);
+      if (unsolved.length === 0) return;
+
+      const bot = bots[Math.floor(Math.random() * bots.length)];
+      const targetQ = unsolved[Math.floor(Math.random() * unsolved.length)];
+      const optionKeys = (targetQ.options || []).map((o, idx) => o.key || String.fromCharCode(65 + idx));
+      if (optionKeys.length === 0) return;
+
+      // Bot trả lời đúng khoảng 75%
+      const pickCorrect = Math.random() < 0.75;
+      const wrongKeys = optionKeys.filter((k) => k !== targetQ.answer);
+      const chosen = pickCorrect || wrongKeys.length === 0
+        ? targetQ.answer
+        : wrongKeys[Math.floor(Math.random() * wrongKeys.length)];
+
+      submitCoopAnswer({
+        roomCode: curr.code,
+        isCloud: curr.isCloud,
+        userId: bot.uid,
+        userName: bot.displayName,
+        questionIdx: targetQ.idx,
+        selectedKey: chosen,
+        correctKey: targetQ.answer,
+      });
+    }, 8000);
+
+    return () => clearInterval(id);
+  }, [room?.status, room?.hostUid, room?.code, user?.uid]);
+
+  // Tự động cộng Điểm Rank Hợp Tác khi trận kết thúc
+  useEffect(() => {
+    if (!room || room.status !== 'finished' || !user || rewardedRef.current) return;
+    rewardedRef.current = true;
+    const breakdown = calculateCoopRankBreakdown(room, user.uid);
+    setAwardedInfo(breakdown);
+    recordCoopResult(user, {
+      deltaCoopScore: breakdown.total,
+      teamPassed: breakdown.accuracy >= 50,
+    }).then((u) => {
+      if (u) onUserUpdated?.(u);
+    });
+  }, [room, user, onUserUpdated]);
+
+  const buildQuestionsPool = (subjectId, count) => {
+    const pool = [];
+    for (const ex of exams || []) {
+      if (subjectId !== 'all' && ex.subjectId !== subjectId) continue;
+      for (const q of ex.questions || []) {
+        if (q.type === 'trac_nghiem' && Array.isArray(q.options) && q.options.length >= 2) {
+          pool.push(q);
+        }
+      }
+    }
+    return [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+  };
+
+  const handleCreateRoom = async () => {
+    if (!user) {
+      onNeedAuth?.();
+      return;
+    }
+    setError('');
+    const picked = buildQuestionsPool(selectedSubject, questionCount);
+    if (picked.length < 3) {
+      setError('Môn học này chưa đủ câu hỏi trắc nghiệm để tạo phòng Hợp sức.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const subjName = SUBJECT_CHOICES.find((s) => s.id === selectedSubject)?.name || 'Tổng hợp';
+      const created = await createCoopRoom({
+        hostUser: user,
+        subjectId: selectedSubject,
+        subjectName: subjName,
+        questionCount: picked.length,
+        durationSec: durationMin * 60,
+        questions: picked,
+      });
+      rewardedRef.current = false;
+      setAwardedInfo(null);
+      setActiveQIdx(0);
+      setRoom(created);
+    } catch (err) {
+      setError(err?.message || 'Không thể tạo phòng Hợp sức.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleJoinRoom = async (codeOverride) => {
+    if (!user) {
+      onNeedAuth?.();
+      return;
+    }
+    const targetCode = String(codeOverride ?? roomCodeInput).trim().toUpperCase();
+    if (!targetCode) {
+      setError('Vui lòng nhập mã phòng 6 ký tự.');
+      return;
+    }
+    setError('');
+    setBusy(true);
+    try {
+      const joined = await joinCoopRoom({ roomCode: targetCode, user });
+      rewardedRef.current = false;
+      setAwardedInfo(null);
+      setActiveQIdx(0);
+      setRoom(joined);
+    } catch (err) {
+      setError(err?.message || 'Không tìm thấy phòng Hợp sức.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleCopyInvite = () => {
+    if (!room?.code) return;
+    const url = `${window.location.origin}${window.location.pathname}?coop=${room.code}`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleAnswerOption = async (optKey) => {
+    if (!room || room.status !== 'playing' || !user) return;
+    const q = room.questions?.[activeQIdx];
+    if (!q) return;
+    await submitCoopAnswer({
+      roomCode: room.code,
+      isCloud: room.isCloud,
+      userId: user.uid,
+      userName: user.displayName || 'Đồng đội',
+      questionIdx: q.idx,
+      selectedKey: optKey,
+      correctKey: q.answer,
+    });
+  };
+
+  const membersList = useMemo(
+    () => Object.values(room?.members || {}).sort((a, b) => (b.correctCount || 0) - (a.correctCount || 0)),
+    [room?.members]
+  );
+
+  const solvedCount = useMemo(
+    () => Object.values(room?.teamAnswers || {}).filter((a) => a?.isCorrect).length,
+    [room?.teamAnswers]
+  );
+
+  const formatClock = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  const currentQuestion = room?.questions?.[activeQIdx] || null;
+  const currentTeamAns = currentQuestion ? room?.teamAnswers?.[currentQuestion.idx] : null;
+  const isHost = Boolean(room && user && room.hostUid === user.uid);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#142018]/75 p-3 sm:p-4 backdrop-blur-xs"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && room?.status !== 'playing') onClose();
+      }}
+    >
+      <div className="animate-modal-pop flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] shadow-[6px_6px_0px_#1E3528]">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-3 border-b-2 border-[#1E3528] bg-[#1E3528] px-5 py-3.5 text-[#FAF7F0]">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#F6CE46] bg-[#2E5A36] text-lg">
+              🤝
+            </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-display text-lg font-bold uppercase tracking-wider sm:text-xl">
+                  Đấu Trường Hợp Sức (Tối đa {MAX_COOP_PLAYERS} người)
+                </h2>
+                {room?.code && (
+                  <span className="rounded-md border border-[#F6CE46] bg-[#A61C1C] px-2 py-0.5 text-[11px] font-black tracking-widest text-[#FAF7F0]">
+                    MÃ: {room.code}
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-[#D5C7A9]">
+                Chung 1 đội giải đề cùng nhau • Tính điểm <strong>Rank Hợp Tác</strong> riêng biệt trên Bảng Vàng!
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg border border-[#D5C7A9]/40 bg-[#FAF7F0]/10 p-1.5 text-[#FAF7F0] transition hover:bg-[#A61C1C]"
+            aria-label="Đóng"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="flex-1 overflow-y-auto p-5">
+          {/* STAGE 1: LOBBY */}
+          {!room && (
+            <div className="space-y-4">
+              {/* Co-op Rank Summary Banner */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[#1E3528] bg-[#F4EFE2] p-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className={`rounded-lg border px-2.5 py-1 text-xs font-extrabold ${coopTier.color}`}>
+                    {coopTier.emoji} {coopTier.label}
+                  </span>
+                  <span className="text-xs font-bold text-[#1E3528]">
+                    Rank Hợp Tác của bạn: <strong className="text-[#A61C1C]">{user?.coopScore || 0} điểm</strong>
+                  </span>
+                </div>
+                <span className="text-[11px] font-semibold text-[#5C6352]">
+                  Đã hợp sức: <strong>{user?.coopGames || 0}</strong> trận • Đạt yêu cầu: <strong>{user?.coopWins || 0}</strong>
+                </span>
+              </div>
+
+              {error && (
+                <div className="rounded-xl border border-[#A61C1C] bg-[#F8E2E2] px-3.5 py-2 text-xs font-bold text-[#A61C1C]">
+                  {error}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {/* Tạo đội mới */}
+                <div className="rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[3px_3px_0px_#D5C7A9]">
+                  <h3 className="font-display text-base font-bold uppercase tracking-wide text-[#1E3528]">
+                    Tạo Đội Hợp Sức Mới
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#5C6352]">
+                    Lập đội tối đa 5 người cùng chia câu làm bài đạt điểm cao nhất.
+                  </p>
+
+                  <div className="mt-3.5 space-y-3">
+                    <div>
+                      <label className="mb-1 block text-[11px] font-extrabold uppercase text-[#1E3528]">
+                        Chọn môn học
+                      </label>
+                      <select
+                        value={selectedSubject}
+                        onChange={(e) => setSelectedSubject(e.target.value)}
+                        className="w-full rounded-xl border-2 border-[#C8B99B] bg-white px-3 py-2 text-xs font-bold text-[#1E3528] outline-none focus:border-[#1E3528]"
+                      >
+                        {SUBJECT_CHOICES.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="mb-1 block text-[11px] font-extrabold uppercase text-[#1E3528]">
+                          Số câu hỏi
+                        </label>
+                        <div className="flex gap-1.5">
+                          {[10, 15, 20].map((n) => (
+                            <button
+                              key={n}
+                              type="button"
+                              onClick={() => setQuestionCount(n)}
+                              className={`flex-1 rounded-lg border-2 py-1.5 text-xs font-extrabold ${
+                                questionCount === n
+                                  ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
+                                  : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#1E3528]'
+                              }`}
+                            >
+                              {n}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="mb-1 block text-[11px] font-extrabold uppercase text-[#1E3528]">
+                          Thời gian (phút)
+                        </label>
+                        <div className="flex gap-1.5">
+                          {[5, 10, 15].map((m) => (
+                            <button
+                              key={m}
+                              type="button"
+                              onClick={() => setDurationMin(m)}
+                              className={`flex-1 rounded-lg border-2 py-1.5 text-xs font-extrabold ${
+                                durationMin === m
+                                  ? 'border-[#1E3528] bg-[#4A5D23] text-[#FAF7F0]'
+                                  : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#1E3528]'
+                              }`}
+                            >
+                              {m}p
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={handleCreateRoom}
+                      className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1E3528] bg-[#2E5A36] px-4 py-2.5 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[3px_3px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#23472A] disabled:opacity-60"
+                    >
+                      <Users className="h-4 w-4" />
+                      <span>{busy ? 'Đang tạo phòng...' : 'Tạo phòng Hợp sức'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Vào đội bằng mã */}
+                <div className="flex flex-col justify-between rounded-2xl border-2 border-[#1E3528] bg-[#F4EFE2] p-4 shadow-[3px_3px_0px_#D5C7A9]">
+                  <div>
+                    <h3 className="font-display text-base font-bold uppercase tracking-wide text-[#1E3528]">
+                      Gia Nhập Đội Bằng Mã Phòng
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#5C6352]">
+                      Nhập mã 6 ký tự từ Đội trưởng để vào chung team tối đa 5 người.
+                    </p>
+
+                    <div className="mt-4 space-y-2.5">
+                      <input
+                        type="text"
+                        maxLength={8}
+                        value={roomCodeInput}
+                        onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
+                        placeholder="Nhập mã phòng (VD: BK9X2A)"
+                        className="w-full rounded-xl border-2 border-[#C8B99B] bg-white px-3.5 py-2.5 text-center font-mono text-base font-black tracking-widest text-[#1E3528] uppercase outline-none focus:border-[#1E3528]"
+                      />
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => handleJoinRoom()}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-4 py-2.5 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[3px_3px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#8E1616] disabled:opacity-60"
+                      >
+                        <LogIn className="h-4 w-4" />
+                        <span>Vào đội ngay</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 rounded-xl border border-[#D5C7A9] bg-[#FAF7F0] p-3 text-[11px] leading-relaxed text-[#5C6352]">
+                    <strong className="text-[#1E3528]">Cách tính điểm Rank Hợp Tác:</strong>
+                    <br />• Mỗi câu cả đội giải đúng: <strong>+10đ</strong>
+                    <br />• Thưởng độ chính xác đội (≥50% / ≥75% / ≥90%): <strong>+10 / +25 / +45đ</strong>
+                    <br />• Thưởng đội đông người (2→5 thành viên): <strong>+8đ / đồng đội</strong>
+                    <br />• Thưởng đóng góp cá nhân: <strong>+4đ / câu bạn giải đúng</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* STAGE 2: WAITING ROOM */}
+          {room && room.status === 'waiting' && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[#1E3528] bg-[#F4EFE2] p-4">
+                <div>
+                  <div className="text-xs font-bold text-[#5C6352]">
+                    Môn thi: <strong className="text-[#1E3528]">{room.subjectName}</strong> •{' '}
+                    <strong>{room.questionCount} câu</strong> • <strong>{Math.round(room.durationSec / 60)} phút</strong>
+                  </div>
+                  <div className="mt-1 text-xs font-semibold text-[#2E5A36]">
+                    Thành viên trong đội: <strong>{membersList.length}/{MAX_COOP_PLAYERS}</strong>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyInvite}
+                    className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] px-3 py-1.5 text-xs font-extrabold text-[#1E3528] hover:bg-[#EAE1CE]"
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5 text-[#2E5A36]" /> : <Copy className="h-3.5 w-3.5" />}
+                    <span>{copied ? 'Đã copy link mời!' : 'Copy link mời đội'}</span>
+                  </button>
+                  {isHost && membersList.length < MAX_COOP_PLAYERS && (
+                    <button
+                      type="button"
+                      onClick={() => addCoopBotTeammate({ roomCode: room.code, isCloud: room.isCloud })}
+                      className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#E5ECD8] px-3 py-1.5 text-xs font-extrabold text-[#1E3528] hover:bg-[#D7E3C3]"
+                    >
+                      <Bot className="h-3.5 w-3.5 text-[#4A5D23]" />
+                      <span>+ Bot Đồng Đội</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* 5 Slots Grid */}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-5">
+                {Array.from({ length: MAX_COOP_PLAYERS }).map((_, i) => {
+                  const member = membersList[i];
+                  return (
+                    <div
+                      key={i}
+                      className={`flex flex-col items-center justify-center rounded-xl border-2 p-3 text-center ${
+                        member
+                          ? 'border-[#1E3528] bg-[#FAF7F0]'
+                          : 'border-dashed border-[#C8B99B] bg-[#F4EFE2] opacity-70'
+                      }`}
+                    >
+                      {member ? (
+                        <>
+                          <UserAvatar user={member} size="md" />
+                          <div className="mt-2 w-full truncate text-xs font-extrabold text-[#1E3528]">
+                            {member.displayName}
+                          </div>
+                          <span className="mt-1 rounded bg-[#EAE1CE] px-1.5 py-0.5 text-[10px] font-bold text-[#5C6352]">
+                            {member.uid === room.hostUid ? '👑 Đội trưởng' : member.isBot ? '🤖 Bot AI' : 'Thành viên'}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed border-[#C8B99B] text-base text-[#8C8472]">
+                            +
+                          </div>
+                          <span className="mt-2 text-[11px] font-bold text-[#8C8472]">Chỗ trống {i + 1}</span>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between pt-2">
+                <button
+                  type="button"
+                  onClick={() => setRoom(null)}
+                  className="rounded-xl border-2 border-[#D5C7A9] bg-[#EAE1CE] px-4 py-2 text-xs font-extrabold text-[#1E3528]"
+                >
+                  Rời phòng
+                </button>
+
+                {isHost ? (
+                  <button
+                    type="button"
+                    onClick={() => startCoopMatch({ roomCode: room.code, isCloud: room.isCloud })}
+                    className="inline-flex items-center gap-2 rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-6 py-2.5 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[3px_3px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#8E1616]"
+                  >
+                    <Play className="h-4 w-4" />
+                    <span>Bắt đầu Hợp sức ({membersList.length} người)</span>
+                  </button>
+                ) : (
+                  <span className="text-xs font-bold text-[#5C6352]">Đang chờ Đội trưởng bấm Bắt đầu...</span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* STAGE 3: PLAYING TOGETHER */}
+          {room && room.status === 'playing' && currentQuestion && (
+            <div className="space-y-4">
+              {/* Team Live HUD */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#1E3528] bg-[#1E3528] px-4 py-2.5 text-[#FAF7F0]">
+                <div className="flex items-center gap-3 text-xs font-extrabold">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#2E5A36] px-2.5 py-1 text-[#F6CE46]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Đội đã giải đúng: {solvedCount}/{room.questions.length}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#A61C1C] px-2.5 py-1">
+                    <Clock className="h-3.5 w-3.5" />
+                    {formatClock(timeLeft)}
+                  </span>
+                </div>
+
+                {isHost && (
+                  <button
+                    type="button"
+                    onClick={() => finishCoopMatch({ roomCode: room.code, isCloud: room.isCloud })}
+                    className="rounded-lg border border-[#F6CE46] bg-[#F6CE46] px-3 py-1 text-xs font-black text-[#1E3528] hover:brightness-95"
+                  >
+                    Tổng kết đội
+                  </button>
+                )}
+              </div>
+
+              {/* Teammates contribution strip */}
+              <div className="flex flex-wrap gap-2">
+                {membersList.map((m) => (
+                  <div
+                    key={m.uid}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5C7A9] bg-[#F4EFE2] px-2.5 py-1 text-[11px] font-bold text-[#1E3528]"
+                  >
+                    <UserAvatar user={m} size="xs" />
+                    <span className="max-w-[90px] truncate">{m.displayName}</span>
+                    <span className="rounded bg-[#E5ECD8] px-1.5 py-0.5 text-[10px] font-black text-[#2E5A36]">
+                      +{m.correctCount || 0}đúng
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Question Navigator (Team shared status) */}
+              <div className="flex flex-wrap gap-1.5">
+                {room.questions.map((q) => {
+                  const ans = room.teamAnswers?.[q.idx];
+                  const isCurrent = activeQIdx === q.idx;
+                  let cls = 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1E3528]';
+                  if (ans?.isCorrect) cls = 'border-[#2E5A36] bg-[#2E5A36] text-[#FAF7F0]';
+                  else if (ans && !ans.isCorrect) cls = 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C]';
+
+                  return (
+                    <button
+                      key={q.idx}
+                      type="button"
+                      onClick={() => setActiveQIdx(q.idx)}
+                      className={`h-8 w-8 rounded-lg border-2 text-xs font-extrabold transition ${cls} ${
+                        isCurrent ? 'ring-2 ring-[#F6CE46] ring-offset-1' : ''
+                      }`}
+                      title={ans?.isCorrect ? `Đã giải bởi ${ans.solvedByName}` : `Câu ${q.number}`}
+                    >
+                      {q.number}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Question Card */}
+              <div className="rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9]">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-md bg-[#1E3528] px-2.5 py-0.5 text-xs font-extrabold text-[#FAF7F0]">
+                    Câu {currentQuestion.number} / {room.questions.length}
+                  </span>
+                  {currentTeamAns?.isCorrect ? (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#2E5A36] bg-[#E5ECD8] px-2.5 py-0.5 text-xs font-extrabold text-[#2E5A36]">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Đã giải đúng bởi {currentTeamAns.solvedByName}!
+                    </span>
+                  ) : currentTeamAns && !currentTeamAns.isCorrect ? (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-[#A61C1C] bg-[#F8E2E2] px-2.5 py-0.5 text-xs font-extrabold text-[#A61C1C]">
+                      <XCircle className="h-3.5 w-3.5" />
+                      {currentTeamAns.solvedByName} chọn nhầm — Cả đội có thể giải lại câu này!
+                    </span>
+                  ) : (
+                    <span className="text-[11px] font-semibold text-[#5C6352]">Chưa có thành viên nào giải</span>
+                  )}
+                </div>
+
+                <div className="text-sm font-semibold leading-relaxed text-[#1F241D]">
+                  <MathText text={currentQuestion.question} />
+                </div>
+
+                {currentQuestion.svg && (
+                  <div
+                    className="my-3 flex justify-center overflow-x-auto rounded-xl border border-[#D5C7A9] bg-white p-2"
+                    dangerouslySetInnerHTML={{ __html: currentQuestion.svg }}
+                  />
+                )}
+
+                {currentQuestion.image && (
+                  <img
+                    src={currentQuestion.image}
+                    alt="Hình minh họa"
+                    className="my-3 max-h-56 rounded-xl border border-[#D5C7A9] object-contain"
+                  />
+                )}
+
+                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {(currentQuestion.options || []).map((opt, idx) => {
+                    const key = opt.key || String.fromCharCode(65 + idx);
+                    const text = typeof opt === 'string' ? opt : opt.text;
+                    const isSolvedRight = currentTeamAns?.isCorrect && currentTeamAns.selected === key;
+                    const isWrongTry = currentTeamAns && !currentTeamAns.isCorrect && currentTeamAns.selected === key;
+
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        disabled={Boolean(currentTeamAns?.isCorrect)}
+                        onClick={() => handleAnswerOption(key)}
+                        className={`flex items-start gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-left text-xs font-bold transition ${
+                          isSolvedRight
+                            ? 'border-[#2E5A36] bg-[#E5ECD8] text-[#1E3528]'
+                            : isWrongTry
+                              ? 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C]'
+                              : 'border-[#D5C7A9] bg-white text-[#1F241D] hover:border-[#1E3528] hover:bg-[#F4EFE2]'
+                        }`}
+                      >
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#1E3528] bg-[#EAE1CE] text-xs font-black text-[#1E3528]">
+                          {key}
+                        </span>
+                        <span className="pt-0.5 leading-snug">
+                          <MathText text={text} />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between">
+                  <button
+                    type="button"
+                    disabled={activeQIdx === 0}
+                    onClick={() => setActiveQIdx((p) => Math.max(0, p - 1))}
+                    className="rounded-lg border border-[#D5C7A9] bg-[#EAE1CE] px-3 py-1.5 text-xs font-extrabold text-[#1E3528] disabled:opacity-40"
+                  >
+                    ← Câu trước
+                  </button>
+                  <button
+                    type="button"
+                    disabled={activeQIdx >= room.questions.length - 1}
+                    onClick={() => setActiveQIdx((p) => Math.min(room.questions.length - 1, p + 1))}
+                    className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1E3528] bg-[#1E3528] px-3.5 py-1.5 text-xs font-extrabold text-[#FAF7F0] disabled:opacity-40"
+                  >
+                    <span>Câu tiếp</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* STAGE 4: FINISHED SUMMARY */}
+          {room && room.status === 'finished' && (
+            <div className="space-y-4">
+              {(() => {
+                const info = awardedInfo || calculateCoopRankBreakdown(room, user?.uid);
+                return (
+                  <>
+                    <div className="rounded-2xl border-2 border-[#1E3528] bg-[#1E3528] p-5 text-center text-[#FAF7F0]">
+                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[#F6CE46] bg-[#A61C1C] font-display text-2xl font-black text-[#F6CE46]">
+                        {info.grade}
+                      </div>
+                      <h3 className="font-display mt-2 text-2xl font-bold uppercase tracking-wider">
+                        Hoàn Thành Hợp Sức Đội!
+                      </h3>
+                      <p className="mt-1 text-xs text-[#D5C7A9]">
+                        Đội đã giải đúng <strong className="text-[#F6CE46]">{info.solvedCorrect}/{info.totalQ} câu</strong> ({info.accuracy}%)
+                      </p>
+
+                      <div className="mt-4 inline-flex items-center gap-2 rounded-xl border-2 border-[#F6CE46] bg-[#2E5A36] px-5 py-2.5 text-sm font-black text-[#F6CE46]">
+                        <Trophy className="h-4 w-4" />
+                        <span>+{info.total} Điểm Rank Hợp Tác</span>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap justify-center gap-2 text-[11px] text-[#D5C7A9]">
+                        <span>Cơ bản: +{info.base}</span>
+                        <span>• Chính xác: +{info.accuracyBonus}</span>
+                        <span>• Đồng đội: +{info.squadBonus}</span>
+                        <span>• Đóng góp cá nhân: +{info.personalBonus}</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="mb-2 text-xs font-extrabold uppercase tracking-wider text-[#1E3528]">
+                        Bảng đóng góp thành viên trong đội
+                      </h4>
+                      <div className="space-y-2">
+                        {membersList.map((m, idx) => (
+                          <div
+                            key={m.uid}
+                            className="flex items-center justify-between rounded-xl border-2 border-[#D5C7A9] bg-[#FAF7F0] px-4 py-2.5"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-display w-6 text-sm font-bold text-[#A61C1C]">
+                                {idx === 0 ? '👑' : `#${idx + 1}`}
+                              </span>
+                              <UserAvatar user={m} size="xs" />
+                              <span className="text-xs font-extrabold text-[#1E3528]">{m.displayName}</span>
+                              {idx === 0 && (
+                                <span className="rounded bg-[#F6CE46] px-1.5 py-0.5 text-[9.5px] font-black text-[#1E3528]">
+                                  MVP ĐỘI
+                                </span>
+                              )}
+                            </div>
+                            <span className="text-xs font-black text-[#2E5A36]">
+                              {m.correctCount || 0} câu đúng
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end gap-2 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRoom(null);
+                          setAwardedInfo(null);
+                          rewardedRef.current = false;
+                        }}
+                        className="rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] px-4 py-2 text-xs font-extrabold text-[#1E3528]"
+                      >
+                        Chơi ván Hợp sức mới
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onClose}
+                        className="rounded-xl border-2 border-[#1E3528] bg-[#1E3528] px-5 py-2 text-xs font-extrabold text-[#FAF7F0]"
+                      >
+                        Đóng
+                      </button>
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

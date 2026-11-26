@@ -1,11 +1,16 @@
 import { useState, useEffect } from 'react';
-import { X, Trophy, Clock, Swords, Award } from 'lucide-react';
+import { X, Trophy, Clock, Swords, Award, Flame, Users } from 'lucide-react';
 import {
   subscribeLeaderboard,
   getRankTier,
+  getCoopRankTier,
+  getStudyLevel,
+  isAdminUser,
   formatStudyDuration,
   POINTS,
+  BADGE_DEFINITIONS,
 } from '../utils/rankSystem';
+import UserAvatar from './UserAvatar';
 
 export default function LeaderboardModal({ currentUser, onClose }) {
   const [tab, setTab] = useState('score');
@@ -64,17 +69,36 @@ export default function LeaderboardModal({ currentUser, onClose }) {
               }`}
             >
               <Clock className="h-3.5 w-3.5" />
-              Thời gian học (Thi thử)
+              Thời gian học
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('coopScore')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                tab === 'coopScore' ? 'bg-[#2E5A36] text-[#FAF7F0]' : 'text-[#3E4537] hover:text-[#1E3528]'
+              }`}
+            >
+              <Users className="h-3.5 w-3.5" />
+              🤝 Rank Hợp Tác
             </button>
           </div>
         </div>
 
         {/* Quy tắc */}
         <div className="border-b border-[#D5C7A9] bg-[#F4EFE2] px-5 py-2.5 text-[11.5px] text-[#3E4537] sm:px-6">
-          <span className="font-bold uppercase text-[#A61C1C]">Quy đổi điểm:</span>{' '}
-          Ôn tập đúng <strong>+{POINTS.PRACTICE_CORRECT}đ</strong> • Thi thử đúng <strong>+{POINTS.EXAM_CORRECT}đ/câu</strong> •{' '}
-          PK thắng <strong className="text-[#2E5A36]">+{POINTS.PK_WIN_BONUS}đ (+{POINTS.PK_CORRECT_PER_Q}đ/câu)</strong> •{' '}
-          PK thua <strong className="text-[#A61C1C]">{POINTS.PK_LOSE_PENALTY}đ</strong>
+          {tab === 'coopScore' ? (
+            <>
+              <span className="font-bold uppercase text-[#2E5A36]">Rank Hợp Tác riêng:</span>{' '}
+              Lập đội tối đa <strong>5 người</strong> cùng giải bài • Câu đội đúng <strong>+10đ</strong> • Thưởng chính xác đến <strong>+45đ</strong> • Thưởng đội đông &amp; đóng góp cá nhân!
+            </>
+          ) : (
+            <>
+              <span className="font-bold uppercase text-[#A61C1C]">Quy đổi điểm:</span>{' '}
+              Ôn tập đúng <strong>+{POINTS.PRACTICE_CORRECT}đ</strong> • Thi thử đúng <strong>+{POINTS.EXAM_CORRECT}đ/câu</strong> •{' '}
+              PK thắng <strong className="text-[#2E5A36]">+{POINTS.PK_WIN_BONUS}đ (+{POINTS.PK_CORRECT_PER_Q}đ/câu)</strong> •{' '}
+              PK thua <strong className="text-[#A61C1C]">{POINTS.PK_LOSE_PENALTY}đ</strong>
+            </>
+          )}
         </div>
 
         {/* Danh sách */}
@@ -88,6 +112,8 @@ export default function LeaderboardModal({ currentUser, onClose }) {
               {players.map((p, idx) => {
                 const isMe = currentUser?.uid === p.uid;
                 const tier = getRankTier(p.score);
+                const level = getStudyLevel(p.studySeconds || 0);
+                const pIsAdmin = isAdminUser(p);
                 const rankBadge =
                   idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
 
@@ -104,34 +130,67 @@ export default function LeaderboardModal({ currentUser, onClose }) {
                       <span className="font-display w-8 text-center text-base font-bold text-[#3E4537]">
                         {rankBadge}
                       </span>
-                      {p.photoURL ? (
-                        <img src={p.photoURL} alt={p.displayName} className="h-9 w-9 rounded-lg border border-[#1E3528]" />
-                      ) : (
-                        <div className="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1E3528] text-xs font-bold text-[#FAF7F0]">
-                          {p.displayName?.charAt(0)?.toUpperCase() || 'H'}
-                        </div>
-                      )}
+                      <UserAvatar user={p} size="sm" />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="truncate text-sm font-bold text-[#1F241D]">
                             {p.displayName}
                           </span>
+                          {pIsAdmin && (
+                            <span className="rounded border border-[#1E3528] bg-[#F6CE46] px-1.5 py-0.5 text-[9.5px] font-black text-[#1E3528]">
+                              👑 ADMIN
+                            </span>
+                          )}
                           {isMe && (
                             <span className="rounded bg-[#A61C1C] px-2 py-0.5 text-[10px] font-bold text-[#FAF7F0]">
                               Bạn
                             </span>
                           )}
+                          <span className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${level.color}`}>
+                            Lv.{level.level}
+                          </span>
                           <span className={`rounded border px-2 py-0.5 text-[10px] font-bold ${tier.color}`}>
                             {tier.emoji} {tier.label}
                           </span>
+                          {Number(p.currentStreak) > 0 && (
+                            <span
+                              className="inline-flex items-center gap-0.5 rounded border border-[#D9531E]/40 bg-[#FFF2E5] px-1.5 py-0.5 text-[10px] font-extrabold text-[#C2410C]"
+                              title={`Chuỗi ${p.currentStreak} ngày học liên tiếp`}
+                            >
+                              <Flame className="h-2.5 w-2.5" />
+                              {p.currentStreak}
+                            </span>
+                          )}
                         </div>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-[11px] text-[#5C6352]">
+                        {p.customTitle && (
+                          <div className="mt-0.5 text-[11px] font-extrabold text-[#A61C1C]">
+                            ✦ {p.customTitle}
+                          </div>
+                        )}
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#5C6352]">
                           <span className="inline-flex items-center gap-1">
                             <Clock className="h-3 w-3" /> {formatStudyDuration(p.studySeconds)}
                           </span>
                           <span className="inline-flex items-center gap-1">
                             <Swords className="h-3 w-3" /> {p.pkWins || 0}T - {p.pkLosses || 0}B
                           </span>
+                          {Array.isArray(p.badges) && p.badges.length > 0 && (
+                            <span className="inline-flex items-center gap-1">
+                              {p.badges.slice(0, 5).map((bId) => {
+                                const def = BADGE_DEFINITIONS.find((b) => b.id === bId);
+                                if (!def) return null;
+                                return (
+                                  <span
+                                    key={bId}
+                                    title={`${def.name}: ${def.description}`}
+                                    className="inline-flex h-4 w-4 items-center justify-center rounded border border-[#D5C7A9] bg-[#FAF7F0] text-[10px]"
+                                  >
+                                    {def.icon}
+                                  </span>
+                                );
+                              })}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -142,6 +201,18 @@ export default function LeaderboardModal({ currentUser, onClose }) {
                           <div className="font-display text-lg font-bold text-[#A61C1C]">{p.score || 0} đ</div>
                           <div className="text-[11px] text-[#5C6352]">Tổng điểm</div>
                         </>
+                      ) : tab === 'coopScore' ? (
+                        (() => {
+                          const cTier = getCoopRankTier(p.coopScore || 0);
+                          return (
+                            <>
+                              <div className="font-display text-lg font-bold text-[#2E5A36]">{p.coopScore || 0} đ</div>
+                              <div className="text-[10.5px] font-bold text-[#5C6352]">
+                                {cTier.emoji} {cTier.label} ({p.coopGames || 0} trận)
+                              </div>
+                            </>
+                          );
+                        })()
                       ) : (
                         <>
                           <div className="font-display text-lg font-bold text-[#1E3528]">
