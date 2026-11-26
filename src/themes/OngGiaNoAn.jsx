@@ -1,0 +1,640 @@
+import { memo, useState, useEffect, useMemo } from 'react';
+import { X, Heart, Send, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CatTreeMascot } from './SeasonalDecorations';
+
+const WISHES_STORAGE_KEY = 'ong_gia_no_an_wishes_v2';
+const LIKED_STORAGE_KEY = 'ong_gia_no_an_liked_v2';
+
+// Lời chúc tự nhiên, hài hước chuẩn sinh viên từ các biệt danh vui nhộn (buff sẵn tim)
+const SEED_BOT_WISHES = [
+  {
+    id: 'bot_v2_1',
+    author: 'Ngài Santa',
+    ornament: '🎅',
+    color: '#A61C1C',
+    text: 'Ngài santa chúc các em thi tốt, cố gắng lấy điểm 666 diệt quỷ',
+    hearts: 99,
+    createdAt: 'Đinh ghim đỉnh cây',
+  },
+  {
+    id: 'bot_v2_2',
+    author: 'beau',
+    ornament: '⭐',
+    color: '#D49B27',
+    text: 'xin vía ông già Nô Ân cho con lụi câu nào dính câu đó, vô phòng thi đọc đề không bị sang chấn tâm lý',
+    hearts: 88,
+    createdAt: '2 ngày trước',
+  },
+  {
+    id: 'bot_v2_3',
+    author: 'bí đè',
+    ornament: '🎄',
+    color: '#2E5A36',
+    text: 'ước gì giải tích không giải tán cuộc đời em, qua môn phát em hứa ngoan hết năm luôn',
+    hearts: 82,
+    createdAt: '2 ngày trước',
+  },
+  {
+    id: 'bot_v2_4',
+    author: 'EnthusiasticCorgi367',
+    ornament: '🎁',
+    color: '#A61C1C',
+    text: 'all in đêm cuối trước ngày thi, cầu ông Nô Ân gánh còng lưng pha này chứ con hết cứu nổi rồi',
+    hearts: 76,
+    createdAt: '1 ngày trước',
+  },
+  {
+    id: 'bot_v2_5',
+    author: 'linh dương đầu bò',
+    ornament: '🔔',
+    color: '#4A5D23',
+    text: 'vật lý 1 đừng vật con nữa, cho con 5.0 tròn trĩnh qua môn cũng được con đội ơn suốt đời',
+    hearts: 71,
+    createdAt: '1 ngày trước',
+  },
+  {
+    id: 'bot_v2_6',
+    author: 'mèo mập ngủ gật',
+    ornament: '🧦',
+    color: '#8C2323',
+    text: 'noel người ta có bồ chở đi chơi, tui có đống đề đại cương ôm ngủ ấm quá trời ấm',
+    hearts: 67,
+    createdAt: '16 giờ trước',
+  },
+  {
+    id: 'bot_v2_7',
+    author: 'chúa tể bấm nhầm dấu',
+    ornament: '⛄',
+    color: '#1E3528',
+    text: 'xin chừa cái tật tính nhẩm 2 nhân 3 bằng 5 trong phòng thi, độ con tỉnh táo nha ông Nô Ân ơi',
+    hearts: 63,
+    createdAt: '11 giờ trước',
+  },
+  {
+    id: 'bot_v2_8',
+    author: 'cá mập cạn tiền',
+    ornament: '⭐',
+    color: '#D49B27',
+    text: 'ước không phải đóng tiền học lại môn nào, để dành tiền đi uống trà sữa ăn mừng qua môn',
+    hearts: 58,
+    createdAt: '8 giờ trước',
+  },
+  {
+    id: 'bot_v2_9',
+    author: 'thợ săn điểm D',
+    ornament: '🎄',
+    color: '#2E5A36',
+    text: 'mục tiêu đầu kỳ săn học bổng, mục tiêu cuối kỳ qua môn là cười tươi rói rồi',
+    hearts: 54,
+    createdAt: '5 giờ trước',
+  },
+  {
+    id: 'bot_v2_10',
+    author: 'chim cánh cụt sợ lạnh',
+    ornament: '🎁',
+    color: '#A61C1C',
+    text: 'ai thả tim điều ước này chúc người đó vô phòng thi trúng tủ nguyên đề luôn nha!',
+    hearts: 49,
+    createdAt: '2 giờ trước',
+  },
+];
+
+/**
+ * Tọa độ điểm móc (x%, y%) nằm CHÍNH XÁC trên các cành thông & dây ren của christmas-tree.png (323x506).
+ * Mỗi thẻ có chốt tròn vàng tại đúng (x%, y%) trên tán cây và rủ dây treo thẻ giấy xuống dưới!
+ */
+const TREE_BRANCH_HOOKS = [
+  { x: 51, y: 21 }, // Ngay dưới ngôi sao đỉnh cây (Ngài Santa)
+  { x: 41, y: 31 }, // Dây ren tầng 1 bên trái
+  { x: 60, y: 32 }, // Dây ren tầng 1 bên phải
+  { x: 35, y: 44 }, // Cành tầng 2 trái
+  { x: 51, y: 45 }, // Giữa tán tầng 2
+  { x: 67, y: 45 }, // Cành tầng 2 phải
+  { x: 29, y: 58 }, // Dây ren tầng 3 trái
+  { x: 45, y: 59 }, // Dây ren tầng 3 giữa-trái
+  { x: 61, y: 59 }, // Dây ren tầng 3 giữa-phải
+  { x: 75, y: 60 }, // Dây ren tầng 3 phải
+  { x: 33, y: 71 }, // Tán lá dày tầng 4 trái
+  { x: 51, y: 71 }, // Tán lá dày tầng 4 giữa
+  { x: 69, y: 71 }, // Tán lá dày tầng 4 phải
+];
+
+const ORNAMENT_CHOICES = [
+  { icon: '⭐', color: '#D49B27', label: 'Sao vàng' },
+  { icon: '🎄', color: '#2E5A36', label: 'Cây thông' },
+  { icon: '🎁', color: '#A61C1C', label: 'Hộp quà' },
+  { icon: '🔔', color: '#8C2323', label: 'Chuông đỏ' },
+  { icon: '🧦', color: '#4A5D23', label: 'Tất Noel' },
+  { icon: '⛄', color: '#1E3528', label: 'Người tuyết' },
+];
+
+function loadSavedWishes() {
+  try {
+    const raw = localStorage.getItem(WISHES_STORAGE_KEY);
+    if (!raw) return SEED_BOT_WISHES;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return SEED_BOT_WISHES;
+    const existingIds = new Set(parsed.map((w) => w.id));
+    const missingSeeds = SEED_BOT_WISHES.filter((s) => !existingIds.has(s.id));
+    return [...parsed, ...missingSeeds];
+  } catch {
+    return SEED_BOT_WISHES;
+  }
+}
+
+function loadLikedMap() {
+  try {
+    const raw = localStorage.getItem(LIKED_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function OngGiaNoAn({
+  user,
+  externalOpen = false,
+  onExternalClose,
+  hideFloatingWidget = false,
+  incomingQuickWish = null,
+  onQuickWishConsumed,
+}) {
+  const [open, setOpen] = useState(false);
+  const [wishes, setWishes] = useState(() => loadSavedWishes());
+  const [likedMap, setLikedMap] = useState(() => loadLikedMap());
+  const [selectedWishId, setSelectedWishId] = useState(null);
+  const [heartBurstId, setHeartBurstId] = useState(null);
+
+  const [wishText, setWishText] = useState('');
+  const [authorName, setAuthorName] = useState('');
+  const [pickedOrnament, setPickedOrnament] = useState(ORNAMENT_CHOICES[0]);
+  const [justPosted, setJustPosted] = useState(false);
+
+  useEffect(() => {
+    if (externalOpen) setOpen(true);
+  }, [externalOpen]);
+
+  useEffect(() => {
+    if (user?.displayName && !authorName) {
+      setAuthorName(user.displayName);
+    }
+  }, [user?.displayName]);
+
+  // Nhận điều ước gửi trực tiếp từ Miếu Ông Già Nô Ân trên Trang chủ
+  useEffect(() => {
+    if (!incomingQuickWish?.text) return;
+    const cleanAuthor = authorName.trim() || user?.displayName || 'ẩn danh săn A+';
+    const newWish = {
+      id: `user_${incomingQuickWish.ts || Date.now()}`,
+      author: cleanAuthor,
+      ornament: '🌟',
+      color: '#A61C1C',
+      text: incomingQuickWish.text,
+      hearts: 1,
+      createdAt: 'Vừa treo lên cây',
+    };
+    setWishes((prev) => [newWish, ...prev]);
+    setLikedMap((prev) => ({ ...prev, [newWish.id]: true }));
+    setOpen(true);
+    setSelectedWishId(newWish.id);
+    if (onQuickWishConsumed) onQuickWishConsumed();
+  }, [incomingQuickWish]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [wishes]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify(likedMap));
+    } catch {
+      // Ignore
+    }
+  }, [likedMap]);
+
+  const handleClose = () => {
+    setOpen(false);
+    setSelectedWishId(null);
+    if (onExternalClose) onExternalClose();
+  };
+
+  const totalHearts = useMemo(
+    () => wishes.reduce((sum, w) => sum + (Number(w.hearts) || 0), 0),
+    [wishes]
+  );
+
+  const treeWishes = useMemo(() => wishes.slice(0, TREE_BRANCH_HOOKS.length), [wishes]);
+
+  const selectedWishIndex = useMemo(
+    () => (selectedWishId ? wishes.findIndex((w) => w.id === selectedWishId) : -1),
+    [wishes, selectedWishId]
+  );
+  const selectedWish = selectedWishIndex >= 0 ? wishes[selectedWishIndex] : null;
+
+  const handleToggleHeart = (wishId, e) => {
+    if (e) e.stopPropagation();
+    const alreadyLiked = Boolean(likedMap[wishId]);
+    setLikedMap((prev) => ({ ...prev, [wishId]: !alreadyLiked }));
+    setWishes((prev) =>
+      prev.map((w) =>
+        w.id === wishId ? { ...w, hearts: Math.max(0, (w.hearts || 0) + (alreadyLiked ? -1 : 1)) } : w
+      )
+    );
+    if (!alreadyLiked) {
+      setHeartBurstId(wishId);
+      setTimeout(() => setHeartBurstId((cur) => (cur === wishId ? null : cur)), 650);
+    }
+  };
+
+  const handleSubmitWish = (e) => {
+    e.preventDefault();
+    const cleanText = wishText.trim();
+    if (!cleanText) return;
+    const cleanAuthor = authorName.trim() || user?.displayName || 'ẩn danh săn A+';
+
+    const newWish = {
+      id: `user_${Date.now()}`,
+      author: cleanAuthor,
+      ornament: pickedOrnament.icon,
+      color: pickedOrnament.color,
+      text: cleanText,
+      hearts: 1,
+      createdAt: 'Vừa treo lên cây',
+    };
+
+    setWishes((prev) => [newWish, ...prev]);
+    setLikedMap((prev) => ({ ...prev, [newWish.id]: true }));
+    setWishText('');
+    setJustPosted(true);
+    setSelectedWishId(newWish.id);
+    setTimeout(() => setJustPosted(false), 2600);
+  };
+
+  const handleStepWish = (dir) => {
+    if (selectedWishIndex < 0 || wishes.length === 0) return;
+    const nextIdx = (selectedWishIndex + dir + wishes.length) % wishes.length;
+    setSelectedWishId(wishes[nextIdx].id);
+  };
+
+  return (
+    <>
+      {!hideFloatingWidget && (
+        <div className="mt-8 flex justify-end xl:fixed xl:bottom-5 xl:right-5 xl:z-30 xl:m-0">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="flex items-center gap-2 rounded-2xl border-2 border-[#1E3528] bg-[#A61C1C] px-4 py-3 text-xs font-extrabold uppercase text-[#FAF7F0] shadow-[4px_4px_0px_#1E3528]"
+          >
+            <span>🎅</span>
+            <span>Miếu Ông Già Nô Ân ({wishes.length})</span>
+          </button>
+        </div>
+      )}
+
+      {/* MODAL CÂY NOEL CỦA ÔNG GIÀ NÔ ÂN */}
+      {open && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#142018]/75 p-2 sm:p-4"
+          onClick={handleClose}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="animate-modal-pop relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#F4EFE2] shadow-[8px_8px_0px_#1E3528]"
+          >
+            {/* Header Modal phẳng */}
+            <div className="flex shrink-0 items-center justify-between border-b-2 border-[#1E3528] bg-[#1E3528] px-4 py-3.5 text-[#FAF7F0] sm:px-6">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#FAF7F0]/30 bg-[#A61C1C] text-xl">
+                  🎅
+                </span>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-display text-lg font-bold uppercase tracking-wider sm:text-xl">
+                      Cây Noel Của Ông Già Nô Ân
+                    </h2>
+                    <span className="rounded bg-[#4A5D23] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FAF7F0]">
+                      {wishes.length} điều ước • {totalHearts} tim
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#D5C7A9]">
+                    Bấm vào bất kỳ thẻ điều ước nào móc trên cành thông để phóng to đọc &amp; thả tim!
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleClose}
+                className="rounded-lg border border-[#4A5D23] bg-[#294636] p-1.5 text-[#FAF7F0] transition hover:bg-[#A61C1C]"
+                aria-label="Đóng"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Body 2 cột */}
+            <div className="grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-4 lg:grid-cols-[1.12fr_0.88fr] sm:p-6">
+              {/* CỘT TRÁI: CÂY THÔNG MẮC THẺ ĐIỀU ƯỚC TRỰC TIẾP TRÊN CÀNH */}
+              <div className="relative flex flex-col items-center justify-between rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9]">
+                <div className="mb-1 flex w-full items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#C8B99B] bg-[#EAE1CE] px-2.5 py-1 text-[11px] font-bold text-[#1E3528]">
+                    <Sparkles className="h-3.5 w-3.5 text-[#A61C1C]" />
+                    Bấm vào thẻ mắc trên cành để phóng to
+                  </span>
+                  <span className="text-[11px] font-bold text-[#4A5D23]">Ông Già Nô Ân chứng giám 🎅</span>
+                </div>
+
+                {/* Cả cây VÀ toàn bộ thẻ điều ước nằm chung trong 1 khối animate-tree-wobble -> rung rinh cùng nhau 100%! */}
+                <div className="animate-tree-wobble relative mx-auto my-1 aspect-[323/506] w-full max-w-[345px] select-none">
+                  <img
+                    src="/images/noel/christmas-tree.png"
+                    alt="Cây Noel của Ông Già Nô Ân"
+                    draggable={false}
+                    className="h-full w-full object-contain"
+                  />
+
+                  {/* Các thẻ giấy điều ước có móc kim loại + dây treo mắc thẳng vào cành thông */}
+                  {treeWishes.map((wish, idx) => {
+                    const hook = TREE_BRANCH_HOOKS[idx];
+                    if (!hook) return null;
+                    const isSelected = selectedWishId === wish.id;
+                    const shortName =
+                      wish.author.length > 9 ? `${wish.author.slice(0, 8)}…` : wish.author;
+
+                    return (
+                      <button
+                        key={wish.id}
+                        type="button"
+                        onClick={() => setSelectedWishId(wish.id)}
+                        style={{
+                          left: `${hook.x}%`,
+                          top: `${hook.y}%`,
+                          animationDelay: `${(idx % 5) * 0.5}s`,
+                        }}
+                        title={`${wish.author}: "${wish.text}"`}
+                        className={`animate-ornament-sway group absolute flex cursor-pointer flex-col items-center transition-transform duration-150 hover:z-30 hover:scale-110 focus:z-30 ${
+                          isSelected ? 'z-30 scale-110' : 'z-20'
+                        }`}
+                      >
+                        {/* Đinh ghim vàng móc thẳng trên cành thông */}
+                        <span className="h-2.5 w-2.5 rounded-full border-[1.8px] border-[#1E3528] bg-[#F6CE46] shadow-xs" />
+                        {/* Sợi dây chỉ đỏ treo thẻ */}
+                        <span className="-mt-0.5 h-3 w-[2px] bg-[#8C1D1D]" />
+                        {/* Thẻ giấy điều ước treo đung đưa dưới cành */}
+                        <div
+                          className={`relative -mt-0.5 flex min-w-[64px] max-w-[82px] flex-col items-center rounded-md border-[1.8px] border-[#1E3528] bg-[#FFFDF7] px-1.5 pt-1 pb-1 shadow-[2px_2px_0px_#1E3528] ${
+                            isSelected ? 'ring-2 ring-[#F6CE46]' : ''
+                          }`}
+                        >
+                          {/* Thanh nơ màu trên đầu thẻ giấy */}
+                          <span
+                            style={{ backgroundColor: wish.color || '#A61C1C' }}
+                            className="mb-0.5 h-1.5 w-full rounded-xs"
+                          />
+                          <span className="max-w-full truncate text-[9.5px] leading-tight font-extrabold text-[#1E3528]">
+                            {wish.ornament} {shortName}
+                          </span>
+                          <span className="mt-0.5 inline-flex items-center gap-0.5 rounded-sm bg-[#F8E2E2] px-1 text-[9px] font-extrabold text-[#A61C1C]">
+                            ❤️ {wish.hearts}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Bé mèo đứng canh dưới chân khung cây */}
+                <div className="pointer-events-none absolute bottom-2 left-3 hidden sm:block">
+                  <CatTreeMascot className="w-20" interactive={false} />
+                </div>
+              </div>
+
+              {/* CỘT PHẢI: VIẾT ĐIỀU ƯỚC + DANH SÁCH LỜI CHÚC */}
+              <div className="flex flex-col gap-4">
+                <form
+                  onSubmit={handleSubmitWish}
+                  className="rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9]"
+                >
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-bold uppercase tracking-wide text-[#1E3528]">
+                      Mắc điều ước của con lên cây
+                    </h3>
+                    {justPosted && (
+                      <span className="rounded bg-[#E2EFE4] px-2 py-0.5 text-[11px] font-bold text-[#1E4620]">
+                        Đã móc lên cành! 🎄
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <input
+                      type="text"
+                      maxLength={32}
+                      value={authorName}
+                      onChange={(e) => setAuthorName(e.target.value)}
+                      placeholder="Biệt danh (VD: beau, bí đè, linh dương đầu bò...)"
+                      className="w-full rounded-xl border-2 border-[#C8B99B] bg-white px-3 py-2 text-xs font-semibold text-[#1F241D] outline-none focus:border-[#1E3528]"
+                    />
+
+                    <textarea
+                      rows={3}
+                      maxLength={220}
+                      value={wishText}
+                      onChange={(e) => setWishText(e.target.value)}
+                      placeholder="Viết điều ước lầy lội hoặc lời chúc gửi Ông Già Nô Ân..."
+                      className="w-full resize-none rounded-xl border-2 border-[#C8B99B] bg-white px-3 py-2 text-xs leading-relaxed text-[#1F241D] outline-none focus:border-[#1E3528]"
+                    />
+
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        {ORNAMENT_CHOICES.map((opt) => {
+                          const active = pickedOrnament.icon === opt.icon;
+                          return (
+                            <button
+                              key={opt.icon}
+                              type="button"
+                              onClick={() => setPickedOrnament(opt)}
+                              title={opt.label}
+                              className={`flex h-8 w-8 items-center justify-center rounded-lg border-2 text-sm transition ${
+                                active
+                                  ? 'border-[#1E3528] bg-[#EAE1CE] scale-105'
+                                  : 'border-[#D5C7A9] bg-white hover:border-[#4A5D23]'
+                              }`}
+                            >
+                              {opt.icon}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={!wishText.trim()}
+                        className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] transition hover:bg-[#8B1616] disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Send className="h-3.5 w-3.5" />
+                        Móc lên cây
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                {/* Danh sách toàn bộ lời chúc */}
+                <div className="flex flex-1 flex-col rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9]">
+                  <div className="mb-2.5 flex items-center justify-between border-b border-[#D5C7A9] pb-2">
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#1E3528]">
+                      Lời chúc trên cây ({wishes.length})
+                    </h3>
+                    <span className="text-[11px] font-semibold text-[#5C6352]">Bấm để phóng to</span>
+                  </div>
+
+                  <div className="max-h-[300px] space-y-2 overflow-y-auto pr-1">
+                    {wishes.map((w) => {
+                      const isLiked = Boolean(likedMap[w.id]);
+                      return (
+                        <div
+                          key={w.id}
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setSelectedWishId(w.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setSelectedWishId(w.id);
+                            }
+                          }}
+                          className="group flex cursor-pointer items-start justify-between gap-2.5 rounded-xl border-2 border-[#D5C7A9] bg-white p-3 transition hover:border-[#1E3528] hover:bg-[#FFFDF8]"
+                        >
+                          <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                            <span
+                              style={{ backgroundColor: w.color || '#A61C1C' }}
+                              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#1E3528] text-sm"
+                            >
+                              {w.ornament || '🎁'}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <span className="block truncate text-xs font-extrabold text-[#1E3528]">
+                                {w.author}
+                              </span>
+                              <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#3E4537]">
+                                {w.text}
+                              </p>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={(e) => handleToggleHeart(w.id, e)}
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-xs font-extrabold transition ${
+                              isLiked
+                                ? 'border-[#A61C1C] bg-[#A61C1C] text-[#FAF7F0]'
+                                : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#A61C1C] hover:border-[#A61C1C]'
+                            }`}
+                            title="Thả tim lời chúc này"
+                          >
+                            <Heart className={`h-3.5 w-3.5 ${isLiked ? 'fill-current' : ''}`} />
+                            <span>{w.hearts}</span>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* OVERLAY PHÓNG TO LỜI CHÚC KHI BẤM VÀO THẺ MẮC TRÊN CÂY */}
+            {selectedWish && (
+              <div
+                className="absolute inset-0 z-40 flex items-center justify-center bg-[#142018]/65 p-4"
+                onClick={() => setSelectedWishId(null)}
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="animate-modal-pop relative w-full max-w-md rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-6 shadow-[8px_8px_0px_#1E3528]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedWishId(null)}
+                    className="absolute top-3.5 right-3.5 rounded-lg border border-[#C8B99B] bg-[#EAE1CE] p-1 text-[#1E3528] transition hover:bg-[#A61C1C] hover:text-[#FAF7F0]"
+                    aria-label="Đóng thẻ điều ước"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+
+                  <div className="flex items-center gap-3">
+                    <span
+                      style={{ backgroundColor: selectedWish.color || '#A61C1C' }}
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-[#1E3528] text-2xl shadow-[3px_3px_0px_#1E3528]"
+                    >
+                      {selectedWish.ornament || '🎁'}
+                    </span>
+                    <div>
+                      <span className="inline-block rounded bg-[#EAE1CE] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#A61C1C]">
+                        Thẻ treo trên Cây Nô Ân
+                      </span>
+                      <h4 className="font-display mt-0.5 text-lg font-bold text-[#1E3528]">
+                        {selectedWish.author}
+                      </h4>
+                      <span className="text-[11px] text-[#5C6352]">{selectedWish.createdAt || 'Mùa Noel này'}</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 rounded-xl border-2 border-dashed border-[#C8B99B] bg-[#FFFDF8] p-4">
+                    <p className="text-base leading-relaxed font-medium text-[#1F241D]">
+                      “{selectedWish.text}”
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleStepWish(-1)}
+                        className="rounded-lg border-2 border-[#1E3528] bg-[#F4EFE2] p-2 text-[#1E3528] transition hover:bg-[#EAE1CE]"
+                        title="Điều ước trước"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleStepWish(1)}
+                        className="rounded-lg border-2 border-[#1E3528] bg-[#F4EFE2] p-2 text-[#1E3528] transition hover:bg-[#EAE1CE]"
+                        title="Điều ước tiếp theo"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleToggleHeart(selectedWish.id, e)}
+                      className={`relative inline-flex items-center gap-2 rounded-xl border-2 border-[#1E3528] px-5 py-2.5 text-sm font-extrabold shadow-[3px_3px_0px_#1E3528] transition active:translate-y-0.5 ${
+                        likedMap[selectedWish.id]
+                          ? 'bg-[#A61C1C] text-[#FAF7F0]'
+                          : 'bg-[#EAE1CE] text-[#A61C1C] hover:bg-[#F8E2E2]'
+                      }`}
+                    >
+                      <Heart
+                        className={`h-5 w-5 ${likedMap[selectedWish.id] ? 'fill-current' : ''} ${
+                          heartBurstId === selectedWish.id ? 'animate-heart-pop' : ''
+                        }`}
+                      />
+                      <span>{selectedWish.hearts} tim</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default memo(OngGiaNoAn);

@@ -35,7 +35,14 @@ import {
 import QuestionCard from './components/QuestionCard';
 import TheoryCard from './components/TheoryCard';
 import MieuOngAn from './components/MieuOngAn';
+import { isEventActive } from './themes/seasonalConfig';
+import {
+  SeasonalHeaderBanner,
+  SeasonalBackground,
+} from './themes/SeasonalDecorations';
+import NoelHomeStage from './themes/NoelHomeStage';
 
+const OngGiaNoAn = lazy(() => import('./themes/OngGiaNoAn'));
 const AuthNameModal = lazy(() => import('./components/AuthNameModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
 const PkBattleModal = lazy(() => import('./components/PkBattleModal'));
@@ -162,6 +169,9 @@ export default function App() {
   const [initialPkCode, setInitialPkCode] = useState('');
   const [showPvpModal, setShowPvpModal] = useState(false);
   const [initialPvpCode, setInitialPvpCode] = useState('');
+  const [openNoAnModal, setOpenNoAnModal] = useState(false);
+  const [quickWishPayload, setQuickWishPayload] = useState(null);
+  const isNoelMode = isEventActive('noel');
 
   const deepLinkCheckedRef = useRef(false);
 
@@ -539,7 +549,13 @@ export default function App() {
   const currentQuote = INSPIRATION_QUOTES[quoteIdx] || INSPIRATION_QUOTES[0];
 
   return (
-    <div className="min-h-screen bg-[#F4EFE2] text-[#1F241D]">
+    <div className="relative min-h-screen bg-[#F4EFE2] text-[#1F241D]">
+      {/* Nền trang trí theo sự kiện (tách riêng trong src/themes/) */}
+      <SeasonalBackground />
+
+      {/* Banner sự kiện lớn phía trên thanh điều hướng (giống 100% thiết kế mẫu) */}
+      <SeasonalHeaderBanner onOpenShrine={() => setOpenNoAnModal(true)} />
+
       {/* Top Header — Nền Kem Giấy phẳng, viền Xanh Rêu Cộng, nhấn Đỏ Gạch */}
       <header className="sticky top-0 z-40 border-b-2 border-[#1E3528] bg-[#FAF7F0]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -674,9 +690,37 @@ export default function App() {
         </div>
       </header>
 
-      {/* TRANG CHỦ: CÂU TRUYỀN CẢM HỨNG ĐỘNG & LƯỚI CHỌN MÔN HỌC */}
+      {/* TRANG CHỦ: HỖ TRỢ GIAO DIỆN SỰ KIỆN TÁCH RIÊNG (NOEL 3 CỘT CHUẨN MẪU) HOẶC MẶC ĐỊNH */}
       {!selectedSubjectId ? (
-        <main key="home-view" className="animate-view-enter mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+        isNoelMode ? (
+          <>
+            <NoelHomeStage
+              subjects={SUBJECTS}
+              subjectStyles={SUBJECT_STYLES}
+              exams={exams}
+              progress={progress}
+              currentQuote={currentQuote}
+              quoteIdx={quoteIdx}
+              quoteFadingOut={quoteFadingOut}
+              quotesCount={INSPIRATION_QUOTES.length}
+              onSwitchQuote={switchQuoteTo}
+              onOpenSubject={handleOpenSubject}
+              onOpenShrine={() => setOpenNoAnModal(true)}
+              onSubmitQuickWish={(text) => setQuickWishPayload({ text, ts: Date.now() })}
+            />
+            <Suspense fallback={null}>
+              <OngGiaNoAn
+                user={user}
+                hideFloatingWidget
+                externalOpen={openNoAnModal}
+                onExternalClose={() => setOpenNoAnModal(false)}
+                incomingQuickWish={quickWishPayload}
+                onQuickWishConsumed={() => setQuickWishPayload(null)}
+              />
+            </Suspense>
+          </>
+        ) : (
+        <main key="home-view" className="animate-view-enter relative z-10 mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
           {/* Khung chữ truyền cảm hứng động mượt mà */}
           <div className="mb-10 flex flex-col items-center text-center">
             <div className="mb-3 flex items-center gap-2.5">
@@ -783,9 +827,9 @@ export default function App() {
             })}
           </div>
 
-          {/* Easter egg Miếu ông Ân */}
           <MieuOngAn />
         </main>
+        )
       ) : (
         /* MÀN HÌNH CHI TIẾT MÔN HỌC — Hiệu ứng chuyển cảnh mượt khi mở từng môn */
         <main
