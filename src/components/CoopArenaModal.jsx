@@ -117,7 +117,7 @@ export default function CoopArenaModal({
     const id = setInterval(() => {
       const curr = roomRef.current;
       if (!curr || curr.status !== 'playing') return;
-      const unsolved = (curr.questions || []).filter((q) => !curr.teamAnswers?.[q.idx]?.isCorrect);
+      const unsolved = (curr.questions || []).filter((q) => !curr.teamAnswers?.[q.idx]);
       if (unsolved.length === 0) return;
 
       const bot = bots[Math.floor(Math.random() * bots.length)];
@@ -244,7 +244,7 @@ export default function CoopArenaModal({
   const handleAnswerOption = async (optKey) => {
     if (!room || room.status !== 'playing' || !user) return;
     const q = room.questions?.[activeQIdx];
-    if (!q) return;
+    if (!q || room.teamAnswers?.[q.idx]) return;
     await submitCoopAnswer({
       roomCode: room.code,
       isCloud: room.isCloud,
@@ -689,10 +689,10 @@ export default function CoopArenaModal({
                   ) : currentTeamAns && !currentTeamAns.isCorrect ? (
                     <span className="inline-flex items-center gap-1 rounded-md border border-[#A61C1C] bg-[#F8E2E2] px-2.5 py-0.5 text-xs font-extrabold text-[#A61C1C]">
                       <XCircle className="h-3.5 w-3.5" />
-                      {currentTeamAns.solvedByName} chọn nhầm — Cả đội có thể giải lại câu này!
+                      🔒 {currentTeamAns.solvedByName} chọn sai (Đáp án đúng: {currentQuestion.answer}) — Đã khóa câu này!
                     </span>
                   ) : (
-                    <span className="text-[11px] font-semibold text-[#5C6352]">Chưa có thành viên nào giải</span>
+                    <span className="text-[11px] font-semibold text-[#5C6352]">Chưa có thành viên nào giải (Chọn 1 lần là khóa)</span>
                   )}
                 </div>
 
@@ -719,21 +719,24 @@ export default function CoopArenaModal({
                   {(currentQuestion.options || []).map((opt, idx) => {
                     const key = opt.key || String.fromCharCode(65 + idx);
                     const text = typeof opt === 'string' ? opt : opt.text;
-                    const isSolvedRight = currentTeamAns?.isCorrect && currentTeamAns.selected === key;
-                    const isWrongTry = currentTeamAns && !currentTeamAns.isCorrect && currentTeamAns.selected === key;
+                    const isLocked = Boolean(currentTeamAns);
+                    const isSolvedRight = isLocked && key === currentQuestion.answer;
+                    const isWrongTry = isLocked && !currentTeamAns.isCorrect && currentTeamAns.selected === key;
 
                     return (
                       <button
                         key={key}
                         type="button"
-                        disabled={Boolean(currentTeamAns?.isCorrect)}
+                        disabled={isLocked}
                         onClick={() => handleAnswerOption(key)}
                         className={`flex items-start gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-left text-xs font-bold transition ${
                           isSolvedRight
                             ? 'border-[#2E5A36] bg-[#E5ECD8] text-[#1E3528]'
                             : isWrongTry
                               ? 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C]'
-                              : 'border-[#D5C7A9] bg-white text-[#1F241D] hover:border-[#1E3528] hover:bg-[#F4EFE2]'
+                              : isLocked
+                                ? 'cursor-not-allowed border-[#D5C7A9] bg-[#F4EFE2]/50 text-[#7A806E] opacity-65'
+                                : 'border-[#D5C7A9] bg-white text-[#1F241D] hover:border-[#1E3528] hover:bg-[#F4EFE2]'
                         }`}
                       >
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#1E3528] bg-[#EAE1CE] text-xs font-black text-[#1E3528]">

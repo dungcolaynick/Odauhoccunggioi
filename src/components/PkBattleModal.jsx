@@ -391,10 +391,11 @@ export default function PkBattleModal({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Chọn/đổi đáp án tự do (KHÔNG lộ đúng/sai cho đến khi kết thúc trận!)
+  // Chọn 1 lần duy nhất -> khóa ngay lập tức (không cho chọn lại!)
   const handleChooseOption = async (q, key) => {
     if (!room || room[myRole]?.finished) return;
-    const nextAnswers = { ...myAnswers, [q.id]: key };
+    if (myAnswersRef.current[q.id]) return;
+    const nextAnswers = { ...myAnswersRef.current, [q.id]: key };
     setMyAnswers(nextAnswers);
     myAnswersRef.current = nextAnswers;
 
@@ -758,7 +759,7 @@ export default function PkBattleModal({
                             </span>
                             {chosen && (
                               <span className="rounded bg-[#EAE1CE] px-2.5 py-0.5 text-xs font-bold text-[#1E3528]">
-                                Đã chọn: {chosen}
+                                🔒 Đã chốt: {chosen}
                               </span>
                             )}
                           </div>
@@ -773,15 +774,19 @@ export default function PkBattleModal({
                             {q.options.map((optText, optIdx) => {
                               const { key, label } = parseOption(optText, optIdx);
                               const isSelected = chosen === key;
+                              const isLocked = Boolean(chosen);
                               return (
                                 <button
                                   key={key}
                                   type="button"
+                                  disabled={isLocked}
                                   onClick={() => handleChooseOption(q, key)}
                                   className={`flex items-start gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-sm transition ${
                                     isSelected
                                       ? 'border-[#1E3528] bg-[#EAE1CE] font-semibold text-[#1E3528]'
-                                      : 'border-[#D5C7A9] bg-[#F4EFE2]/70 text-[#1F241D] hover:border-[#4A5D23] hover:bg-[#EAE1CE]/60'
+                                      : isLocked
+                                        ? 'cursor-not-allowed border-[#D5C7A9] bg-[#F4EFE2]/40 text-[#6A705E] opacity-65'
+                                        : 'border-[#D5C7A9] bg-[#F4EFE2]/70 text-[#1F241D] hover:border-[#4A5D23] hover:bg-[#EAE1CE]/60'
                                   }`}
                                 >
                                   <span

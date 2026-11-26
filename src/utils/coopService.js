@@ -308,7 +308,8 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
   const applyAnswer = (room) => {
     if (!room || room.status !== 'playing') return null;
     const prevAns = room.teamAnswers?.[questionIdx];
-    if (prevAns?.isCorrect) return null;
+    // Đã chọn (dù đúng hay sai) là khóa cứng ngay lập tức, không cho chọn lại!
+    if (prevAns) return null;
 
     const nextAnswers = {
       ...(room.teamAnswers || {}),
@@ -317,7 +318,7 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
         isCorrect,
         solvedByUid: userId,
         solvedByName: userName,
-        attempts: (prevAns?.attempts || 0) + 1,
+        attempts: 1,
         answeredAt: Date.now(),
       },
     };
@@ -334,14 +335,14 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
     }
 
     const totalQ = (room.questions || []).length;
-    const allSolved = totalQ > 0 && Object.values(nextAnswers).filter((a) => a?.isCorrect).length >= totalQ;
+    const allAnswered = totalQ > 0 && Object.keys(nextAnswers).length >= totalQ;
 
     return normalizeRoom({
       ...room,
       teamAnswers: nextAnswers,
       players: nextPlayers,
-      status: allSolved ? 'finished' : room.status,
-      finishedAt: allSolved ? Date.now() : room.finishedAt,
+      status: allAnswered ? 'finished' : room.status,
+      finishedAt: allAnswered ? Date.now() : room.finishedAt,
     });
   };
 

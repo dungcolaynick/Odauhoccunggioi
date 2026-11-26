@@ -317,10 +317,11 @@ export default function PvpArenaModal({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Chọn/đổi đáp án tự do (KHÔNG lộ đúng/sai trong lúc làm!)
+  // Chọn 1 lần duy nhất -> khóa ngay lập tức (không cho chọn lại!)
   const handleSelectOption = async (q, key) => {
     if (!user || !room || myPlayer?.finished) return;
-    const nextAnswers = { ...myAnswers, [q.id]: key };
+    if (myAnswersRef.current[q.id]) return;
+    const nextAnswers = { ...myAnswersRef.current, [q.id]: key };
     setMyAnswers(nextAnswers);
     myAnswersRef.current = nextAnswers;
 
@@ -723,15 +724,19 @@ export default function PvpArenaModal({
                             {q.options.map((optText, optIdx) => {
                               const { key, label } = parseOption(optText, optIdx);
                               const isSelected = chosen === key;
+                              const isLocked = Boolean(chosen);
                               return (
                                 <button
                                   key={key}
                                   type="button"
+                                  disabled={isLocked}
                                   onClick={() => handleSelectOption(q, key)}
                                   className={`flex items-start gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-sm transition ${
                                     isSelected
                                       ? 'border-[#1E3528] bg-[#EAE1CE] font-semibold text-[#1E3528]'
-                                      : 'border-[#D5C7A9] bg-[#F4EFE2]/70 text-[#1F241D] hover:border-[#4A5D23] hover:bg-[#EAE1CE]/60'
+                                      : isLocked
+                                        ? 'cursor-not-allowed border-[#D5C7A9] bg-[#F4EFE2]/40 text-[#6A705E] opacity-65'
+                                        : 'border-[#D5C7A9] bg-[#F4EFE2]/70 text-[#1F241D] hover:border-[#4A5D23] hover:bg-[#EAE1CE]/60'
                                   }`}
                                 >
                                   <span
