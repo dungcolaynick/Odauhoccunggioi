@@ -41,6 +41,11 @@ import {
 } from '../utils/rankSystem';
 import { subscribeNoelWishes, deleteNoelWishAsAdmin } from '../utils/noelWishService';
 import { subscribeGuestVisitorsForAdmin } from '../utils/visitorService';
+import {
+  subscribeQuestionReportsForAdmin,
+  updateQuestionReportStatusAsAdmin,
+  deleteQuestionReportAsAdmin,
+} from '../utils/questionReportService';
 import UserAvatar from './UserAvatar';
 
 // Nén ảnh avatar tải lên về 128x128 JPEG nhẹ (<15KB) để đồng bộ nhanh lên Firestore
@@ -97,6 +102,7 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
   const [error, setError] = useState('');
   const fileInputRef = useRef(null);
   const [adminGuests, setAdminGuests] = useState([]);
+  const [adminReports, setAdminReports] = useState([]);
 
   // Dữ liệu quản trị riêng cho Admin
   const [adminUsers, setAdminUsers] = useState([]);
@@ -109,10 +115,12 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
     const unsubUsers = subscribeAllUsersForAdmin(setAdminUsers);
     const unsubGuests = subscribeGuestVisitorsForAdmin(setAdminGuests);
     const unsubWishes = subscribeNoelWishes(setAdminWishes);
+    const unsubReports = subscribeQuestionReportsForAdmin(setAdminReports);
     return () => {
       if (unsubUsers) unsubUsers();
       if (unsubGuests) unsubGuests();
       if (unsubWishes) unsubWishes();
+      if (unsubReports) unsubReports();
     };
   }, [isAdmin, activeTab]);
 
@@ -848,6 +856,15 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
                   >
                     Lời chúc ({adminWishes.length})
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setAdminSubTab('reports')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                      adminSubTab === 'reports' ? 'bg-[#D9821E] text-[#FAF7F0]' : 'text-[#1E3528]'
+                    }`}
+                  >
+                    Báo lỗi đề ({adminReports.filter((r) => r.status !== 'resolved').length})
+                  </button>
                 </div>
 
                 {adminSubTab === 'users' && (
@@ -1001,6 +1018,79 @@ export default function AuthNameModal({ user, pendingActionLabel = '', initialTa
                             </div>
                             <div className={isOnline ? 'font-bold text-[#2E5A36]' : 'text-[#5C6352]'}>
                               {isOnline ? '● Đang online' : lastSeenText}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              )}
+
+              {/* Danh sách Báo lỗi câu hỏi từ cộng đồng */}
+              {adminSubTab === 'reports' && (
+                <div className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
+                  {adminReports.length === 0 ? (
+                    <div className="rounded-xl border-2 border-dashed border-[#C8B99B] bg-[#F4EFE2] py-8 text-center text-xs text-[#5C6352]">
+                      Chưa có báo lỗi câu hỏi nào từ sinh viên.
+                    </div>
+                  ) : (
+                    adminReports.map((rep) => {
+                      const isResolved = rep.status === 'resolved';
+                      return (
+                        <div
+                          key={rep.id}
+                          className={`rounded-xl border-2 p-3 ${
+                            isResolved ? 'border-[#B8C79C] bg-[#F4F8EC] opacity-80' : 'border-[#D5C7A9] bg-white'
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="rounded bg-[#1E3528] px-1.5 py-0.5 text-[10px] font-extrabold text-[#FAF7F0]">
+                                  Câu {rep.questionNumber}
+                                </span>
+                                <span className="rounded bg-[#F8E2E2] px-1.5 py-0.5 text-[10px] font-extrabold text-[#A61C1C]">
+                                  {rep.reason}
+                                </span>
+                                {isResolved && (
+                                  <span className="rounded bg-[#E5ECD8] px-1.5 py-0.5 text-[10px] font-extrabold text-[#2E5A36]">
+                                    ✓ Đã sửa
+                                  </span>
+                                )}
+                              </div>
+                              <div className="mt-1 text-[11px] font-bold text-[#1E3528]">
+                                {rep.subjectName} • {rep.examTitle}
+                              </div>
+                              {rep.detail && (
+                                <p className="mt-1 text-xs font-semibold text-[#A61C1C]">“{rep.detail}”</p>
+                              )}
+                              {rep.questionSnippet && (
+                                <p className="mt-1 line-clamp-2 text-[10.5px] text-[#5C6352]">{rep.questionSnippet}</p>
+                              )}
+                              <div className="mt-1 text-[10px] text-[#7A806E]">
+                                Báo bởi: <strong>{rep.reporterName}</strong> • {formatLastSeen(rep.createdAt)}
+                              </div>
+                            </div>
+
+                            <div className="flex shrink-0 items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateQuestionReportStatusAsAdmin(rep.id, isResolved ? 'open' : 'resolved')
+                                }
+                                className="rounded-md border border-[#2E5A36] bg-[#E5ECD8] px-2 py-1 text-[10px] font-extrabold text-[#2E5A36] hover:bg-[#2E5A36] hover:text-[#FAF7F0]"
+                              >
+                                {isResolved ? 'Mở lại' : 'Đã sửa ✓'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteQuestionReportAsAdmin(rep.id)}
+                                className="rounded-md border border-[#A61C1C] bg-[#F8E2E2] p-1 text-[#A61C1C] hover:bg-[#A61C1C] hover:text-[#FAF7F0]"
+                                title="Xóa báo lỗi này"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
                             </div>
                           </div>
                         </div>

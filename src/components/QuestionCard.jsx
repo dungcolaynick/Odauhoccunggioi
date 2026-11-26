@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronUp,
   RotateCcw,
+  Flag,
 } from 'lucide-react';
 import MathText from './MathText';
 import { parseOption } from '../utils/examLoader';
@@ -23,6 +24,7 @@ function QuestionCard({
   onClearAnswer,
   onMarkEssay,
   onToggleFlag,
+  onReportQuestion,
 }) {
   const [showHint, setShowHint] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
@@ -142,6 +144,17 @@ function QuestionCard({
             <Bookmark className={`h-3.5 w-3.5 ${isFlagged ? 'fill-current' : ''}`} />
             <span>{isFlagged ? 'Cần ôn lại' : 'Đánh dấu'}</span>
           </button>
+          {onReportQuestion && (
+            <button
+              type="button"
+              onClick={() => onReportQuestion(question)}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#D5C7A9] bg-[#F4EFE2] px-2 py-1 text-xs font-semibold text-[#5C6352] transition hover:border-[#A61C1C] hover:bg-[#F8E2E2] hover:text-[#A61C1C]"
+              title="Báo lỗi sai đáp án hoặc lỗi công thức cho Admin"
+            >
+              <Flag className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Báo lỗi</span>
+            </button>
+          )}
         </div>
       </div>
 

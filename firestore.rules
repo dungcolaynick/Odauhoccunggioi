@@ -132,6 +132,14 @@ service cloud.firestore {
         && request.resource.data.lastSeenAt is number;
     }
 
+    // 7. Báo lỗi câu hỏi từ cộng đồng (Mọi người gửi được, chỉ Admin đọc & xử lý)
+    match /question_reports/{reportId} {
+      allow create: if request.resource.data.reason is string
+        && request.resource.data.questionNumber is number;
+
+      allow read, update, delete: if isAdmin();
+    }
+
     // Chặn toàn bộ các collection lạ khác
     match /{document=**} {
       allow read, write: if false;

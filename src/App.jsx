@@ -44,6 +44,7 @@ import {
   isAdminUser,
 } from './utils/rankSystem';
 import { trackAnonymousVisit } from './utils/visitorService';
+import { REPORT_REASONS, submitQuestionReport } from './utils/questionReportService';
 import QuestionCard from './components/QuestionCard';
 import TheoryCard from './components/TheoryCard';
 import MieuOngAn from './components/MieuOngAn';
@@ -195,6 +196,11 @@ export default function App() {
   const [streakShopInitialTab, setStreakShopInitialTab] = useState('streak');
   const [showExamConfirmModal, setShowExamConfirmModal] = useState(false);
   const [editingRoom, setEditingRoom] = useState(false);
+  const [reportingQuestion, setReportingQuestion] = useState(null);
+  const [reportReason, setReportReason] = useState('Sai đáp án');
+  const [reportDetail, setReportDetail] = useState('');
+  const [reportSending, setReportSending] = useState(false);
+  const [reportSuccess, setReportSuccess] = useState(false);
   const [vipExam, setVipExam] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     try {
@@ -670,6 +676,39 @@ export default function App() {
       },
     }));
   }, []);
+
+  const handleOpenReportQuestion = useCallback((question) => {
+    setReportingQuestion(question);
+    setReportReason('Sai đáp án');
+    setReportDetail('');
+    setReportSuccess(false);
+  }, []);
+
+  const handleSubmitQuestionReport = async (e) => {
+    e.preventDefault();
+    if (!reportingQuestion || reportSending) return;
+    setReportSending(true);
+    try {
+      await submitQuestionReport({
+        subjectName: activeSubject?.name || '',
+        examTitle: activeExam?.title || '',
+        questionNumber: reportingQuestion.number,
+        questionUid: reportingQuestion.uid,
+        questionSnippet: reportingQuestion.question || '',
+        reason: reportReason,
+        detail: reportDetail,
+        reporterName: user?.displayName || 'Khách ẩn danh',
+        reporterEmail: user?.email || '',
+      });
+      setReportSuccess(true);
+      setTimeout(() => {
+        setReportingQuestion(null);
+        setReportSuccess(false);
+      }, 1400);
+    } finally {
+      setReportSending(false);
+    }
+  };
 
   const handleResetCurrentExam = () => {
     if (!activeExam) return;
@@ -1421,6 +1460,7 @@ export default function App() {
                       onClearAnswer={handleClearAnswer}
                       onMarkEssay={handleMarkEssay}
                       onToggleFlag={handleToggleFlag}
+                      onReportQuestion={handleOpenReportQuestion}
                     />
                   ))
                 )}
@@ -1607,6 +1647,91 @@ export default function App() {
           )}
           </main>
         </>
+      )}
+
+      {/* Hộp thoại Báo lỗi câu hỏi (Report Question) */}
+      {reportingQuestion && (
+        <div
+          className="fixed inset-0 z-[75] flex items-center justify-center bg-[#1E3528]/70 p-4 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setReportingQuestion(null);
+          }}
+        >
+          <div className="animate-modal-pop w-full max-w-md overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] shadow-[6px_6px_0px_#1E3528]">
+            <div className="border-b-2 border-[#1E3528] bg-[#A61C1C] px-5 py-3.5 text-[#FAF7F0]">
+              <h3 className="font-display text-lg font-bold uppercase tracking-wider">
+                Báo Lỗi Câu {reportingQuestion.number}
+              </h3>
+              <p className="truncate text-[11px] text-[#F4EFE2]">
+                {activeSubject?.name} • {activeExam?.title}
+              </p>
+            </div>
+
+            {reportSuccess ? (
+              <div className="p-6 text-center">
+                <div className="text-3xl">✅</div>
+                <p className="mt-2 text-sm font-extrabold text-[#2E5A36]">
+                  Đã gửi báo lỗi tới Admin! Cảm ơn bạn đã góp phần làm sạch ngân hàng đề.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmitQuestionReport} className="space-y-3.5 p-5">
+                <div>
+                  <label className="mb-1.5 block text-xs font-extrabold uppercase text-[#1E3528]">
+                    Loại lỗi gặp phải
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {REPORT_REASONS.map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setReportReason(r)}
+                        className={`rounded-lg border-2 px-3 py-1.5 text-xs font-bold transition ${
+                          reportReason === r
+                            ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
+                            : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#1E3528] hover:border-[#1E3528]'
+                        }`}
+                      >
+                        {r}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-extrabold uppercase text-[#1E3528]">
+                    Mô tả chi tiết (không bắt buộc)
+                  </label>
+                  <textarea
+                    rows={3}
+                    maxLength={300}
+                    value={reportDetail}
+                    onChange={(e) => setReportDetail(e.target.value)}
+                    placeholder="Ví dụ: Đáp án đúng phải là B vì dấu trừ ở bước tích phân..."
+                    className="w-full rounded-xl border-2 border-[#C8B99B] bg-white px-3 py-2 text-xs text-[#1F241D] outline-none focus:border-[#1E3528]"
+                  />
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setReportingQuestion(null)}
+                    className="rounded-xl border-2 border-[#D5C7A9] bg-[#EAE1CE] px-4 py-2 text-xs font-extrabold text-[#1E3528]"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={reportSending}
+                    className="rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-5 py-2 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] transition hover:bg-[#8E1616] disabled:opacity-60"
+                  >
+                    {reportSending ? 'Đang gửi...' : 'Gửi báo lỗi'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
       )}
 
       {/* Hộp thoại xác nhận "Vào thi?" trước khi bắt đầu chế độ Thi thử */}
