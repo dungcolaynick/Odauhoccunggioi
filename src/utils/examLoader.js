@@ -65,6 +65,9 @@ function formatFileGroupLabel(fileName) {
   if (/^de_tri_rieng_vecto_rieng_cheo_hoa$/i.test(base)) {
     return 'Bài Trị riêng, véc-tơ riêng & Chéo hóa';
   }
+  if (/^de_anh_xa_tuyen_tinh$/i.test(base)) {
+    return 'Bài Ánh xạ tuyến tính';
+  }
   const simple = base.replace(/^de_/i, '').replace(/_/g, ' ');
   return `Đề ${simple}`;
 }

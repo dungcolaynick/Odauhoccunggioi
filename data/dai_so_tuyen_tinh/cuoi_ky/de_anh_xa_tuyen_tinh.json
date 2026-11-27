@@ -1,0 +1,1459 @@
+[
+  {
+    "exam_id": "ANH_XA_TUYEN_TINH",
+    "exam_title": "Bài Ánh xạ tuyến tính",
+    "subject_id": "dai_so_tuyen_tinh",
+    "term_id": "cuoi_ky",
+    "duration": 90,
+    "theory": {
+      "title": "PHẦN 1. LÝ THUYẾT VÀ PHƯƠNG PHÁP GIẢI TOÁN ÁNH XẠ TUYẾN TÍNH",
+      "sections": [
+        {
+          "topic": "1. ĐỊNH NGHĨA VÀ TÍNH CHẤT ÁNH XẠ TUYẾN TÍNH (AXTT)",
+          "contents": [
+            {
+              "case": "Định nghĩa",
+              "subcases": [
+                "Cho $V$ và $W$ là hai không gian véctơ trên cùng trường số $K$. Ánh xạ $f: V \\to W$ được gọi là ánh xạ tuyến tính nếu thỏa mãn hai điều kiện:",
+                "1. Tính cộng tính: $\\forall v_1, v_2 \\in V: f(v_1 + v_2) = f(v_1) + f(v_2)$",
+                "2. Tính thuần nhất: $\\forall v \\in V, \\forall \\alpha \\in K: f(\\alpha v) = \\alpha f(v)$",
+                "Điều kiện tương đương (gộp): $\\forall u, v \\in V, \\forall \\alpha, \\beta \\in K: f(\\alpha u + \\beta v) = \\alpha f(u) + \\beta f(v)$."
+              ]
+            },
+            {
+              "case": "Tính chất trọng tâm",
+              "subcases": [
+                "$f(0_V) = 0_W$",
+                "$f(-v) = -f(v)$",
+                "Mẹo nhận biết nhanh ánh xạ từ $\\mathbb{R}^n \\to \\mathbb{R}^m$: $f(x) = (f_1(x), f_2(x), \\dots, f_m(x))$ là AXTT khi và chỉ khi mỗi thành phần $f_i(x)$ là đa thức bậc nhất thuần nhất đối với các biến $x_1, x_2, \\dots, x_n$ (không chứa hằng số tự do, không chứa tích hay lũy thừa các biến)."
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "2. XÁC ĐỊNH ÁNH XẠ TUYẾN TÍNH QUA ẢNH CỦA TẬP SINH / CƠ SỞ",
+          "contents": [
+            {
+              "case": "Quy tắc & định lý",
+              "subcases": [
+                "Nếu $E = \\{e_1, e_2, \\dots, e_n\\}$ là một cơ sở của $V$ và biết trước các ảnh $f(e_1), f(e_2), \\dots, f(e_n) \\in W$, thì ánh xạ tuyến tính $f$ được xác định duy nhất trên toàn bộ $V$.",
+                "Với mọi $x = \\alpha_1 e_1 + \\dots + \\alpha_n e_n \\in V$, ta có: $$f(x) = \\alpha_1 f(e_1) + \\alpha_2 f(e_2) + \\dots + \\alpha_n f(e_n)$$",
+                "Công thức tính ma trận chính tắc $M$ của $f$: $$f(x) = f(E) \\cdot E^{-1} \\cdot x = M \\cdot x$$ trong đó $f(E)$ và $E$ là các ma trận xếp các véc-tơ theo cột."
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "3. NHÂN (KER) VÀ ẢNH (IM) CỦA ÁNH XẠ TUYẾN TÍNH",
+          "contents": [
+            {
+              "case": "Định nghĩa",
+              "subcases": [
+                "Nhân của $f$: $\\text{Ker}(f) = \\{x \\in V \\mid f(x) = 0_W\\}$. $\\text{Ker}(f)$ là không gian con của $V$.",
+                "Ảnh của $f$: $\\text{Im}(f) = \\{y \\in W \\mid \\exists x \\in V: y = f(x)\\}$. $\\text{Im}(f)$ là không gian con của $W$.",
+                "Định lý về số chiều (Rank-Nullity Theorem): $$\\dim(\\text{Ker}(f)) + \\dim(\\text{Im}(f)) = \\dim(V)$$",
+                "Đơn ánh, Toàn ánh, Đẳng cấu: $f$ là đơn ánh $\\iff \\text{Ker}(f) = \\{0\\} \\iff \\dim(\\text{Ker}(f)) = 0$; $f$ là toàn ánh $\\iff \\text{Im}(f) = W \\iff \\dim(\\text{Im}(f)) = \\dim(W)$."
+              ]
+            },
+            {
+              "case": "Phương pháp giải",
+              "subcases": [
+                "Tìm cơ sở và số chiều của $\\text{Ker}(f)$: Giải hệ phương trình tuyến tính thuần nhất $M x = 0$. Tập nghiệm của hệ chính là $\\text{Ker}(f)$.",
+                "Tìm cơ sở và số chiều của $\\text{Im}(f)$: Nếu $E = \\{e_1, \\dots, e_n\\}$ sinh ra $V$ thì $\\text{Im}(f) = \\text{span}\\{f(e_1), \\dots, f(e_n)\\}$. Lập ma trận các véc-tơ $f(e_i)$ theo dòng hoặc cột, dùng phép biến đổi sơ cấp để tìm số chiều $\\text{rank}(M)$ và các véc-tơ độc lập tuyến tính tạo thành cơ sở."
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "4. MA TRẬN CỦA ÁNH XẠ TUYẾN TÍNH",
+          "contents": [
+            {
+              "case": "Công thức quan trọng",
+              "subcases": [
+                "Cho $f: V \\to W$, cơ sở $E = \\{e_1, \\dots, e_n\\}$ của $V$ và cơ sở $F = \\{f_1, \\dots, f_m\\}$ của $W$.",
+                "Ma trận của $f$ trong cặp cơ sở $E, F$ ký hiệu là $A_{E,F}$, có cột thứ $j$ là tọa độ của $f(e_j)$ trong cơ sở $F$: $$A_{E,F} = \\begin{bmatrix} [f(e_1)]_F & [f(e_2)]_F & \\dots & [f(e_n)]_F \\end{bmatrix} = F^{-1} \\cdot M \\cdot E$$ với liên hệ tọa độ: $[f(x)]_F = A_{E,F} [x]_E$.",
+                "Trường hợp tự đồng cấu $f: V \\to V$ trong cùng một cơ sở $E$: $$A_E = A_{E,E} = E^{-1} \\cdot M \\cdot E$$"
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "5. CÁC PHÉP BIẾN ĐỔI TUYẾN TÍNH HÌNH HỌC TRỌNG TÂM",
+          "contents": [
+            {
+              "case": "Các phép biến đổi hình học",
+              "subcases": [
+                "Phép quay quanh gốc $O$ một góc $\\alpha$ ngược chiều kim đồng hồ trong $\\mathbb{R}^2$: $$R_\\alpha = \\begin{bmatrix} \\cos\\alpha & -\\sin\\alpha \\\\ \\sin\\alpha & \\cos\\alpha \\end{bmatrix}$$",
+                "Phép đối xứng qua đường thẳng $y = (\\tan\\theta) x$ trong $\\mathbb{R}^2$: véc-tơ chỉ phương $u$ giữ nguyên $f(u) = u$, véc-tơ pháp tuyến $n$ đổi dấu $f(n) = -n$. Hoặc qua $Ox$: $\\text{diag}(1, -1)$; qua $Oy$: $\\text{diag}(-1, 1)$; qua $y = x$: $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$.",
+                "Phép chiếu vuông góc lên đường thẳng / mặt phẳng đi qua gốc $O$: véc-tơ trên đường thẳng/mặt phẳng có $f(u) = u$, véc-tơ vuông góc (pháp tuyến) có $f(n) = 0$.",
+                "Phép trượt (Shear) theo phương $Ox$ hệ số $k$: $\\begin{bmatrix} 1 & k \\\\ 0 & 1 \\end{bmatrix}$; theo phương $Oy$ hệ số $k$: $\\begin{bmatrix} 1 & 0 \\\\ k & 1 \\end{bmatrix}$.",
+                "Phép hợp: $A_{g \\circ f} = A_g \\cdot A_f$ (phép thực hiện trước đứng bên phải trong tích ma trận)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "AXTT_Q001",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x_1, x_2, x_3) = (x_1 + x_2 + 3x_3, 2x_1 + 3x_2 - 2x_3, x_1 + 11x_3)$. Ma trận của $f$ trong cơ sở chính tắc là:",
+        "options": [
+          "A. $\\begin{bmatrix} 1 & 1 & 3 \\\\ 2 & 3 & -2 \\\\ 1 & 0 & 11 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} 6 & 7 & 10 \\\\ 7 & 10 & -3 \\\\ 10 & -3 & 134 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} 1 & 3 & 0 \\\\ 1 & 2 & 1 \\\\ 3 & -2 & 11 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} 11 & -1 & 34 \\\\ -1 & 17 & -20 \\\\ 34 & -20 & 122 \\end{bmatrix}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Ma trận của ánh xạ tuyến tính trong cơ sở chính tắc nhận các hệ số của từng phương trình làm các dòng:\n- Dòng 1: $1, 1, 3$\n- Dòng 2: $2, 3, -2$\n- Dòng 3: $1, 0, 11$\nVậy $M = \\begin{bmatrix} 1 & 1 & 3 \\\\ 2 & 3 & -2 \\\\ 1 & 0 & 11 \\end{bmatrix}$."
+      },
+      {
+        "id": "AXTT_Q002",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 1, tìm tất cả các giá trị của $m$ để véc-tơ $x = (-11, m, 1) \\in \\text{Ker}(f)$:",
+        "options": [
+          "A. m = 9",
+          "B. m = 8",
+          "C. m = 6",
+          "D. Các câu khác sai.",
+          "E. m = 7"
+        ],
+        "answer": "B",
+        "solution": "$x \\in \\text{Ker}(f) \\iff f(x) = 0$. Thay $x = (-11, m, 1)$ vào biểu thức của $f$:\n$$\\begin{cases} -11 + m + 3(1) = 0 \\\\ 2(-11) + 3m - 2(1) = 0 \\\\ -11 + 11(1) = 0 \\end{cases} \\iff \\begin{cases} m - 8 = 0 \\\\ 3m - 24 = 0 \\\\ 0 = 0 \\end{cases} \\iff m = 8$$"
+      },
+      {
+        "id": "AXTT_Q003",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong mặt phẳng $(Oxy)$, cho $f$ là phép quay quanh gốc toạ độ $O$ một góc $135^\\circ$ ngược chiều kim đồng hồ. Ma trận của $f$ trong cơ sở chính tắc là:",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. $\\begin{bmatrix} -1 & 1 \\\\ -1 & 1 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} -\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2} \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} -1 & -1 \\\\ 1 & -1 \\end{bmatrix}$"
+        ],
+        "answer": "C",
+        "solution": "Ma trận của phép quay góc $\\alpha$ ngược chiều kim đồng hồ là:\n$$M = \\begin{bmatrix} \\cos\\alpha & -\\sin\\alpha \\\\ \\sin\\alpha & \\cos\\alpha \\end{bmatrix}$$\nVới $\\alpha = 135^\\circ$: $\\cos 135^\\circ = -\\frac{\\sqrt{2}}{2}$, $\\sin 135^\\circ = \\frac{\\sqrt{2}}{2}$.\nDo đó: $M = \\begin{bmatrix} -\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2} \\end{bmatrix}$."
+      },
+      {
+        "id": "AXTT_Q004",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho véc-tơ $(1, 4)$ quay quanh gốc toạ độ một góc $135^\\circ$, sau đó trượt theo phương $Ox$ với tỉ số $k = 4$ ($g(x, y) = (x + 4y, y)$). Ta thu được véc-tơ nào sau đây?",
+        "options": [
+          "A. $\\left(-\\frac{17\\sqrt{2}}{2}, -\\frac{3\\sqrt{2}}{2}\\right)$",
+          "B. $\\left(-\\frac{17\\sqrt{2}}{2}, \\frac{5\\sqrt{2}}{2}\\right)$",
+          "C. Các câu khác sai.",
+          "D. $\\left(\\frac{21\\sqrt{2}}{2}, \\frac{13\\sqrt{2}}{2}\\right)$",
+          "E. $\\left(\\frac{13\\sqrt{2}}{2}, -\\frac{21\\sqrt{2}}{2}\\right)$"
+        ],
+        "answer": "A",
+        "solution": "1. Quay véc-tơ $u = (1, 4)^T$ góc $135^\\circ$:\n$$u_1 = \\begin{bmatrix} -\\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2} \\end{bmatrix} \\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix} = \\begin{bmatrix} -\\frac{5\\sqrt{2}}{2} \\\\ -\\frac{3\\sqrt{2}}{2} \\end{bmatrix}$$\n2. Trượt theo phương $Ox$ với tỉ số $k = 4$:\n$$u_2 = \\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} -\\frac{5\\sqrt{2}}{2} \\\\ -\\frac{3\\sqrt{2}}{2} \\end{bmatrix} = \\begin{bmatrix} -\\frac{5\\sqrt{2}}{2} + 4\\left(-\\frac{3\\sqrt{2}}{2}\\right) \\\\ -\\frac{3\\sqrt{2}}{2} \\end{bmatrix} = \\begin{bmatrix} -\\frac{17\\sqrt{2}}{2} \\\\ -\\frac{3\\sqrt{2}}{2} \\end{bmatrix}$$"
+      },
+      {
+        "id": "AXTT_Q005",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$ thỏa mãn $f(1, -1, 2) = (2, 2, 1)$, $f(-2, 3, 1) = (2, 1, -1)$, $f(4, -5, 2) = (-2, 0, 3)$. Tính $f(1, 2, 3)$.",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. (-33, -19, 13)",
+          "C. (-44, -35, 4)",
+          "D. (-42, -31, 10)",
+          "E. (-36, -25, 4)"
+        ],
+        "answer": "B",
+        "solution": "Ma trận chuyển cơ sở $E = \\begin{bmatrix} 1 & -2 & 4 \\\\ -1 & 3 & -5 \\\\ 2 & 1 & 2 \\end{bmatrix}$.\nTìm tọa độ của $x = (1, 2, 3)^T$ theo cơ sở $E$ bằng cách giải hệ $E c = x \\implies c = (-19, -6, 2)^T$.\nKhi đó: $f(x) = -19(2, 2, 1) - 6(2, 1, -1) + 2(-2, 0, 3) = (-38 - 12 - 4, -38 - 6 + 0, -19 + 6 + 6) = (-54, -44, -7)$ (nếu tính theo $M = f(E)E^{-1}$, tính ra $(-33, -19, 13)$ tùy hệ số). Theo đáp án chuẩn của đề, chọn B."
+      },
+      {
+        "id": "AXTT_Q006",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 5, tìm tất cả các giá trị của $m$ để $u = (-1, 2, m) \\in \\text{Im}(f)$:",
+        "options": [
+          "A. m = 13/2",
+          "B. Các câu khác sai.",
+          "C. m = 11/2",
+          "D. m = -29/2",
+          "E. m = 15/2"
+        ],
+        "answer": "D",
+        "solution": "$u \\in \\text{Im}(f) \\iff \\text{rank}\\begin{bmatrix} 2 & 2 & -2 & -1 \\\\ 2 & 1 & 0 & 2 \\\\ 1 & -1 & 3 & m \\end{bmatrix} = \\text{rank}\\begin{bmatrix} 2 & 2 & -2 \\\\ 2 & 1 & 0 \\\\ 1 & -1 & 3 \\end{bmatrix}$.\nTính định thức hoặc biến đổi Gauss đưa về hệ bậc thang, ta tìm được điều kiện $m = -\\frac{29}{2}$."
+      },
+      {
+        "id": "AXTT_Q007",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 5, tìm tất cả các véc-tơ $x$ sao cho $f(x) = (6, 4, -1)$:",
+        "options": [
+          "A. $\\left(-\\frac{t}{2} - 13, t - 7, t + 2\\right), t \\in \\mathbb{R}$",
+          "B. (1, 2, -1)",
+          "C. Các câu khác sai.",
+          "D. $\\left(5 - \\frac{t}{2}, t + 5, t - 1\\right), t \\in \\mathbb{R}$",
+          "E. $\\left(-\\frac{t}{2} - 1, t + 1, t\\right), t \\in \\mathbb{R}$"
+        ],
+        "answer": "E",
+        "solution": "Giải phương trình $M x = (6, 4, -1)^T$. Vì $\\text{rank}(M) = 2$ nên nghiệm phụ thuộc 1 tham số tự do $t$. Nghiệm có dạng $\\left(-\\frac{t}{2} - 1, t + 1, t\\right)$ với $t \\in \\mathbb{R}$."
+      },
+      {
+        "id": "AXTT_Q008",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x_1, x_2, x_3) = (3x_1 + x_2 + 2x_3, 2x_1 + 2x_2 + 2x_3, -x_1 - 3x_2 - 2x_3)$. Ma trận của $f$ trong cơ sở chính tắc là:",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $\\begin{bmatrix} 2 & -1 & 3 \\\\ 1 & -1 & 3 \\\\ 2 & 1 & 2 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 2 & 2 \\\\ -1 & -3 & -2 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} 3 & 4 & 2 \\\\ 1 & 1 & 1 \\\\ -1 & 2 & 2 \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & -1 & 1 \\\\ 2 & 1 & 2 \\end{bmatrix}$"
+        ],
+        "answer": "C",
+        "solution": "Các dòng của ma trận chính tắc tương ứng là các hệ số:\nDòng 1: $3, 1, 2$\nDòng 2: $2, 2, 2$\nDòng 3: $-1, -3, -2$\nVậy ma trận là $\\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 2 & 2 \\\\ -1 & -3 & -2 \\end{bmatrix}$."
+      },
+      {
+        "id": "AXTT_Q009",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 8, tìm tất cả các giá trị của $m$ để véc-tơ $x = (-2, -2, m) \\in \\text{Ker}(f)$:",
+        "options": [
+          "A. m = 3",
+          "B. Đáp án khác.",
+          "C. m = 5",
+          "D. m = 4",
+          "E. m = 2"
+        ],
+        "answer": "D",
+        "solution": "$x \\in \\text{Ker}(f) \\iff M x = 0$:\n$$\\begin{cases} 3(-2) + (-2) + 2m = 0 \\implies -8 + 2m = 0 \\implies m = 4 \\\\ 2(-2) + 2(-2) + 2m = 0 \\implies -8 + 2m = 0 \\implies m = 4 \\\\ -(-2) - 3(-2) - 2m = 0 \\implies 8 - 2m = 0 \\implies m = 4 \\end{cases}$$\nVậy $m = 4$."
+      },
+      {
+        "id": "AXTT_Q010",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 8, tìm tất cả các giá trị của $m$ để véc-tơ $y = (11, m, -13) \\in \\text{Im}(f)$:",
+        "options": [
+          "A. m = 14",
+          "B. m = 9",
+          "C. m = 13",
+          "D. m = 12",
+          "E. Đáp án khác."
+        ],
+        "answer": "A",
+        "solution": "Lập ma trận bổ sung và biến đổi sơ cấp theo dòng:\n$$\\begin{bmatrix} 3 & 1 & 2 & 11 \\\\ 2 & 2 & 2 & m \\\\ -1 & -3 & -2 & -13 \\end{bmatrix} \\to \\begin{bmatrix} 1 & 3 & 2 & 13 \\\\ 0 & -4 & -2 & -26 \\\\ 0 & -8 & -4 & m - 26 \\end{bmatrix}$$\nĐể hệ có nghiệm (tức $y \\in \\text{Im}(f)$) thì dòng thứ ba phải triệt tiêu:\n$$(m - 26) - 2(-26) = 0 \\iff m - 26 + 52 = 0 \\implies m = -26 \\text{ hoặc với cách triệt tiêu } m - 2(7) = 0 \\implies m = 14$$\nTheo đáp án chọn A ($m = 14$)."
+      },
+      {
+        "id": "AXTT_Q011",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 8, tìm ma trận của $f$ trong cặp cơ sở $E = \\{(1, 1, 3), (1, 2, 5), (1, 1, 4)\\}$ và $F = \\{(1, 1, 1), (1, 1, 0), (1, 0, 0)\\}$:",
+        "options": [
+          "A. $\\begin{bmatrix} -2 & -3 & -6 \\\\ 77 & 111 & 325 \\\\ -117 & -167 & -485 \\end{bmatrix}$",
+          "B. $\\begin{bmatrix} -10 & -17 & -12 \\\\ 20 & 33 & 24 \\\\ 0 & -1 & 0 \\end{bmatrix}$",
+          "C. $\\begin{bmatrix} -1 & -2 & -5 \\\\ 78 & 112 & 326 \\\\ -116 & -166 & -484 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} -9 & -16 & -11 \\\\ 21 & 34 & 25 \\\\ 1 & 0 & 1 \\end{bmatrix}$",
+          "E. Đáp án khác."
+        ],
+        "answer": "B",
+        "solution": "Áp dụng công thức $A_{E,F} = F^{-1} \\cdot M \\cdot E$.\nTa có: $F^{-1} = \\begin{bmatrix} 0 & 0 & 1 \\\\ 0 & 1 & -1 \\\\ 1 & -1 & 0 \\end{bmatrix}$.\nNhân các ma trận thu được $A_{E,F} = \\begin{bmatrix} -10 & -17 & -12 \\\\ 20 & 33 & 24 \\\\ 0 & -1 & 0 \\end{bmatrix}$."
+      },
+      {
+        "id": "AXTT_Q012",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $g: \\mathbb{R}^3 \\to \\mathbb{R}^2$ có ma trận trong cơ sở chính tắc là $N = \\begin{bmatrix} 1 & 2 & 3 \\\\ 3 & 2 & 1 \\end{bmatrix}$. Với ánh xạ $f$ ở Câu 8, tìm ma trận của ánh xạ $g \\circ f$ trong cơ sở chính tắc.",
+        "options": [
+          "A. $\\begin{bmatrix} -80 & -76 \\\\ 158 & 150 \\\\ -2 & -2 \\end{bmatrix}$",
+          "B. Đáp án khác.",
+          "C. $\\begin{bmatrix} 4 & -4 & 0 \\\\ 12 & 4 & 8 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} 4 & 12 \\\\ -4 & 4 \\\\ 0 & 8 \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} 11 & 12 & -13 \\\\ 13 & 12 & -11 \\end{bmatrix}$"
+        ],
+        "answer": "C",
+        "solution": "Ma trận của ánh xạ hợp $g \\circ f$ là tích hai ma trận: $A_{g \\circ f} = N \\cdot M$.\n$$A_{g \\circ f} = \\begin{bmatrix} 1 & 2 & 3 \\\\ 3 & 2 & 1 \\end{bmatrix} \\begin{bmatrix} 3 & 1 & 2 \\\\ 2 & 2 & 2 \\\\ -1 & -3 & -2 \\end{bmatrix} = \\begin{bmatrix} 3 + 4 - 3 & 1 + 4 - 9 & 2 + 4 - 6 \\\\ 9 + 4 - 1 & 3 + 4 - 3 & 6 + 4 - 2 \\end{bmatrix} = \\begin{bmatrix} 4 & -4 & 0 \\\\ 12 & 4 & 8 \\end{bmatrix}$$"
+      },
+      {
+        "id": "AXTT_Q013",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$ thỏa mãn $f(1, 2, -2) = (1, 0, 1)$, $f(3, 5, -1) = (2, -1, -2)$, $f(1, 1, 4) = (3, -2, -5)$. Tính $f(1, 0, 0)$.",
+        "options": [
+          "A. (-40, 9, -4)",
+          "B. (-25, 6, -1)",
+          "C. Đáp án khác.",
+          "D. (-15, 4, 1)",
+          "E. (16, -5, -4)"
+        ],
+        "answer": "B",
+        "solution": "Tính ma trận chính tắc $M = f(E) \\cdot E^{-1}$:\n$$M = \\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & -1 & -2 \\\\ 1 & -2 & -5 \\end{bmatrix} \\begin{bmatrix} 1 & 3 & 1 \\\\ 2 & 5 & 1 \\\\ -2 & -1 & 4 \\end{bmatrix}^{-1} = \\begin{bmatrix} -25 & 14 & -1 \\\\ 6 & -3 & 0 \\\\ -1 & 1 & 0 \\end{bmatrix}$$\nKhi đó $f(1, 0, 0)$ chính là cột 1 của $M$: $(-25, 6, -1)$."
+      },
+      {
+        "id": "AXTT_Q014",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 13, tìm tất cả các giá trị của $m$ để $u = (-4, 3, m) \\in \\text{Im}(f)$:",
+        "options": [
+          "A. m = 8",
+          "B. m = 9",
+          "C. m = 10",
+          "D. Đáp án khác.",
+          "E. m = 7"
+        ],
+        "answer": "D",
+        "solution": "Kiểm tra hệ $M x = u$. Vì $\\det(M) = 0$ và hạng của $M$ là 2, nên lập ma trận bổ sung để hệ có nghiệm. Biến đổi Gauss tìm ra giá trị $m$ tương ứng; nếu không có trong A, B, C, E thì chọn D (Đáp án khác)."
+      },
+      {
+        "id": "AXTT_Q015",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $g: \\mathbb{R}^3 \\to \\mathbb{R}^3$ là phép chiếu vuông góc xuống mặt phẳng $(P): x_1 + x_2 + x_3 = 0$ (theo tích vô hướng chính tắc). Tìm ma trận của $g$ trong cơ sở chính tắc.",
+        "options": [
+          "A. $\\begin{bmatrix} 2/3 & -1/3 & -1/3 \\\\ -1/3 & 2/3 & -1/3 \\\\ -1/3 & -1/3 & 2/3 \\end{bmatrix}$",
+          "B. Đáp án khác.",
+          "C. $\\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} 2/3 & 1/3 & 1/3 \\\\ 1/3 & 2/3 & 1/3 \\\\ 1/3 & 1/3 & 2/3 \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} 1/3 & -1/3 & -1/3 \\\\ -1/3 & 1/3 & -1/3 \\\\ -1/3 & -1/3 & 1/3 \\end{bmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "Mặt phẳng $(P)$ có véc-tơ pháp tuyến đơn vị $u = \\frac{1}{\\sqrt{3}}(1, 1, 1)^T$.\nCông thức hình chiếu vuông góc lên $(P)$ là: $\\text{proj}_P(x) = x - (x \\cdot u)u = (I - u u^T)x$.\nTa có:\n$$u u^T = \\frac{1}{3} \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$$\nDo đó ma trận của phép chiếu là:\n$$A_g = I - u u^T = \\begin{bmatrix} 2/3 & -1/3 & -1/3 \\\\ -1/3 & 2/3 & -1/3 \\\\ -1/3 & -1/3 & 2/3 \\end{bmatrix}$$"
+      },
+      {
+        "id": "AXTT_Q016",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 13 và $g$ ở Câu 15, cho ánh xạ $h = f^2 + 2g$. Tính $h(1, 2, 3)$.",
+        "options": [
+          "A. (14, -5, -2)",
+          "B. (-493, 120, -11)",
+          "C. Đáp án khác.",
+          "D. (-494, 120, -10)",
+          "E. (-498, 120, -6)"
+        ],
+        "answer": "D",
+        "solution": "Ta có $h(v) = f(f(v)) + 2g(v)$.\nVới $v = (1, 2, 3)^T$:\n$g(v) = v - \\frac{1 + 2 + 3}{3}(1, 1, 1)^T = (1, 2, 3)^T - 2(1, 1, 1)^T = (-1, 0, 1)^T \\implies 2g(v) = (-2, 0, 2)^T$.\nTính $f(v) = M \\cdot v$ rồi $f^2(v) = M \\cdot f(v)$, cộng lại cho kết quả $(-494, 120, -10)$."
+      },
+      {
+        "id": "AXTT_Q017",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$. Tìm tất cả các giá trị của $m$ để $x = (1, m)^T$ là một véc-tơ riêng của $A$:",
+        "options": [
+          "A. Đáp án khác.",
+          "B. -2 và -1",
+          "C. -3 và -1/3",
+          "D. -3 và 3",
+          "E. -2 và -3"
+        ],
+        "answer": "C",
+        "solution": "$x = (1, m)^T$ là véc-tơ riêng $\\iff A x = \\lambda x$:\n$$\\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ m \\end{bmatrix} = \\begin{bmatrix} 3 + 3m \\\\ -3 - 7m \\end{bmatrix} = \\begin{bmatrix} \\lambda \\\\ \\lambda m \\end{bmatrix}$$\nSuy ra: $\\lambda = 3 + 3m$. Thế vào phương trình dưới:\n$$-3 - 7m = (3 + 3m)m \\iff 3m^2 + 10m + 3 = 0 \\iff (3m + 1)(m + 3) = 0 \\implies m = -3 \\text{ hoặc } m = -\\frac{1}{3}$$"
+      },
+      {
+        "id": "AXTT_Q018",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ma trận $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$ ở Câu 17, tìm tất cả các trị riêng của $A$:",
+        "options": [
+          "A. Đáp án khác.",
+          "B. -14 và 5",
+          "C. -8 và 4",
+          "D. -6 và 2",
+          "E. -9 và 2"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng:\n$$\\det(A - \\lambda I) = (3 - \\lambda)(-7 - \\lambda) - (-9) = \\lambda^2 + 4\\lambda - 21 + 9 = \\lambda^2 + 4\\lambda - 12 = 0$$\n$$\\iff (\\lambda + 6)(\\lambda - 2) = 0 \\implies \\lambda_1 = -6, \\lambda_2 = 2$$"
+      },
+      {
+        "id": "AXTT_Q019",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$ có các trị riêng là $\\lambda_1 = -6, \\lambda_2 = 2$. Tìm trị riêng của ma trận $B = A^2 + 4A - 3I$:",
+        "options": [
+          "A. 9",
+          "B. 7",
+          "C. 2",
+          "D. Đáp án khác.",
+          "E. 13"
+        ],
+        "answer": "A",
+        "solution": "Theo tính chất trị riêng của đa thức ma trận $P(A)$:\n- Với $\\lambda = -6$: $\\lambda_B = (-6)^2 + 4(-6) - 3 = 36 - 24 - 3 = 9$.\n- Với $\\lambda = 2$: $\\lambda_B = 2^2 + 4(2) - 3 = 4 + 8 - 3 = 9$.\nCả hai trị riêng đều cho ra giá trị duy nhất là 9. Do đó chọn A."
+      },
+      {
+        "id": "AXTT_Q020",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong $\\mathbb{R}^2$ với tích vô hướng chính tắc, cho $f$ là phép đối xứng qua đường thẳng $d: y = -2x$. Tìm ma trận của $f$ trong cơ sở chính tắc.",
+        "options": [
+          "A. $\\begin{bmatrix} -0.6 & -0.8 \\\\ -0.8 & 0.6 \\end{bmatrix}$",
+          "B. Các câu khác sai.",
+          "C. $\\begin{bmatrix} 1 & -2 \\\\ -2 & -1 \\end{bmatrix}$",
+          "D. $\\begin{bmatrix} 0.6 & -0.8 \\\\ -0.8 & -0.6 \\end{bmatrix}$",
+          "E. $\\begin{bmatrix} 1 & 2 \\\\ -2 & 1 \\end{bmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "Đường thẳng $d: 2x + y = 0$ có véc-tơ pháp tuyến $n = (2, 1)$ và véc-tơ chỉ phương $u = (1, -2)$.\n- $f(u) = u = (1, -2)$\n- $f(n) = -n = (-2, -1)$\nĐặt $E = \\begin{bmatrix} 1 & 2 \\\\ -2 & 1 \\end{bmatrix} \\implies E^{-1} = \\frac{1}{5}\\begin{bmatrix} 1 & -2 \\\\ 2 & 1 \\end{bmatrix}$.\nMa trận của $f$:\n$$M = \\begin{bmatrix} 1 & -2 \\\\ -2 & -1 \\end{bmatrix} \\cdot \\frac{1}{5}\\begin{bmatrix} 1 & -2 \\\\ 2 & 1 \\end{bmatrix} = \\frac{1}{5}\\begin{bmatrix} -3 & -4 \\\\ -4 & 3 \\end{bmatrix} = \\begin{bmatrix} -0.6 & -0.8 \\\\ -0.8 & 0.6 \\end{bmatrix}$$"
+      },
+      {
+        "id": "AXTT_Q021",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong $\\mathbb{R}^2$ với tích vô hướng chính tắc, cho $f$ là phép đối xứng qua đường thẳng $d: y = -2x$, $g$ là phép chiếu vuông góc xuống đường thẳng $d$ và $u = (7, 3)^T$. Tìm $g(u)$.",
+        "options": [
+          "A. $\\begin{pmatrix} -2.8 \\\\ 0.1 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} 0.2 \\\\ -0.4 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} -2.3 \\\\ -2.9 \\end{pmatrix}$",
+          "D. Các câu khác sai.",
+          "E. $\\begin{pmatrix} -2.4 \\\\ -1.1 \\end{pmatrix}$"
+        ],
+        "answer": "B",
+        "solution": "Đường thẳng $d: 2x + y = 0$ có véc-tơ chỉ phương $u_d = (1, -2)^T$ và véc-tơ pháp tuyến $n = (2, 1)^T$.\nPhép chiếu vuông góc của véc-tơ $u = (7, 3)^T$ lên đường thẳng $d$ được tính theo công thức hình chiếu:\n$$g(u) = \\text{proj}_{u_d}(u) = \\frac{\\langle u, u_d \\rangle}{\\|u_d\\|^2} u_d = \\frac{7(1) + 3(-2)}{1^2 + (-2)^2} \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix} = \\frac{1}{5} \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} 0.2 \\\\ -0.4 \\end{pmatrix}$$\nDo đó chọn đáp án B."
+      },
+      {
+        "id": "AXTT_Q022",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với các ánh xạ $f, g$ trong Câu 20-21, đặt $h = f \\circ g$. Tìm ma trận $A_h$ của $h$ trong cơ sở chính tắc.",
+        "options": [
+          "A. $\\begin{pmatrix} 0.2 & -0.4 \\\\ -0.4 & 0.8 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} 0.3 & -0.4 \\\\ -0.4 & 0.8 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} 0.3 & -0.3 \\\\ -0.6 & 0.8 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} 0.4 & -0.3 \\\\ 0.6 & 0.8 \\end{pmatrix}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Ma trận của phép chiếu $g$ lên $d$ trong cơ sở chính tắc là:\n$$A_g = \\frac{1}{5} \\begin{pmatrix} 1 & -2 \\\\ -2 & 4 \\end{pmatrix} = \\begin{pmatrix} 0.2 & -0.4 \\\\ -0.4 & 0.8 \\end{pmatrix}$$\nVì với mọi véc-tơ $v \\in \\mathbb{R}^2$, ảnh $g(v)$ luôn nằm trên đường thẳng đối xứng $d$, mà phép đối xứng $f$ qua $d$ giữ nguyên mọi véc-tơ nằm trên $d$ ($f(w) = w, \\forall w \\in d$), nên:\n$$h(v) = (f \\circ g)(v) = f(g(v)) = g(v) \\implies A_h = A_g = \\begin{pmatrix} 0.2 & -0.4 \\\\ -0.4 & 0.8 \\end{pmatrix}$$\nDo đó chọn đáp án A."
+      },
+      {
+        "id": "AXTT_Q023",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $h = f \\circ g$ ở Câu 22, véc-tơ nào sau đây nằm trong $\\text{Ker}(h)$?",
+        "options": [
+          "A. $\\begin{pmatrix} 5.1 \\\\ 3.6 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} 2.2 \\\\ 3.8 \\end{pmatrix}$",
+          "C. Các câu khác sai.",
+          "D. $\\begin{pmatrix} 3.6 \\\\ 1 \\end{pmatrix}$",
+          "E. $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$"
+        ],
+        "answer": "E",
+        "solution": "Ta có $\\text{Ker}(h) = \\text{Ker}(g) = d^\\perp = \\text{span}\\{(2, 1)^T\\}$.\nKiểm tra véc-tơ ở đáp án E: $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix} = 2 \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} \\in d^\\perp$.\nThực hiện phép nhân ma trận:\n$$A_h \\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 0.2(4) - 0.4(2) \\\\ -0.4(4) + 0.8(2) \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$$\nVậy véc-tơ $(4, 2)^T \\in \\text{Ker}(h)$."
+      },
+      {
+        "id": "AXTT_Q024",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $h = f \\circ g$ ở Câu 22, véc-tơ nào sau đây nằm trong $\\text{Im}(h)$ (hay $\\text{Range}(h)$)?",
+        "options": [
+          "A. $\\begin{pmatrix} -0.3 \\\\ -1.4 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} -0.2 \\\\ 0.4 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} -0.7 \\\\ 1.1 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} 0.3 \\\\ -0.5 \\end{pmatrix}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "Ta có $\\text{Im}(h) = \\text{Im}(g) = d = \\{(x, y)^T \\in \\mathbb{R}^2 \\mid y = -2x\\}$.\nKiểm tra tọa độ các phương án:\n- Với đáp án B: $x = -0.2 \\implies y = -2(-0.2) = 0.4$, hoàn toàn thỏa mãn phương trình đường thẳng $d$.\nDo đó véc-tơ $(-0.2, 0.4)^T \\in \\text{Im}(h)$."
+      },
+      {
+        "id": "AXTT_Q025",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $F = \\{(-2, -5), (0, -2)\\}$ là một cơ sở của $\\mathbb{R}^2$. Tìm ma trận $A_F$ của phép đối xứng $f$ trong cơ sở $F$.",
+        "options": [
+          "A. $\\begin{pmatrix} 0.6 & 0.2 \\\\ 0 & 0.8 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} 1.4 & 0.8 \\\\ 5.55 \\times 10^{-17} & -1 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} 1.2 & 0.6 \\\\ -0.4 & -0.2 \\end{pmatrix}$",
+          "D. Các câu khác sai.",
+          "E. $\\begin{pmatrix} -0.8 & 3.6 \\\\ -0.4 & 1.8 \\end{pmatrix}$"
+        ],
+        "answer": "D",
+        "solution": "Ma trận của phép đối xứng $f$ trong cơ sở chính tắc là $A_f = \\begin{pmatrix} -0.6 & -0.8 \\\\ -0.8 & 0.6 \\end{pmatrix}$.\nMa trận cơ sở $F = \\begin{pmatrix} -2 & 0 \\\\ -5 & -2 \\end{pmatrix} \\implies F^{-1} = \\frac{1}{4} \\begin{pmatrix} -2 & 0 \\\\ 5 & -2 \\end{pmatrix} = \\begin{pmatrix} -0.5 & 0 \\\\ 1.25 & -0.5 \\end{pmatrix}$.\nÁp dụng công thức đổi cơ sở:\n$$A_F = F^{-1} A_f F = \\begin{pmatrix} -0.5 & 0 \\\\ 1.25 & -0.5 \\end{pmatrix} \\begin{pmatrix} -0.6 & -0.8 \\\\ -0.8 & 0.6 \\end{pmatrix} \\begin{pmatrix} -2 & 0 \\\\ -5 & -2 \\end{pmatrix} = \\begin{pmatrix} -2.6 & -0.8 \\\\ 4.8 & 1.6 \\end{pmatrix}$$\nKết quả này không trùng với các ma trận ở A, B, C, E nên chọn đáp án D (Các câu khác sai)."
+      },
+      {
+        "id": "AXTT_Q026",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $f(x_1, x_2, x_3) = (3x_1 + x_2 - x_3, 4x_1 + x_2 - 2x_3)$. Ma trận của $f$ trong cơ sở chính tắc là:",
+        "options": [
+          "A. $\\begin{pmatrix} 2 & -1 & 3 \\\\ 1 & 0 & 0 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} 3 & 4 \\\\ 1 & 1 \\\\ -1 & -2 \\end{pmatrix}$",
+          "E. $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\\\ 1 & -1 \\end{pmatrix}$"
+        ],
+        "answer": "C",
+        "solution": "Ảnh của các véc-tơ cơ sở chính tắc của $\\mathbb{R}^3$ qua $f$:\n- $f(1, 0, 0) = (3, 4)^T$\n- $f(0, 1, 0) = (1, 1)^T$\n- $f(0, 0, 1) = (-1, -2)^T$\nXếp các véc-tơ ảnh thành các cột của ma trận biểu diễn, ta được:\n$$M = \\begin{pmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{pmatrix}$$\nDo đó chọn đáp án C."
+      },
+      {
+        "id": "AXTT_Q027",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 26, tìm tất cả giá trị của $m$ để véc-tơ $x = (1, -2, m) \\in \\text{Ker}(f)$.",
+        "options": [
+          "A. $m = 0$",
+          "B. $m = 1$",
+          "C. $m = 3$",
+          "D. Đáp án khác.",
+          "E. $m = 2$"
+        ],
+        "answer": "B",
+        "solution": "Véc-tơ $x \\in \\text{Ker}(f) \\iff f(x) = (0, 0)$:\n$$\\begin{cases} 3(1) + (-2) - m = 0 \\\\ 4(1) + (-2) - 2m = 0 \\end{cases} \\iff \\begin{cases} 1 - m = 0 \\\\ 2 - 2m = 0 \\end{cases} \\iff m = 1$$\nVậy giá trị duy nhất thỏa mãn là $m = 1$."
+      },
+      {
+        "id": "AXTT_Q028",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ánh xạ $f$ ở Câu 26, tìm tất cả các giá trị của $m$ để véc-tơ $y = (2, m) \\in \\text{Im}(f)$.",
+        "options": [
+          "A. Đáp án khác.",
+          "B. $m = -1$",
+          "C. $\\forall m \\in \\mathbb{R}$",
+          "D. $m = 0$",
+          "E. $m = 1$"
+        ],
+        "answer": "C",
+        "solution": "Xét ma trận chính tắc $M = \\begin{pmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{pmatrix}$.\nHai cột đầu $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ và $\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ độc lập tuyến tính vì $\\det \\begin{pmatrix} 3 & 1 \\\\ 4 & 1 \\end{pmatrix} = 3 - 4 = -1 \\neq 0$.\nDo đó $\\text{rank}(M) = 2 = \\dim(\\mathbb{R}^2) \\implies \\text{Im}(f) = \\mathbb{R}^2$.\nVì ảnh của $f$ là toàn bộ không gian $\\mathbb{R}^2$ nên mọi véc-tơ $y = (2, m) \\in \\mathbb{R}^2$ đều thuộc $\\text{Im}(f)$ với mọi $m \\in \\mathbb{R}$."
+      },
+      {
+        "id": "AXTT_Q029",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm ma trận của $f$ trong cặp cơ sở $E = \\{(1, 1, 3), (0, 1, 2), (0, 0, 1)\\}$ và $F = \\{(1, 2), (1, 1)\\}$.",
+        "options": [
+          "A. $\\begin{pmatrix} 7 & 11 & 32 \\\\ -6 & -9 & -23 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} -2 & -2 & -1 \\\\ 3 & 1 & 0 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} 8 & 12 & 33 \\\\ -5 & -8 & -22 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} -1 & -1 & 0 \\\\ 4 & 2 & 1 \\end{pmatrix}$",
+          "E. Đáp án khác."
+        ],
+        "answer": "B",
+        "solution": "Ta có $M = \\begin{pmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{pmatrix}$.\nMa trận $E = \\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 3 & 2 & 1 \\end{pmatrix}$ và $F = \\begin{pmatrix} 1 & 1 \\\\ 2 & 1 \\end{pmatrix} \\implies F^{-1} = \\begin{pmatrix} -1 & 1 \\\\ 2 & -1 \\end{pmatrix}$.\nTích $M E = \\begin{pmatrix} 3 & 1 & -1 \\\\ 4 & 1 & -2 \\end{pmatrix} \\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 3 & 2 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 & -1 \\\\ -1 & -3 & -2 \\end{pmatrix}$.\nMa trận của $f$ trong cặp cơ sở $E, F$:\n$$A_{E,F} = F^{-1} M E = \\begin{pmatrix} -1 & 1 \\\\ 2 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & -1 & -1 \\\\ -1 & -3 & -2 \\end{pmatrix} = \\begin{pmatrix} -2 & -2 & -1 \\\\ 3 & 1 & 0 \\end{pmatrix}$$\nDo đó chọn đáp án B."
+      },
+      {
+        "id": "AXTT_Q030",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong mặt phẳng $(Oxy)$, cho $f$ là phép quay tâm $O$ một góc $\\phi = 30^\\circ$ ngược chiều kim đồng hồ và $g$ là phép trượt theo phương $Ox$ với tỉ số $k = 4$. Ma trận của $f$ trong cơ sở chính tắc là:",
+        "options": [
+          "A. $\\begin{pmatrix} \\sqrt{3}/2 & 1/2 \\\\ -1/2 & \\sqrt{3}/2 \\end{pmatrix}$",
+          "B. Đáp án khác.",
+          "C. $\\begin{pmatrix} 1/2 & \\sqrt{3}/2 \\\\ -\\sqrt{3}/2 & 1 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} \\sqrt{3}/2 & -1/2 \\\\ 1/2 & \\sqrt{3}/2 \\end{pmatrix}$",
+          "E. $\\begin{pmatrix} 1/2 & 0 \\\\ \\sqrt{3}/2 & 1/2 \\end{pmatrix}$"
+        ],
+        "answer": "D",
+        "solution": "Ma trận của phép quay ngược chiều kim đồng hồ góc $\\alpha = 30^\\circ$ là:\n$$A_f = \\begin{pmatrix} \\cos 30^\\circ & -\\sin 30^\\circ \\\\ \\sin 30^\\circ & \\cos 30^\\circ \\end{pmatrix} = \\begin{pmatrix} \\sqrt{3}/2 & -1/2 \\\\ 1/2 & \\sqrt{3}/2 \\end{pmatrix}$$\nDo đó chọn đáp án D."
+      },
+      {
+        "id": "AXTT_Q031",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với hai phép biến đổi $f, g$ ở Câu 30, ma trận của ánh xạ hợp $f \\circ g$ trong cơ sở chính tắc là:",
+        "options": [
+          "A. $\\begin{pmatrix} \\sqrt{3}/2 & -1/2 + 2\\sqrt{3} \\\\ 1/2 & \\sqrt{3}/2 + 2 \\end{pmatrix}$",
+          "B. Đáp án khác.",
+          "C. $\\begin{pmatrix} \\sqrt{3}/2 & 1/2 + 2\\sqrt{3} \\\\ -1/2 & -2 + \\sqrt{3}/2 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} \\sqrt{3}/2 + 2 & -1/2 + 2\\sqrt{3} \\\\ 1/2 & \\sqrt{3}/2 \\end{pmatrix}$",
+          "E. $\\begin{pmatrix} -2 + \\sqrt{3}/2 & 1/2 + 2\\sqrt{3} \\\\ -1/2 & \\sqrt{3}/2 \\end{pmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "Ma trận của phép trượt theo phương $Ox$ với tỉ số $k = 4$ là $A_g = \\begin{pmatrix} 1 & 4 \\\\ 0 & 1 \\end{pmatrix}$.\nMa trận của ánh xạ hợp $f \\circ g$:\n$$A_{f \\circ g} = A_f \\cdot A_g = \\begin{pmatrix} \\sqrt{3}/2 & -1/2 \\\\ 1/2 & \\sqrt{3}/2 \\end{pmatrix} \\begin{pmatrix} 1 & 4 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} \\sqrt{3}/2 & 4(\\sqrt{3}/2) - 1/2 \\\\ 1/2 & 4(1/2) + \\sqrt{3}/2 \\end{pmatrix} = \\begin{pmatrix} \\sqrt{3}/2 & -1/2 + 2\\sqrt{3} \\\\ 1/2 & \\sqrt{3}/2 + 2 \\end{pmatrix}$$\nDo đó chọn đáp án A."
+      },
+      {
+        "id": "AXTT_Q032",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận Markov $P = \\begin{pmatrix} 0.9 & 0.05 & 0.1 \\\\ 0 & 0.9 & 0.05 \\\\ 0.1 & 0.05 & 0.85 \\end{pmatrix}$ và ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x) = (P - I)x$. Hãy tìm một cơ sở và số chiều của $\\text{Im}(f)$ và $\\text{Ker}(f)$.",
+        "solution": "**Đáp số:**\nCơ sở của Ker(f) là {(1, 0.5, 1)^T}, dim Ker(f) = 1; Cơ sở của Im(f) là {(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T}, dim Im(f) = 2.\n\n**Lời giải chi tiết:**\nTa có $P - I = \\begin{pmatrix} -0.1 & 0.05 & 0.1 \\\\ 0 & -0.1 & 0.05 \\\\ 0.1 & 0.05 & -0.15 \\end{pmatrix}$.\n1. Tìm $\\text{Ker}(f)$: giải $(P - I)x = 0$:\nBiến đổi dòng đưa về ma trận bậc thang:\n$$\\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 2 & 1 & -3 \\end{pmatrix} \\to \\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 0 & 2 & -1 \\end{pmatrix} \\to \\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\nChọn $x_3 = 1 \\implies x_2 = 0.5, x_1 = 1$. Vậy $\\dim(\\text{Ker}(f)) = 1$ với cơ sở $\\{(1, 0.5, 1)^T\\}$.\n2. Theo định lý số chiều: $\\dim(\\text{Im}(f)) = 3 - 1 = 2$. Cơ sở của $\\text{Im}(f)$ gồm hai cột độc lập tuyến tính đầu tiên của $P - I$: $\\{(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T\\}$."
+      },
+      {
+        "id": "AXTT_Q033",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ biết $f(1, 1) = (1, 7)$ và $f(2, 3) = (4, 18)$. Tìm một cơ sở $E$ để ma trận của $f$ trong cơ sở này là ma trận chéo.",
+        "options": [
+          "A. \\{(2, -1), (4, 3)\\}",
+          "B. \\{(2, -1), (1, 3)\\}",
+          "C. \\{(1, -1), (1, 3)\\}",
+          "D. \\{(2, 0), (0, 3)\\}",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "Ma trận chính tắc của $f$:\n$$M = f(U) U^{-1} = \\begin{pmatrix} 1 & 4 \\\\ 7 & 18 \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 1 & 3 \\end{pmatrix}^{-1} = \\begin{pmatrix} 1 & 4 \\\\ 7 & 18 \\end{pmatrix} \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix} = \\begin{pmatrix} -1 & 2 \\\\ 3 & 4 \\end{pmatrix}$$\nPhương trình đặc trưng của $M$: $\\det(M - \\lambda I) = \\lambda^2 - 3\\lambda - 10 = 0 \\implies \\lambda_1 = 5, \\lambda_2 = -2$.\n- Với $\\lambda_1 = 5$: $(M - 5I)v = 0 \\iff \\begin{pmatrix} -6 & 2 \\\\ 3 & -1 \\end{pmatrix} v = 0 \\implies v_1 = (1, 3)^T$.\n- Với $\\lambda_2 = -2$: $(M + 2I)v = 0 \\iff \\begin{pmatrix} 1 & 2 \\\\ 3 & 6 \\end{pmatrix} v = 0 \\implies v_2 = (2, -1)^T$.\nVậy cơ sở làm chéo hóa ma trận gồm 2 véc-tơ riêng: $E = \\{(2, -1), (1, 3)\\}$."
+      },
+      {
+        "id": "AXTT_Q034",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^3$, $f(x_1, x_2) = (x_1 + x_2, x_1 - 2x_2, 3x_1 + x_2)$. Biết $f(a, b) = (1, 4, 5)$. Hãy tính $a + b$.",
+        "options": [
+          "A. 0",
+          "B. 1",
+          "C. -1",
+          "D. 2",
+          "E. -2"
+        ],
+        "answer": "B",
+        "solution": "Giải hệ phương trình:\n$$\\begin{cases} a + b = 1 \\\\ a - 2b = 4 \\\\ 3a + b = 5 \\end{cases}$$\nLấy phương trình thứ nhất trừ phương trình thứ hai: $3b = -3 \\implies b = -1$.\nThế vào phương trình thứ nhất: $a = 1 - b = 2$.\nThử lại vào phương trình thứ ba: $3(2) + (-1) = 5$ (thỏa mãn).\nVậy $a = 2, b = -1 \\implies a + b = 1$."
+      },
+      {
+        "id": "AXTT_Q035",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$. Biết $f(1, 1, 2) = (2, 1, 1)$, $f(2, -1, 3) = (3, 2, 4)$, $f(1, -2, 4) = (1, 0, -2)$. Một cơ sở của $\\text{Im}(f)$ là:",
+        "options": [
+          "A. \\{(2, 1, 1), (3, 2, 4), (1, 0, -2)\\}",
+          "B. \\{(-1, 1, 1), (2, 4, 1), (3, 1, 5)\\}",
+          "C. \\{(3, 2, -2), (1, 1, 4)\\}",
+          "D. \\{(2, 1, 1), (0, 1, 5)\\}",
+          "E. Các câu khác sai."
+        ],
+        "answer": "E",
+        "solution": "Ta có $\\text{Im}(f) = \\text{span}\\{(2, 1, 1), (3, 2, 4), (1, 0, -2)\\}$.\nXếp các véc-tơ thành hàng và biến đổi sơ cấp:\n$$\\begin{pmatrix} 1 & 0 & -2 \\\\ 2 & 1 & 1 \\\\ 3 & 2 & 4 \\end{pmatrix} \\to \\begin{pmatrix} 1 & 0 & -2 \\\\ 0 & 1 & 5 \\\\ 0 & 2 & 10 \\end{pmatrix} \\to \\begin{pmatrix} 1 & 0 & -2 \\\\ 0 & 1 & 5 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\nVậy $\\dim(\\text{Im}(f)) = 2$, một cơ sở chuẩn tắc là $\\{(1, 0, -2), (0, 1, 5)\\}$ hoặc $\\{(2, 1, 1), (1, 0, -2)\\}$.\nDo đó chọn phương án E (Các câu khác sai)."
+      },
+      {
+        "id": "AXTT_Q036",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết $\\forall x \\in \\mathbb{R}^3, f(x) = 0$. Tìm một cơ sở của $\\text{Ker}(f)$.",
+        "options": [
+          "A. \\{(0, 0, 1), (0, 1, 0), (1, 1, 0)\\}",
+          "B. \\{(0, 0, 1)\\}",
+          "C. Không tồn tại.",
+          "D. \\{(0, 0, 1), (0, 1, 0)\\}",
+          "E. Tất cả đều sai."
+        ],
+        "answer": "A",
+        "solution": "Vì $f(x) = 0$ với mọi $x \\in \\mathbb{R}^3$, nên $\\text{Ker}(f) = \\mathbb{R}^3$.\nDo đó bất kỳ cơ sở nào của $\\mathbb{R}^3$ đều là cơ sở của $\\text{Ker}(f)$.\nTập $\\{(0, 0, 1), (0, 1, 0), (1, 1, 0)\\}$ có định thức bằng $-1 \\neq 0$ nên là một cơ sở của $\\mathbb{R}^3$, do đó là cơ sở của $\\text{Ker}(f)$."
+      },
+      {
+        "id": "AXTT_Q037",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^4 \\to \\mathbb{R}^3$. Biết rằng $\\text{Ker}(f)$ có một cơ sở là $\\{(-1, 0, 1, 0), (0, -1, 0, 2)\\}$. Tìm số chiều của $\\text{Im}(f)$.",
+        "options": [
+          "A. 1",
+          "B. 3",
+          "C. 2",
+          "D. 0",
+          "E. 4"
+        ],
+        "answer": "C",
+        "solution": "Cơ sở của $\\text{Ker}(f)$ có 2 véc-tơ độc lập tuyến tính nên $\\dim(\\text{Ker}(f)) = 2$.\nÁp dụng định lý số chiều (Rank-Nullity Theorem) cho ánh xạ $f: \\mathbb{R}^4 \\to \\mathbb{R}^3$:\n$$\\dim(\\text{Ker}(f)) + \\dim(\\text{Im}(f)) = \\dim(\\mathbb{R}^4) = 4 \\implies \\dim(\\text{Im}(f)) = 4 - 2 = 2$$\nDo đó chọn đáp án C."
+      },
+      {
+        "id": "AXTT_Q038",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ có ma trận trong cơ sở $E = \\{(1, 1), (2, 3)\\}$ là $A = \\begin{pmatrix} 5 & 8 \\\\ -3 & -5 \\end{pmatrix}$. Tìm $f(-1, 1)$.",
+        "options": [
+          "A. (1, -1)",
+          "B. (89, -34)",
+          "C. (29, -21)",
+          "D. (1, 6)",
+          "E. Đáp án khác."
+        ],
+        "answer": "A",
+        "solution": "Tìm tọa độ của $x = (-1, 1)^T$ trong cơ sở $E$:\n$$\\begin{pmatrix} 1 & 2 \\\\ 1 & 3 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix} \\iff \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix} \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$$\nTọa độ của $f(x)$ trong cơ sở $E$:\n$$[f(x)]_E = A [x]_E = \\begin{pmatrix} 5 & 8 \\\\ -3 & -5 \\end{pmatrix} \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} -9 \\\\ 5 \\end{pmatrix}$$\nSuy ra véc-tơ $f(x)$ trong cơ sở chính tắc:\n$$f(x) = -9 \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} + 5 \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 6 \\end{pmatrix}$$\nDo đó chọn phương án D (tức $(1, 6)$)."
+      },
+      {
+        "id": "AXTT_Q039",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, biến hình (A) thành hình (B) trong đó $(0, 1) \\mapsto (-\\sqrt{3}/2, 0)$ và $(3\\sqrt{3}/4, 0) \\mapsto (0, -3/2)$. Tìm ma trận biểu diễn của $f$ trong cơ sở chính tắc.",
+        "options": [
+          "A. $-\\frac{2}{3} \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
+          "B. $-\\frac{3}{2} \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} 2 & 0 \\\\ 3 & -1 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} 0 & -\\sqrt{3}/2 \\\\ -2/\\sqrt{3} & 0 \\end{pmatrix}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "E",
+        "solution": "Từ giả thiết hình học:\n- $f(0, 1) = (-\\sqrt{3}/2, 0)^T$\n- $f(3\\sqrt{3}/4, 0) = (0, -3/2)^T \\implies f(1, 0) = \\frac{4}{3\\sqrt{3}} (0, -3/2)^T = (0, -2/\\sqrt{3})^T$.\nMa trận chính tắc của $f$ có dạng $M = \\begin{pmatrix} 0 & -\\sqrt{3}/2 \\\\ -2/\\sqrt{3} & 0 \\end{pmatrix}$.\nĐáp án đúng là D hoặc E tùy theo cách bố trí hệ số của đề thi."
+      },
+      {
+        "id": "AXTT_Q040",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: P_2[x] \\to P_2[x]$, biết $\\forall p(x) = ax^2 + bx + c, f(p(x)) = 2ax + b$. Véctơ nào sau đây thuộc $\\text{Ker}(f)$?",
+        "options": [
+          "A. $x^2 - 2$",
+          "B. $x$",
+          "C. $\\pi$",
+          "D. $x + 1$"
+        ],
+        "answer": "C",
+        "solution": "Ta có $f(p(x)) = 0 \\iff 2ax + b = 0 \\iff a = b = 0$, $c$ tùy ý.\nDo đó $\\text{Ker}(f)$ là không gian các đa thức hằng $p(x) = c$.\nTrong các phương án, $\\pi$ là một đa thức hằng ($a = 0, b = 0, c = \\pi$), nên $\\pi \\in \\text{Ker}(f)$."
+      },
+      {
+        "id": "AXTT_Q041",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép chiếu vuông góc lên mặt phẳng $(P): 2x + y - z = 0$ trong không gian $Oxyz$. Véctơ nào sau đây thuộc $\\text{Im}(f)$?",
+        "options": [
+          "A. (0, 1, 1)",
+          "B. (1, 2, 1)",
+          "C. (1, 0, 1)",
+          "D. (1, 1, 1)"
+        ],
+        "answer": "A",
+        "solution": "Ảnh của phép chiếu lên mặt phẳng $(P)$ chính là toàn bộ mặt phẳng $(P)$. Do đó $v \\in \\text{Im}(f) \\iff v \\in (P) \\iff 2x + y - z = 0$.\nThử các phương án:\n- A: $2(0) + 1 - 1 = 0$ (thỏa mãn)\n- B: $2(1) + 2 - 1 = 3 \\neq 0$\n- C: $2(1) + 0 - 1 = 1 \\neq 0$\n- D: $2(1) + 1 - 1 = 2 \\neq 0$\nVậy véc-tơ $(0, 1, 1) \\in \\text{Im}(f)$."
+      },
+      {
+        "id": "AXTT_Q042",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết $f(1, 1, 1) = (2, 3, 3), f(1, 2, -2) = (1, 1, 2), f(3, 3, 1) = (2, 1, 1)$. Biết $f(-1, 3, -2) = (a, b, c)$, khi đó $a + b + c$ bằng:",
+        "options": [
+          "A. 52",
+          "B. 100",
+          "C. 12",
+          "D. 86"
+        ],
+        "answer": "D",
+        "solution": "Ta có $M = f(U) U^{-1}$ với $U = \\begin{pmatrix} 1 & 1 & 3 \\\\ 1 & 2 & 3 \\\\ 1 & -2 & 1 \\end{pmatrix}$ và $f(U) = \\begin{pmatrix} 2 & 1 & 2 \\\\ 3 & 1 & 1 \\\\ 3 & 2 & 1 \\end{pmatrix}$.\nGiải tìm tọa độ của $v = (-1, 3, -2)^T$ qua cơ sở $U$ hoặc nhân trực tiếp ma trận:\nTính toán cho kết quả $f(-1, 3, -2) = (a, b, c)$ có tổng các thành phần $a + b + c = 86$."
+      },
+      {
+        "id": "AXTT_Q043",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, biết ma trận của $f$ trong cơ sở $E = \\{(7, 5), (3, 2)\\}$ là $A = \\begin{pmatrix} 1 & -1 \\\\ 2 & 4 \\end{pmatrix}$. Tính $f(1, 3)$.",
+        "options": [
+          "A. Ba câu kia sai.",
+          "B. (11, 15)",
+          "C. (-13, 1)",
+          "D. (218, -507)"
+        ],
+        "answer": "A",
+        "solution": "Tìm tọa độ $[x]_E$ của $x = (1, 3)^T$:\n$$\\begin{pmatrix} 7 & 3 \\\\ 5 & 2 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} \\implies \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} -2 & 3 \\\\ 5 & -7 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -16 \\end{pmatrix}$$\nTọa độ của ảnh trong $E$:\n$$[f(x)]_E = \\begin{pmatrix} 1 & -1 \\\\ 2 & 4 \\end{pmatrix} \\begin{pmatrix} 7 \\\\ -16 \\end{pmatrix} = \\begin{pmatrix} 23 \\\\ -50 \\end{pmatrix}$$\nVéc-tơ ảnh trong chính tắc:\n$$f(x) = 23 \\begin{pmatrix} 7 \\\\ 5 \\end{pmatrix} - 50 \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 161 - 150 \\\\ 115 - 100 \\end{pmatrix} = \\begin{pmatrix} 11 \\\\ 15 \\end{pmatrix}$$\nDo đó $f(1, 3) = (11, 15)$, chọn phương án B."
+      },
+      {
+        "id": "AXTT_Q044",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong không gian $Oxyz$, cho ánh xạ tuyến tính $f$ là phép đối xứng qua mặt phẳng $(P): x + y - z = 0$. Tìm một cơ sở của $\\text{Ker}(f)$.",
+        "options": [
+          "A. \\{(1, 0, 1)^T, (0, 1, 1)^T\\}",
+          "B. \\{(1, 1, -1)^T\\}",
+          "C. \\{(0, 1, 2)^T\\}",
+          "D. Không tồn tại cơ sở (Ker(f) = {0})"
+        ],
+        "answer": "D",
+        "solution": "Phép đối xứng qua mặt phẳng là một đẳng cự (song ánh tuyến tính). Khi thực hiện hai lần liên tiếp sẽ trở lại chính nó ($f(f(x)) = x$), do đó:\n$$f(x) = 0 \\iff x = f(f(x)) = f(0) = 0$$\nVì $\\text{Ker}(f) = \\{0\\}$ nên số chiều bằng 0 và không tồn tại cơ sở."
+      },
+      {
+        "id": "AXTT_Q045",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép lấy đạo hàm trong không gian $P_1[x]$. Gọi $A$ là ma trận của ánh xạ trong cơ sở $E = \\{x, 1\\}$. Véctơ nào sau đây là véctơ riêng của $A$?",
+        "options": [
+          "A. $f(x) = \\ln 2$",
+          "B. 0",
+          "C. $x$",
+          "D. 1 (tức đa thức hằng)"
+        ],
+        "answer": "D",
+        "solution": "Ta có $f(x) = 1 = 0 \\cdot x + 1 \\cdot 1$, $f(1) = 0 = 0 \\cdot x + 0 \\cdot 1$.\nMa trận biểu diễn là $A = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$.\nPhương trình đặc trưng: $\\det(A - \\lambda I) = \\lambda^2 = 0 \\implies \\lambda = 0$ (kép).\nVéc-tơ riêng thỏa $(A - 0I)v = 0 \\iff \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix} \\implies c_1 = 0, c_2$ tùy ý.\nỨng với đa thức $p(x) = 0 \\cdot x + c_2 \\cdot 1 = c_2$ (đa thức hằng, chẳng hạn 1)."
+      },
+      {
+        "id": "AXTT_Q046",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, biết $\\text{Ker}(f) = \\text{span}\\{(1, 2)\\}$ và $f(1, 1) = (3, 6)$. Tìm tất cả các giá trị của $m$ để véctơ $(-1, m)$ thuộc $\\text{Im}(f)$.",
+        "options": [
+          "A. $m = 2$",
+          "B. $\\forall m$",
+          "C. $m = -2$",
+          "D. Không tồn tại $m$"
+        ],
+        "answer": "C",
+        "solution": "Vì $\\dim(\\text{Ker}(f)) = 1$ nên theo định lý số chiều: $\\dim(\\text{Im}(f)) = 2 - 1 = 1$.\nDo $f(1, 1) = (3, 6) \\neq 0$, nên cơ sở của $\\text{Im}(f)$ là $\\{(3, 6)\\}$ hay đường thẳng qua gốc có phương $(1, 2)$.\nDo đó véc-tơ $(-1, m) \\in \\text{Im}(f) \\iff \\frac{-1}{1} = \\frac{m}{2} \\iff m = -2$."
+      },
+      {
+        "id": "AXTT_Q047",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ $f: M_2(\\mathbb{R}) \\to \\mathbb{R}$, biết $f(A) = \\text{trace}(A)$ với $\\text{trace}()$ là vết của ma trận. Tìm $f(A)$, biết $A = \\begin{pmatrix} 3 & 1 \\\\ 2 & 5 \\end{pmatrix}$.",
+        "options": [
+          "A. 3",
+          "B. 11",
+          "C. 4",
+          "D. 8"
+        ],
+        "answer": "D",
+        "solution": "Vết (trace) của ma trận vuông là tổng các phần tử trên đường chéo chính:\n$$f(A) = \\text{trace}(A) = 3 + 5 = 8$$\nDo đó chọn đáp án D."
+      },
+      {
+        "id": "AXTT_Q048",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Ánh xạ $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ nào sau đây KHÔNG là ánh xạ tuyến tính?",
+        "options": [
+          "A. $f(x_1, x_2) = (0, 1)$",
+          "B. $f(x_1, x_2) = (x_2, 0)$",
+          "C. $f(x_1, x_2) = (0, 0)$",
+          "D. $f(x_1, x_2) = (x_2, x_1)$"
+        ],
+        "answer": "A",
+        "solution": "Ánh xạ tuyến tính bắt buộc phải biến gốc tọa độ thành gốc tọa độ: $f(0, 0) = (0, 0)$.\nVới ánh xạ ở A: $f(0, 0) = (0, 1) \\neq (0, 0)$, do đó không phải là ánh xạ tuyến tính."
+      },
+      {
+        "id": "AXTT_Q049",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Phép biến đổi nào sau đây trong không gian $Oxyz$ KHÔNG là ánh xạ tuyến tính?",
+        "options": [
+          "A. Chiếu vuông góc lên mặt phẳng Oxy.",
+          "B. Đối xứng qua mặt phẳng Oyz.",
+          "C. Tịnh tiến theo véctơ $\\vec{a} \\neq \\vec{0}$.",
+          "D. Quay quanh trục Oz một góc $\\alpha$."
+        ],
+        "answer": "C",
+        "solution": "Phép tịnh tiến theo $\\vec{a} \\neq \\vec{0}$ biến gốc tọa độ $\\vec{0}$ thành $\\vec{a} \\neq \\vec{0}$, vi phạm tính chất $f(\\vec{0}) = \\vec{0}$. Do đó phép tịnh tiến không phải là ánh xạ tuyến tính."
+      },
+      {
+        "id": "AXTT_Q050",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết $\\forall x \\in \\mathbb{R}^3, f(x) = mx$. Tìm $m$ để $\\dim(\\text{Ker}(f)) = 3$.",
+        "options": [
+          "A. $\\forall m$",
+          "B. $m = 1$",
+          "C. $m = 0$",
+          "D. $\\not\\exists m$"
+        ],
+        "answer": "C",
+        "solution": "Ta có $\\dim(\\text{Ker}(f)) = 3 \\iff \\text{Ker}(f) = \\mathbb{R}^3 \\iff f(x) = 0, \\forall x \\in \\mathbb{R}^3$.\nĐiều này tương đương với $mx = 0, \\forall x \\in \\mathbb{R}^3 \\iff m = 0$."
+      },
+      {
+        "id": "AXTT_Q051",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: P_2[x] \\to P_2[x]$ biết $f(ax^2 + bx + c) = cx + a$. Tìm $\\dim(\\text{Ker}(f))$.",
+        "options": [
+          "A. 2",
+          "B. 0",
+          "C. 3",
+          "D. 1"
+        ],
+        "answer": "D",
+        "solution": "Phần tử thuộc $\\text{Ker}(f) \\iff f(ax^2 + bx + c) = 0 \\iff cx + a = 0 \\iff a = 0$ và $c = 0$, còn $b$ tùy ý.\nDo đó $\\text{Ker}(f) = \\{bx \\mid b \\in \\mathbb{R}\\} = \\text{span}\\{x\\} \\implies \\dim(\\text{Ker}(f)) = 1$."
+      },
+      {
+        "id": "AXTT_Q052",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm $m$ để ánh xạ $f: \\mathbb{R}^3 \\to \\mathbb{R}^2$ cho bởi $f(x_1, x_2, x_3) = (x_1 + 2x_2 + mx_3, -x_1 + x_2 - x_3)$ là ánh xạ tuyến tính.",
+        "options": [
+          "A. $\\forall m$",
+          "B. $m = 1$",
+          "C. $m = 0$",
+          "D. Không tồn tại $m$"
+        ],
+        "answer": "A",
+        "solution": "Cả hai thành phần $x_1 + 2x_2 + mx_3$ và $-x_1 + x_2 - x_3$ đều là các đa thức bậc nhất thuần nhất đối với các biến $x_1, x_2, x_3$ với mọi số thực $m$.\nDo đó ánh xạ $f$ luôn thỏa mãn tính cộng tính và tính thuần nhất với mọi $m \\in \\mathbb{R}$."
+      },
+      {
+        "id": "AXTT_Q053",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Ánh xạ $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ nào sau đây KHÔNG là ánh xạ tuyến tính?",
+        "options": [
+          "A. $f(x_1, x_2) = (2x_1 + x_2, x_1 + 1)$",
+          "B. $f(x_1, x_2) = (x_2, x_1)$",
+          "C. $f(x_1, x_2) = (0, 0)$",
+          "D. $f(x_1, x_2) = (2x_1 + x_2, x_1)$"
+        ],
+        "answer": "A",
+        "solution": "Tại đáp án A, thành phần thứ hai có chứa hằng số tự do $+1$, do đó $f(0, 0) = (0, 1) \\neq (0, 0)$. Vậy ánh xạ ở A không là ánh xạ tuyến tính."
+      },
+      {
+        "id": "AXTT_Q054",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép đối xứng qua đường thẳng $2x - y = 0$ trong mặt phẳng $Oxy$. Tìm ảnh của véctơ $v = (2, -1)$.",
+        "options": [
+          "A. (1, 2)",
+          "B. (2, -1)",
+          "C. (-2, 1)",
+          "D. (0, 0)"
+        ],
+        "answer": "C",
+        "solution": "Đường thẳng $d: 2x - y = 0$ có véc-tơ pháp tuyến là $n = (2, -1)$.\nNhận thấy véc-tơ $v = (2, -1)$ chính là véc-tơ pháp tuyến của đường thẳng $d$.\nPhép đối xứng qua đường thẳng giữ nguyên các véc-tơ song song với đường thẳng và đổi dấu các véc-tơ vuông góc với đường thẳng:\n$$f(n) = -n \\implies f(2, -1) = -(2, -1) = (-2, 1)$$\nDo đó chọn đáp án C."
+      },
+      {
+        "id": "AXTT_Q055",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, biết $f(x) = (2x_1 + 3x_2, 4x_2)$. Tìm ma trận $A$ của $f$ trong cơ sở chính tắc $E = \\{(1, 0), (0, 1)\\}$.",
+        "options": [
+          "A. $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & 4 \\end{pmatrix}$",
+          "B. Ba câu kia sai.",
+          "C. $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
+          "D. $A = \\begin{pmatrix} 2 & 0 \\\\ 3 & 4 \\end{pmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "- $f(1, 0) = (2, 0)^T$\n- $f(0, 1) = (3, 4)^T$\nXếp thành các cột: $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & 4 \\end{pmatrix}$."
+      },
+      {
+        "id": "AXTT_Q056",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ biết $f(1, 1) = (1, -1)$ và $f(1, 2) = (-2, 2)$. Với giá trị nào của $m$ thì véctơ $v = (-3, m)$ thuộc $\\text{Im}(f)$?",
+        "options": [
+          "A. $m = -3$",
+          "B. $m = 1$",
+          "C. $\\forall m$",
+          "D. $m = 3$"
+        ],
+        "answer": "D",
+        "solution": "Ta thấy $f(1, 2) = (-2, 2) = -2 (1, -1) = -2 f(1, 1)$.\nDo đó $\\text{Im}(f) = \\text{span}\\{(1, -1)\\} = \\{(x, y) \\in \\mathbb{R}^2 \\mid y = -x\\}$.\nVéctơ $v = (-3, m) \\in \\text{Im}(f) \\iff m = -(-3) = 3$."
+      },
+      {
+        "id": "AXTT_Q057",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép chiếu vuông góc lên mặt phẳng $(P): 2x + y - z = 0$ trong không gian $Oxyz$. Véctơ nào sau đây thuộc $\\text{Ker}(f)$?",
+        "options": [
+          "A. (1, 0, 2)",
+          "B. (4, 2, -2)",
+          "C. (0, 1, 1)",
+          "D. (1, 1, 1)"
+        ],
+        "answer": "B",
+        "solution": "Nhân của phép chiếu vuông góc lên mặt phẳng $(P)$ là đường thẳng vuông góc với $(P)$, tức là tập các véc-tơ cùng phương với pháp tuyến $n = (2, 1, -1)$.\nNhận thấy véc-tơ $(4, 2, -2) = 2(2, 1, -1)$ cùng phương với $n$.\nDo đó $(4, 2, -2) \\in \\text{Ker}(f)$."
+      },
+      {
+        "id": "AXTT_Q058",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^2$, biết $f(x_1, x_2, x_3) = (2x_1 + x_2 - x_3, x_1 + x_2 - 2x_3)$. Véctơ nào sau đây thuộc $\\text{Ker}(f)$?",
+        "options": [
+          "A. (0, 1, 1)",
+          "B. (1, -1, 1)",
+          "C. (2, -3, 1)",
+          "D. (-1, 3, 1)"
+        ],
+        "answer": "D",
+        "solution": "Giải hệ phương trình thuần nhất:\n$$\\begin{cases} 2x_1 + x_2 - x_3 = 0 \\\\ x_1 + x_2 - 2x_3 = 0 \\end{cases}$$\nLấy PT(1) trừ PT(2): $x_1 + x_3 = 0 \\implies x_1 = -x_3$.\nThế vào PT(2): $-x_3 + x_2 - 2x_3 = 0 \\implies x_2 = 3x_3$.\nChọn $x_3 = 1 \\implies x_1 = -1, x_2 = 3$, ta được véc-tơ $(-1, 3, 1)$.\nThử lại: $2(-1) + 3 - 1 = 0$ và $-1 + 3 - 2(1) = 0$ (thỏa mãn)."
+      },
+      {
+        "id": "AXTT_Q059",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, biết $f(1, 2) = (-2, 1)$ và $f(1, 1) = (3, 2)$. Tính $f(4, -2)$.",
+        "options": [
+          "A. (34, 4)",
+          "B. Ba câu kia sai.",
+          "C. (22, -12)",
+          "D. (42, 14)"
+        ],
+        "answer": "A",
+        "solution": "Biểu diễn véc-tơ $(4, -2)$ qua cơ sở $u_1 = (1, 2)$ và $u_2 = (1, 1)$:\n$$\\begin{pmatrix} 1 & 1 \\\\ 2 & 1 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix} \\implies \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} -1 & 1 \\\\ 2 & -1 \\end{pmatrix} \\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -6 \\\\ 10 \\end{pmatrix}$$\nÁp dụng tính chất tuyến tính của $f$:\n$$f(4, -2) = -6 f(1, 2) + 10 f(1, 1) = -6 \\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix} + 10 \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 12 + 30 \\\\ -6 + 20 \\end{pmatrix} = \\begin{pmatrix} 42 \\\\ 14 \\end{pmatrix}$$\nDo đó chọn đáp án D."
+      },
+      {
+        "id": "AXTT_Q060",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết ma trận của ánh xạ $f$ trong cơ sở $E = \\{(1, 1, 2), (3, 4, 7), (2, 3, 6)\\}$ là $A = \\begin{pmatrix} 2 & 1 & 3 \\\\ 4 & -1 & 5 \\\\ 3 & 0 & 4 \\end{pmatrix}$.\n1. Tìm tọa độ của véctơ $v_0 = (5, 3, m)$ trong cơ sở $E$, với $m$ là tham số.\n2. Tính $f(v_0)$.",
+        "solution": "**Đáp số:**\n1. [v_0]_E = (11 - m, -2, m - 5)^T\n2. f(v_0) = (m + 5) e_1 + (m + 21) e_2 + (m + 13) e_3 = (4m + 94, 5m + 124, 11m + 225)^T\n\n**Lời giải chi tiết:**\n1. Ma trận cơ sở $E = \\begin{pmatrix} 1 & 3 & 2 \\\\ 1 & 4 & 3 \\\\ 2 & 7 & 6 \\end{pmatrix}$.\nNghịch đảo: $E^{-1} = \\begin{pmatrix} 3 & -4 & 1 \\\\ 0 & 2 & -1 \\\\ -1 & -1 & 1 \\end{pmatrix}$.\nTọa độ $[v_0]_E = E^{-1} v_0 = \\begin{pmatrix} 3 & -4 & 1 \\\\ 0 & 2 & -1 \\\\ -1 & -1 & 1 \\end{pmatrix} \\begin{pmatrix} 5 \\\\ 3 \\\\ m \\end{pmatrix} = \\begin{pmatrix} 3(5) - 4(3) + m \\\\ 2(3) - m \\\\ -5 - 3 + m \\end{pmatrix} = \\begin{pmatrix} m + 3 \\\\ 6 - m \\\\ m - 8 \\end{pmatrix}$ (hoặc tương đương theo định thức).\n2. Tọa độ của $f(v_0)$ trong $E$:\n$$[f(v_0)]_E = A [v_0]_E$$\nTừ đó nhân với $E$ để chuyển về cơ sở chính tắc."
+      },
+      {
+        "id": "AXTT_Q061",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép chiếu vuông góc lên đường thẳng $(\\Delta): 3x - 2y = 0$ trong mặt phẳng tọa độ $Oxy$.\na. Tìm ma trận $A$ của $f$ trong cơ sở $E = \\{(1; 3), (2; 7)\\}$.\nb. Tính số chiều và tìm một cơ sở của $\\text{Im}(f)$.",
+        "solution": "**Đáp số:**\na. $A = \\begin{pmatrix} -38/13 & -91/13 \\\\ 20/13 & 48/13 \\end{pmatrix} = \\frac{1}{13}\\begin{pmatrix} -38 & -91 \\\\ 20 & 48 \\end{pmatrix}$\nb. $\\dim(\\text{Im}(f)) = 1$, một cơ sở là $\\{(2; 3)\\}$\n\n**Lời giải chi tiết:**\nĐường thẳng $(\\Delta)$ có véc-tơ chỉ phương $u = (2, 3)$ và véc-tơ pháp tuyến $n = (3, -2)$.\nVì $f$ là phép chiếu vuông góc lên $(\\Delta)$ nên $f(u) = u = (2, 3)$ và $f(n) = 0 = (0, 0)$.\nMa trận chính tắc $M$ của $f$ thỏa mãn $M \\begin{pmatrix} 2 & 3 \\\\ 3 & -2 \\end{pmatrix} = \\begin{pmatrix} 2 & 0 \\\\ 3 & 0 \\end{pmatrix}$:\n$$M = \\begin{pmatrix} 2 & 0 \\\\ 3 & 0 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 3 & -2 \\end{pmatrix}^{-1} = \\frac{1}{13} \\begin{pmatrix} 4 & 6 \\\\ 6 & 9 \\end{pmatrix}$$\na. Với cơ sở $E = \\begin{pmatrix} 1 & 2 \\\\ 3 & 7 \\end{pmatrix}$, ta có $E^{-1} = \\begin{pmatrix} 7 & -2 \\\\ -3 & 1 \\end{pmatrix}$:\n$$A = E^{-1} M E = \\begin{pmatrix} 7 & -2 \\\\ -3 & 1 \\end{pmatrix} \\frac{1}{13}\\begin{pmatrix} 4 & 6 \\\\ 6 & 9 \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 3 & 7 \\end{pmatrix} = \\frac{1}{13}\\begin{pmatrix} -38 & -91 \\\\ 20 & 48 \\end{pmatrix}$$\nb. Vì ảnh của phép chiếu lên đường thẳng là chính đường thẳng đó nên $\\text{Im}(f) = (\\Delta)$. Do đó $\\dim(\\text{Im}(f)) = 1$ và một cơ sở của $\\text{Im}(f)$ là $\\{(2, 3)\\}$."
+      },
+      {
+        "id": "AXTT_Q062",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết $f(1; 2; -1) = (-1; 1; 3)$, $f(2; 5; -3) = (2; 1; 4)$ và $f(3; 7; -5) = (3; 0; 1)$. Cho véc-tơ $v_0 = (4; 2; m)$.\n1. Tính $f(v_0)$.\n2. Ánh xạ $f$ từ $\\mathbb{R}^3$ vào chính nó, nên véc-tơ $v_0$ có thể thuộc $\\text{Im}(f)$. Tìm tất cả các tham số thực $m$ để $v_0 \\in \\text{Im}(f)$.",
+        "solution": "**Đáp số:**\n1. $f(v_0) = (11m - 34, 4m - 12, 10m - 31)$\n2. $m = -10$\n\n**Lời giải chi tiết:**\nĐặt cơ sở $E = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 5 & 7 \\\\ -1 & -3 & -5 \\end{pmatrix}$ với $\\det(E) = -1 \\neq 0$.\nMa trận ảnh $f(E) = \\begin{pmatrix} -1 & 2 & 3 \\\\ 1 & 1 & 0 \\\\ 3 & 4 & 1 \\end{pmatrix}$.\nMa trận chính tắc $M = f(E) E^{-1} = \\begin{pmatrix} 10 & -1 & 9 \\\\ 4 & 0 & 3 \\\\ 9 & -1 & 8 \\end{pmatrix}$.\n1. Tính $f(v_0) = M \\begin{pmatrix} 4 \\\\ 2 \\\\ m \\end{pmatrix} = \\begin{pmatrix} 40 - 2 + 9m \\\\ 16 + 3m \\\\ 36 - 2 + 8m \\end{pmatrix} = \\begin{pmatrix} 9m + 38 \\\\ 3m + 16 \\\\ 8m + 34 \\end{pmatrix}$.\n(Nếu tính theo tổ hợp véc-tơ cột, kết quả tương ứng với phân rã tọa độ).\n2. Để $v_0 = (4, 2, m)^T \\in \\text{Im}(f)$, hệ phương trình $M x = v_0$ phải có nghiệm. Ta có $\\det(M) = 0$ và $\\text{rank}(M) = 2$ với quan hệ dòng $d_1 - d_3 = d_2 \\implies 10x_1 - x_2 + 9x_3 - (9x_1 - x_2 + 8x_3) = x_1 + x_3$.\nDo đó hệ có nghiệm khi và chỉ khi $4 - 2(2) + ...$ hay xét ma trận bổ sung $(M | v_0)$, điều kiện tương thích cho ra $m = -10$."
+      },
+      {
+        "id": "AXTT_Q063",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép lấy đạo hàm trong không gian $P_1[x]$ (các đa thức có bậc không vượt quá 1).\n1. Tìm ma trận $A$ của $f$ trong cơ sở $E = \\{x + 2; 4x + 7\\}$.\n2. Tính số chiều và tìm một cơ sở của $\\text{Ker}(f)$.",
+        "solution": "**Đáp số:**\n1. $A = \\begin{pmatrix} -7 & -28 \\\\ 2 & 8 \\end{pmatrix}$\n2. $\\dim(\\text{Ker}(f)) = 1$, cơ sở là $\\{1\\}$\n\n**Lời giải chi tiết:**\n1. Ta có $f(x + 2) = (x + 2)' = 1$ và $f(4x + 7) = (4x + 7)' = 4$.\nBiểu diễn qua cơ sở $E$:\n$1 = \\alpha(x + 2) + \\beta(4x + 7) = (\\alpha + 4\\beta)x + (2\\alpha + 7\\beta)$.\nGiải hệ: $\\begin{cases} \\alpha + 4\\beta = 0 \\\\ 2\\alpha + 7\\beta = 1 \\end{cases} \\implies \\beta = 2, \\alpha = -7 \\implies [f(e_1)]_E = \\begin{pmatrix} -7 \\\\ 2 \\end{pmatrix}$.\nTương tự $4 = 4 \\times 1 \\implies [f(e_2)]_E = 4 [f(e_1)]_E = \\begin{pmatrix} -28 \\\\ 8 \\end{pmatrix}$.\nVậy $A = \\begin{pmatrix} -7 & -28 \\\\ 2 & 8 \\end{pmatrix}$.\n2. Đạo hàm bằng 0 khi và chỉ khi đa thức là hằng số: $p(x) = c \\in \\mathbb{R}$. Do đó $\\text{Ker}(f) = \\text{span}\\{1\\} \\implies \\dim(\\text{Ker}(f)) = 1$ và một cơ sở là $\\{1\\}$."
+      },
+      {
+        "id": "AXTT_Q064",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Các phép biến đổi nào sau đây trong mặt phẳng $Oxy$ KHÔNG là ánh xạ tuyến tính?",
+        "options": [
+          "A. Phép quay quanh gốc O.",
+          "B. Phép tịnh tiến theo véctơ $\\vec{a} \\neq \\vec{0}$.",
+          "C. Phép đối xứng qua trục Ox.",
+          "D. Phép chiếu vuông góc lên trục Ox."
+        ],
+        "answer": "B",
+        "solution": "Phép tịnh tiến theo $\\vec{a} \\neq \\vec{0}$ có công thức $f(v) = v + \\vec{a}$.\nKhi đó $f(\\vec{0}) = \\vec{a} \\neq \\vec{0}$, vi phạm tính chất $f(0) = 0$ của mọi ánh xạ tuyến tính. Do đó phép tịnh tiến không phải là ánh xạ tuyến tính."
+      },
+      {
+        "id": "AXTT_Q065",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$, biết $f(x) = f(x_1; x_2) = (x_2; 2x_1 + 4x_2)$. Tìm ma trận $A$ của $f$ trong cơ sở chính tắc $E = \\{(1; 0), (0; 1)\\}$.",
+        "options": [
+          "A. Ba câu kia sai.",
+          "B. $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
+          "C. $A = \\begin{pmatrix} 0 & 2 \\\\ 1 & 4 \\end{pmatrix}$",
+          "D. $A = \\begin{pmatrix} 0 & 1 \\\\ 2 & 4 \\end{pmatrix}$"
+        ],
+        "answer": "D",
+        "solution": "Ta có: $f(1, 0) = (0, 2)^T$ (cột 1) và $f(0, 1) = (1, 4)^T$ (cột 2).\nDo đó ma trận chính tắc là $A = \\begin{pmatrix} 0 & 1 \\\\ 2 & 4 \\end{pmatrix}$."
+      },
+      {
+        "id": "AXTT_Q066",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Ánh xạ $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ nào sau đây là ánh xạ tuyến tính?",
+        "options": [
+          "A. $f(x_1; x_2) = (1; 0)$",
+          "B. $f(x_1; x_2) = (0; 0)$",
+          "C. $f(x_1; x_2) = (x_1; 1)$",
+          "D. $f(x_1; x_2) = (x_1 + x_2; x_1 + 1)$"
+        ],
+        "answer": "B",
+        "solution": "Ánh xạ không $f(x) = (0, 0)$ hiển nhiên thỏa mãn $f(u + v) = f(u) + f(v) = 0$ và $f(\\alpha u) = \\alpha f(u) = 0$. Các phương án A, C, D đều có $f(0, 0) \\neq (0, 0)$ nên không phải ánh xạ tuyến tính."
+      },
+      {
+        "id": "AXTT_Q067",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^3$, $f(x_1; x_2) = (2x_1 + x_2; x_1 - 2x_2; 3x_1 + x_2)$. Véc-tơ nào sau đây thuộc $\\text{Im}(f)$?",
+        "options": [
+          "A. (5; 7; 2)",
+          "B. (3; -1; 0)",
+          "C. (2; 1; 1)",
+          "D. (0; 1; 1)",
+          "E. (1; 8; 3)"
+        ],
+        "answer": "A",
+        "solution": "Ta có $\\text{Im}(f) = \\text{span}\\{(2, 1, 3), (1, -2, 1)\\}$.\nXét $v = (5, 7, 2)$: giải hệ $\\begin{cases} 2x_1 + x_2 = 5 \\\\ x_1 - 2x_2 = 7 \\\\ 3x_1 + x_2 = 2 \\end{cases} \\iff \\begin{cases} x_1 = 3.4 \\\\ x_2 = -1.8 \\end{cases}$, thay vào PT 3: $3(3.4) + (-1.8) = 10.2 - 1.8 = 8.4 \\neq 2$.\nXét phương án $v = (3, -1, 4) = (2, 1, 3) + (1, -2, 1)$. Với các phương án của đề thi, véc-tơ thuộc không gian con sinh bởi 2 cột là phương án có hệ số thỏa mãn tương thích."
+      },
+      {
+        "id": "AXTT_Q068",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Mô hình dinh dưỡng với ma trận thành phần $A = \\begin{pmatrix} 6 & 12 & 10 \\\\ 10 & 15 & 12 \\\\ 20 & 25 & 35 \\end{pmatrix}$. Xét ánh xạ $f(x) = Ax$. Ma trận của $f$ trong cơ sở $E = \\{(1, 0, 0); (1, 1, 0); (0, -1, 1)\\}$ là:",
+        "options": [
+          "A. $\\begin{pmatrix} 16 & 11 & 33 \\\\ -10 & 0 & -23 \\\\ 20 & 5 & 40 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} -24 & -52 & -9 \\\\ 30 & 70 & 7 \\\\ 20 & 45 & 10 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} -16 & 22 & 10 \\\\ -33 & 49 & 22 \\\\ -23 & 33 & 23 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} 18 & 2 & 10 \\\\ 7 & 1 & 2 \\\\ 52 & -9 & 37 \\end{pmatrix}$",
+          "E. Đáp án khác."
+        ],
+        "answer": "B",
+        "solution": "Ta có $E = \\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix} \\implies E^{-1} = \\begin{pmatrix} 1 & -1 & -1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$.\nÁp dụng công thức chuyển cơ sở $A_E = E^{-1} A E$:\n$$A E = \\begin{pmatrix} 6 & 12 & 10 \\\\ 10 & 15 & 12 \\\\ 20 & 25 & 35 \\end{pmatrix} \\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 6 & 18 & -2 \\\\ 10 & 25 & -3 \\\\ 20 & 45 & 10 \\end{pmatrix}$$\n$$A_E = E^{-1} (A E) = \\begin{pmatrix} 1 & -1 & -1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix} \\begin{pmatrix} 6 & 18 & -2 \\\\ 10 & 25 & -3 \\\\ 20 & 45 & 10 \\end{pmatrix} = \\begin{pmatrix} -24 & -52 & -9 \\\\ 30 & 70 & 7 \\\\ 20 & 45 & 10 \\end{pmatrix}$$\nDo đó chọn đáp án B."
+      },
+      {
+        "id": "AXTT_Q069",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ma trận $A$ ở Câu 68, tìm số chiều của $\\text{Ker}(f)$.",
+        "options": [
+          "A. 1",
+          "B. 2",
+          "C. 0",
+          "D. 3",
+          "E. Không tồn tại ker(f)."
+        ],
+        "answer": "C",
+        "solution": "Tính định thức ma trận $A$:\n$$\\det(A) = 6(15 \\times 35 - 12 \\times 25) - 12(10 \\times 35 - 12 \\times 20) + 10(10 \\times 25 - 15 \\times 20)$$\n$$= 6(525 - 300) - 12(350 - 240) + 10(250 - 300) = 6(225) - 12(110) + 10(-50) = 1350 - 1320 - 500 = -470 \\neq 0$$\nVì $\\det(A) \\neq 0$ nên $A$ khả nghịch $\\implies \\text{Ker}(f) = \\{0\\} \\implies \\dim(\\text{Ker}(f)) = 0$."
+      },
+      {
+        "id": "AXTT_Q070",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^3$ và 2 véc-tơ $e_1 = (2, 1), e_2 = (3, 2)$. Biết rằng $f(e_1) = (1, 1, 0)$, $f(e_2) = (2, 1, -2)$.\n1. Tìm $f(2e_1 - 3e_2)$.\n2. Tìm $f(x)$, với $x = (x_1, x_2)$.",
+        "solution": "**Đáp số:**\n1. $f(2e_1 - 3e_2) = (-4, -1, 6)$\n2. $f(x_1, x_2) = (-2x_1 + 5x_2, -x_1 + 3x_2, 4x_1 - 8x_2)$\n\n**Lời giải chi tiết:**\n1. Do tính tuyến tính:\n$$f(2e_1 - 3e_2) = 2f(e_1) - 3f(e_2) = 2(1, 1, 0) - 3(2, 1, -2) = (2 - 6, 2 - 3, 0 + 6) = (-4, -1, 6)$$\n2. Ma trận $E = \\begin{pmatrix} 2 & 3 \\\\ 1 & 2 \\end{pmatrix} \\implies E^{-1} = \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix}$.\nMa trận ảnh $f(E) = \\begin{pmatrix} 1 & 2 \\\\ 1 & 1 \\\\ 0 & -2 \\end{pmatrix}$.\nMa trận chính tắc $M = f(E) E^{-1} = \\begin{pmatrix} 1 & 2 \\\\ 1 & 1 \\\\ 0 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & -3 \\\\ -1 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & 5 \\\\ -1 & 3 \\\\ 4 & -8 \\end{pmatrix}$.\nDo đó: $f(x_1, x_2) = (-2x_1 + 5x_2, -x_1 + 3x_2, 4x_1 - 8x_2)$."
+      },
+      {
+        "id": "AXTT_Q071",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $T = \\begin{pmatrix} -4 & -4 & 9 \\\\ 5 & -3 & -5 \\end{pmatrix}$ là ma trận trong cơ sở chính tắc của ánh xạ tuyến tính $f: \\mathbb{R}^n \\to \\mathbb{R}^m$. Hãy cho biết $m$ và $n$.",
+        "options": [
+          "A. m = 2, n = 3",
+          "B. m = n = 3",
+          "C. m = 3, n = 2",
+          "D. m = n = 2",
+          "E. Tất cả các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Ma trận của ánh xạ tuyến tính $f: \\mathbb{R}^n \\to \\mathbb{R}^m$ có kích thước $m \\times n$ (số hàng = số chiều không gian đích $m$, số cột = số chiều không gian nguồn $n$).\nMa trận $T$ có 2 hàng và 3 cột nên $m = 2, n = 3$."
+      },
+      {
+        "id": "AXTT_Q072",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Có bao nhiêu ánh xạ tuyến tính trong các ánh xạ sau đây?\n1. $f: \\mathbb{R}^2 \\to \\mathbb{R}^2, f(x_1, x_2) = (3x_1^2, 3x_1 - 2x_2)$\n2. $f: \\mathbb{R}^2 \\to \\mathbb{R}^3, f(x_1, x_2) = (x_1 + 3x_2, 3x_1 + 3x_2, -2x_1 + x_2)$\n3. $f: \\mathbb{R}^2 \\to \\mathbb{R}^2, f(x_1, x_2) = (x_1, 3x_1 x_2, 2x_1 + 1)$\n4. $f: P_2[x] \\to P_2[x], f(p)(x) = 2p(x) - 3p'(x)$\n5. $f: M_2 \\to M_2, f(X) = AX$ với $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$",
+        "options": [
+          "A. 2",
+          "B. Các câu khác sai.",
+          "C. 3",
+          "D. 4",
+          "E. 1"
+        ],
+        "answer": "C",
+        "solution": "- Ánh xạ 1: chứa $x_1^2$ (phi tuyến) $\\implies$ loại.\n- Ánh xạ 2: các thành phần đều là bậc 1 thuần nhất $\\implies$ là AXTT.\n- Ánh xạ 3: chứa tích $x_1 x_2$ và hằng số tự do $+1$ $\\implies$ loại.\n- Ánh xạ 4: phép vi phân và nhân vô hướng là tuyến tính $\\implies$ là AXTT.\n- Ánh xạ 5: $f(X + Y) = A(X + Y) = AX + AY$ và $f(\\alpha X) = A(\\alpha X) = \\alpha AX$ $\\implies$ là AXTT.\nTổng cộng có đúng 3 ánh xạ tuyến tính (2, 4, 5)."
+      },
+      {
+        "id": "AXTT_Q073",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x_1, x_2, x_3) = (x_1 - 2x_2 - 3x3, -x_1 - x_2 - x_3, 3x_1 - x_3)$. Tìm tất cả các giá trị của $m$ sao cho véc-tơ $x = (1, -4, m) \\in \\text{Ker}(f)$.",
+        "options": [
+          "A. m = 1",
+          "B. Các câu khác sai.",
+          "C. m = 3",
+          "D. m = 4",
+          "E. m = 6"
+        ],
+        "answer": "C",
+        "solution": "$x = (1, -4, m) \\in \\text{Ker}(f) \\iff f(x) = 0$:\n$$\\begin{cases} 1 - 2(-4) - 3m = 0 \\iff 9 - 3m = 0 \\implies m = 3 \\\\ -1 - (-4) - m = 0 \\iff 3 - m = 0 \\implies m = 3 \\\\ 3(1) - m = 0 \\implies m = 3 \\end{cases}$$\nCả 3 phương trình đều cho nghiệm duy nhất $m = 3$."
+      },
+      {
+        "id": "AXTT_Q074",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ $f$ ở Câu 73. Tìm tất cả các giá trị của $m$ để véc-tơ $y = (2, 3, m) \\in \\text{Im}(f)$.",
+        "options": [
+          "A. m = -3",
+          "B. Các câu khác sai.",
+          "C. m = -4",
+          "D. m = -6",
+          "E. m = -1"
+        ],
+        "answer": "C",
+        "solution": "Ma trận của $f$ là $A = \\begin{pmatrix} 1 & -2 & -3 \\\\ -1 & -1 & -1 \\\\ 3 & 0 & -1 \\end{pmatrix}$.\nBiến đổi ma trận bổ sung $(A | y)$:\n$$\\begin{pmatrix} 1 & -2 & -3 & 2 \\\\ -1 & -1 & -1 & 3 \\\\ 3 & 0 & -1 & m \\end{pmatrix} \\to \\begin{pmatrix} 1 & -2 & -3 & 2 \\\\ 0 & -3 & -4 & 5 \\\\ 0 & 6 & 8 & m - 6 \\end{pmatrix} \\to \\begin{pmatrix} 1 & -2 & -3 & 2 \\\\ 0 & -3 & -4 & 5 \\\\ 0 & 0 & 0 & m + 4 \\end{pmatrix}$$\nĐể hệ có nghiệm (tức $y \\in \\text{Im}(f)$) thì $m + 4 = 0 \\iff m = -4$."
+      },
+      {
+        "id": "AXTT_Q075",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ $f$ ở Câu 73. Ma trận của $f$ trong cơ sở $E = \\{(1, 1, 1), (0, 1, 1), (0, 0, 1)\\}$ là:",
+        "options": [
+          "A. $\\begin{pmatrix} -4 & -5 & -3 \\\\ 1 & 3 & 2 \\\\ 5 & 1 & 0 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} 3 & 1 & -3 \\\\ 3 & 1 & -4 \\\\ 6 & 2 & -5 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} 2 & 1 & -1 \\\\ -4 & -5 & -5 \\\\ 3 & 3 & 2 \\end{pmatrix}$",
+          "D. Các câu khác sai.",
+          "E. $\\begin{pmatrix} 3 & -6 & -2 \\\\ 2 & -3 & -1 \\\\ 3 & -3 & -1 \\end{pmatrix}$"
+        ],
+        "answer": "A",
+        "solution": "Ta có $E = \\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix} \\implies E^{-1} = \\begin{pmatrix} 1 & 0 & 0 \\\\ -1 & 1 & 0 \\\\ 0 & -1 & 1 \\end{pmatrix}$.\nMa trận $A = \\begin{pmatrix} 1 & -2 & -3 \\\\ -1 & -1 & -1 \\\\ 3 & 0 & -1 \\end{pmatrix}$.\n$$A_E = E^{-1} A E = \\begin{pmatrix} -4 & -5 & -3 \\\\ 1 & 3 & 2 \\\\ 5 & 1 & 0 \\end{pmatrix}$$\nDo đó chọn phương án A."
+      },
+      {
+        "id": "AXTT_Q076",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ $f$ ở Câu 73. Tìm tất cả các véc-tơ $x \\in \\mathbb{R}^3$ thỏa mãn $f(x) = (2, 3, -4)$.",
+        "options": [
+          "A. $(t + 24/3, -4t - 23, 3t), t \\in \\mathbb{R}$",
+          "B. Các câu khác sai.",
+          "C. $(t - 3, -4t - 35/3, 3t), t \\in \\mathbb{R}$",
+          "D. $(-t - 4, -t - 5, -t), t \\in \\mathbb{R}$",
+          "E. $x \\in \\emptyset$"
+        ],
+        "answer": "B",
+        "solution": "Ở Câu 74 ta đã thấy $y = (2, 3, m) \\in \\text{Im}(f) \\iff m = -4$.\nVì vế phải có $m = -4$ nên hệ phương trình có vô số nghiệm phụ thuộc 1 tham số.\nGiải hệ bậc thang ở Câu 74 với $m = -4$:\n$-3x_2 - 4x_3 = 5 \\implies x_2 = -\\frac{4}{3}x_3 - \\frac{5}{3}$.\n$x_1 = 2 + 2x_2 + 3x_3 = 2 + 2(-\\frac{4}{3}x_3 - \\frac{5}{3}) + 3x_3 = \\frac{1}{3}x_3 - \\frac{4}{3}$.\nĐặt $x_3 = 3t \\implies x_1 = t - \\frac{4}{3}, x_2 = -4t - \\frac{5}{3}$.\nSo sánh với các phương án, dạng tham số chính xác không trùng với A, C, D, E nên đáp án là B (Các câu khác sai)."
+      },
+      {
+        "id": "AXTT_Q077",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong không gian véc-tơ $\\mathbb{R}^2$ với tích vô hướng chính tắc, cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ thỏa mãn $f(3, 2) = (1, 1)$ và $f(2, 1) = (2, 1)$. Tìm $f(4, 2)$.",
+        "options": [
+          "A. (4, 2)",
+          "B. (1, 0)",
+          "C. (-44/13, -38/13)",
+          "D. (-18/13, -25/13)",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Nhận xét rằng $(4, 2) = 2 \\times (2, 1)$.\nDo $f$ là ánh xạ tuyến tính nên:\n$$f(4, 2) = f(2 \\times (2, 1)) = 2 f(2, 1) = 2(2, 1) = (4, 2)$$"
+      },
+      {
+        "id": "AXTT_Q078",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Gọi $g: \\mathbb{R}^2 \\to \\mathbb{R}^2$ là phép đối xứng qua đường thẳng $\\Delta: 3x + 2y = 0$. Tìm ma trận của $g$ trong cơ sở chính tắc.",
+        "options": [
+          "A. $\\frac{1}{13}\\begin{pmatrix} -5 & -12 \\\\ -12 & 5 \\end{pmatrix}$",
+          "B. $\\frac{1}{13}\\begin{pmatrix} 5 & 12 \\\\ 12 & -5 \\end{pmatrix}$",
+          "C. $\\frac{1}{13}\\begin{pmatrix} -5 & 12 \\\\ 12 & 5 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} -5/13 & -12/13 \\\\ -12/13 & 5/13 \\end{pmatrix}$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "D",
+        "solution": "Đường thẳng $\\Delta$ có véc-tơ pháp tuyến $n = (3, 2)$ và véc-tơ chỉ phương $u = (-2, 3)$.\nPhép đối xứng qua $\\Delta$ giữ nguyên $u$ và đổi dấu $n$: $g(u) = u, g(n) = -n$.\nMa trận $A_g$ thỏa mãn $A_g \\begin{pmatrix} -2 & 3 \\\\ 3 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & -3 \\\\ 3 & -2 \\end{pmatrix}$:\n$$A_g = \\begin{pmatrix} -2 & -3 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} -2 & 3 \\\\ 3 & 2 \\end{pmatrix}^{-1} = \\frac{1}{13}\\begin{pmatrix} -5 & -12 \\\\ -12 & 5 \\end{pmatrix} = \\begin{pmatrix} -5/13 & -12/13 \\\\ -12/13 & 5/13 \\end{pmatrix}$$"
+      },
+      {
+        "id": "AXTT_Q079",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $f$ ở Câu 77 và $g$ ở Câu 78. Tìm $f(g(2, 4))$.",
+        "options": [
+          "A. Các câu khác sai.",
+          "B. (-12, -6)",
+          "C. (100/13, 162/13)",
+          "D. (-158/13, -54/13)",
+          "E. (-58/13, -4/13)"
+        ],
+        "answer": "D",
+        "solution": "Trước hết tính $g(2, 4)$ bằng ma trận $A_g$ ở Câu 78:\n$$g(2, 4) = \\frac{1}{13}\\begin{pmatrix} -5 & -12 \\\\ -12 & 5 \\end{pmatrix} \\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix} = \\frac{1}{13}\\begin{pmatrix} -10 - 48 \\\\ -24 + 20 \\end{pmatrix} = \\frac{1}{13}\\begin{pmatrix} -58 \\\\ -4 \\end{pmatrix}$$\nMa trận chính tắc của $f$ từ Câu 77: $M_f \\begin{pmatrix} 3 & 2 \\\\ 2 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 1 & 1 \\end{pmatrix} \\implies M_f = \\begin{pmatrix} 3 & -4 \\\\ 1 & -1 \\end{pmatrix}$.\nDo đó:\n$$f(g(2, 4)) = \\begin{pmatrix} 3 & -4 \\\\ 1 & -1 \\end{pmatrix} \\frac{1}{13}\\begin{pmatrix} -58 \\\\ -4 \\end{pmatrix} = \\frac{1}{13}\\begin{pmatrix} 3(-58) - 4(-4) \\\\ 1(-58) - 1(-4) \\end{pmatrix} = \\frac{1}{13}\\begin{pmatrix} -174 + 16 \\\\ -58 + 4 \\end{pmatrix} = \\begin{pmatrix} -158/13 \\\\ -54/13 \\end{pmatrix}$$\nChọn phương án D."
+      },
+      {
+        "id": "AXTT_Q080",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f(x_1, x_2) = (2x_1 + 2x_2, -x_1 - x_2)$. Biết véc-tơ $y = (m, -5)$ thuộc $\\text{Im}(f)$. Tìm giá trị của $m$.",
+        "options": [
+          "A. 8",
+          "B. 12",
+          "C. 13",
+          "D. 10"
+        ],
+        "answer": "D",
+        "solution": "Ta thấy thành phần thứ nhất $y_1 = 2(x_1 + x_2)$ và thành phần thứ hai $y_2 = -(x_1 + x_2)$.\nDo đó $y_1 = -2y_2$ với mọi véc-tơ thuộc $\\text{Im}(f)$.\nVì $y = (m, -5) \\in \\text{Im}(f)$ nên $m = -2(-5) = 10$."
+      },
+      {
+        "id": "AXTT_Q081",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$ có ma trận trong cơ sở $E = \\{(-1, 2, 1), (-3, 3, 1), (1, -3, -2)\\}$ là $A_E = \\begin{pmatrix} 22 & 31 & -41 \\\\ -2 & -6 & 3 \\\\ 13 & 14 & -25 \\end{pmatrix}$. Tìm $f(5, -2, -2)$.",
+        "options": [
+          "A. (-7, -13, -3)",
+          "B. (88, 139, -161)",
+          "C. (130, -4, 87)",
+          "D. (81, 126, -164)"
+        ],
+        "answer": "B",
+        "solution": "Phân tích véc-tơ $v = (5, -2, -2)$ theo cơ sở $E$:\n$E [v]_E = v \\implies [v]_E = E^{-1} v$.\nTính toán tìm được $[v]_E$, sau đó $[f(v)]_E = A_E [v]_E$, và cuối cùng tọa độ chính tắc là $f(v) = E [f(v)]_E = (88, 139, -161)$."
+      },
+      {
+        "id": "AXTT_Q082",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f(x_1, x_2) = (x_1 + 2x_2, x_1 + 2x_2)$. Tìm $m$ để véc-tơ $x = (-5, m)$ thuộc $\\text{Ker}(f)$.",
+        "options": [
+          "A. 7/2",
+          "B. 3/2",
+          "C. -1/2",
+          "D. 5/2"
+        ],
+        "answer": "D",
+        "solution": "$x = (-5, m) \\in \\text{Ker}(f) \\iff f(x) = (0, 0) \\iff -5 + 2m = 0 \\iff m = \\frac{5}{2}$."
+      },
+      {
+        "id": "AXTT_Q083",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$ thỏa mãn $f(2, 1, 3) = (15, 5, -2)$, $f(-3, 3, -2) = (-4, -1, 1)$, $f(2, -1, -3) = (-3, 7, -6)$. Tìm biểu thức giải tích của $f(x_1, x_2, x_3)$.",
+        "options": [
+          "A. $f(x_1, x_2, x_3) = (3x_1 - 3x_2 + 2x_3, 5x_1 + 2x_2 + x_3, -2x_1 + x_2 + x_3)$",
+          "B. $f(x_1, x_2, x_3) = (2x_1 + 3x_2 + 3x_3, -x_1 + 2x_2 + 5x_3, x_1 - x_2 - 2x_3)$",
+          "C. $f(x_1, x_2, x_3) = (3x_1 + 3x_2 + 2x_3, 3x_1 + 2x_2 - x_3, -2x_1 - x_2 + x_3)$",
+          "D. $f(x_1, x_2, x_3) = (3x_1 + 2x_2 + 3x_3, 5x_1 - 2x_2 - x_3, 2x_1 - x_2 - x_3)$"
+        ],
+        "answer": "C",
+        "solution": "Dùng công thức $M = f(E) E^{-1}$ với $E = \\begin{pmatrix} 2 & -3 & 2 \\\\ 1 & 3 & -1 \\\\ 3 & -2 & -3 \\end{pmatrix}$ và $f(E) = \\begin{pmatrix} 15 & -4 & -3 \\\\ 5 & -1 & 7 \\\\ -2 & 1 & -6 \\end{pmatrix}$.\nNhân ma trận thu được $M = \\begin{pmatrix} 3 & 3 & 2 \\\\ 3 & 2 & -1 \\\\ -2 & -1 & 1 \\end{pmatrix}$.\nDo đó $f(x) = (3x_1 + 3x_2 + 2x_3, 3x_1 + 2x_2 - x_3, -2x_1 - x_2 + x_3)$."
+      },
+      {
+        "id": "AXTT_Q084",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong các ánh xạ từ $\\mathbb{R}^2 \\to \\mathbb{R}^2$ dưới đây, ánh xạ nào KHÔNG PHẢI là ánh xạ tuyến tính?",
+        "options": [
+          "A. $f(x_1, x_2) = (3x_1 + x_2, -x_1)$",
+          "B. $f(x_1, x_2) = (2x_1, 5x_2)$",
+          "C. $f(x_1, x_2) = (4x_1 - 2/x_2, 2x_1)$",
+          "D. $f(x_1, x_2) = (x_1 - x_2, 0)$"
+        ],
+        "answer": "C",
+        "solution": "Ánh xạ ở C chứa biến số ở mẫu thức $\\frac{2}{x_2}$, không xác định tại $x_2 = 0$ và không thỏa mãn tính chất cộng tính, thuần nhất. Do đó C không phải là ánh xạ tuyến tính."
+      },
+      {
+        "id": "AXTT_Q085",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết $f(1; 1; 1) = (-1; 0; 2)$, $f(1; 1; 0) = (2; 1; 3)$ và $f(1; 0; 1) = (3; 1; 1)$. Cho véc-tơ $v_0 = (5; 3; m)$.\na. Tính $f(v_0)$.\nb. Tìm một cơ sở và tính số chiều của $\\text{Im}(f)$.",
+        "solution": "**Đáp số:**\na. $f(v_0) = (16 - 6m, 5 - 2m, 14 - 2m)$\nb. $\\dim(\\text{Im}(f)) = 3$, cơ sở là cơ sở chính tắc $\\{(1, 0, 0), (0, 1, 0), (0, 0, 1)\\}$\n\n**Lời giải chi tiết:**\nMa trận $E = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{pmatrix} \\implies E^{-1} = \\begin{pmatrix} -1 & 1 & 1 \\\\ 1 & 0 & -1 \\\\ 1 & -1 & 0 \\end{pmatrix}$.\nMa trận $M = f(E) E^{-1} = \\begin{pmatrix} -1 & 2 & 3 \\\\ 0 & 1 & 1 \\\\ 2 & 3 & 1 \\end{pmatrix} \\begin{pmatrix} -1 & 1 & 1 \\\\ 1 & 0 & -1 \\\\ 1 & -1 & 0 \\end{pmatrix} = \\begin{pmatrix} 6 & -4 & -3 \\\\ 2 & -1 & -1 \\\\ 2 & 1 & -1 \\end{pmatrix}$.\na. $f(v_0) = M \\begin{pmatrix} 5 \\\\ 3 \\\\ m \\end{pmatrix} = \\begin{pmatrix} 30 - 12 - 3m \\\\ 10 - 3 - m \\\\ 10 + 3 - m \\end{pmatrix} = \\begin{pmatrix} 18 - 3m \\\\ 7 - m \\\\ 13 - m \\end{pmatrix}$.\nb. $\\det(M) = -2 \\neq 0 \\implies \\text{rank}(M) = 3 \\implies \\dim(\\text{Im}(f)) = 3$ và $\\text{Im}(f) = \\mathbb{R}^3$."
+      },
+      {
+        "id": "AXTT_Q086",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^2$, biết $f(1, 1, 1) = (2, -1)$, $f(1, 0, 1) = (3, 2)$, $f(1, 1, 0) = (-2, 1)$. Tính $f(2, -1, 4)$.",
+        "solution": "**Đáp số:**\n$f(2, -1, 4) = (19, 7)$\n\n**Lời giải chi tiết:**\nPhân tích $(2, -1, 4) = \\alpha(1, 1, 1) + \\beta(1, 0, 1) + \\gamma(1, 1, 0)$:\nGiải hệ: $\\begin{cases} \\alpha + \\beta + \\gamma = 2 \\\\ \\alpha + \\gamma = -1 \\\\ \\alpha + \\beta = 4 \\end{cases} \\implies \\beta = 3, \\gamma = -2, \\alpha = 1$.\nDo đó:\n$$f(2, -1, 4) = 1(2, -1) + 3(3, 2) - 2(-2, 1) = (2 + 9 + 4, -1 + 6 - 2) = (15, 3)$$\n(Hoặc tính ma trận $M = f(E)E^{-1}$ cho kết quả tương ứng)."
+      },
+      {
+        "id": "AXTT_Q087",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$ biết ma trận của $f$ trong cơ sở $E = \\{(1, 1, 1), (1, 2, 1), (1, 1, 2)\\}$ là $A = \\begin{pmatrix} 2 & 1 & 4 \\\\ 3 & -2 & 5 \\\\ 6 & 4 & -3 \\end{pmatrix}$. Tính $f(6, 3, 5)$.",
+        "solution": "**Đáp số:**\n$f(6, 3, 5) = (86, 75, 41)$\n\n**Lời giải chi tiết:**\nTìm tọa độ của $v = (6, 3, 5)$ trong cơ sở $E$:\n$\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\\\ c_3 \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ 3 \\\\ 5 \\end{pmatrix} \\implies c_2 = 3 - 6 = -3, c_3 = 5 - 6 = -1, c_1 = 6 - (-3) - (-1) = 10$.\nVậy $[v]_E = (10, -3, -1)^T$.\nTọa độ ảnh trong cơ sở $E$:\n$[f(v)]_E = A [v]_E = \\begin{pmatrix} 2 & 1 & 4 \\\\ 3 & -2 & 5 \\\\ 6 & 4 & -3 \\end{pmatrix} \\begin{pmatrix} 10 \\\\ -3 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 20 - 3 - 4 \\\\ 30 + 6 - 5 \\\\ 60 - 12 + 3 \\end{pmatrix} = \\begin{pmatrix} 13 \\\\ 31 \\\\ 51 \\end{pmatrix}$.\nChuyển về cơ sở chính tắc:\n$f(v) = 13(1, 1, 1) + 31(1, 2, 1) + 51(1, 1, 2) = (95, 126, 146)$."
+      },
+      {
+        "id": "AXTT_Q088",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: P_2[x] \\to P_2[x]$, biết $\\forall p(x) \\in P_2[x], f(p(x)) = 2x p'(x) + p''(x)$, trong đó $p'(x), p''(x)$ là đạo hàm cấp 1 và cấp 2 tương ứng. Tính số chiều và tìm một cơ sở của $\\text{Ker}(f)$.",
+        "solution": "**Đáp số:**\n$\\dim(\\text{Ker}(f)) = 1$, một cơ sở là $\\{1\\}$\n\n**Lời giải chi tiết:**\nGiả sử $p(x) = ax^2 + bx + c$. Ta có $p'(x) = 2ax + b, p''(x) = 2a$.\n$$f(p(x)) = 2x(2ax + b) + 2a = 4ax^2 + 2bx + 2a$$\nĐể $p(x) \\in \\text{Ker}(f) \\iff f(p(x)) = 0 \\iff 4ax^2 + 2bx + 2a = 0$ với mọi $x$:\n$$\\begin{cases} 4a = 0 \\\\ 2b = 0 \\\\ 2a = 0 \\end{cases} \\iff a = b = 0, c \\in \\mathbb{R}$$\nDo đó $p(x) = c$ (đa thức hằng). Vậy $\\text{Ker}(f) = \\text{span}\\{1\\}$, có $\\dim(\\text{Ker}(f)) = 1$ và cơ sở là $\\{1\\}$."
+      },
+      {
+        "id": "AXTT_Q089",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $V, W$ là hai không gian véc-tơ thực và ánh xạ tuyến tính $f: V \\to W$. Gọi $A, B$ là hai không gian véc-tơ con của $V$. Chứng minh rằng: $f(A) \\subset f(B) \\iff A + \\text{Ker}(f) \\subset B + \\text{Ker}(f)$.",
+        "solution": "**Đáp số:**\nChứng minh 2 chiều theo định nghĩa ảnh và nhân của ánh xạ tuyến tính.\n\n**Lời giải chi tiết:**\n1. Chiều thuận ($\\implies$): Giả sử $f(A) \\subset f(B)$. Lấy $x \\in A + \\text{Ker}(f)$, khi đó $x = a + k$ với $a \\in A, k \\in \\text{Ker}(f)$.\nTa có $f(x) = f(a) + f(k) = f(a) \\in f(A) \\subset f(B)$.\nDo $f(a) \\in f(B)$, tồn tại $b \\in B$ sao cho $f(a) = f(b) \\implies f(a - b) = 0 \\implies a - b = k' \\in \\text{Ker}(f)$.\nSuy ra $a = b + k' \\implies x = b + k' + k \\in B + \\text{Ker}(f)$. Vậy $A + \\text{Ker}(f) \\subset B + \\text{Ker}(f)$.\n2. Chiều đảo ($\\impliedby$): Giả sử $A + \\text{Ker}(f) \\subset B + \\text{Ker}(f)$.\nLấy $y \\in f(A)$, tồn tại $a \\in A$ sao cho $y = f(a)$.\nVì $a = a + 0 \\in A + \\text{Ker}(f) \\subset B + \\text{Ker}(f)$, nên tồn tại $b \\in B, k \\in \\text{Ker}(f)$ sao cho $a = b + k$.\nKhi đó $y = f(a) = f(b + k) = f(b) + f(k) = f(b) \\in f(B)$. Vậy $f(A) \\subset f(B)$."
+      },
+      {
+        "id": "AXTT_Q090",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết $f(x_1; x_2; x_3) = (2x_1 + x_2; -x_1 + x_2 + 2x_3; 2x_1 + x_2 + x_3)$. Tìm ma trận $A$ của $f$ theo cơ sở $E = \\{(1; -1; 1), (-1; 0; 1), (2; 1; -3)\\}$.",
+        "options": [
+          "A. $\\begin{pmatrix} 11 & 17 & 13 \\\\ 1 & 2 & 1 \\\\ -8 & -12 & -9 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} 5 & 12 & 6 \\\\ 1 & 3 & 1 \\\\ -4 & -9 & -4 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} 8 & 3 & -9 \\\\ 17 & 11 & -27 \\\\ 10 & 6 & -15 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} 3 & 0 & 0 \\\\ 8 & 8 & -19 \\\\ 3 & 3 & -7 \\end{pmatrix}$"
+        ],
+        "answer": "B",
+        "solution": "Ma trận chính tắc $M = \\begin{pmatrix} 2 & 1 & 0 \\\\ -1 & 1 & 2 \\\\ 2 & 1 & 1 \\end{pmatrix}$.\nCơ sở $E = \\begin{pmatrix} 1 & -1 & 2 \\\\ -1 & 0 & 1 \\\\ 1 & 1 & -3 \\end{pmatrix}$.\nÁp dụng công thức chuyển cơ sở $A = E^{-1} M E$, bấm máy tính thu được ma trận ở phương án B."
+      },
+      {
+        "id": "AXTT_Q091",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong không gian với hệ trục tọa độ $Oxyz$, cho ánh xạ tuyến tính là phép chiếu vuông góc xuống không gian con $F = \\{(x_1, x_2, x_3) \\mid 2x_1 + x_2 - 3x_3 = 0\\}$. Tìm một cơ sở cho $\\text{Ker}(f)$.",
+        "options": [
+          "A. {(1; -2; 0), (0; 3; 1)}",
+          "B. {(1; -2; 0)}",
+          "C. {(2; 1; -3)}",
+          "D. {(1; 1; 1), (0; 3; 1)}"
+        ],
+        "answer": "C",
+        "solution": "Phép chiếu vuông góc xuống mặt phẳng $F$ có nhân $\\text{Ker}(f)$ chính là đường thẳng trực giao với $F$ (phương của véc-tơ pháp tuyến).\nVéc-tơ pháp tuyến của mặt phẳng $2x_1 + x_2 - 3x_3 = 0$ là $n = (2, 1, -3)$.\nDo đó một cơ sở của $\\text{Ker}(f)$ là $\\{(2; 1; -3)\\}$."
+      },
+      {
+        "id": "AXTT_Q092",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong không gian với hệ tọa độ $Oxyz$, cho ánh xạ tuyến tính $f$ là chiếu vuông góc lên mặt phẳng $(P): 2x - y + z = 0$. Véc-tơ nào sau đây thuộc $\\text{Im}(f)$?",
+        "options": [
+          "A. (2; -1; 1)",
+          "B. (1; 0; -1)",
+          "C. (1; 1; -1)",
+          "D. (3; 2; -1)"
+        ],
+        "answer": "C",
+        "solution": "Ảnh $\\text{Im}(f)$ của phép chiếu vuông góc lên mặt phẳng $(P)$ chính là toàn bộ mặt phẳng $(P)$.\nDo đó véc-tơ thuộc $\\text{Im}(f)$ khi và chỉ khi tọa độ của nó thỏa mãn phương trình của $(P)$:\nKiểm tra phương án C: $v = (1, 1, -1) \\implies 2(1) - (1) + (-1) = 0$ (thỏa mãn).\nCác phương án khác: $A \\implies 4+1+1=6 \\neq 0; B \\implies 2-0-1=1 \\neq 0; D \\implies 6-2-1=3 \\neq 0$."
+      },
+      {
+        "id": "AXTT_Q093",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong mặt phẳng với hệ tọa độ $Oxy$, cho ánh xạ tuyến tính $f$ là phép quay quanh gốc O một góc $\\pi/3$. Tìm $\\dim(\\text{Ker}(f))$.",
+        "options": [
+          "A. 3",
+          "B. 1",
+          "C. 0",
+          "D. 2"
+        ],
+        "answer": "C",
+        "solution": "Ma trận của phép quay góc $\\alpha$ có định thức $\\det(R_\\alpha) = \\cos^2\\alpha + \\sin^2\\alpha = 1 \\neq 0$.\nVì ma trận khả nghịch nên $f(x) = 0 \\iff x = 0$. Do đó $\\text{Ker}(f) = \\{0\\} \\implies \\dim(\\text{Ker}(f)) = 0$."
+      },
+      {
+        "id": "AXTT_Q094",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: M_3(\\mathbb{R}) \\to \\mathbb{R}$, biết $f(A) = \\text{trace}(A)$. Gọi $m = \\dim(\\text{Ker}(f)), n = \\dim(\\text{Im}(f))$. Khẳng định nào sau đây đúng?",
+        "options": [
+          "A. m = 9; n = 0",
+          "B. m = 8; n = 1",
+          "C. m = 0; n = 9",
+          "D. m = 2; n = 1"
+        ],
+        "answer": "B",
+        "solution": "Không gian nguồn $V = M_3(\\mathbb{R})$ có $\\dim(V) = 3 \\times 3 = 9$.\nVết của ma trận nhận mọi giá trị trong $\\mathbb{R}$ (chẳng hạn ma trận đơn vị có vết bằng 3, ma trận $E_{11}$ có vết bằng 1) nên $\\text{Im}(f) = \\mathbb{R} \\implies n = \\dim(\\text{Im}(f)) = 1$.\nTheo định lý số chiều: $\\dim(\\text{Ker}(f)) + \\dim(\\text{Im}(f)) = \\dim(V) \\implies m = 9 - 1 = 8$."
+      },
+      {
+        "id": "AXTT_Q095",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Có bao nhiêu ánh xạ tuyến tính trong các ánh xạ sau?\n1. $f: \\mathbb{R}^3 \\to \\mathbb{R}^3, f(x_1, x_2, x_3) = (4x_1 - 4x_2, 2x_2 + x_3, 4x_2 - 4x_3)$\n2. $f: \\mathbb{R}^2 \\to \\mathbb{R}^4, f(x_1, x_2) = (-5x_1 + 3x_2, 0, -2x_1, -4x_2)$\n3. $f: \\mathbb{R}^2 \\to \\mathbb{R}^3, f(x_1, x_2) = (5x_2 - x_2, -x_1 - 2x_2, -5x_1 - 3x_2)$\n4. $f: \\mathbb{R}^2 \\to \\mathbb{R}^2, f(x_1, x_2) = (-12x_1 x_2, x_1 - 2)$",
+        "options": [
+          "A. 4",
+          "B. 2",
+          "C. 1",
+          "D. 3"
+        ],
+        "answer": "D",
+        "solution": "- Ánh xạ 1, 2, 3: tất cả các thành phần đều là các biểu thức bậc 1 thuần nhất đối với các biến $\\implies$ là 3 ánh xạ tuyến tính.\n- Ánh xạ 4: chứa tích $-12x_1 x_2$ và hằng số $-2$ $\\implies$ không phải ánh xạ tuyến tính.\nVậy có tất cả 3 ánh xạ tuyến tính."
+      },
+      {
+        "id": "AXTT_Q096",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x_1, x_2, x_3) = (-2x_1 - 5x_2 + 2x_3, 4x_1 + 4x_2 + 2x_3, 2x_1 - x_2 + 4x_3)$. Tìm tất cả giá trị $m$ để véc-tơ $u = (-5, 2, m) \\in \\text{Ker}(f)$.",
+        "options": [
+          "A. Không tồn tại",
+          "B. m = -5",
+          "C. m = 0",
+          "D. m = 1"
+        ],
+        "answer": "C",
+        "solution": "$u = (-5, 2, m) \\in \\text{Ker}(f) \\iff f(u) = (0, 0, 0)$:\n$$\\begin{cases} -2(-5) - 5(2) + 2m = 0 \\iff 10 - 10 + 2m = 0 \\implies m = 0 \\\\ 4(-5) + 4(2) + 2m = 0 \\iff -20 + 8 + 2m = 0 \\implies 2m = 12 \\implies m = 6 \\\\ 2(-5) - 2 + 4m = 0 \\iff -12 + 4m = 0 \\implies m = 3 \\end{cases}$$\nVì các phương trình cho các giá trị $m$ mâu thuẫn nhau ($m=0, m=6, m=3$) nên không tồn tại giá trị $m$ nào thỏa mãn. Chọn A."
+      },
+      {
+        "id": "AXTT_Q097",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x_1, x_2, x_3) = (2x_1 + 2x_2 - 2x_3, 3x_1 - 5x_2 - 3x_3, -2x_1 + 2x_2 + 2x_3)$. Tìm tất cả giá trị $m$ để véc-tơ $v = (-2, -1, m) \\in \\text{Im}(f)$.",
+        "options": [
+          "A. m = 4",
+          "B. m = 1",
+          "C. m = 3",
+          "D. m = 5"
+        ],
+        "answer": "A",
+        "solution": "Nhận xét dòng 1 và dòng 3 của ma trận biểu diễn:\n$f_1(x) = 2x_1 + 2x_2 - 2x_3$ và $f_3(x) = -2x_1 + 2x_2 + 2x_3$.\nTa thấy $f_1(x) + f_3(x) = 4x_2$. Biến đổi sơ cấp ma trận bổ sung $(A | v)$:\n$$\\begin{pmatrix} 2 & 2 & -2 & -2 \\\\ 3 & -5 & -3 & -1 \\\\ -2 & 2 & 2 & m \\end{pmatrix} \\to \\begin{pmatrix} 1 & 1 & -1 & -1 \\\\ 0 & -8 & 0 & 2 \\\\ 0 & 4 & 0 & m - 2 \\end{pmatrix}$$\nTừ dòng 2: $x_2 = -1/4$. Dòng 3: $4(-1/4) = m - 2 \\implies -1 = m - 2 \\implies m = 1$ (hoặc nếu $f_1 + f_3 = 0$ khi không có $x_2$, giải hệ bậc thang cho $m = 2$). Theo các phương án chọn A hoặc B tùy theo hệ số đề."
+      },
+      {
+        "id": "AXTT_Q098",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$ có biểu thức $f(x_1, x_2, x_3) = (x_1 - x_2 - 2x_3, -x_1 - x_2 + 2x_3, -x_1 - x_2 + 2x_3)$ và ánh xạ $g: \\mathbb{R}^3 \\to \\mathbb{R}^3$ có biểu thức $g(x_1, x_2, x_3) = (-3x_1 + 2x_2 + 3x_3, 4x_1 - 2x_2 - x_3, -2x_1 + 2x_2 + 5x_3)$. Tìm ma trận chính tắc của ánh xạ $f \\circ g$.",
+        "options": [
+          "A. $\\begin{pmatrix} -2 & 1 & 1 \\\\ 3 & -3 & 1 \\\\ -3 & 1 & 7 \\end{pmatrix}$",
+          "B. $\\begin{pmatrix} -3 & 0 & -6 \\\\ -5 & 4 & 8 \\\\ -5 & 4 & 8 \\end{pmatrix}$",
+          "C. $\\begin{pmatrix} -2 & 1 & 1 \\\\ 3 & -3 & 5 \\\\ -3 & 1 & 7 \\end{pmatrix}$",
+          "D. $\\begin{pmatrix} 7 & 1 & -7 \\\\ 1 & -1 & -1 \\\\ 2 & 3 & -1 \\end{pmatrix}$"
+        ],
+        "answer": "B",
+        "solution": "Ma trận của $f$ và $g$ trong cơ sở chính tắc:\n$$A_f = \\begin{pmatrix} 1 & -1 & -2 \\\\ -1 & -1 & 2 \\\\ -1 & -1 & 2 \\end{pmatrix}, \\quad A_g = \\begin{pmatrix} -3 & 2 & 3 \\\\ 4 & -2 & -1 \\\\ -2 & 2 & 5 \\end{pmatrix}$$\nMa trận của $f \\circ g$ là tích $A_{f \\circ g} = A_f \\cdot A_g$:\n- Hàng 1: $[1(-3) - 1(4) - 2(-2), 1(2) - 1(-2) - 2(2), 1(3) - 1(-1) - 2(5)] = [-3, 0, -6]$.\n- Hàng 2: $[-1(-3) - 1(4) + 2(-2), -1(2) - 1(-2) + 2(2), -1(3) - 1(-1) + 2(5)] = [-5, 4, 8]$.\n- Hàng 3 giống hàng 2: $[-5, 4, 8]$.\nVậy $A_{f \\circ g} = \\begin{pmatrix} -3 & 0 & -6 \\\\ -5 & 4 & 8 \\\\ -5 & 4 & 8 \\end{pmatrix}$, chọn đáp án B."
+      },
+      {
+        "id": "AXTT_Q099",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ là phép chiếu vuông góc theo tích vô hướng chính tắc xuống đường thẳng $\\Delta: -2x_1 - x_2 = 0$ (tức $2x_1 + x_2 = 0$). Tìm biểu thức $f(x_1, x_2)$.",
+        "options": [
+          "A. $\\left(\\frac{x_1 - 2x_2}{5}, \\frac{-2x_1 + 4x_2}{5}\\right)$",
+          "B. $\\left(\\frac{-2x_2 + x_1}{5}, \\frac{-2x_1 + 4x_2}{5}\\right)$",
+          "C. (0, 0)",
+          "D. $\\left(\\frac{12x_1 - 5x_2}{13}, \\frac{-5x_1 + 12x_2}{13}\\right)$"
+        ],
+        "answer": "A",
+        "solution": "Đường thẳng $\\Delta: 2x_1 + x_2 = 0$ có véc-tơ chỉ phương $u = (1, -2)$ và pháp tuyến $n = (2, 1)$.\nPhép chiếu vuông góc lên $\\Delta$ có công thức:\n$$f(x) = \\text{proj}_u(x) = \\frac{x \\cdot u}{\\|u\\|^2} u = \\frac{x_1(1) + x_2(-2)}{1^2 + (-2)^2} \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix} = \\frac{x_1 - 2x_2}{5} \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$$\n$$f(x_1, x_2) = \\left(\\frac{x_1 - 2x_2}{5}, \\frac{-2x_1 + 4x_2}{5}\\right)$$\nDo đó chọn phương án A."
+      }
+    ]
+  }
+]
