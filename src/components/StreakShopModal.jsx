@@ -447,7 +447,7 @@ export default function StreakShopModal({
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'all', label: 'Tất cả' },
-                  { id: 'sticker', label: '🐱 Ảnh Mèo (50đ)' },
+                  { id: 'sticker', label: '🐱 Sticker Mèo (50–100 xu)' },
                   { id: 'frame', label: 'Khung Avatar' },
                   { id: 'title', label: 'Danh hiệu BXH' },
                   { id: 'vip', label: 'Khiên & Đề VIP' },
@@ -492,11 +492,20 @@ export default function StreakShopModal({
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5">
                             {item.image ? (
-                              <img
-                                src={item.image}
-                                alt={item.name}
-                                className="h-14 w-14 shrink-0 rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] object-cover"
-                              />
+                              <div className="relative h-14 w-14 shrink-0">
+                                <img
+                                  src={item.image}
+                                  alt={item.name}
+                                  className={`h-full w-full rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] ${
+                                    item.animated ? 'object-contain p-0.5' : 'object-cover'
+                                  }`}
+                                />
+                                {item.animated && (
+                                  <span className="absolute -right-1 -top-1 rounded bg-[#A61C1C] px-1 py-0.2 text-[8.5px] font-black tracking-wide text-[#FAF7F0] shadow-xs">
+                                    GIF
+                                  </span>
+                                )}
+                              </div>
                             ) : (
                               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1E3528]/30 bg-[#EAE1CE] text-lg">
                                 {item.icon}
@@ -504,7 +513,9 @@ export default function StreakShopModal({
                             )}
                             <div>
                               <h4 className="text-xs font-extrabold text-[#1E3528]">{item.name}</h4>
-                              <span className="text-[11px] font-black text-[#A61C1C]">{item.cost} điểm</span>
+                              <span className="text-[11px] font-black text-[#A61C1C]">
+                                {item.cost} {item.category === 'sticker' ? 'xu' : 'điểm'}
+                              </span>
                             </div>
                           </div>
                           {isOwned && (
@@ -556,7 +567,11 @@ export default function StreakShopModal({
                             }`}
                           >
                             {!canAfford && <Lock className="h-3 w-3" />}
-                            <span>{busyId === item.id ? 'Đang mua...' : `Mua ${item.cost}đ`}</span>
+                            <span>
+                              {busyId === item.id
+                                ? 'Đang mua...'
+                                : `Mua ${item.cost} ${item.category === 'sticker' ? 'xu' : 'đ'}`}
+                            </span>
                           </button>
                         )}
                       </div>
@@ -604,11 +619,18 @@ export default function StreakShopModal({
                           isEquipped ? 'border-[#A61C1C] bg-[#FFF2E5]' : 'border-[#1E3528] bg-[#FAF7F0]'
                         }`}
                       >
-                        <img
-                          src={sticker.image}
-                          alt={sticker.name}
-                          className="h-16 w-16 shrink-0 rounded-xl border-2 border-[#1E3528] bg-white object-contain p-1"
-                        />
+                        <div className="relative h-16 w-16 shrink-0">
+                          <img
+                            src={sticker.image}
+                            alt={sticker.name}
+                            className="h-full w-full rounded-xl border-2 border-[#1E3528] bg-white object-contain p-1"
+                          />
+                          {sticker.animated && (
+                            <span className="absolute -right-1 -top-1 rounded bg-[#A61C1C] px-1 py-0.2 text-[8.5px] font-black tracking-wide text-[#FAF7F0]">
+                              GIF
+                            </span>
+                          )}
+                        </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
                             <h4 className="truncate text-xs font-extrabold text-[#1E3528]">{sticker.name}</h4>

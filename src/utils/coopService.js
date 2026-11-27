@@ -12,6 +12,7 @@ import { signInAnonymously } from 'firebase/auth';
 import { auth, db, isFirebaseConfigured } from '../lib/firebase';
 
 export const MAX_COOP_PLAYERS = 5;
+export const MAX_COOP_STICKERS = 24;
 // Dùng chung collection pvp_rooms (kèm roomType: 'coop', maxPlayers: 5, players: {...})
 // để hoạt động Online NGAY LẬP TỨC với bộ Firestore Rules hiện tại mà không bị permission-denied!
 const COOP_COLLECTION = 'pvp_rooms';
@@ -148,6 +149,7 @@ export async function createCoopRoom({
       [activeUid]: hostMember,
     },
     teamAnswers: {}, // { [qIdx]: { selected, isCorrect, solvedByUid, solvedByName, attempts } }
+    stickers: {}, // { [stickerId]: { id, src, label, xPct, yPct, size, rotation, opacity, flipX, authorUid, authorName } }
     messages: [], // Chat đội real-time
     startedAt: null,
     finishedAt: null,
@@ -421,17 +423,27 @@ export async function finishCoopMatch({ roomCode, isCloud }) {
 }
 
 /**
- * Gửi tin nhắn Chat Đội trong phòng Hợp sức (đồng bộ real-time qua Firestore hoặc local)
+ * Gửi tin nhắn hoặc Sticker trong Chat Đội phòng Hợp sức (đồng bộ real-time qua Firestore hoặc local)
  */
-export async function sendCoopChatMessage({ roomCode, isCloud, userId, userName, text }) {
+export async function sendCoopChatMessage({
+  roomCode,
+  isCloud,
+  userId,
+  userName,
+  text = '',
+  stickerSrc = '',
+  stickerLabel = '',
+}) {
   const clean = String(text || '').trim().slice(0, 200);
-  if (!clean) return;
+  const cleanSticker = String(stickerSrc || '').trim();
+  if (!clean && !cleanSticker) return;
   const code = String(roomCode || '').trim().toUpperCase();
   const msg = {
     id: `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
     uid: userId,
     name: userName || 'Đồng đội',
     text: clean,
+    ...(cleanSticker ? { stickerSrc: cleanSticker, stickerLabel: String(stickerLabel || 'Sticker').slice(0, 40) } : {}),
     createdAt: Date.now(),
   };
 
@@ -451,6 +463,93 @@ export async function sendCoopChatMessage({ roomCode, isCloud, userId, userName,
   if (!local) return;
   const nextMessages = [...(Array.isArray(local.messages) ? local.messages : []), msg].slice(-80);
   writeLocalRoom(code, normalizeRoom({ ...local, messages: nextMessages }));
+}
+
+/**
+ * Dán mới hoặc cập nhật vị trí / kích thước / góc xoay của 1 Sticker trong phòng Hợp sức
+ */
+export async function upsertCoopSticker({ roomCode, isCloud, sticker }) {
+  const code = String(roomCode || '').trim().toUpperCase();
+  if (!code || !sticker?.id || !sticker?.src) return;
+
+  if (isCloud && isFirebaseConfigured && db) {
+    try {
+      const ref = doc(db, COOP_COLLECTION, code);
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        const existing = snap.data().stickers || {};
+        if (!existing[sticker.id] && Object.keys(existing).length >= MAX_COOP_STICKERS) {
+          throw new Error(`Phòng đã đạt tối đa ${MAX_COOP_STICKERS} sticker.`);
+        }
+        await updateDoc(ref, {
+          [`stickers.${sticker.id}`]: sticker,
+          updatedAt: serverTimestamp(),
+        });
+        return;
+      }
+    } catch (err) {
+      if (err?.message?.includes('tối đa')) throw err;
+    }
+  }
+
+  const local = readLocalRoom(code);
+  if (!local) return;
+  const existing = local.stickers || {};
+  if (!existing[sticker.id] && Object.keys(existing).length >= MAX_COOP_STICKERS) {
+    throw new Error(`Phòng đã đạt tối đa ${MAX_COOP_STICKERS} sticker.`);
+  }
+  const nextStickers = { ...existing, [sticker.id]: sticker };
+  writeLocalRoom(code, normalizeRoom({ ...local, stickers: nextStickers }));
+}
+
+/**
+ * Xóa 1 Sticker khỏi phòng Hợp sức
+ */
+export async function removeCoopSticker({ roomCode, isCloud, stickerId }) {
+  const code = String(roomCode || '').trim().toUpperCase();
+  if (!code || !stickerId) return;
+
+  if (isCloud && isFirebaseConfigured && db) {
+    try {
+      await updateDoc(doc(db, COOP_COLLECTION, code), {
+        [`stickers.${stickerId}`]: deleteField(),
+        updatedAt: serverTimestamp(),
+      });
+      return;
+    } catch {
+      // Fallback local
+    }
+  }
+
+  const local = readLocalRoom(code);
+  if (!local) return;
+  const nextStickers = { ...(local.stickers || {}) };
+  delete nextStickers[stickerId];
+  writeLocalRoom(code, normalizeRoom({ ...local, stickers: nextStickers }));
+}
+
+/**
+ * Xóa sạch toàn bộ Sticker trong phòng Hợp sức (dành cho Đội trưởng)
+ */
+export async function clearAllCoopStickers({ roomCode, isCloud }) {
+  const code = String(roomCode || '').trim().toUpperCase();
+  if (!code) return;
+
+  if (isCloud && isFirebaseConfigured && db) {
+    try {
+      await updateDoc(doc(db, COOP_COLLECTION, code), {
+        stickers: {},
+        updatedAt: serverTimestamp(),
+      });
+      return;
+    } catch {
+      // Fallback local
+    }
+  }
+
+  const local = readLocalRoom(code);
+  if (!local) return;
+  writeLocalRoom(code, normalizeRoom({ ...local, stickers: {} }));
 }
 
 export function subscribeCoopRoom(roomCode, isCloud, callback) {

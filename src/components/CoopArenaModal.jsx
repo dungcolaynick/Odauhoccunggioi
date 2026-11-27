@@ -16,10 +16,14 @@ import {
   MessageSquare,
   Send,
   UserX,
+  Sticker,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import MathText from './MathText';
 import UserAvatar from './UserAvatar';
 import UserProfileViewerModal from './UserProfileViewerModal';
+import CoopStickerOverlay, { useCoopStickerPalette } from './CoopStickerOverlay';
 import { SUBJECTS, parseOption } from '../utils/examLoader';
 import { getCoopRankTier, recordCoopResult } from '../utils/rankSystem';
 import {
@@ -76,11 +80,18 @@ export default function CoopArenaModal({
   const [chatInput, setChatInput] = useState('');
   const [sendingChat, setSendingChat] = useState(false);
   const [viewingUser, setViewingUser] = useState(null);
+  const [editingStickers, setEditingStickers] = useState(false);
+  const [hideStickers, setHideStickers] = useState(false);
+  const [showChatStickerTray, setShowChatStickerTray] = useState(false);
 
+  const chatStickerPalette = useCoopStickerPalette(user);
   const rewardedRef = useRef(false);
   const chatEndRef = useRef(null);
+  const stickerCanvasRef = useRef(null);
   const roomRef = useRef(room);
   roomRef.current = room;
+
+  const stickerCount = useMemo(() => Object.keys(room?.stickers || {}).length, [room?.stickers]);
 
   const messagesList = useMemo(() => (Array.isArray(room?.messages) ? room.messages : []), [room?.messages]);
 
@@ -115,6 +126,14 @@ export default function CoopArenaModal({
   );
 
   const coopTier = useMemo(() => getCoopRankTier(user?.coopScore || 0), [user?.coopScore]);
+
+  useEffect(() => {
+    if (!room) {
+      setEditingStickers(false);
+      setShowChatStickerTray(false);
+      setHideStickers(false);
+    }
+  }, [room]);
 
   // Đăng ký đồng bộ phòng Hợp sức real-time (tự rời phòng nếu bị chủ phòng kick)
   useEffect(() => {
@@ -335,6 +354,24 @@ export default function CoopArenaModal({
     }
   };
 
+  const handleSendChatSticker = async (stk) => {
+    if (!room || !user || !stk?.src) return;
+    setShowChatStickerTray(false);
+    setSendingChat(true);
+    try {
+      await sendCoopChatMessage({
+        roomCode: room.code,
+        isCloud: room.isCloud,
+        userId: activeUid,
+        userName: user.displayName || 'Đồng đội',
+        stickerSrc: stk.src,
+        stickerLabel: stk.label,
+      });
+    } finally {
+      setSendingChat(false);
+    }
+  };
+
   const formatMsgTime = (ts) => {
     if (!ts) return '';
     const d = new Date(ts);
@@ -384,19 +421,65 @@ export default function CoopArenaModal({
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-[#D5C7A9]/40 bg-[#FAF7F0]/10 p-1.5 text-[#FAF7F0] transition hover:bg-[#A61C1C]"
-            aria-label="Đóng"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            {room && (
+              <>
+                {stickerCount > 0 && !editingStickers && (
+                  <button
+                    type="button"
+                    onClick={() => setHideStickers((v) => !v)}
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#D5C7A9]/50 bg-[#FAF7F0]/10 px-2.5 py-1.5 text-[11px] font-bold text-[#FAF7F0] transition hover:bg-[#FAF7F0]/20"
+                    title={hideStickers ? 'Hiện lại sticker trên màn hình của bạn' : 'Tạm ẩn sticker trên màn hình của bạn'}
+                  >
+                    {hideStickers ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                    <span className="hidden sm:inline">{hideStickers ? 'Hiện sticker' : 'Ẩn'}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHideStickers(false);
+                    setEditingStickers((v) => !v);
+                  }}
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border-2 px-3 py-1.5 text-xs font-black uppercase tracking-wide transition ${
+                    editingStickers
+                      ? 'border-[#FAF7F0] bg-[#A61C1C] text-[#FAF7F0]'
+                      : 'border-[#1E3528] bg-[#F6CE46] text-[#1E3528] hover:brightness-95'
+                  }`}
+                  title="Dán, kéo thả & xoay Sticker trực tiếp lên phòng Hợp sức cùng đồng đội"
+                >
+                  <Sticker className="h-3.5 w-3.5 shrink-0" />
+                  <span>{editingStickers ? 'Đang dán' : `Dán Sticker${stickerCount > 0 ? ` (${stickerCount})` : ''}`}</span>
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg border border-[#D5C7A9]/40 bg-[#FAF7F0]/10 p-1.5 text-[#FAF7F0] transition hover:bg-[#A61C1C]"
+              aria-label="Đóng"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Body + Chat Đội */}
         <div className={`flex min-h-0 flex-1 flex-col overflow-hidden ${room ? 'lg:flex-row' : ''}`}>
-          <div className="flex-1 overflow-y-auto p-5">
+          <div ref={stickerCanvasRef} className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+            {room && (
+              <CoopStickerOverlay
+                room={room}
+                activeUid={activeUid}
+                user={user}
+                isHost={isHost}
+                isEditing={editingStickers}
+                hideStickers={hideStickers}
+                onCloseEdit={() => setEditingStickers(false)}
+                containerRef={stickerCanvasRef}
+              />
+            )}
+            <div className="flex-1 overflow-y-auto p-5">
           {/* STAGE 1: LOBBY */}
           {!room && (
             <div className="space-y-4">
@@ -937,6 +1020,7 @@ export default function CoopArenaModal({
               })()}
             </div>
           )}
+            </div>
           </div>
 
           {/* Khung Chat Đội Real-time (hiện khi đang ở trong phòng Hợp sức) */}
@@ -967,15 +1051,25 @@ export default function CoopArenaModal({
                           <span>{isMine ? 'Bạn' : m.name}</span>
                           <span className="opacity-70">{formatMsgTime(m.createdAt)}</span>
                         </div>
-                        <div
-                          className={`max-w-[90%] break-words rounded-xl border px-2.5 py-1.5 text-xs font-medium leading-snug ${
-                            isMine
-                              ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
-                              : 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1F241D]'
-                          }`}
-                        >
-                          {m.text}
-                        </div>
+                        {m.stickerSrc ? (
+                          <div className="rounded-xl border border-[#D5C7A9] bg-[#FAF7F0] p-1.5">
+                            <img
+                              src={m.stickerSrc}
+                              alt={m.stickerLabel || 'Sticker'}
+                              className="h-20 w-20 rounded-lg object-contain"
+                            />
+                          </div>
+                        ) : (
+                          <div
+                            className={`max-w-[90%] break-words rounded-xl border px-2.5 py-1.5 text-xs font-medium leading-snug ${
+                              isMine
+                                ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
+                                : 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1F241D]'
+                            }`}
+                          >
+                            {m.text}
+                          </div>
+                        )}
                       </div>
                     );
                   })
@@ -1006,6 +1100,36 @@ export default function CoopArenaModal({
                 ))}
               </div>
 
+              {/* Khay chọn nhanh Sticker gửi vào Chat Đội */}
+              {showChatStickerTray && (
+                <div className="border-t border-[#D5C7A9] bg-[#F4EFE2] px-2.5 py-2">
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    {chatStickerPalette.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        disabled={sendingChat}
+                        onClick={() => handleSendChatSticker(item)}
+                        className="relative flex shrink-0 flex-col items-center rounded-lg border border-[#D5C7A9] bg-[#FAF7F0] p-1 transition hover:border-[#1E3528] hover:bg-[#EAE1CE]"
+                        title={`Gửi sticker "${item.label}" vào Chat Đội`}
+                      >
+                        {item.animated && (
+                          <span className="absolute -right-1 -top-1 rounded bg-[#A61C1C] px-1 text-[7.5px] font-black text-[#FAF7F0]">
+                            GIF
+                          </span>
+                        )}
+                        <img src={item.src} alt={item.label} className="h-10 w-10 object-contain" />
+                      </button>
+                    ))}
+                  </div>
+                  {!chatStickerPalette.some((s) => s.animated) && (
+                    <p className="mt-1 text-[10px] font-semibold text-[#5C6352]">
+                      💡 Vào <strong>Cửa hàng (100 xu)</strong> để mở khóa 6 Sticker Mèo Động GIF thả vào Chat Đội!
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Ô nhập tin nhắn */}
               <form
                 onSubmit={(e) => {
@@ -1014,6 +1138,19 @@ export default function CoopArenaModal({
                 }}
                 className="flex items-center gap-1.5 border-t border-[#D5C7A9] bg-[#FAF7F0] p-2.5"
               >
+                <button
+                  type="button"
+                  onClick={() => setShowChatStickerTray((v) => !v)}
+                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 transition ${
+                    showChatStickerTray
+                      ? 'border-[#1E3528] bg-[#F6CE46] text-[#1E3528]'
+                      : 'border-[#C8B99B] bg-[#F4EFE2] text-[#1E3528] hover:border-[#1E3528]'
+                  }`}
+                  title="Gửi Sticker vào Chat Đội"
+                  aria-label="Mở khay Sticker chat"
+                >
+                  <Sticker className="h-3.5 w-3.5" />
+                </button>
                 <input
                   type="text"
                   maxLength={200}
