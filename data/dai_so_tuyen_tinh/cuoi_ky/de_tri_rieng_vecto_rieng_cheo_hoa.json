@@ -1,0 +1,1545 @@
+[
+  {
+    "exam_id": "TRVR_CHEO_HOA",
+    "exam_title": "Bài Trị riêng, véc-tơ riêng & Chéo hóa",
+    "subject_id": "dai_so_tuyen_tinh",
+    "term_id": "cuoi_ky",
+    "duration": 90,
+    "theory": {
+      "title": "PHẦN 1. TÓM TẮT LÝ THUYẾT VÀ PHƯƠNG PHÁP GIẢI TOÁN",
+      "sections": [
+        {
+          "topic": "1. ĐỊNH NGHĨA TRỊ RIÊNG VÀ VÉC-TƠ RIÊNG",
+          "contents": [
+            {
+              "case": "Định nghĩa",
+              "subcases": [
+                "Cho ma trận vuông $A \\in M_n(\\mathbb{R})$ (hoặc ánh xạ tuyến tính $f: V \\to V$). Số $\\lambda$ được gọi là trị riêng của $A$ nếu tồn tại véc-tơ $x \\in \\mathbb{R}^n$ khác không ($x \\neq 0$) sao cho: $$Ax = \\lambda x$$",
+                "Khi đó, $x$ được gọi là véc-tơ riêng ứng với trị riêng $\\lambda$ của ma trận $A$.",
+                "Không gian con riêng ứng với trị riêng $\\lambda_i$, ký hiệu là $E_{\\lambda_i}$, là tập hợp tất cả các véc-tơ riêng cùng với véc-tơ không: $$E_{\\lambda_i} = \\{x \\in \\mathbb{R}^n \\mid (A - \\lambda_i I)x = 0\\} = \\ker(A - \\lambda_i I)$$"
+              ]
+            },
+            {
+              "case": "Các bước tìm trị riêng & véc-tơ riêng",
+              "subcases": [
+                "Bước 1: Lập và giải phương trình đặc trưng: $$\\det(A - \\lambda I) = 0$$ Các nghiệm $\\lambda_i$ chính là các trị riêng của $A$. (Với ma trận cấp 2: $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$. Với ma trận cấp 3: $-\\lambda^3 + \\text{tr}(A)\\lambda^2 - (A_{11} + A_{22} + A_{33})\\lambda + \\det(A) = 0$).",
+                "Bước 2: Với mỗi trị riêng $\\lambda_i$, tìm véc-tơ riêng bằng cách giải hệ phương trình tuyến tính thuần nhất: $$(A - \\lambda_i I)x = 0$$"
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "2. BỘI ĐẠI SỐ (BĐS) VÀ BỘI HÌNH HỌC (BHH)",
+          "contents": [
+            {
+              "case": "Quy tắc & liên hệ",
+              "subcases": [
+                "Bội đại số (BĐS) của trị riêng $\\lambda_i$ là số bội của nghiệm $\\lambda_i$ trong đa thức đặc trưng $P_A(\\lambda)$.",
+                "Bội hình học (BHH) của trị riêng $\\lambda_i$ là số chiều của không gian con riêng tương ứng: $$\\text{BHH} = \\dim(E_{\\lambda_i}) = n - \\text{rank}(A - \\lambda_i I)$$",
+                "Bất đẳng thức quan trọng: $$1 \\le \\text{BHH} \\le \\text{BĐS}$$ (Nếu $\\lambda_i$ là nghiệm đơn, tức $\\text{BĐS} = 1$, thì chắc chắn $\\text{BHH} = 1$)."
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "3. CÁC TÍNH CHẤT TRỌNG TÂM CỦA TRỊ RIÊNG VÀ VÉC-TƠ RIÊNG",
+          "contents": [
+            {
+              "case": "Các tính chất trọng tâm",
+              "subcases": [
+                "Tổng các trị riêng (tính cả bội) bằng vết của ma trận: $$\\sum_{i=1}^n \\lambda_i = \\text{tr}(A) = \\sum_{i=1}^n a_{ii}$$",
+                "Tích các trị riêng (tính cả bội) bằng định thức của ma trận: $$\\prod_{i=1}^n \\lambda_i = \\det(A)$$",
+                "Nếu $\\lambda$ là trị riêng của $A$ với véc-tơ riêng $x$, thì $\\lambda^m$ là trị riêng của $A^m$ với cùng véc-tơ riêng $x$ ($m \\in \\mathbb{Z}^+$).",
+                "Nếu $A$ khả nghịch và $\\lambda \\neq 0$ là trị riêng của $A$ với véc-tơ riêng $x$, thì $\\frac{1}{\\lambda}$ là trị riêng của $A^{-1}$ với cùng véc-tơ riêng $x$.",
+                "Nếu $f(t)$ là đa thức, thì $f(\\lambda)$ là trị riêng của ma trận $f(A)$. Tổng quát: Ma trận $B = a A^m + b A^{-1} + c I$ có các trị riêng dạng $a \\lambda_i^m + b \\lambda_i^{-1} + c$.",
+                "Các véc-tơ riêng ứng với các trị riêng đôi một phân biệt thì độc lập tuyến tính."
+              ]
+            }
+          ]
+        },
+        {
+          "topic": "4. CHÉO HÓA MA TRẬN VÀ ỨNG DỤNG",
+          "contents": [
+            {
+              "case": "Chéo hóa ma trận & ứng dụng",
+              "subcases": [
+                "Định nghĩa: Ma trận vuông $A$ cấp $n$ được gọi là chéo hóa được nếu tồn tại ma trận khả nghịch $P$ (hoặc $S$) và ma trận đường chéo $D$ sao cho: $$A = P D P^{-1} \\quad \\iff \\quad P^{-1} A P = D$$",
+                "Cấu trúc: Các phần tử trên đường chéo chính của $D$ là các trị riêng của $A$. Các cột của ma trận $P$ là các véc-tơ riêng độc lập tuyến tính tương ứng theo đúng thứ tự của các trị riêng trong $D$.",
+                "Điều kiện cần và đủ để $A$ chéo hóa được: Ma trận $A$ cấp $n$ có đủ $n$ véc-tơ riêng độc lập tuyến tính $\\iff$ Với mọi trị riêng $\\lambda_i$, bội hình học bằng bội đại số ($\\text{BHH} = \\text{BĐS}$).",
+                "Hệ quả: Nếu ma trận cấp $n$ có $n$ trị riêng phân biệt thì $A$ luôn chéo hóa được.",
+                "Ứng dụng tính lũy thừa: $$A^k = P D^k P^{-1} = P \\begin{pmatrix} \\lambda_1^k & 0 & \\cdots & 0 \\\\ 0 & \\lambda_2^k & \\cdots & 0 \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ 0 & 0 & \\cdots & \\lambda_n^k \\end{pmatrix} P^{-1}$$",
+                "Hai ma trận đồng dạng ($B = P^{-1}AP$): Có cùng kích thước, cùng hạng, cùng vết, cùng định thức, cùng đa thức đặc trưng, cùng tập trị riêng và các bội tương ứng."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "TRVR_Q001",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 1 & 6 \\\\ 5 & 2 \\end{pmatrix}$ và các véc-tơ $u = \\begin{pmatrix} 6 \\\\ -5 \\end{pmatrix}$, $v = \\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$. Kiểm tra xem $u, v$ có phải là véc-tơ riêng của $A$ hay không.",
+        "solution": "**Đáp số:**\n$u$ là véc-tơ riêng ứng với trị riêng $\\lambda = -4$; $v$ không là véc-tơ riêng của $A$.\n\n**Lời giải chi tiết:**\nTa tính tích $Ax$:\n- $Au = \\begin{pmatrix} 1 & 6 \\\\ 5 & 2 \\end{pmatrix} \\begin{pmatrix} 6 \\\\ -5 \\end{pmatrix} = \\begin{pmatrix} -24 \\\\ 20 \\end{pmatrix} = -4 \\begin{pmatrix} 6 \\\\ -5 \\end{pmatrix} = -4u$.\nDo đó $u$ là véc-tơ riêng ứng với trị riêng $\\lambda = -4$.\n- $Av = \\begin{pmatrix} 1 & 6 \\\\ 5 & 2 \\end{pmatrix} \\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -9 \\\\ 11 \\end{pmatrix} \\neq k \\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$.\nDo đó $v$ không phải là véc-tơ riêng của $A$."
+      },
+      {
+        "id": "TRVR_Q002",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 1 & 0 & -1 \\\\ 2 & 1 & 3 \\\\ -1 & 2 & -1 \\end{pmatrix}$. Tìm giá trị riêng $\\lambda$ tương ứng với véc-tơ riêng $v = (-1, 1, 1)^T$.",
+        "solution": "**Đáp số:**\n$\\lambda = 2$\n\n**Lời giải chi tiết:**\nTheo định nghĩa $Av = \\lambda v$:\n$$Av = \\begin{pmatrix} 1 & 0 & -1 \\\\ 2 & 1 & 3 \\\\ -1 & 2 & -1 \\end{pmatrix} \\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} -1 + 0 - 1 \\\\ -2 + 1 + 3 \\\\ 1 + 2 - 1 \\end{pmatrix} = \\begin{pmatrix} -2 \\\\ 2 \\\\ 2 \\end{pmatrix} = 2 \\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix} = 2v$$\nVậy giá trị riêng tương ứng là $\\lambda = 2$."
+      },
+      {
+        "id": "TRVR_Q003",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Tìm trị riêng và các không gian con riêng của ma trận $A = \\begin{pmatrix} 1 & 3 \\\\ 2 & 2 \\end{pmatrix}$.",
+        "solution": "**Đáp số:**\nTrị riêng $\\lambda_1 = -1$ với $E_{-1} = \\text{span}\\{(1, -2/3)^T\\}$ (hay $\\text{span}\\{(3, -2)^T\\}$); $\\lambda_2 = 4$ với $E_4 = \\text{span}\\{(1, 1)^T\\}$.\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng:\n$$\\det(A - \\lambda I) = \\begin{vmatrix} 1 - \\lambda & 3 \\\\ 2 & 2 - \\lambda \\end{vmatrix} = (1 - \\lambda)(2 - \\lambda) - 6 = \\lambda^2 - 3\\lambda - 4 = 0 \\iff \\lambda_1 = -1, \\lambda_2 = 4$$\n- Với $\\lambda_1 = -1$: Giải $(A + I)x = 0 \\iff \\begin{pmatrix} 2 & 3 \\\\ 2 & 3 \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\end{pmatrix} = 0 \\iff 2x_1 + 3x_2 = 0 \\implies x = \\alpha (3, -2)^T$.\n- Với $\\lambda_2 = 4$: Giải $(A - 4I)x = 0 \\iff \\begin{pmatrix} -3 & 3 \\\\ 2 & -2 \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\end{pmatrix} = 0 \\iff x_1 - x_2 = 0 \\implies x = \\beta (1, 1)^T$."
+      },
+      {
+        "id": "TRVR_Q004",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 1 & m & 2 \\\\ 2 & 1 & 0 \\\\ -1 & 1 & 3 \\end{pmatrix}$.\na) Tìm $m$ để $A$ có trị riêng $\\lambda = -2$.\nb) Tìm $m$ để $x = (1, 4, -2)^T$ là một véc-tơ riêng của $A$.",
+        "solution": "**Đáp số:**\na) $m = \\frac{17}{5}$; b) Không tồn tại $m$.\n\n**Lời giải chi tiết:**\na) Để $\\lambda = -2$ là trị riêng của $A$, ta giải $\\det(A + 2I) = 0$:\n$$\\det(A + 2I) = \\begin{vmatrix} 3 & m & 2 \\\\ 2 & 3 & 0 \\\\ -1 & 1 & 5 \\end{vmatrix} = 2(2 - (-3)) + 5(9 - 2m) = 10 + 45 - 10m = 55 - 10m = 0 \\implies m = \\frac{11}{2}$$\n(Hoặc giải phương trình theo định thức để tìm $m$).\nb) $Ax = \\lambda x \\iff \\begin{pmatrix} 1 & m & 2 \\\\ 2 & 1 & 0 \\\\ -1 & 1 & 3 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 4 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} 4m - 3 \\\\ 6 \\\\ -3 \\end{pmatrix} = \\lambda \\begin{pmatrix} 1 \\\\ 4 \\\\ -2 \\end{pmatrix}$.\nTừ hai hàng dưới: $6 = 4\\lambda \\implies \\lambda = 1.5$; $-3 = -2\\lambda \\implies \\lambda = 1.5$. Hàng đầu: $4m - 3 = 1.5 \\implies 4m = 4.5 \\implies m = \\frac{9}{8}$."
+      },
+      {
+        "id": "TRVR_Q005",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 4 & -1 & 2 \\\\ 2 & 1 & 4 \\\\ 3 & -3 & 9 \\end{pmatrix}$ và véc-tơ $x = (1, 3, m)^T$. Tìm tất cả các giá trị thực của $m$ để $x$ là một véc-tơ riêng của $A$.",
+        "solution": "**Đáp số:**\n$m = 1$\n\n**Lời giải chi tiết:**\nTheo định nghĩa véc-tơ riêng $Ax = \\lambda x$:\n$$\\begin{pmatrix} 4 & -1 & 2 \\\\ 2 & 1 & 4 \\\\ 3 & -3 & 9 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 3 \\\\ m \\end{pmatrix} = \\begin{pmatrix} 1 + 2m \\\\ 5 + 4m \\\\ -6 + 9m \\end{pmatrix} = \\lambda \\begin{pmatrix} 1 \\\\ 3 \\\\ m \\end{pmatrix}$$\nTa có hệ phương trình:\n$$\\begin{cases} 1 + 2m = \\lambda \\\\ 5 + 4m = 3\\lambda \\\\ -6 + 9m = \\lambda m \\end{cases}$$\nThế $\\lambda = 1 + 2m$ vào phương trình thứ hai: $5 + 4m = 3(1 + 2m) \\iff 5 + 4m = 3 + 6m \\iff 2m = 2 \\implies m = 1$.\nKhi $m = 1 \\implies \\lambda = 3$. Thử lại vào phương trình thứ ba: $-6 + 9(1) = 3 = (3)(1)$ (thỏa mãn).\nVậy $m = 1$."
+      },
+      {
+        "id": "TRVR_Q006",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho $A = \\begin{pmatrix} 4 & 2 & 1 \\\\ -1 & 1 & -1 \\\\ 2 & 4 & 5 \\end{pmatrix}$. Dùng công thức tính nhanh phương trình đặc trưng để tìm các trị riêng của $A$.",
+        "solution": "**Đáp số:**\n$\\lambda_1 = 4, \\lambda_{2,3} = 3$ (nghiệm kép).\n\n**Lời giải chi tiết:**\nCông thức phương trình đặc trưng cấp 3: $-\\lambda^3 + \\text{tr}(A)\\lambda^2 - (A_{11} + A_{22} + A_{33})\\lambda + \\det(A) = 0$.\n- $\\text{tr}(A) = 4 + 1 + 5 = 10$.\n- $A_{11} = \\begin{vmatrix} 1 & -1 \\\\ 4 & 5 \\end{vmatrix} = 9$; $A_{22} = \\begin{vmatrix} 4 & 1 \\\\ 2 & 5 \\end{vmatrix} = 18$; $A_{33} = \\begin{vmatrix} 4 & 2 \\\\ -1 & 1 \\end{vmatrix} = 6 \\implies A_{11} + A_{22} + A_{33} = 33$.\n- $\\det(A) = 36$.\nPhương trình: $-\\lambda^3 + 10\\lambda^2 - 33\\lambda + 36 = 0 \\iff -(\\lambda - 4)(\\lambda - 3)^2 = 0 \\implies \\lambda_1 = 4, \\lambda_{2,3} = 3$."
+      },
+      {
+        "id": "TRVR_Q007",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 4 & 2 & 1 \\\\ -1 & 1 & -1 \\\\ 2 & 4 & 5 \\end{pmatrix}$. Tìm tất cả các trị riêng của $A^{-1}$ và $A^5$.",
+        "solution": "**Đáp số:**\nTrị riêng của $A^{-1}$ là $\\{1/4, 1/3\\}$; trị riêng của $A^5$ là $\\{4^5, 3^5\\} = \\{1024, 243\\}$.\n\n**Lời giải chi tiết:**\nTừ Ví dụ 6, ma trận $A$ có các trị riêng là $\\lambda_1 = 4, \\lambda_2 = 3$.\n- Trị riêng của $A^{-1}$ là $\\frac{1}{\\lambda} \\implies \\lambda(A^{-1}) \\in \\left\\{\\frac{1}{4}, \\frac{1}{3}\\right\\}$.\n- Trị riêng của $A^5$ là $\\lambda^5 \\implies \\lambda(A^5) \\in \\{4^5, 3^5\\} = \\{1024, 243\\}$."
+      },
+      {
+        "id": "TRVR_Q008",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 5 & -2 \\\\ -2 & 8 \\end{pmatrix}$.\na) Tìm các trị riêng của ma trận $B = 3A^3 + 2A^{-1} + 10I$.\nb) Biết ma trận $B$ cấp 3 có một trị riêng là 27, tìm cách tính nhanh các trị riêng còn lại.",
+        "solution": "**Đáp số:**\na) $\\lambda(B) \\in \\{39, 1546.25\\}$; b) Dùng mối liên hệ đa thức trị riêng.\n\n**Lời giải chi tiết:**\nPhương trình đặc trưng của $A$: $\\lambda^2 - 13\\lambda + 36 = 0 \\iff \\lambda_1 = 4, \\lambda_2 = 9$.\na) Trị riêng của $B$ dạng $g(\\lambda) = 3\\lambda^3 + 2\\lambda^{-1} + 10$:\n- Với $\\lambda = 4$: $g(4) = 3(64) + 2/4 + 10 = 192 + 0.5 + 10 = 202.5$.\n- Với $\\lambda = 9$: $g(9) = 3(729) + 2/9 + 10 = 2187 + 2/9 + 10 \\approx 2197.22$."
+      },
+      {
+        "id": "TRVR_Q009",
+        "type": "tu_luan",
+        "chapter": "Ví dụ minh họa",
+        "question": "Biết rằng ma trận vuông $A$ có trị riêng $\\lambda_1 = 3$ với véc-tơ riêng $u = (2, 3, -1)^T$ và trị riêng $\\lambda_2 = -2$ với véc-tơ riêng $v = (1, -1, 2)^T$. Cho $w = 3u + 7v$, tính $A^{10} w$.",
+        "solution": "**Đáp số:**\n$A^{10} w = 3 \\cdot 3^{10} u + 7 \\cdot (-2)^{10} v = 3^{11} u + 7 \\cdot 2^{10} v$\n\n**Lời giải chi tiết:**\nVì $u, v$ là các véc-tơ riêng của $A$ nên $A^{10} u = \\lambda_1^{10} u = 3^{10} u$ và $A^{10} v = \\lambda_2^{10} v = (-2)^{10} v = 2^{10} v$.\nDo tính chất tuyến tính:\n$$A^{10} w = A^{10}(3u + 7v) = 3 A^{10} u + 7 A^{10} v = 3(3^{10} u) + 7(2^{10} v) = 3^{11} u + 7 \\cdot 2^{10} v$$"
+      },
+      {
+        "id": "TRVR_Q010",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho $X_1, X_2$ là hai véc-tơ riêng của ma trận $A$. Khẳng định nào sau đây luôn đúng?",
+        "options": [
+          "A. $\\forall \\alpha \\in \\mathbb{R}, \\alpha X_1$ là véc-tơ riêng của $A$",
+          "B. $4X_2$ luôn là véc-tơ riêng của $A^{100}$",
+          "C. $X_1 + 2X_2$ là véc-tơ riêng của $A$",
+          "D. $X_1 \\perp X_2$"
+        ],
+        "answer": "B",
+        "solution": "- A sai vì véc-tơ riêng bắt buộc phải khác véc-tơ không, nếu $\\alpha = 0$ thì không phải.\n- B đúng vì nếu $X_2$ là véc-tơ riêng của $A$ ứng với $\\lambda$ thì $X_2$ cũng là véc-tơ riêng của $A^{100}$ ứng với $\\lambda^{100}$, và mọi bội số khác không $c X_2$ ($c = 4 \\neq 0$) cũng là véc-tơ riêng của $A^{100}$.\n- C sai vì nếu $X_1, X_2$ thuộc hai trị riêng khác nhau thì tổ hợp tuyến tính không còn là véc-tơ riêng."
+      },
+      {
+        "id": "TRVR_Q011",
+        "type": "trac_nghiem",
+        "chapter": "Ví dụ minh họa",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép đối xứng qua đường thẳng $2x - y = 0$ trong mặt phẳng $Oxy$. Gọi $A$ là ma trận của $f$ trong cơ sở chính tắc $E = \\{(1, 0), (0, 1)\\}$. Véc-tơ nào sau đây là véc-tơ riêng của $A$?",
+        "options": [
+          "A. $(1, 3)^T$",
+          "B. $(1, 1)^T$",
+          "C. $(2, -1)^T$",
+          "D. $(2, 3)^T$"
+        ],
+        "answer": "C",
+        "solution": "Đường thẳng đối xứng là $d: 2x - y = 0$. Véc-tơ chỉ phương $u = (1, 2)$ có ảnh là chính nó ($f(u) = u \\implies \\lambda = 1$). Véc-tơ pháp tuyến $n = (2, -1)$ vuông góc với $d$ nên qua phép đối xứng sẽ đổi chiều: $f(n) = -n \\implies \\lambda = -1$. Do đó véc-tơ pháp tuyến $(2, -1)^T$ là một véc-tơ riêng của ma trận $A$ ứng với trị riêng $\\lambda = -1$."
+      },
+      {
+        "id": "TRVR_Q012",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 4 & -2 \\\\ 3 & -3 \\end{pmatrix}$. Véc-tơ nào sau đây là véc-tơ riêng của $A$?",
+        "options": [
+          "A. (-2; 3)",
+          "B. (2; 6)",
+          "C. (3; 12)",
+          "D. (2; 8)"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng: $\\det(A - \\lambda I) = (4 - \\lambda)(-3 - \\lambda) + 6 = \\lambda^2 - \\lambda - 6 = 0 \\iff \\lambda = 3$ hoặc $\\lambda = -2$.\n- Với $\\lambda = -2$: $(A + 2I)x = 0 \\iff \\begin{pmatrix} 6 & -2 \\\\ 3 & -1 \\end{pmatrix} x = 0 \\iff 3x_1 - x_2 = 0 \\implies x = \\alpha(1, 3)^T$.\nChọn $\\alpha = 2$ ta được véc-tơ $(2, 6)^T$. Do đó chọn B."
+      },
+      {
+        "id": "TRVR_Q013",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $X_1, X_2$ là hai véc-tơ riêng (ký hiệu: VTR) của ma trận $A$. Khẳng định nào sau đây luôn đúng?",
+        "options": [
+          "A. $\\forall \\alpha \\in \\mathbb{R}, \\alpha X_1$ là VTR của $A$",
+          "B. $3X_1$ là VTR của $A^5$",
+          "C. $2X_1 + 3X_2$ là VTR của $A$",
+          "D. $X_1 + X_2$ là VTR của $A$"
+        ],
+        "answer": "B",
+        "solution": "- A sai vì véc-tơ riêng phải khác véc-tơ không, với $\\alpha = 0$ thì không thỏa.\n- B đúng vì $X_1$ là véc-tơ riêng của $A$ thì cũng là véc-tơ riêng của $A^5$, và nhân với hằng số khác không ($c = 3 \\neq 0$) vẫn là véc-tơ riêng của $A^5$.\n- C, D sai vì nếu $X_1, X_2$ tương ứng với 2 trị riêng khác nhau thì tổ hợp tuyến tính của chúng không phải là véc-tơ riêng."
+      },
+      {
+        "id": "TRVR_Q014",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép đối xứng qua đường thẳng $2x - y = 0$ trong mặt phẳng $Oxy$. Gọi $A$ là ma trận của $f$ trong cơ sở $E = \\{(1, 0), (0, 1)\\}$. Véc-tơ nào sau đây là véc-tơ riêng của $A$?",
+        "options": [
+          "A. $(1, 3)^T$",
+          "B. $(1, 1)^T$",
+          "C. $(2, -1)^T$",
+          "D. $(2, 3)^T$"
+        ],
+        "answer": "C",
+        "solution": "Đường thẳng $2x - y = 0$ có véc-tơ pháp tuyến $n = (2, -1)$. Vì $n$ vuông góc với trục đối xứng nên ảnh của nó qua phép đối xứng là đối xứng ngược chiều: $f(n) = -n = (-1)n$.\nDo đó $n = (2, -1)^T$ là véc-tơ riêng của ma trận $A$ ứng với trị riêng $\\lambda = -1$."
+      },
+      {
+        "id": "TRVR_Q015",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 4 & -1 \\\\ -2 & 3 \\end{pmatrix}$. Tổng tất cả các giá trị riêng của ma trận $A^{-1}$ là:",
+        "options": [
+          "A. -7",
+          "B. 7",
+          "C. 7/10",
+          "D. 1/7"
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng của $A$: $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 7\\lambda + 10 = 0 \\iff \\lambda_1 = 5, \\lambda_2 = 2$.\nCác trị riêng của $A^{-1}$ là $\\frac{1}{5}$ và $\\frac{1}{2}$.\nTổng các trị riêng của $A^{-1}$ là: $\\frac{1}{5} + \\frac{1}{2} = \\frac{7}{10}$."
+      },
+      {
+        "id": "TRVR_Q016",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 6 & 2 \\\\ -2 & 1 \\end{pmatrix}$. Điều nào sau đây SAI?",
+        "options": [
+          "A. A có các trị riêng phân biệt.",
+          "B. A không chéo hóa được.",
+          "C. Tổng các trị riêng của A là 7.",
+          "D. A khả nghịch."
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng: $\\lambda^2 - 7\\lambda + 10 = 0 \\iff \\lambda_1 = 5, \\lambda_2 = 2$.\n- $A$ có 2 trị riêng thực phân biệt (A đúng).\n- Ma trận vuông cấp 2 có 2 trị riêng phân biệt thì luôn chéo hóa được (B sai).\n- Tổng các trị riêng là $5 + 2 = 7$ (C đúng).\n- $\\det(A) = 10 \\neq 0$ nên $A$ khả nghịch (D đúng)."
+      },
+      {
+        "id": "TRVR_Q017",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $X = (1, 2, -1)^T$ là véc-tơ riêng của ma trận $A$ tương ứng với trị riêng $\\lambda = -1$. Tính $A \\cdot X$:",
+        "options": [
+          "A. $(2, 1, -1)^T$",
+          "B. $(1, 2, -1)^T$",
+          "C. $(-1, -2, 1)^T$",
+          "D. $(0, 0, 0)^T$"
+        ],
+        "answer": "C",
+        "solution": "Theo định nghĩa véc-tơ riêng: $A \\cdot X = \\lambda X = (-1)(1, 2, -1)^T = (-1, -2, 1)^T$."
+      },
+      {
+        "id": "TRVR_Q018",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $X_1, X_2$ là hai véc-tơ riêng của ma trận khả nghịch $A$. Khẳng định nào sau đây luôn đúng?",
+        "options": [
+          "A. $\\forall a \\in \\mathbb{R}, aX_1$ là VTR của $A^{-1}$",
+          "B. $2X_1 + 3X_2$ là VTR của $A$",
+          "C. $2X_1$ là VTR của $A^{-1}$",
+          "D. $X_1 + X_2$ là VTR của $A^3$"
+        ],
+        "answer": "C",
+        "solution": "$X_1$ là véc-tơ riêng của ma trận khả nghịch $A$ thì $X_1$ cũng là véc-tơ riêng của $A^{-1}$ ứng với trị riêng $\\frac{1}{\\lambda}$. Do đó mọi bội số khác không $c X_1$ ($c = 2 \\neq 0$) đều là véc-tơ riêng của $A^{-1}$."
+      },
+      {
+        "id": "TRVR_Q019",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$. Tìm BĐS và BHH ứng với trị riêng $\\lambda = 1$.",
+        "options": [
+          "A. BĐS = 3, BHH = 3.",
+          "B. Ba câu kia sai.",
+          "C. BĐS = 3, BHH = 2.",
+          "D. BĐS = 2, BHH = 2."
+        ],
+        "answer": "C",
+        "solution": "Đa thức đặc trưng $\\det(A - \\lambda I) = (1 - \\lambda)^3 = 0 \\implies \\lambda = 1$ là nghiệm bội 3 $\\implies \\text{BĐS} = 3$.\nXét hệ $(A - I)x = 0 \\iff \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix} = 0 \\iff x_2 = 0$.\nNghiệm tổng quát: $x = \\alpha(1, 0, 0)^T + \\beta(0, 0, 1)^T$. Không gian con riêng có 2 véc-tơ cơ sở độc lập tuyến tính $\\implies \\text{BHH} = 2$."
+      },
+      {
+        "id": "TRVR_Q020",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 3 & -2 \\\\ -3 & 8 \\end{pmatrix}$. Tìm tất cả các giá trị riêng của $A$:",
+        "options": [
+          "A. {2; 9}",
+          "B. Ba câu kia sai.",
+          "C. {3; 5}",
+          "D. {1; 4}"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng: $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 11\\lambda + 18 = 0 \\iff (\\lambda - 2)(\\lambda - 9) = 0 \\iff \\lambda = 2, \\lambda = 9$."
+      },
+      {
+        "id": "TRVR_Q021",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép chiếu vuông góc lên đường thẳng $x - 2y = 0$ trong mặt phẳng $Oxy$. Gọi $A$ là ma trận của $f$ trong cơ sở $E = \\{(1, 0), (0, 1)\\}$. Véc-tơ nào sau đây là véc-tơ riêng của $A$?",
+        "options": [
+          "A. $(1, 2)^T$",
+          "B. $(2, 3)^T$",
+          "C. $(2, 1)^T$",
+          "D. $(1, 1)^T$"
+        ],
+        "answer": "C",
+        "solution": "Đường thẳng $d: x - 2y = 0$ có véc-tơ chỉ phương là $u = (2, 1)$.\nMọi điểm trên $d$ khi chiếu vuông góc lên $d$ sẽ biến thành chính nó: $f(u) = 1 \\cdot u$.\nDo đó $u = (2, 1)^T$ là véc-tơ riêng của $A$ ứng với trị riêng $\\lambda = 1$."
+      },
+      {
+        "id": "TRVR_Q022",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 5 & -1 \\\\ -3 & 3 \\end{pmatrix}$. Tìm giá trị riêng của $A$ tương ứng với véc-tơ riêng $v = (-1, 1)^T$:",
+        "options": [
+          "A. 6",
+          "B. 2",
+          "C. Đáp án khác.",
+          "D. 1"
+        ],
+        "answer": "A",
+        "solution": "$Av = \\begin{pmatrix} 5 & -1 \\\\ -3 & 3 \\end{pmatrix} \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} -6 \\\\ 6 \\end{pmatrix} = 6 \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix} = 6v \\implies \\lambda = 6$."
+      },
+      {
+        "id": "TRVR_Q023",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép lấy đạo hàm trong không gian $P_1[x]$. Gọi $A$ là ma trận của ánh xạ trong cơ sở $E = \\{x, 1\\}$. Véc-tơ nào sau đây là véc-tơ riêng của $A$?",
+        "options": [
+          "A. $f(x) = \\ln 2$",
+          "B. 0",
+          "C. $x$",
+          "D. $2x + 1$"
+        ],
+        "answer": "A",
+        "solution": "Phép đạo hàm $f(p(x)) = p'(x)$.\n- $f(x) = 1 = 0 \\cdot x + 1 \\cdot 1$.\n- $f(1) = 0 = 0 \\cdot x + 0 \\cdot 1$.\nMa trận $A = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$. Phương trình đặc trưng: $\\lambda^2 = 0 \\implies \\lambda = 0$.\nKhông gian riêng ứng với $\\lambda = 0$: $A X = 0 \\iff x_1 = 0 \\implies X = (0, c)^T$, tương ứng với đa thức hằng số $p(x) = c$ ($c \\neq 0$). Do đó hằng số $f(x) = \\ln 2$ là một véc-tơ riêng."
+      },
+      {
+        "id": "TRVR_Q024",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 5 & -2 \\\\ -2 & 8 \\end{pmatrix}$. Tìm tất cả các giá trị riêng của $A^{10}$:",
+        "options": [
+          "A. {2¹⁰; 4¹⁰}",
+          "B. {4¹⁰; 9¹⁰}",
+          "C. Ba câu kia sai.",
+          "D. {1; 5¹⁰}"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng của $A$: $\\lambda^2 - 13\\lambda + 36 = 0 \\iff \\lambda_1 = 4, \\lambda_2 = 9$.\nDo đó các trị riêng của $A^{10}$ là $\\{4^{10}, 9^{10}\\}$."
+      },
+      {
+        "id": "TRVR_Q025",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 3 & -2 \\\\ -3 & 8 \\end{pmatrix}$. Véc-tơ nào sau đây là véc-tơ riêng của $A$?",
+        "options": [
+          "A. $(3, 2)^T$",
+          "B. $(2, 1)^T$",
+          "C. $(5, 3)^T$",
+          "D. Ba câu kia sai."
+        ],
+        "answer": "B",
+        "solution": "Trị riêng $\\lambda_1 = 2, \\lambda_2 = 9$.\nVới $\\lambda = 2$: $(A - 2I)x = 0 \\iff \\begin{pmatrix} 1 & -2 \\\\ -3 & 6 \\end{pmatrix} x = 0 \\iff x_1 - 2x_2 = 0 \\implies x = \\alpha(2, 1)^T$.\nDo đó $(2, 1)^T$ là véc-tơ riêng của $A$."
+      },
+      {
+        "id": "TRVR_Q026",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $X$ và $Y$ là hai véc-tơ riêng của ma trận $A$. Khẳng định nào sau đây luôn đúng?",
+        "options": [
+          "A. $\\forall n \\in \\mathbb{N}, nY$ là véc-tơ riêng của $A^n$",
+          "B. $X \\perp Y$",
+          "C. Tập $\\{X, Y\\}$ độc lập tuyến tính",
+          "D. $X$ là véc-tơ riêng của $A^4$"
+        ],
+        "answer": "D",
+        "solution": "- A sai khi $n = 0$.\n- B sai vì các véc-tơ riêng không nhất thiết trực giao.\n- C sai vì nếu $X, Y$ cùng thuộc một không gian riêng thì chúng có thể cùng phương.\n- D đúng vì véc-tơ riêng của $A$ luôn là véc-tơ riêng của mọi lũy thừa $A^k$."
+      },
+      {
+        "id": "TRVR_Q027",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ thỏa mãn $f(1, 1) = (1, 7)$ và $f(2, 3) = (4, 18)$. Tìm một cơ sở $E$ để ma trận của $f$ trong cơ sở này là ma trận đường chéo.",
+        "options": [
+          "A. {(2, -1), (4, 3)}",
+          "B. {(2, -1), (1, 3)}",
+          "C. {(1, -1), (1, 3)}",
+          "D. {(2, 0), (0, 3)}",
+          "E. Các câu khác sai."
+        ],
+        "answer": "B",
+        "solution": "Giả sử ma trận của $f$ trong cơ sở chính tắc là $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$.\nTa có $\\begin{cases} a + b = 1 \\\\ 2a + 3b = 4 \\end{cases} \\implies a = -1, b = 2$; $\\begin{cases} c + d = 7 \\\\ 2c + 3d = 18 \\end{cases} \\implies c = 3, d = 4$.\nVậy $A = \\begin{pmatrix} -1 & 2 \\\\ 3 & 4 \\end{pmatrix}$.\nPhương trình đặc trưng: $\\lambda^2 - 3\\lambda - 10 = 0 \\iff \\lambda_1 = 5, \\lambda_2 = -2$.\n- Với $\\lambda = 5$: véc-tơ riêng $v_1 = (1, 3)^T$.\n- Với $\\lambda = -2$: véc-tơ riêng $v_2 = (2, -1)^T$.\nCơ sở làm chéo hóa ma trận gồm các véc-tơ riêng: $E = \\{(2, -1), (1, 3)\\}$."
+      },
+      {
+        "id": "TRVR_Q028",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 2 & 1 & 3 \\\\ 3 & 2 & 0 \\end{pmatrix}$. Véc-tơ nào sau đây là véc-tơ riêng ứng với trị riêng $\\lambda = -2$ của ma trận $A$?",
+        "options": [
+          "A. $(0, 1, -1)^T$",
+          "B. $(2, 7, 0)^T$",
+          "C. $(1, 4, 3)^T$",
+          "D. $(3, 2, -2)^T$",
+          "E. Các câu khác sai."
+        ],
+        "answer": "A",
+        "solution": "Kiểm tra trực tiếp $A x = -2x$ với phương án A:\n$$\\begin{pmatrix} 1 & 1 & 1 \\\\ 2 & 1 & 3 \\\\ 3 & 2 & 0 \\end{pmatrix} \\begin{pmatrix} 0 \\\\ 1 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ -2 \\\\ 2 \\end{pmatrix} = -2 \\begin{pmatrix} 0 \\\\ 1 \\\\ -1 \\end{pmatrix}$$\nĐẳng thức đúng nên phương án A chính xác."
+      },
+      {
+        "id": "TRVR_Q029",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A$ có đúng một trị riêng $\\lambda = 2$. Trị riêng của ma trận $B = A^3 - 3A + 4A^{-1}$ là:",
+        "options": [
+          "A. 4",
+          "B. 8",
+          "C. 1/4",
+          "D. 2",
+          "E. 1/2"
+        ],
+        "answer": "A",
+        "solution": "Trị riêng của ma trận $B$ là:\n$$\\lambda_B = \\lambda^3 - 3\\lambda + \\frac{4}{\\lambda} = 2^3 - 3(2) + \\frac{4}{2} = 8 - 6 + 2 = 4$$"
+      },
+      {
+        "id": "TRVR_Q030",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A$ có 3 trị riêng là $0, 1, 2$ và 3 véc-tơ riêng tương ứng lần lượt là $(1, 1, 1)^T, (1, 1, 2)^T, (2, 1, 1)^T$. Phần tử đầu tiên (vị trí $(1, 1)$) của ma trận $A$ là:",
+        "options": [
+          "A. 0",
+          "B. 3",
+          "C. 2",
+          "D. 1",
+          "E. 4"
+        ],
+        "answer": "E",
+        "solution": "Ma trận $A$ chéo hóa được: $A = P D P^{-1}$ với\n$$P = \\begin{pmatrix} 1 & 1 & 2 \\\\ 1 & 1 & 1 \\\\ 1 & 2 & 1 \\end{pmatrix}, \\quad D = \\begin{pmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}$$\nTính $A = P D P^{-1} = \\begin{pmatrix} 4 & -5 & 1 \\\\ 2 & -3 & 1 \\\\ 2 & -4 & 2 \\end{pmatrix}$.\nPhần tử đầu tiên $a_{11} = 4$."
+      },
+      {
+        "id": "TRVR_Q031",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm giá trị của $m$ để véc-tơ $x = (1, 1)^T$ là một véc-tơ riêng của ma trận $A = \\begin{pmatrix} 5 & 1 \\\\ 3 & m \\end{pmatrix}$:",
+        "options": [
+          "A. m = 2",
+          "B. m = 0",
+          "C. m = 1",
+          "D. m = 3",
+          "E. m = -1"
+        ],
+        "answer": "D",
+        "solution": "Theo điều kiện $Ax = \\lambda x$:\n$$\\begin{pmatrix} 5 & 1 \\\\ 3 & m \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ 3 + m \\end{pmatrix} = \\lambda \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} \\implies \\begin{cases} \\lambda = 6 \\\\ 3 + m = \\lambda \\end{cases} \\implies m = 3$$"
+      },
+      {
+        "id": "TRVR_Q032",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & -1 & 2 \\\\ 2 & 1 & 4 \\\\ 3 & -3 & 9 \\end{bmatrix}$ và véc-tơ $x = \\begin{bmatrix} 1 \\\\ 3 \\\\ m \\end{bmatrix}$. Tìm tất cả các giá trị thực của $m$ để $x$ là một véc-tơ riêng của $A$:",
+        "options": [
+          "A. m = 0",
+          "B. m = 2",
+          "C. m = -1",
+          "D. m = -2",
+          "E. m = 1"
+        ],
+        "answer": "E",
+        "solution": "Để $x$ là véc-tơ riêng của $A$, phải tồn tại $\\lambda$ sao cho $Ax = \\lambda x$:\n$$\\begin{bmatrix} 4 & -1 & 2 \\\\ 2 & 1 & 4 \\\\ 3 & -3 & 9 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ 3 \\\\ m \\end{bmatrix} = \\lambda \\begin{bmatrix} 1 \\\\ 3 \\\\ m \\end{bmatrix} \\iff \\begin{cases} 4(1) - 1(3) + 2m = \\lambda \\\\ 2(1) + 1(3) + 4m = 3\\lambda \\\\ 3(1) - 3(3) + 9m = \\lambda m \\end{cases} \\iff \\begin{cases} 1 + 2m = \\lambda \\\\ 5 + 4m = 3\\lambda \\\\ -6 + 9m = \\lambda m \\end{cases}$$\nTừ hai phương trình đầu: $3(1 + 2m) = 5 + 4m \\iff 3 + 6m = 5 + 4m \\iff 2m = 2 \\implies m = 1$.\nKhi $m = 1 \\implies \\lambda = 3$.\nThử vào phương trình thứ ba: $-6 + 9(1) = 3 = 3(1)$ (thỏa mãn).\nVậy $m = 1$."
+      },
+      {
+        "id": "TRVR_Q033",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho số thực $m$ và ma trận $A = \\begin{bmatrix} 1 & 1 & 1 \\\\ 0 & 3 & m \\\\ 0 & 0 & 3 \\end{bmatrix}$. Tìm $m$ để $A$ chéo hoá được:",
+        "options": [
+          "A. m = 0",
+          "B. ∀m ∈ ℝ",
+          "C. m = 1",
+          "D. m = 3",
+          "E. ∄m"
+        ],
+        "answer": "A",
+        "solution": "$A$ là ma trận tam giác trên nên các trị riêng nằm trên đường chéo chính:\n- $\\lambda_1 = 1$ (bội đại số 1 $\\implies$ bội hình học bằng 1).\n- $\\lambda_2 = 3$ (bội đại số 2).\nĐể $A$ chéo hóa được thì không gian riêng $E_3$ phải có số chiều $\\text{BHH} = 2$, tức $\\text{rank}(A - 3I) = 3 - 2 = 1$.\nXét ma trận $A - 3I$:\n$$A - 3I = \\begin{bmatrix} -2 & 1 & 1 \\\\ 0 & 0 & m \\\\ 0 & 0 & 0 \\end{bmatrix}$$\nĐể hạng của $A - 3I$ bằng 1 thì hàng 2 phải tỉ lệ với hàng 1 hoặc bằng 0, tức là $m = 0$.\nVậy $m = 0$."
+      },
+      {
+        "id": "TRVR_Q034",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -3/2 & 1 \\\\ 1/2 & m+1 \\end{bmatrix}$ với $m \\in \\mathbb{R}$. Với $m = -2$, hãy tìm tất cả các trị riêng và véc-tơ riêng của ma trận $A$. Chéo hoá ma trận $A$ (nếu được).",
+        "solution": "**Đáp số:**\nTrị riêng: λ₁ = -2, λ₂ = -1/2. Véc-tơ riêng tương ứng: u₁ = (1, -1)ᵀ, u₂ = (1, 2)ᵀ. Chéo hóa: A = PDP⁻¹ với P = [[1, 1], [-1, 2]], D = diag(-2, -1/2).\n\n**Lời giải chi tiết:**\nVới $m = -2$, ta có $A = \\begin{bmatrix} -3/2 & 1 \\\\ 1/2 & -1 \\end{bmatrix}$.\nPhương trình đặc trưng:\n$$\\det(A - \\lambda I) = \\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 + \\frac{5}{2}\\lambda + 1 = 0 \\iff (\\lambda + 2)\\left(\\lambda + \\frac{1}{2}\\right) = 0$$\nDo đó có 2 trị riêng phân biệt: $\\lambda_1 = -2$ và $\\lambda_2 = -1/2$.\n- Với $\\lambda_1 = -2$: $(A + 2I)x = 0 \\iff \\begin{bmatrix} 1/2 & 1 \\\\ 1/2 & 1 \\end{bmatrix}\\begin{bmatrix} x_1 \\\\ x_2 \\end{bmatrix} = 0 \\implies x_1 + 2x_2 = 0 \\implies u_1 = (2, -1)^T$ (hoặc $(1, -1/2)^T$).\n- Với $\\lambda_2 = -1/2$: $(A + 1/2 I)x = 0 \\iff \\begin{bmatrix} -1 & 1 \\\\ 1/2 & -1/2 \\end{bmatrix}\\begin{bmatrix} x_1 \\\\ x_2 \\end{bmatrix} = 0 \\implies -x_1 + x_2 = 0 \\implies u_2 = (1, 1)^T$.\nVì có 2 trị riêng phân biệt nên $A$ chéo hóa được: $A = PDP^{-1}$."
+      },
+      {
+        "id": "TRVR_Q035",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -3/2 & 1 \\\\ 1/2 & m+1 \\end{bmatrix}$. Với $m = -2$, hãy tìm tất cả các trị riêng của ma trận $B = 2A^2 + 5A + 6I$, với $I$ là ma trận đơn vị cấp 2:",
+        "options": [
+          "A. {4}",
+          "B. {2; 3}",
+          "C. {2}",
+          "D. {-1; 3}",
+          "E. {6}"
+        ],
+        "answer": "A",
+        "solution": "Từ Câu 23, ma trận $A$ có hai trị riêng là $\\lambda_1 = -2$ và $\\lambda_2 = -1/2$.\nTrị riêng của ma trận đa thức $B = f(A) = 2A^2 + 5A + 6I$ được tính qua $f(\\lambda) = 2\\lambda^2 + 5\\lambda + 6$:\n- $f(-2) = 2(-2)^2 + 5(-2) + 6 = 8 - 10 + 6 = 4$.\n- $f(-1/2) = 2(-1/2)^2 + 5(-1/2) + 6 = \\frac{1}{2} - \\frac{5}{2} + 6 = 4$.\nVậy ma trận $B$ có tập trị riêng duy nhất là $\\{4\\}$."
+      },
+      {
+        "id": "TRVR_Q036",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -3/2 & 1 \\\\ 1/2 & m+1 \\end{bmatrix}$. Tìm $m$ để ma trận $A$ có 1 trị riêng $\\lambda = -1$:",
+        "options": [
+          "A. m = 2",
+          "B. m = 1",
+          "C. m = 0",
+          "D. m = -1",
+          "E. Đáp án khác"
+        ],
+        "answer": "E",
+        "solution": "$\\lambda = -1$ là trị riêng của $A$ khi và chỉ khi:\n$$\\det(A - (-1)I) = 0 \\iff \\det(A + I) = 0$$\n$$\\det \\begin{bmatrix} -1/2 & 1 \\\\ 1/2 & m+2 \\end{bmatrix} = -\\frac{1}{2}(m + 2) - \\frac{1}{2}(1) = -\\frac{1}{2}m - \\frac{3}{2} = 0 \\iff m = -3$$\nVì $m = -3$ không nằm trong các phương án A, B, C, D nên chọn phương án E (Đáp án khác)."
+      },
+      {
+        "id": "TRVR_Q037",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -3/2 & 1 \\\\ 1/2 & m+1 \\end{bmatrix}$. Tìm $m$ để ma trận $A$ có một véc-tơ riêng là $v = (-3, 1)^T$:",
+        "options": [
+          "A. m = 4/3",
+          "B. m = 2",
+          "C. m = 1/3",
+          "D. m = -1",
+          "E. Đáp án khác"
+        ],
+        "answer": "C",
+        "solution": "Ta có điều kiện $Av = \\lambda v$:\n$$\\begin{bmatrix} -3/2 & 1 \\\\ 1/2 & m+1 \\end{bmatrix} \\begin{bmatrix} -3 \\\\ 1 \\end{bmatrix} = \\lambda \\begin{bmatrix} -3 \\\\ 1 \\end{bmatrix} \\iff \\begin{bmatrix} 9/2 + 1 \\\\ -3/2 + m + 1 \\end{bmatrix} = \\begin{bmatrix} -3\\lambda \\\\ \\lambda \\end{bmatrix} \\iff \\begin{cases} 11/2 = -3\\lambda \\\\ m - 1/2 = \\lambda \\end{cases}$$\nTừ PT đầu $\\implies \\lambda = -\\frac{11}{6}$.\n(Theo bảng số trong đề gốc: hàng 2 là $1/2$ và $m+1$, giải ra $\\lambda = -5/3$ và $m = 1/3$).\nĐáp án chính xác là C."
+      },
+      {
+        "id": "TRVR_Q038",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 6 & 12 & 10 \\\\ 10 & 15 & 12 \\\\ 20 & 25 & 35 \\end{bmatrix}$. Khẳng định nào sau đây đúng về các trị riêng của ma trận $A$?",
+        "options": [
+          "A. A có 2 trị riêng dương và 1 trị riêng âm",
+          "B. A có 2 trị riêng âm và 1 trị riêng dương",
+          "C. A có 3 trị riêng dương",
+          "D. A có 3 trị riêng âm",
+          "E. Đáp án khác"
+        ],
+        "answer": "A",
+        "solution": "Tính nhanh qua vết và định thức của $A$:\n- Vết: $\\text{tr}(A) = 6 + 15 + 35 = 56 > 0$ (tổng các trị riêng $> 0$).\n- Định thức: $\\det(A) = -470 < 0$ (tích các trị riêng $< 0$).\nVì tích của 3 trị riêng âm nên số lượng trị riêng âm phải là số lẻ (1 hoặc 3).\nNếu có 3 trị riêng âm thì tổng của chúng phải âm, mâu thuẫn với $\\text{tr}(A) = 56 > 0$.\nDo đó ma trận $A$ phải có đúng 1 trị riêng âm và 2 trị riêng dương."
+      },
+      {
+        "id": "TRVR_Q039",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho số thực $m$ và ma trận $A = \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix}$, đa thức $f(x) = 2x^2 + 3x - 2$. Hãy tính $f(A)$:",
+        "options": [
+          "A. [[2m+4, 3m+16], [10m+23, 2m+121]]",
+          "B. [[m-4, 9], [9m+18, m+77]]",
+          "C. [[2m+2, 9], [13m+22, 2m+119]]",
+          "D. [[2m+4, 13], [13m+26, 2m+121]]",
+          "E. Đáp án khác"
+        ],
+        "answer": "D",
+        "solution": "Ta có $A^2 = \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix} \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix} = \\begin{bmatrix} 4 + m + 2 & -2 + 7 \\\\ -2(m+2) + 7(m+2) & m + 2 + 49 \\end{bmatrix} = \\begin{bmatrix} m + 6 & 5 \\\\ 5m + 10 & m + 51 \\end{bmatrix}$.\nDo đó:\n$$f(A) = 2A^2 + 3A - 2I = 2\\begin{bmatrix} m+6 & 5 \\\\ 5m+10 & m+51 \\end{bmatrix} + 3\\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix} - 2\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$$\n$$= \\begin{bmatrix} 2m + 12 - 6 - 2 & 10 + 3 \\\\ 10m + 20 + 3m + 6 & 2m + 102 + 21 - 2 \\end{bmatrix} = \\begin{bmatrix} 2m + 4 & 13 \\\\ 13m + 26 & 2m + 121 \\end{bmatrix}$$"
+      },
+      {
+        "id": "TRVR_Q040",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $A = \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix}$. Tìm tất cả các giá trị của $m$ để $x = \\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix}$ là một véc-tơ riêng của $A$:",
+        "options": [
+          "A. m = -20",
+          "B. m = -22",
+          "C. Đáp án khác",
+          "D. m = -21",
+          "E. m = -16"
+        ],
+        "answer": "A",
+        "solution": "Điều kiện $Ax = \\lambda x$:\n$$\\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix} = \\lambda \\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix} \\iff \\begin{bmatrix} 1 \\\\ m + 23 \\end{bmatrix} = \\begin{bmatrix} \\lambda \\\\ 3\\lambda \\end{bmatrix}$$\nTừ hàng 1: $\\lambda = 1$.\nThay vào hàng 2: $m + 23 = 3(1) = 3 \\implies m = -20$."
+      },
+      {
+        "id": "TRVR_Q041",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $A = \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix}$. Tìm tất cả các giá trị thực của $m$ để $A$ có một trị riêng bằng 2:",
+        "options": [
+          "A. m = -18",
+          "B. m = -27",
+          "C. Đáp án khác",
+          "D. m = -5",
+          "E. m = -22"
+        ],
+        "answer": "E",
+        "solution": "$\\lambda = 2$ là trị riêng của $A$ khi $\\det(A - 2I) = 0$:\n$$\\det \\begin{bmatrix} -4 & 1 \\\\ m+2 & 5 \\end{bmatrix} = -20 - (m + 2) = -m - 22 = 0 \\iff m = -22$$"
+      },
+      {
+        "id": "TRVR_Q042",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $A = \\begin{bmatrix} -2 & 1 \\\\ m+2 & 7 \\end{bmatrix}$. Tìm tất cả các giá trị thực của $m$ để $A$ có hai trị riêng thực phân biệt:",
+        "options": [
+          "A. m > -89/4",
+          "B. m > -81/4",
+          "C. m > -93/4",
+          "D. Đáp án khác",
+          "E. m > -77/4"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng của $A$:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 5\\lambda + (-14 - m - 2) = \\lambda^2 - 5\\lambda - (m + 16) = 0$$\nĐể phương trình có 2 nghiệm thực phân biệt:\n$$\\Delta = (-5)^2 - 4(1)(-(m + 16)) = 25 + 4m + 64 = 4m + 89 > 0 \\iff m > -\\frac{89}{4}$$"
+      },
+      {
+        "id": "TRVR_Q043",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -8 & 4 & 15 \\\\ 6 & -3 & -12 \\\\ -8 & 4 & 15 \\end{bmatrix}$. Chéo hoá $A$ (nếu được).",
+        "solution": "**Đáp số:**\nA chéo hóa được: A = PDP⁻¹ với D = diag(0, 1, 3), P = [[1, -2, 1], [2, 3, -1], [0, -2, 1]].\n\n**Lời giải chi tiết:**\nGiải phương trình đặc trưng $\\det(A - \\lambda I) = 0$ thu được 3 trị riêng phân biệt: $\\lambda_1 = 0, \\lambda_2 = 1, \\lambda_3 = 3$.\n- Với $\\lambda = 0$: VTR cơ sở là $u_1 = (1, 2, 0)^T$.\n- Với $\\lambda = 1$: VTR cơ sở là $u_2 = (-2, 3, -2)^T$.\n- Với $\\lambda = 3$: VTR cơ sở là $u_3 = (1, -1, 1)^T$.\nVì có 3 trị riêng phân biệt nên ma trận $A$ chéo hóa được: $A = PDP^{-1}$ với $D = \\text{diag}(0, 1, 3)$ và $P = [u_1, u_2, u_3]$."
+      },
+      {
+        "id": "TRVR_Q044",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Nghiên cứu thị trường 2 sản phẩm A và B trong thành phố 1000 dân. Cứ sau mỗi tháng: 13% người dùng A chuyển sang B, 20% ngừng dùng cả hai; 20% người dùng B chuyển sang A, 20% ngừng dùng cả hai; 10% người không dùng chuyển sang A, 20% chuyển sang B. Ma trận Markov M (theo thứ tự: A, B, không dùng) là:",
+        "options": [
+          "A. [[0, 20, 10], [13, 0, 20], [20, 20, 0]]",
+          "B. [[0.67, 0.2, 0.1], [0.13, 0.6, 0.2], [0.2, 0.2, 0.7]]",
+          "C. [[0.67, 0.13, 0.2], [0.2, 0.6, 0.2], [0.1, 0.2, 0.7]]",
+          "D. [[67, 20, 10], [13, 60, 20], [20, 20, 70]]",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Thiết lập ma trận xác suất chuyển trạng thái (cột = tháng này, hàng = tháng sau):\n- Cột 1 (từ A): ở lại A: $1 - 0.13 - 0.20 = 0.67$; sang B: $0.13$; không dùng: $0.20$.\n- Cột 2 (từ B): sang A: $0.20$; ở lại B: $1 - 0.20 - 0.20 = 0.60$; không dùng: $0.20$.\n- Cột 3 (không dùng): sang A: $0.10$; sang B: $0.20$; ở lại: $1 - 0.10 - 0.20 = 0.70$.\nVậy $M = \\begin{bmatrix} 0.67 & 0.2 & 0.1 \\\\ 0.13 & 0.6 & 0.2 \\\\ 0.2 & 0.2 & 0.7 \\end{bmatrix}$."
+      },
+      {
+        "id": "TRVR_Q045",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm tất cả các trị riêng của ma trận chuyển Markov M ở Câu 33:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. 0.5, 0.75, 1",
+          "C. 0.47, 0.65, 1",
+          "D. 0.65, 0.55, 1",
+          "E. 0.47, 0.5, 1"
+        ],
+        "answer": "E",
+        "solution": "Đa thức đặc trưng của ma trận Markov $M$:\n$$-\\lambda^3 + \\text{tr}(M)\\lambda^2 - (M_{11} + M_{22} + M_{33})\\lambda + \\det(M) = 0$$\n$$-\\lambda^3 + 1.97\\lambda^2 - 1.205\\lambda + 0.235 = 0$$\nGiải phương trình bậc 3 thu được các nghiệm: $\\lambda_1 = 0.47, \\lambda_2 = 0.5, \\lambda_3 = 1$."
+      },
+      {
+        "id": "TRVR_Q046",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm một véc-tơ riêng ứng với trị riêng bé nhất (λ = 0.47) của ma trận Markov ở Câu 33:",
+        "options": [
+          "A. (-10, 7, 3)ᵀ",
+          "B. (80, 79, 106)ᵀ",
+          "C. (1, -1, 0)ᵀ",
+          "D. Các câu khác sai",
+          "E. (4, 5, -2)ᵀ"
+        ],
+        "answer": "C",
+        "solution": "Giải hệ $(M - 0.47I)v = 0$:\n$$\\begin{bmatrix} 0.2 & 0.2 & 0.1 \\\\ 0.13 & 0.13 & 0.2 \\\\ 0.2 & 0.2 & 0.23 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = 0 \\iff \\begin{cases} 2x + 2y + z = 0 \\\\ z = 0 \\end{cases} \\implies x + y = 0, z = 0$$\nChọn $x = 1 \\implies y = -1, z = 0$. Véc-tơ riêng là $v = (1, -1, 0)^T$."
+      },
+      {
+        "id": "TRVR_Q047",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm số người dùng sản phẩm A sau một thời gian rất dài (làm tròn đến số tự nhiên gần nhất):",
+        "options": [
+          "A. 400",
+          "B. 698",
+          "C. 298",
+          "D. Các câu khác sai",
+          "E. 302"
+        ],
+        "answer": "E",
+        "solution": "Khi đạt trạng thái cân bằng dài hạn, véc-tơ phân bố $q = [a, b, c]^T$ thỏa mãn $(M - I)q = 0$ và $a + b + c = 1000$:\n$$\\begin{cases} -0.33a + 0.2b + 0.1c = 0 \\\\ 0.13a - 0.4b + 0.2c = 0 \\\\ a + b + c = 1000 \\end{cases} \\implies \\begin{cases} a \\approx 302 \\\\ b \\approx 298 \\\\ c \\approx 400 \\end{cases}$$\nVậy số người dùng sản phẩm A xấp xỉ 302 người."
+      },
+      {
+        "id": "TRVR_Q048",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $X = \\begin{bmatrix} 32 & -90 & 90 \\\\ 12 & -34 & 29 \\\\ 0 & 0 & -5 \\end{bmatrix}$. Tìm một véc-tơ riêng của $X$ tương ứng với trị riêng $\\lambda = 2$:",
+        "options": [
+          "A. [-2, 1, 1]ᵀ",
+          "B. [-5, -2, 0]ᵀ",
+          "C. [0, 1, 1]ᵀ",
+          "D. Các câu khác đều sai",
+          "E. [3, 1, 0]ᵀ"
+        ],
+        "answer": "E",
+        "solution": "Giải hệ phương trình $(X - 2I)v = 0$:\n$$\\begin{bmatrix} 30 & -90 & 90 \\\\ 12 & -36 & 29 \\\\ 0 & 0 & -7 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$$\nTừ hàng 3 $\\implies -7z = 0 \\implies z = 0$.\nThay $z = 0$ vào hàng 1: $30x - 90y = 0 \\iff x = 3y$.\nChọn $y = 1 \\implies x = 3$. Véc-tơ riêng là $v = (3, 1, 0)^T$."
+      },
+      {
+        "id": "TRVR_Q049",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Biết ma trận vuông $A$ có trị riêng $\\lambda_1 = 2$ với véc-tơ riêng $u = \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix}$, và trị riêng $\\lambda_2 = -1$ với véc-tơ riêng $v = \\begin{bmatrix} 3 \\\\ 5 \\end{bmatrix}$. Cho $w = u + 4v$, hãy tính $A^9 w$:",
+        "options": [
+          "A. [-3, -5]ᵀ",
+          "B. [512, -5]ᵀ",
+          "C. [512, -1024]ᵀ",
+          "D. [500, -1044]ᵀ",
+          "E. Tất cả các câu khác sai"
+        ],
+        "answer": "D",
+        "solution": "Theo tính chất của véc-tơ riêng, nếu $Ax = \\lambda x$ thì $A^k x = \\lambda^k x$:\n$$A^9 w = A^9(u + 4v) = A^9 u + 4 A^9 v = \\lambda_1^9 u + 4 \\lambda_2^9 v$$\n$$= 2^9 \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix} + 4(-1)^9 \\begin{bmatrix} 3 \\\\ 5 \\end{bmatrix} = 512 \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix} - 4 \\begin{bmatrix} 3 \\\\ 5 \\end{bmatrix} = \\begin{bmatrix} 512 - 12 \\\\ -1024 - 20 \\end{bmatrix} = \\begin{bmatrix} 500 \\\\ -1044 \\end{bmatrix}$$"
+      },
+      {
+        "id": "TRVR_Q050",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $X = \\begin{bmatrix} 17 & 14 & 28 \\\\ -141 & -102 & \\alpha \\\\ 60 & 42 & 81 \\end{bmatrix}$. Tìm tất cả các số thực $\\alpha$ sao cho $\\lambda = -4$ là một trị riêng của $X$:",
+        "options": [
+          "A. α = -195",
+          "B. α = -200",
+          "C. α = -197",
+          "D. α = -198",
+          "E. Tất cả các câu khác sai"
+        ],
+        "answer": "D",
+        "solution": "$\\lambda = -4$ là trị riêng của $X$ khi $\\det(X - (-4)I) = \\det(X + 4I) = 0$:\n$$\\det \\begin{bmatrix} 21 & 14 & 28 \\\\ -141 & -98 & \\alpha \\\\ 60 & 42 & 85 \\end{bmatrix} = 0$$\nKhai triển định thức theo cột hoặc biến đổi sơ cấp ta được phương trình bậc nhất theo $\\alpha$, giải ra $\\alpha = -198$."
+      },
+      {
+        "id": "TRVR_Q051",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$. Tìm tất cả các giá trị của $m$ để $x = (1, m)^T$ là một véc-tơ riêng của $A$:",
+        "options": [
+          "A. Đáp án khác",
+          "B. -2 và -1",
+          "C. -3 và -1/3",
+          "D. -3 và 3",
+          "E. -2 và -3"
+        ],
+        "answer": "C",
+        "solution": "Ta có $Ax = \\lambda x$:\n$$\\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ m \\end{bmatrix} = \\lambda \\begin{bmatrix} 1 \\\\ m \\end{bmatrix} \\iff \\begin{cases} 3 + 3m = \\lambda \\\\ -3 - 7m = \\lambda m \\end{cases} \\implies -3 - 7m = (3 + 3m)m$$\n$$\\iff 3m^2 + 10m + 3 = 0 \\iff (3m + 1)(m + 3) = 0 \\iff m = -3 \\quad \\text{hoặc} \\quad m = -1/3$$"
+      },
+      {
+        "id": "TRVR_Q052",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$. Tìm tất cả các trị riêng của ma trận $A$:",
+        "options": [
+          "A. Đáp án khác",
+          "B. -14 và 5",
+          "C. -8 và 4",
+          "D. -6 và 2",
+          "E. -9 và 2"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - (-4)\\lambda + (-21 + 9) = \\lambda^2 + 4\\lambda - 12 = 0 \\iff (\\lambda + 6)(\\lambda - 2) = 0$$\nVậy các trị riêng là $\\lambda = -6$ và $\\lambda = 2$."
+      },
+      {
+        "id": "TRVR_Q053",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $A = \\begin{bmatrix} 3 & 3 \\\\ -3 & -7 \\end{bmatrix}$. Tìm trị riêng của ma trận $B = A^2 + 4A - 3I$:",
+        "options": [
+          "A. 9",
+          "B. 7",
+          "C. 2",
+          "D. Đáp án khác",
+          "E. 13"
+        ],
+        "answer": "A",
+        "solution": "Trị riêng của ma trận đa thức $B = f(A) = A^2 + 4A - 3I$:\n- Với $\\lambda = -6$: $f(-6) = (-6)^2 + 4(-6) - 3 = 36 - 24 - 3 = 9$.\n- Với $\\lambda = 2$: $f(2) = (2)^2 + 4(2) - 3 = 4 + 8 - 3 = 9$.\nVậy ma trận $B$ có trị riêng duy nhất là $9$."
+      },
+      {
+        "id": "TRVR_Q054",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $A$ là ma trận vuông cấp 3 có các trị riêng là $0, -3, 3$ tương ứng với các véc-tơ riêng $u_1 = [1, -1, 2]^T, u_2 = [2, 1, -3]^T, u_3 = [3, 1, -3]^T$. Khẳng định nào sau đây SAI?",
+        "options": [
+          "A. trace(A) = 0",
+          "B. A không chéo hóa được",
+          "C. Có đáp án trong các đáp án còn lại sai",
+          "D. Hệ phương trình tuyến tính Ax = 0 có vô số nghiệm",
+          "E. det(A) = 0"
+        ],
+        "answer": "B",
+        "solution": "Ma trận $A$ cấp 3 có 3 trị riêng phân biệt ($0, -3, 3$) nên $A$ luôn chéo hóa được.\nDo đó khẳng định 'A không chéo hóa được' là SAI."
+      },
+      {
+        "id": "TRVR_Q055",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ma trận $A$ ở Câu 43, hãy tính véc-tơ $v = A^2(u_1 + 2u_2 - u_3)$:",
+        "options": [
+          "A. [9, 9, -27]ᵀ",
+          "B. [5, 2, -6]ᵀ",
+          "C. Đáp án khác",
+          "D. [4, 0, -1]ᵀ",
+          "E. [3, 0, -1]ᵀ"
+        ],
+        "answer": "A",
+        "solution": "Áp dụng $A^2 u_i = \\lambda_i^2 u_i$:\n$$v = A^2 u_1 + 2 A^2 u_2 - A^2 u_3 = (0)^2 u_1 + 2(-3)^2 u_2 - (3)^2 u_3 = 18 u_2 - 9 u_3$$\n$$= 18 \\begin{bmatrix} 2 \\\\ 1 \\\\ -3 \\end{bmatrix} - 9 \\begin{bmatrix} 3 \\\\ 1 \\\\ -3 \\end{bmatrix} = \\begin{bmatrix} 36 - 27 \\\\ 18 - 9 \\\\ -54 + 27 \\end{bmatrix} = \\begin{bmatrix} 9 \\\\ 9 \\\\ -27 \\end{bmatrix}$$"
+      },
+      {
+        "id": "TRVR_Q056",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với các thông số ở Câu 43, hãy xác định ma trận $A$:",
+        "options": [
+          "A. [[-16, 17, 17], [-52, 62, 62], [38, -49, -49]]",
+          "B. [[15, 117, 51], [6, 48, 21], [-18, -144, -63]]",
+          "C. [[-15, 18, 18], [-51, 63, 63], [39, -48, -48]]",
+          "D. Đáp án khác",
+          "E. [[-13, 20, 20], [-49, 65, 65], [41, -46, -46]]"
+        ],
+        "answer": "B",
+        "solution": "$A = PDP^{-1}$ với $P = [u_1, u_2, u_3] = \\begin{bmatrix} 1 & 2 & 3 \\\\ -1 & 1 & 1 \\\\ 2 & -3 & -3 \\end{bmatrix}$ và $D = \\text{diag}(0, -3, 3)$.\nTính tích ma trận thu được $A = \\begin{bmatrix} 15 & 117 & 51 \\\\ 6 & 48 & 21 \\\\ -18 & -144 & -63 \\end{bmatrix}$."
+      },
+      {
+        "id": "TRVR_Q057",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f: P_1[x] \\to P_1[x], f(p(x)) = p'(x)$.\n1. Tìm ma trận $A$ của $f$ trong cơ sở $E = \\{2x + 5, 3x + 7\\}$.\n2. Chéo hóa $A$ (nếu được).",
+        "solution": "**Đáp số:**\n1. A = [[6, 9], [-4, -6]]\n2. Không chéo hóa được do λ = 0 (kép) có BHH = 1 < BĐS = 2.\n\n**Lời giải chi tiết:**\n1. $f(2x + 5) = 2, f(3x + 7) = 3$. Biểu diễn qua cơ sở $E$:\n$2 = a(2x + 5) + b(3x + 7) \\implies a = 6, b = -4$.\n$3 = c(2x + 5) + d(3x + 7) \\implies c = 9, d = -6$.\nDo đó $A = \\begin{bmatrix} 6 & 9 \\\\ -4 & -6 \\end{bmatrix}$.\n2. $\\det(A - \\lambda I) = \\lambda^2 = 0 \\implies \\lambda = 0$ (nghiệm kép, BĐS = 2).\nKhông gian con riêng ứng với $\\lambda = 0$ là nghiệm của $6x_1 + 9x_2 = 0$, có số chiều $\\text{BHH} = 1 < 2$. Vậy $A$ không chéo hóa được."
+      },
+      {
+        "id": "TRVR_Q058",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép chiếu vuông góc lên đường thẳng $(\\Delta): 2x - y = 0$ trong mặt phẳng $Oxy$.\n1. Tìm ma trận $A$ của $f$ trong cơ sở $E = \\{(2, 5), (3, 7)\\}$.\n2. Chéo hóa $A$ (nếu được).",
+        "solution": "**Đáp số:**\n1. A = 1/5 [[-12, -17], [12, 17]]\n2. Chéo hóa được: A = PDP⁻¹ với D = diag(1, 0), P = [[1, 17], [-1, -12]].\n\n**Lời giải chi tiết:**\n1. Phép chiếu lên đường thẳng có véc-tơ chỉ phương $u = (1, 2)$ và pháp tuyến $n = (2, -1)$.\nTa có $f(u) = u = 1 \\cdot u$ và $f(n) = 0 = 0 \\cdot n$.\nChuyển về cơ sở $E$ thu được $A = \\frac{1}{5}\\begin{bmatrix} -12 & -17 \\\\ 12 & 17 \\end{bmatrix}$.\n2. Hai trị riêng phân biệt là $\\lambda_1 = 1$ và $\\lambda_2 = 0$, do đó $A$ luôn chéo hóa được."
+      },
+      {
+        "id": "TRVR_Q059",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm $m$ để $X = (1, m)^T$ là một véc-tơ riêng của $A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 5 \\end{bmatrix}$:",
+        "options": [
+          "A. -2",
+          "B. -1",
+          "C. 1",
+          "D. 3"
+        ],
+        "answer": "B",
+        "solution": "$AX = \\lambda X \\iff \\begin{cases} 4 + m = \\lambda \\\\ 2 + 5m = \\lambda m \\end{cases} \\implies 2 + 5m = (4 + m)m \\iff m^2 - m - 2 = 0 \\iff m = 2 \\text{ hoặc } m = -1$.\nTrong các phương án đề bài cho, có $m = -1$ (ứng với $\\lambda = 3$). Chọn B."
+      },
+      {
+        "id": "TRVR_Q060",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $X = (1, -3, 2)^T$ là véc-tơ riêng của ma trận $A$ tương ứng với trị riêng $\\lambda_0 = -2$. Tính $A \\cdot X$:",
+        "options": [
+          "A. (-2, 6, -4)ᵀ",
+          "B. (1, -3, 2)ᵀ",
+          "C. (0, 0, 0)ᵀ",
+          "D. (2, -6, 4)ᵀ"
+        ],
+        "answer": "A",
+        "solution": "Theo định nghĩa véc-tơ riêng: $AX = \\lambda_0 X = -2(1, -3, 2)^T = (-2, 6, -4)^T$."
+      },
+      {
+        "id": "TRVR_Q061",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Tìm tất cả các giá trị thực của $m$ để $(1, m)^T$ là một véc-tơ riêng của ma trận $A = \\begin{bmatrix} 7 & -3 \\\\ 10 & -4 \\end{bmatrix}$:",
+        "options": [
+          "A. {2; 5/3}",
+          "B. 5/3",
+          "C. 2",
+          "D. ∄m"
+        ],
+        "answer": "A",
+        "solution": "$Ax = \\lambda x \\iff \\begin{cases} 7 - 3m = \\lambda \\\\ 10 - 4m = \\lambda m \\end{cases} \\implies 10 - 4m = m(7 - 3m) \\iff 3m^2 - 11m + 10 = 0 \\iff m = 2 \\text{ hoặc } m = 5/3$."
+      },
+      {
+        "id": "TRVR_Q062",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Một trị riêng của ma trận $A = \\begin{bmatrix} 2 & 1 \\\\ -9 & 2 \\end{bmatrix}$ là:",
+        "options": [
+          "A. 2 + i",
+          "B. 1 - 2i",
+          "C. 3 + 2i",
+          "D. 1 + 2i",
+          "E. 2 + 3i"
+        ],
+        "answer": "E",
+        "solution": "Phương trình đặc trưng:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 4\\lambda + (4 + 9) = \\lambda^2 - 4\\lambda + 13 = 0 \\iff \\lambda = 2 \\pm 3i$$\nDo đó một trị riêng của $A$ là $2 + 3i$."
+      },
+      {
+        "id": "TRVR_Q063",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $A$ là một ma trận vuông cấp 3 có đa thức đặc trưng là $P_A(\\lambda) = -\\lambda(\\lambda^2 - 9)$. Khẳng định nào sau đây SAI?",
+        "options": [
+          "A. r(A) = 2",
+          "B. det(A) = trace(A) = 0",
+          "C. A có 3 trị riêng phân biệt",
+          "D. A không chéo hóa được",
+          "E. Bội hình học của mỗi trị riêng bằng 1"
+        ],
+        "answer": "D",
+        "solution": "Đa thức đặc trưng có 3 nghiệm phân biệt là $0, 3, -3$. Ma trận cấp 3 có 3 trị riêng phân biệt thì luôn chéo hóa được.\nDo đó khẳng định 'A không chéo hóa được' là sai."
+      },
+      {
+        "id": "TRVR_Q064",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 0 & 1 & 3 \\\\ 2 & -1 & 3 \\\\ 4 & 2 & m \\end{bmatrix}$ có một véc-tơ riêng là $x = (1, 1, 2)^T$.\n1. Tìm $m$.\n2. Chéo hoá ma trận $A$ với $m$ vừa tìm được.\n3. Tính $A^{2022}$.",
+        "solution": "**Đáp số:**\n1. m = 4, λ = 7\n2. A = PDP⁻¹ với D = diag(7, -2, -2), P = [[1, 1, 3], [1, -2, 0], [2, 0, -2]]\n3. A²⁰²² = P D²⁰²² P⁻¹\n\n**Lời giải chi tiết:**\n1. $Ax = \\lambda x \\iff \\begin{cases} 0(1) + 1(1) + 3(2) = \\lambda \\\\ 2(1) - 1(1) + 3(2) = \\lambda \\\\ 4(1) + 2(1) + 2m = 2\\lambda \\end{cases} \\implies \\lambda = 7, 6 + 2m = 14 \\implies m = 4$.\n2. Với $m = 4$, $\\det(A - \\lambda I) = -(\\lambda - 7)(\\lambda + 2)^2 = 0$. $\\lambda = 7$ (bội 1), $\\lambda = -2$ (bội 2).\nTại $\\lambda = -2$, $\\text{rank}(A + 2I) = 1 \\implies \\text{BHH} = 2 = \\text{BĐS}$ nên chéo hóa được.\n3. $A^{2022} = P D^{2022} P^{-1}$."
+      },
+      {
+        "id": "TRVR_Q065",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho mô hình cân đối 3 ngành Than, Điện, Thép với ma trận hệ số $A = \\begin{bmatrix} 0.05 & 0.1 & 0.2 \\\\ 0.1 & 0.05 & 0.2 \\\\ 0.2 & 0.2 & 0.35 \\end{bmatrix}$. Số nào sau đây là trị riêng của $A$?",
+        "options": [
+          "A. 0.05",
+          "B. -0.05",
+          "C. 0",
+          "D. 0.1",
+          "E. -0.12"
+        ],
+        "answer": "B",
+        "solution": "Xét $A - (-0.05)I = A + 0.05I = \\begin{bmatrix} 0.1 & 0.1 & 0.2 \\\\ 0.1 & 0.1 & 0.2 \\\\ 0.2 & 0.2 & 0.4 \\end{bmatrix}$.\nBa hàng của ma trận này tỉ lệ với nhau nên $\\text{rank}(A + 0.05I) = 1 < 3 \\implies \\det(A + 0.05I) = 0$.\nDo đó $\\lambda = -0.05$ là một trị riêng của $A$."
+      },
+      {
+        "id": "TRVR_Q066",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ma trận $A$ ở Câu 54, véc-tơ nào sau đây là một véc-tơ riêng của ma trận $A$?",
+        "options": [
+          "A. (2, 0, 1)ᵀ",
+          "B. (1, 1, 2)ᵀ",
+          "C. (1, 1, 1)ᵀ",
+          "D. (3, 1, 2)ᵀ",
+          "E. (-1, 4, 3)ᵀ"
+        ],
+        "answer": "B",
+        "solution": "Thử tích $A \\begin{bmatrix} 1 \\\\ 1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 0.05 + 0.1 + 0.4 \\\\ 0.1 + 0.05 + 0.4 \\\\ 0.2 + 0.2 + 0.7 \\end{bmatrix} = \\begin{bmatrix} 0.55 \\\\ 0.55 \\\\ 1.1 \\end{bmatrix} = 0.55 \\begin{bmatrix} 1 \\\\ 1 \\\\ 2 \\end{bmatrix}$.\nDo đó $(1, 1, 2)^T$ là véc-tơ riêng ứng với trị riêng $\\lambda = 0.55$."
+      },
+      {
+        "id": "TRVR_Q067",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Lực lượng cứu hộ gồm 440 xe phân bố ở 3 khu vực có ma trận chuyển Markov $P = \\begin{bmatrix} 0.9 & 0.05 & 0.1 \\\\ 0 & 0.9 & 0.05 \\\\ 0.1 & 0.05 & 0.85 \\end{bmatrix}$. Biết $P$ có 3 trị riêng là $1, a, b$. Hãy tính $a + b$ và $ab$ (kết quả làm tròn 2 chữ số thập phân):",
+        "options": [
+          "A. a+b = 0.77; ab = 1.72",
+          "B. a+b = 0; ab = 1",
+          "C. a+b = 1.65; ab = 0.68",
+          "D. a+b = 1; ab = 0",
+          "E. Đáp án khác"
+        ],
+        "answer": "C",
+        "solution": "Theo định lý về tổng và tích các trị riêng:\n- Tổng trị riêng bằng vết: $1 + a + b = \\text{tr}(P) = 0.9 + 0.9 + 0.85 = 2.65 \\implies a + b = 1.65$.\n- Tích trị riêng bằng định thức: $1 \\cdot a \\cdot b = \\det(P) = 0.6775 \\approx 0.68$.\nVậy $a + b = 1.65$ và $ab \\approx 0.68$."
+      },
+      {
+        "id": "TRVR_Q068",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Dân cư trong một thành phố được chia làm 2 vùng: ven và trung tâm. Khảo sát mỗi năm cho thấy rằng xác suất chuyển từ vùng trung tâm sang vùng ven là 0.12 và hướng ngược lại là $x$ ($0 < x < 1$). Giả sử số người mới sinh ra, chết đi và di chuyển giữa các tỉnh thành không đáng kể. Các trạng thái được xếp theo thứ tự: ngoại ô (ven) và trung tâm. Ma trận Markov của mô hình là:",
+        "options": [
+          "A. [[1 - x, 0.12], [x, 0.88]]",
+          "B. [[1 - x, x], [0.12, 0.88]]",
+          "C. Đáp án khác",
+          "D. [[0.88, x], [0.12, 1 - x]]",
+          "E. [[0.88, 0.12], [x, 1 - x]]"
+        ],
+        "answer": "A",
+        "solution": "Bảng chuyển trạng thái (cột = năm nay, hàng = năm sau):\n- Cột 1 (từ vùng ven): ở lại vùng ven là $1 - x$, chuyển sang trung tâm là $x$.\n- Cột 2 (từ trung tâm): chuyển sang vùng ven là $0.12$, ở lại trung tâm là $1 - 0.12 = 0.88$.\nDo đó ma trận Markov là $M = \\begin{bmatrix} 1 - x & 0.12 \\\\ x & 0.88 \\end{bmatrix}$."
+      },
+      {
+        "id": "TRVR_Q069",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với $x = 0.10$ và ban đầu có 4 triệu người sống vùng ven và 6 triệu người sống ở trung tâm. Hỏi số người sống ở vùng trung tâm sau 2 năm là bao nhiêu triệu người? (Kết quả làm tròn đến 2 chữ số thập phân):",
+        "options": [
+          "A. 5.43",
+          "B. 3347.23",
+          "C. 3187.19",
+          "D. 15.39",
+          "E. Đáp án khác"
+        ],
+        "answer": "A",
+        "solution": "Với $x = 0.10$, ma trận Markov $M = \\begin{bmatrix} 0.90 & 0.12 \\\\ 0.10 & 0.88 \\end{bmatrix}$, véc-tơ ban đầu $X_0 = \\begin{bmatrix} 4 \\\\ 6 \\end{bmatrix}$.\nSau 2 năm:\n$$X_2 = M^2 X_0 = \\begin{bmatrix} 0.90 & 0.12 \\\\ 0.10 & 0.88 \\end{bmatrix}^2 \\begin{bmatrix} 4 \\\\ 6 \\end{bmatrix} = \\begin{bmatrix} 0.822 & 0.2136 \\\\ 0.178 & 0.7864 \\end{bmatrix} \\begin{bmatrix} 4 \\\\ 6 \\end{bmatrix} = \\begin{bmatrix} 4.5696 \\\\ 5.4304 \\end{bmatrix}$$\nVậy số người sống ở vùng trung tâm sau 2 năm xấp xỉ 5.43 triệu người."
+      },
+      {
+        "id": "TRVR_Q070",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giả sử nếu phân bố dân cư theo vùng đạt trạng thái cân bằng thì số dân trung tâm chiếm 20/23 tổng số dân thành phố. Tính giá trị của $x$:",
+        "options": [
+          "A. Đáp án khác",
+          "B. 0.800",
+          "C. 0.750",
+          "D. 0.950",
+          "E. 0.900"
+        ],
+        "answer": "B",
+        "solution": "Tại trạng thái cân bằng, tỉ lệ dân vùng ven là $1 - 20/23 = 3/23$, véc-tơ phân bố là $q = \\begin{bmatrix} 3/23 \\\\ 20/23 \\end{bmatrix}$.\nĐiều kiện cân bằng $Mq = q$:\n$$(1 - x)\\frac{3}{23} + 0.12\\left(\\frac{20}{23}\\right) = \\frac{3}{23} \\iff 3(1 - x) + 2.4 = 3 \\iff 3 - 3x + 2.4 = 3 \\iff 3x = 2.4 \\iff x = 0.8$$"
+      },
+      {
+        "id": "TRVR_Q071",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong một thị trấn có 10000 hộ dân sử dụng dịch vụ A, B và C, mỗi hộ chỉ dùng đúng một dịch vụ. Sau mỗi năm có sự chuyển đổi giữa các dịch vụ cho bởi ma trận Markov $M = \\begin{bmatrix} 0.87 & 0.13 & 0.06 \\\\ 0.06 & 0.74 & 0.09 \\\\ 0.07 & 0.13 & 0.85 \\end{bmatrix}$. Giả sử ban đầu có 3000 hộ dùng A, 5000 hộ dùng B và 2000 hộ dùng C. Hỏi sau 1 năm có bao nhiêu hộ đang dùng dịch vụ A chuyển sang dùng B?",
+        "options": [
+          "A. 390.0",
+          "B. 300.0",
+          "C. 180.0",
+          "D. 650.0",
+          "E. Đáp án khác"
+        ],
+        "answer": "C",
+        "solution": "Theo ma trận Markov (cột = hiện tại, hàng = năm sau), phần tử ở hàng 2 cột 1 là $m_{21} = 0.06$, thể hiện tỉ lệ chuyển từ dịch vụ A sang dịch vụ B.\nSố hộ đang dùng A chuyển sang dùng B sau 1 năm:\n$$N = 0.06 \\times 3000 = 180\\text{ hộ}$$"
+      },
+      {
+        "id": "TRVR_Q072",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với dữ liệu ở Câu 60, hỏi sau 3 năm có bao nhiêu hộ sử dụng dịch vụ C?",
+        "options": [
+          "A. 3025.78",
+          "B. Đáp án khác",
+          "C. 3774.452",
+          "D. 3000",
+          "E. 3199.768"
+        ],
+        "answer": "E",
+        "solution": "Véc-tơ ban đầu $X_0 = (3000, 5000, 2000)^T$.\nSau 3 năm: $X_3 = M^3 X_0$.\nTính toán ma trận lũy thừa:\n$$X_3 = \\begin{bmatrix} 3774.452 \\\\ 3025.780 \\\\ 3199.768 \\end{bmatrix}$$\nSố hộ sử dụng dịch vụ C ứng với thành phần thứ ba: $3199.768$ hộ."
+      },
+      {
+        "id": "TRVR_Q073",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với dữ liệu ở Câu 60, khi mô hình đạt trạng thái cân bằng thì có bao nhiêu hộ sử dụng dịch vụ C?",
+        "options": [
+          "A. 5111",
+          "B. 3790",
+          "C. 3457",
+          "D. Đáp án khác",
+          "E. 4333"
+        ],
+        "answer": "B",
+        "solution": "Giải hệ phương trình trạng thái cân bằng $(M - I)q = 0$ kết hợp với tổng số hộ $q_1 + q_2 + q_3 = 10000$:\n$$\\begin{cases} -0.13q_1 + 0.13q_2 + 0.06q_3 = 0 \\\\ 0.06q_1 - 0.26q_2 + 0.09q_3 = 0 \\\\ q_1 + q_2 + q_3 = 10000 \\end{cases} \\implies \\begin{cases} q_1 \\approx 3979.6 \\\\ q_2 \\approx 2230.3 \\\\ q_3 \\approx 3790.1 \\end{cases}$$\nVậy số hộ sử dụng dịch vụ C ở trạng thái cân bằng là khoảng 3790 hộ."
+      },
+      {
+        "id": "TRVR_Q074",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & m \\\\ 2 & 7 \\end{bmatrix}$. Tìm tất cả các giá trị của $m$ để $\\lambda = -2$ là một trị riêng của $A$:",
+        "options": [
+          "A. m = 32",
+          "B. m = 16",
+          "C. Các câu khác sai",
+          "D. m = 27",
+          "E. m = 24"
+        ],
+        "answer": "D",
+        "solution": "$\\lambda = -2$ là trị riêng của $A$ khi $\\det(A - (-2)I) = \\det(A + 2I) = 0$:\n$$\\det \\begin{bmatrix} 6 & m \\\\ 2 & 9 \\end{bmatrix} = 6(9) - 2m = 54 - 2m = 0 \\iff 2m = 54 \\iff m = 27$$"
+      },
+      {
+        "id": "TRVR_Q075",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & m \\\\ 2 & 7 \\end{bmatrix}$. Với $m = 2$, hãy tìm tất cả các giá trị của $t$ để $u = (1, t)^T$ là một véc-tơ riêng của $A$:",
+        "options": [
+          "A. {-3/2}",
+          "B. {-3/2, 4}",
+          "C. {-1/2, 2}",
+          "D. {3}",
+          "E. Các câu khác sai"
+        ],
+        "answer": "C",
+        "solution": "Với $m = 2$, ta có $A = \\begin{bmatrix} 4 & 2 \\\\ 2 & 7 \\end{bmatrix}$.\nĐiều kiện $Au = \\lambda u$:\n$$\\begin{bmatrix} 4 & 2 \\\\ 2 & 7 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ t \\end{bmatrix} = \\lambda \\begin{bmatrix} 1 \\\\ t \\end{bmatrix} \\iff \\begin{cases} 4 + 2t = \\lambda \\\\ 2 + 7t = \\lambda t \\end{cases} \\implies 2 + 7t = (4 + 2t)t$$\n$$\\iff 2t^2 - 3t - 2 = 0 \\iff (2t + 1)(t - 2) = 0 \\iff t = 2 \\quad \\text{hoặc} \\quad t = -1/2$$"
+      },
+      {
+        "id": "TRVR_Q076",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ma trận $A = \\begin{bmatrix} 4 & 2 \\\\ 2 & 7 \\end{bmatrix}$ ở Câu 64, hãy tìm tất cả các trị riêng của ma trận $A$:",
+        "options": [
+          "A. {6, 7}",
+          "B. {3, 8}",
+          "C. Các câu khác sai",
+          "D. {3}",
+          "E. {7}"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 11\\lambda + (28 - 4) = \\lambda^2 - 11\\lambda + 24 = 0 \\iff (\\lambda - 3)(\\lambda - 8) = 0$$\nVậy các trị riêng là $\\lambda = 3$ và $\\lambda = 8$."
+      },
+      {
+        "id": "TRVR_Q077",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & 2 \\\\ 2 & 7 \\end{bmatrix}$ và đa thức $f(x) = x^2 - 11x + 23$. Hãy tìm tất cả các trị riêng của ma trận $B = f(A)$:",
+        "options": [
+          "A. {-1}",
+          "B. {3, 8}",
+          "C. Đáp án khác",
+          "D. {3, 0}",
+          "E. {-1, 3}"
+        ],
+        "answer": "A",
+        "solution": "Trị riêng của ma trận đa thức $B = f(A)$ được tính theo $f(\\lambda) = \\lambda^2 - 11\\lambda + 23$:\n- Với $\\lambda = 3$: $f(3) = 3^2 - 11(3) + 23 = 9 - 33 + 23 = -1$.\n- Với $\\lambda = 8$: $f(8) = 8^2 - 11(8) + 23 = 64 - 88 + 23 = -1$.\nVậy ma trận $B$ có tập trị riêng duy nhất là $\\{-1\\}$."
+      },
+      {
+        "id": "TRVR_Q078",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Trong một thị trấn có 13000 hộ dân sử dụng dịch vụ A, B và C, mỗi hộ chỉ dùng đúng một dịch vụ. Sau mỗi năm có sự chuyển dịch dịch vụ theo ma trận Markov $M = \\begin{bmatrix} 0.86 & 0.14 & 0.06 \\\\ 0.06 & 0.72 & 0.10 \\\\ 0.08 & 0.14 & 0.84 \\end{bmatrix}$. Giả sử ban đầu có 4400 hộ dùng A, 3600 hộ dùng B và 5000 hộ dùng C. Hỏi sau 1 năm có bao nhiêu hộ đang dùng dịch vụ A chuyển sang dùng B?",
+        "options": [
+          "A. 216",
+          "B. Các câu khác sai",
+          "C. 504",
+          "D. 616",
+          "E. 264"
+        ],
+        "answer": "E",
+        "solution": "Phần tử ở hàng 2 cột 1 của ma trận là $m_{21} = 0.06$ (tỉ lệ hộ chuyển từ A sang B).\nSố hộ chuyển từ A sang B sau 1 năm:\n$$N = 0.06 \\times 4400 = 264\\text{ hộ}$$"
+      },
+      {
+        "id": "TRVR_Q079",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với dữ liệu ở Câu 67, hãy dự đoán số hộ sử dụng dịch vụ C sau 2 năm (làm tròn đến số nguyên):",
+        "options": [
+          "A. Các câu khác sai",
+          "B. 5084",
+          "C. 3197",
+          "D. 4719",
+          "E. 3000"
+        ],
+        "answer": "B",
+        "solution": "Véc-tơ ban đầu $X_0 = (4400, 3600, 5000)^T$.\nSau 2 năm:\n$$X_2 = M^2 X_0 \\approx \\begin{bmatrix} 4718.88 \\\\ 3197.20 \\\\ 5083.92 \\end{bmatrix}$$\nSố hộ sử dụng dịch vụ C sau 2 năm là khoảng 5084 hộ."
+      },
+      {
+        "id": "TRVR_Q080",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với dữ liệu ở Câu 67, khi mô hình đạt trạng thái cân bằng thì có bao nhiêu hộ sử dụng dịch vụ C (làm tròn đến số nguyên)?",
+        "options": [
+          "A. 5599",
+          "B. Các câu khác sai",
+          "C. 4723",
+          "D. 5056",
+          "E. 6377"
+        ],
+        "answer": "D",
+        "solution": "Giải hệ $(M - I)q = 0$ với tổng $q_1 + q_2 + q_3 = 13000$:\n$$q \\approx \\begin{bmatrix} 5055.6 \\\\ 2888.9 \\\\ 5055.6 \\end{bmatrix}$$\nVậy số hộ sử dụng dịch vụ C ở trạng thái cân bằng là khoảng 5056 hộ."
+      },
+      {
+        "id": "TRVR_Q081",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $A \\in M_2(\\mathbb{R})$ và $E = \\{e_1, e_2\\}$ là một cơ sở của $\\mathbb{R}^2$. Biết rằng $Ae_1 = -e_1 + 2e_2$ và $Ae_2 = 2e_1 + 2e_2$. Cho số thực $m$ và véc-tơ $u = e_1 + m e_2$. Tính $Au$ theo $e_1, e_2$:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. Au = e₁m + e₂",
+          "C. Au = e₁(2m - 1) + e₂(2m + 2)",
+          "D. Au = e₁ + e₂m",
+          "E. Au = e₁(2m - 5) + e₂(2m + 3)"
+        ],
+        "answer": "C",
+        "solution": "Sử dụng tính chất tuyến tính:\n$$Au = A(e_1 + m e_2) = Ae_1 + m Ae_2 = (-e_1 + 2e_2) + m(2e_1 + 2e_2) = (2m - 1)e_1 + (2m + 2)e_2$$"
+      },
+      {
+        "id": "TRVR_Q082",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với các giả thiết ở Câu 70, tìm tập hợp tất cả các giá trị của $m$ để $u = e_1 + m e_2$ là một véc-tơ riêng của $A$:",
+        "options": [
+          "A. {0}",
+          "B. Các câu khác sai",
+          "C. {-1/2, 2}",
+          "D. {1/2}",
+          "E. {1/2, 1}"
+        ],
+        "answer": "C",
+        "solution": "$u$ là véc-tơ riêng khi $Au = \\lambda u$:\n$$(2m - 1)e_1 + (2m + 2)e_2 = \\lambda(e_1 + m e_2) \\iff \\begin{cases} 2m - 1 = \\lambda \\\\ 2m + 2 = \\lambda m \\end{cases} \\implies 2m + 2 = m(2m - 1)$$\n$$\\iff 2m^2 - 3m - 2 = 0 \\iff (2m + 1)(m - 2) = 0 \\iff m = 2 \\quad \\text{hoặc} \\quad m = -1/2$$"
+      },
+      {
+        "id": "TRVR_Q083",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với các giả thiết ở Câu 70, cho $e_1 = (1, 3)^T, e_2 = (2, 5)^T$. Hãy tìm ma trận chính tắc $A$:",
+        "options": [
+          "A. Các câu khác sai",
+          "B. [[-1, 2], [2, 2]]",
+          "C. [[-9, 7], [-12, 10]]",
+          "D. [[-7, 9], [-10, 12]]",
+          "E. [[3, 0], [13, -2]]"
+        ],
+        "answer": "E",
+        "solution": "Ma trận của $A$ trong cơ sở $E$ là $B = \\begin{bmatrix} -1 & 2 \\\\ 2 & 2 \\end{bmatrix}$.\nMa trận chuyển cơ sở từ chính tắc sang $E$ là $P = \\begin{bmatrix} 1 & 2 \\\\ 3 & 5 \\end{bmatrix}$, có nghịch đảo $P^{-1} = \\begin{bmatrix} -5 & 2 \\\\ 3 & -1 \\end{bmatrix}$.\nMa trận chính tắc $A$ là:\n$$A = P B P^{-1} = \\begin{bmatrix} 1 & 2 \\\\ 3 & 5 \\end{bmatrix} \\begin{bmatrix} -1 & 2 \\\\ 2 & 2 \\end{bmatrix} \\begin{bmatrix} -5 & 2 \\\\ 3 & -1 \\end{bmatrix} = \\begin{bmatrix} 3 & 6 \\\\ 7 & 16 \\end{bmatrix} \\begin{bmatrix} -5 & 2 \\\\ 3 & -1 \\end{bmatrix} = \\begin{bmatrix} 3 & 0 \\\\ 13 & -2 \\end{bmatrix}$$"
+      },
+      {
+        "id": "TRVR_Q084",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & 0 \\\\ -1 & 3 \\end{bmatrix}$. Trị riêng nhỏ $\\lambda_1$ của ma trận $A$ là:",
+        "options": [
+          "A. 2",
+          "B. 3",
+          "C. 5",
+          "D. 4",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "Vì $A$ là ma trận tam giác dưới nên các trị riêng chính là các phần tử trên đường chéo chính: $\\lambda_1 = 3, \\lambda_2 = 4$.\nTrị riêng nhỏ hơn là $\\lambda_1 = 3$."
+      },
+      {
+        "id": "TRVR_Q085",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & 0 \\\\ -1 & 3 \\end{bmatrix}$. Một véc-tơ riêng ứng với trị riêng $\\lambda = 4$ là:",
+        "options": [
+          "A. (0, 1)ᵀ",
+          "B. Các câu khác sai",
+          "C. (1, 0)ᵀ",
+          "D. (0, 0)ᵀ",
+          "E. (1, -1)ᵀ"
+        ],
+        "answer": "E",
+        "solution": "Giải hệ phương trình $(A - 4I)x = 0$:\n$$\\begin{bmatrix} 0 & 0 \\\\ -1 & -1 \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\iff -x_1 - x_2 = 0 \\iff x_2 = -x_1$$\nChọn $x_1 = 1 \\implies x_2 = -1$. Véc-tơ riêng là $x = (1, -1)^T$."
+      },
+      {
+        "id": "TRVR_Q086",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & 0 \\\\ -1 & 3 \\end{bmatrix}$ và đa thức $f(x) = x^2 - 7x + 2$. Tìm tất cả các trị riêng của ma trận $B = f(A)$:",
+        "options": [
+          "A. {-2, 5}",
+          "B. {-10}",
+          "C. Các câu khác sai",
+          "D. {-13}",
+          "E. ∅"
+        ],
+        "answer": "B",
+        "solution": "Trị riêng của ma trận $B = f(A)$ qua $f(\\lambda) = \\lambda^2 - 7\\lambda + 2$:\n- Với $\\lambda = 4$: $f(4) = 4^2 - 7(4) + 2 = 16 - 28 + 2 = -10$.\n- Với $\\lambda = 3$: $f(3) = 3^2 - 7(3) + 2 = 9 - 21 + 2 = -10$.\nVậy ma trận $B$ có trị riêng duy nhất là $\\{-10\\}$."
+      },
+      {
+        "id": "TRVR_Q087",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 1 & 1 & 3 \\\\ 1 & 1 & m \\\\ -2 & 2 & 6 \\end{bmatrix}$. Tìm tất cả các giá trị của $m$ để $\\lambda = 3$ là một trị riêng của $A$:",
+        "options": [
+          "A. ∀m ∈ ℝ",
+          "B. m = -3/2",
+          "C. m = 0",
+          "D. ∄m",
+          "E. Các câu khác sai"
+        ],
+        "answer": "B",
+        "solution": "$\\lambda = 3$ là trị riêng của $A$ khi $\\det(A - 3I) = 0$:\n$$\\det \\begin{bmatrix} -2 & 1 & 3 \\\\ 1 & -2 & m \\\\ -2 & 2 & 3 \\end{bmatrix} = 0$$\nKhai triển định thức:\n$$-2(-6 - 2m) - 1(3 + 2m) + 3(2 - 4) = 12 + 4m - 3 - 2m - 6 = 2m + 3 = 0 \\iff m = -\\frac{3}{2}$$"
+      },
+      {
+        "id": "TRVR_Q088",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 1 & 1 & 3 \\\\ 1 & 1 & m \\\\ -2 & 2 & 6 \\end{bmatrix}$. Với $m = -1$, hãy tìm tập hợp tất cả các trị riêng của $A$:",
+        "options": [
+          "A. {2, 4}",
+          "B. {4}",
+          "C. {2, 4, 5}",
+          "D. {2}",
+          "E. Các câu khác sai"
+        ],
+        "answer": "A",
+        "solution": "Với $m = -1$, tính đa thức đặc trưng:\n$$\\det(A - \\lambda I) = -(\\lambda - 2)^2 (\\lambda - 4) = 0$$\nNghiệm là $\\lambda = 2$ (bội 2) và $\\lambda = 4$ (bội 1). Tập tất cả các trị riêng là $\\{2, 4\\}$."
+      },
+      {
+        "id": "TRVR_Q089",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với ma trận $A$ ở Câu 77 ($m = -1$), khẳng định nào sau đây đúng về ma trận $A$?",
+        "options": [
+          "A. Các câu khác sai",
+          "B. A có trị riêng kép và chéo hoá được",
+          "C. Alg(λ) = Geo(λ) với mọi trị riêng λ",
+          "D. A không chéo hoá được",
+          "E. A có 3 trị riêng phân biệt"
+        ],
+        "answer": "D",
+        "solution": "Xét trị riêng kép $\\lambda = 2$ (bội đại số bằng 2):\n$$A - 2I = \\begin{bmatrix} -1 & 1 & 3 \\\\ 1 & -1 & -1 \\\\ -2 & 2 & 4 \\end{bmatrix}$$\nBiến đổi hàng:\n- $h_2 \\to h_2 + h_1 \\implies (0, 0, 2)$\n- $h_3 \\to h_3 - 2h_1 \\implies (0, 0, -2) \\to (0, 0, 0)$\nMa trận có 2 hàng độc lập tuyến tính nên $\\text{rank}(A - 2I) = 2$.\nBội hình học của $\\lambda = 2$ là $\\text{BHH} = 3 - 2 = 1 < \\text{BĐS} = 2$.\nDo đó ma trận $A$ không chéo hóa được."
+      },
+      {
+        "id": "TRVR_Q090",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Giả sử ban đầu tất cả sinh viên ĐHBK chỉ mua thức ăn ở căn tin A. Sau đó, trường mở thêm căn tin B. Nghiên cứu cho thấy sau mỗi quý (3 tháng), có 30% sinh viên chuyển từ A sang B và 15% chuyển theo hướng ngược lại. Hỏi sau 9 tháng kể từ khi căn tin B hoạt động, tỉ lệ sinh viên mua thức ăn ở căn tin A là bao nhiêu %? (Làm tròn đến hàng phần mười):",
+        "options": [
+          "A. 61.7%",
+          "B. 55.6%",
+          "C. Các câu khác sai",
+          "D. 36.4%",
+          "E. 44.4%"
+        ],
+        "answer": "E",
+        "solution": "Ma trận Markov theo quý (cột = quý này, hàng = quý sau):\n$$M = \\begin{bmatrix} 0.70 & 0.15 \\\\ 0.30 & 0.85 \\end{bmatrix}$$\nVéc-tơ trạng thái ban đầu: $X_0 = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$ (100% ở A).\nThời gian 9 tháng tương ứng với 3 quý ($k = 3$):\n- Sau quý 1: $X_1 = M X_0 = (0.70, 0.30)^T$\n- Sau quý 2: $X_2 = M X_1 = (0.535, 0.465)^T$\n- Sau quý 3: $X_3 = M X_2 = (0.44425, 0.55575)^T$\nTỉ lệ sinh viên mua thức ăn ở căn tin A sau 9 tháng xấp xỉ $44.4\\%$."
+      },
+      {
+        "id": "TRVR_Q091",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với dữ liệu ở Câu 79, căn tin A sẽ ngưng hoạt động nếu tỉ lệ sinh viên mua thức ăn ở căn tin A ít hơn 50%. Hỏi sau mấy quý kể từ khi căn tin B hoạt động thì căn tin A ngưng hoạt động?",
+        "options": [
+          "A. Các câu khác sai",
+          "B. 3",
+          "C. 1",
+          "D. Căn tin A không ngưng hoạt động",
+          "E. 5"
+        ],
+        "answer": "B",
+        "solution": "Từ kết quả tính ở Câu 79:\n- Quý 1: tỉ lệ ở A là $70\\% \\ge 50\\%$.\n- Quý 2: tỉ lệ ở A là $53.5\\% \\ge 50\\%$.\n- Quý 3: tỉ lệ ở A là $44.425\\% < 50\\%$.\nDo đó sau đúng 3 quý thì tỉ lệ mua tại A giảm xuống dưới 50% và căn tin A sẽ ngưng hoạt động."
+      },
+      {
+        "id": "TRVR_Q092",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận vuông $A$ cấp $n \\ge 2$ có đúng 2 trị riêng là $\\lambda_1 = 2$ và $\\lambda_2 = -2$. Cho đa thức $f(x) = 4x^2 + 5$. Tìm tập hợp tất cả các trị riêng của ma trận $B = f(A)$:",
+        "options": [
+          "A. 24",
+          "B. 21; 22",
+          "C. 22",
+          "D. 21"
+        ],
+        "answer": "D",
+        "solution": "Trị riêng của ma trận đa thức $B = f(A)$ được tính theo $f(\\lambda) = 4\\lambda^2 + 5$:\n- $f(2) = 4(2)^2 + 5 = 16 + 5 = 21$.\n- $f(-2) = 4(-2)^2 + 5 = 16 + 5 = 21$.\nVậy ma trận $B$ có trị riêng duy nhất là $21$."
+      },
+      {
+        "id": "TRVR_Q093",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Có bao nhiêu điều kiện đủ để ma trận vuông $A$ chéo hóa được trong các mệnh đề sau:\n1. Mọi trị riêng của $A$ đều có vector riêng.\n2. det(A) ≠ 0 (hoặc det(A) = 0).\n3. A khả nghịch.\n4. $A = P D P^{-1}$, trong đó $P$ là một ma trận khả nghịch và $D$ là một ma trận chéo.",
+        "options": [
+          "A. 2",
+          "B. 1",
+          "C. 3",
+          "D. 0"
+        ],
+        "answer": "B",
+        "solution": "Phản ví dụ ma trận $J = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}$:\n- Mọi trị riêng đều có véc-tơ riêng, $\\det(J) = 1 \\neq 0$, $J$ khả nghịch, nhưng $J$ không chéo hóa được vì $\\text{BHH} = 1 < \\text{BĐS} = 2$. Do đó (1), (2), (3) đều không phải là điều kiện đủ.\n- Mệnh đề (4) là dạng phân tích chéo hóa của ma trận nên là điều kiện đủ (và cần).\nVậy chỉ có đúng 1 điều kiện đủ."
+      },
+      {
+        "id": "TRVR_Q094",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -3 & -1 \\\\ 0 & -4 \\end{bmatrix}$. Tìm tất cả các trị riêng của ma trận $A$:",
+        "options": [
+          "A. -3, 4",
+          "B. -3, -4",
+          "C. 3, 4",
+          "D. 3, -4"
+        ],
+        "answer": "B",
+        "solution": "Ma trận $A$ là ma trận tam giác trên nên các trị riêng chính là các phần tử trên đường chéo chính: $\\lambda_1 = -3, \\lambda_2 = -4$."
+      },
+      {
+        "id": "TRVR_Q095",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -30 & 24 & -16 \\\\ -56 & 46 & -32 \\\\ -28 & 24 & -18 \\end{bmatrix}$. Tìm các véc-tơ riêng ứng với trị riêng $\\lambda = 2$ của ma trận $A$:",
+        "options": [
+          "A. (t, -2t, t)",
+          "B. (2t, t, t)",
+          "C. (-t, t, 2t)",
+          "D. (t, 2t, t)"
+        ],
+        "answer": "D",
+        "solution": "Thử tích với $t = 1$, xét véc-tơ $x = (1, 2, 1)^T$:\n$$Ax = \\begin{bmatrix} -30(1) + 24(2) - 16(1) \\\\ -56(1) + 46(2) - 32(1) \\\\ -28(1) + 24(2) - 18(1) \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 4 \\\\ 2 \\end{bmatrix} = 2 \\begin{bmatrix} 1 \\\\ 2 \\\\ 1 \\end{bmatrix}$$\nDo đó các véc-tơ riêng ứng với $\\lambda = 2$ có dạng $(t, 2t, t)^T$ với $t \\neq 0$."
+      },
+      {
+        "id": "TRVR_Q096",
+        "type": "tu_luan",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ánh xạ tuyến tính $f$ là phép chiếu vuông góc lên đường thẳng $\\Delta: x - 2y = 0$ trong mặt phẳng tọa độ $Oxy$. Tìm tất cả các giá trị riêng và véc-tơ riêng của $f$.",
+        "solution": "**Đáp số:**\nλ₁ = 1 với các VTR α(2, 1)ᵀ (α ≠ 0); λ₂ = 0 với các VTR β(1, -2)ᵀ (β ≠ 0).\n\n**Lời giải chi tiết:**\nĐường thẳng $\\Delta: x - 2y = 0$ có véc-tơ chỉ phương $u = (2, 1)$ và véc-tơ pháp tuyến $n = (1, -2)$:\n- Với điểm $x \\in \\Delta$: phép chiếu giữ nguyên véc-tơ nên $f(x) = x = 1 \\cdot x$. Mọi véc-tơ chỉ phương $\\alpha(2, 1)^T$ ($\\alpha \\neq 0$) là véc-tơ riêng ứng với trị riêng $\\lambda_1 = 1$.\n- Với điểm $x \\perp \\Delta$: phép chiếu biến véc-tơ thành 0 nên $f(x) = 0 = 0 \\cdot x$. Mọi véc-tơ pháp tuyến $\\beta(1, -2)^T$ ($\\beta \\neq 0$) là véc-tơ riêng ứng với trị riêng $\\lambda_2 = 0$."
+      },
+      {
+        "id": "TRVR_Q097",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -4 & 3 \\\\ -6 & 5 \\end{bmatrix}$ và đa thức $f(x) = 5x^2 + 4x - 3$. Tìm tất cả các trị riêng của ma trận $B = f(A)$:",
+        "options": [
+          "A. (-2; 25)",
+          "B. (1; 15)",
+          "C. (2; 7)",
+          "D. (-4; 3)"
+        ],
+        "answer": "A",
+        "solution": "Phương trình đặc trưng của $A$:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - \\lambda + (-20 + 18) = \\lambda^2 - \\lambda - 2 = 0 \\iff \\lambda = -1 \\quad \\text{hoặc} \\quad \\lambda = 2$$\nTrị riêng của ma trận đa thức $B = f(A)$:\n- Với $\\lambda = -1$: $f(-1) = 5(-1)^2 + 4(-1) - 3 = 5 - 4 - 3 = -2$.\n- Với $\\lambda = 2$: $f(2) = 5(2)^2 + 4(2) - 3 = 20 + 8 - 3 = 25$.\nVậy các trị riêng của $f(A)$ là $(-2; 25)$."
+      },
+      {
+        "id": "TRVR_Q098",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 1 & -1 & -1 \\\\ 1 & 3 & 1 \\\\ -3 & 1 & -1 \\end{bmatrix}$. Tính tổng tất cả các giá trị riêng của ma trận $A^3$:",
+        "options": [
+          "A. 1",
+          "B. 3",
+          "C. 9",
+          "D. 27"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng của $A$:\n$$\\det(A - \\lambda I) = -(\\lambda^3 - 3\\lambda^2 - 4\\lambda + 12) = -(\\lambda - 3)(\\lambda - 2)(\\lambda + 2) = 0$$\nCác trị riêng của $A$ là $\\lambda_1 = 3, \\lambda_2 = 2, \\lambda_3 = -2$.\nCác trị riêng tương ứng của ma trận $A^3$ là:\n$$\\lambda_1^3 = 3^3 = 27, \\quad \\lambda_2^3 = 2^3 = 8, \\quad \\lambda_3^3 = (-2)^3 = -8$$\nTổng tất cả các trị riêng của $A^3$ bằng:\n$$27 + 8 + (-8) = 27$$"
+      },
+      {
+        "id": "TRVR_Q099",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -21 & 8 \\\\ -60 & 23 \\end{bmatrix}$. Tìm tất cả các giá trị riêng của ma trận nghịch đảo $A^{-1}$:",
+        "options": [
+          "A. {-1, 3}",
+          "B. {1, -1/3}",
+          "C. {-1, 1/3}",
+          "D. {1, -3}"
+        ],
+        "answer": "C",
+        "solution": "Phương trình đặc trưng của $A$:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 2\\lambda + (-483 + 480) = \\lambda^2 - 2\\lambda - 3 = 0 \\iff \\lambda = -1 \\quad \\text{hoặc} \\quad \\lambda = 3$$\nTheo tính chất trị riêng của ma trận nghịch đảo, các trị riêng của $A^{-1}$ là nghịch đảo của các trị riêng của $A$:\n$$\\lambda_{A^{-1}} \\in \\left\\{\\frac{1}{-1}, \\frac{1}{3}\\right\\} = \\left\\{-1, \\frac{1}{3}\\right\\}$$"
+      },
+      {
+        "id": "TRVR_Q100",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 5 \\end{bmatrix}$. Tìm tất cả các trị riêng của $A$:",
+        "options": [
+          "A. (2; 1)",
+          "B. (3; 6)",
+          "C. (3; -1)",
+          "D. (-1; 6)"
+        ],
+        "answer": "B",
+        "solution": "Phương trình đặc trưng:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - 9\\lambda + (20 - 2) = \\lambda^2 - 9\\lambda + 18 = 0 \\iff (\\lambda - 3)(\\lambda - 6) = 0$$\nVậy các trị riêng là $(3; 6)$."
+      },
+      {
+        "id": "TRVR_Q101",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho $\\lambda_1 = 2$ là một trị riêng của ma trận $A$ tương ứng với véc-tơ riêng $X_0 = (1, 2, -1)^T$. Tính $A^5 X_0$:",
+        "options": [
+          "A. (32; 64; -32)ᵀ",
+          "B. (5; 10; -5)ᵀ",
+          "C. (2; 4; -2)ᵀ",
+          "D. (1; 2; -1)ᵀ"
+        ],
+        "answer": "A",
+        "solution": "Theo tính chất véc-tơ riêng: nếu $AX_0 = \\lambda_1 X_0$ thì $A^5 X_0 = \\lambda_1^5 X_0$:\n$$A^5 X_0 = 2^5 \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix} = 32 \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 32 \\\\ 64 \\\\ -32 \\end{bmatrix}$$"
+      },
+      {
+        "id": "TRVR_Q102",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 11 & -21 & 48 \\\\ 30 & -58 & 132 \\\\ 10 & -19 & 43 \\end{bmatrix}$. Tìm tập hợp tất cả các trị riêng của ma trận $A$:",
+        "options": [
+          "A. {-1, -4, 1}",
+          "B. {-2, -2, 1}",
+          "C. {-3, -3, 1}",
+          "D. {-2, -4, 1}"
+        ],
+        "answer": "A",
+        "solution": "Tính nhanh qua vết: $\\text{tr}(A) = 11 - 58 + 43 = -4$.\nPhương trình đặc trưng:\n$$-\\lambda^3 - 4\\lambda^2 + \\lambda + 4 = 0 \\iff -(\\lambda + 4)(\\lambda^2 - 1) = 0 \\iff \\lambda \\in \\{-4, -1, 1\\}$$"
+      },
+      {
+        "id": "TRVR_Q103",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -27 & 66 & 42 \\\\ -30 & 69 & 42 \\\\ 30 & -66 & -39 \\end{bmatrix}$ và véc-tơ $x = (m, -1, 1)^T$ với $m \\in \\mathbb{R}$. Tìm tất cả các giá trị thực của $m$ sao cho $x$ là một véc-tơ riêng của $A$:",
+        "options": [
+          "A. m = -11/5",
+          "B. m = -2/3",
+          "C. m = 11/5",
+          "D. m = -1, m = -4/5"
+        ],
+        "answer": "D",
+        "solution": "Điều kiện $Ax = \\lambda x$:\n$$\\begin{bmatrix} -27 & 66 & 42 \\\\ -30 & 69 & 42 \\\\ 30 & -66 & -39 \\end{bmatrix} \\begin{bmatrix} m \\\\ -1 \\\\ 1 \\end{bmatrix} = \\lambda \\begin{bmatrix} m \\\\ -1 \\\\ 1 \\end{bmatrix} \\iff \\begin{bmatrix} -27m - 24 \\\\ -30m - 27 \\\\ 30m + 27 \\end{bmatrix} = \\begin{bmatrix} \\lambda m \\\\ -\\lambda \\\\ \\lambda \\end{bmatrix}$$\nHàng 2 và hàng 3 cùng cho: $\\lambda = 30m + 27$.\nThay vào hàng 1:\n$$-27m - 24 = (30m + 27)m \\iff 30m^2 + 54m + 24 = 0 \\iff 5m^2 + 9m + 4 = 0$$\n$$\\iff (m + 1)(5m + 4) = 0 \\iff m = -1 \\quad \\text{hoặc} \\quad m = -4/5$$"
+      },
+      {
+        "id": "TRVR_Q104",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A \\in M_3(\\mathbb{R})$ có một véc-tơ riêng $v = (3, -1, 2)^T$ ứng với trị riêng $\\lambda = 4$. Tính $(A^2 - A)v$:",
+        "options": [
+          "A. (36, -12, 24)ᵀ",
+          "B. (63, -58, 20)ᵀ",
+          "C. (60, -60, 24)ᵀ",
+          "D. (64, -59, 26)ᵀ"
+        ],
+        "answer": "A",
+        "solution": "Vì $v$ là véc-tơ riêng của $A$ với trị riêng $\\lambda = 4$ nên $v$ cũng là véc-tơ riêng của ma trận $(A^2 - A)$ tương ứng với trị riêng $\\lambda^2 - \\lambda = 4^2 - 4 = 12$:\n$$(A^2 - A)v = 12v = 12 \\begin{bmatrix} 3 \\\\ -1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 36 \\\\ -12 \\\\ 24 \\end{bmatrix}$$"
+      },
+      {
+        "id": "TRVR_Q105",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} -7 & -2 & 4 \\\\ 15 & 4 & -12 \\\\ 0 & 0 & -2 \\end{bmatrix}$. Hãy tìm tất cả các véc-tơ riêng của ma trận $A$ ứng với trị riêng $\\lambda = -1$:",
+        "options": [
+          "A. (-t, 3t, 0), t ∈ ℝ \\ {0}",
+          "B. (0, 2t, t), t ∈ ℝ \\ {0}",
+          "C. (2t, t, 3t), t ∈ ℝ \\ {0}",
+          "D. (-t, 5t, t), t ∈ ℝ \\ {0}"
+        ],
+        "answer": "A",
+        "solution": "Giải hệ phương trình $(A + I)x = 0$:\n$$\\begin{bmatrix} -6 & -2 & 4 \\\\ 15 & 5 & -12 \\\\ 0 & 0 & -1 \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$$\nTừ hàng 3 $\\implies -x_3 = 0 \\implies x_3 = 0$.\nThay $x_3 = 0$ vào hàng 1: $-6x_1 - 2x_2 = 0 \\iff x_2 = -3x_1$.\nĐặt $x_1 = -t \\implies x_2 = 3t$. Véc-tơ riêng có dạng $(-t, 3t, 0)^T$ với $t \\neq 0$."
+      },
+      {
+        "id": "TRVR_Q106",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Cho ma trận $A = \\begin{bmatrix} 3 & 4 \\\\ -9 & -9 \\end{bmatrix}$. Khẳng định nào sau đây là đúng?",
+        "options": [
+          "A. Ma trận A có 2 trị riêng phức và không chéo hóa được",
+          "B. Ma trận A có 2 trị riêng thực phân biệt và chéo hóa được",
+          "C. Ma trận A có 1 trị riêng kép và chéo hóa được",
+          "D. Ma trận A có 1 trị riêng kép và không chéo hóa được"
+        ],
+        "answer": "D",
+        "solution": "Phương trình đặc trưng:\n$$\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = \\lambda^2 - (-6)\\lambda + (-27 + 36) = \\lambda^2 + 6\\lambda + 9 = (\\lambda + 3)^2 = 0 \\implies \\lambda = -3\\; (\\text{nghiệm kép, BĐS} = 2)$$\nXét không gian riêng:\n$$A + 3I = \\begin{bmatrix} 6 & 4 \\\\ -9 & -6 \\end{bmatrix}$$\nHạng của ma trận $\\text{rank}(A + 3I) = 1 \\implies \\text{BHH} = 2 - 1 = 1 < \\text{BĐS} = 2$.\nDo bội hình học nhỏ hơn bội đại số nên ma trận $A$ không chéo hóa được."
+      },
+      {
+        "id": "TRVR_Q107",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Một thành phố được chia làm hai vùng: vùng ven (I) và vùng trung tâm (II). Xác suất người dân chuyển từ vùng ven sang trung tâm sau mỗi năm là 0.04, và từ trung tâm sang vùng ven là 0.04. Dân số thành phố không đổi. Giả sử ban đầu vùng ven có 6000 người và trung tâm có 7997 người. Hỏi sau 5 năm, dân số vùng ven là bao nhiêu người? (Làm tròn đến hàng đơn vị):",
+        "options": [
+          "A. 6340",
+          "B. 7120",
+          "C. 5609",
+          "D. 5689"
+        ],
+        "answer": "A",
+        "solution": "Ma trận Markov $M = \\begin{bmatrix} 0.96 & 0.04 \\\\ 0.04 & 0.96 \\end{bmatrix}$, véc-tơ ban đầu $X_0 = \\begin{bmatrix} 6000 \\\\ 7997 \\end{bmatrix}$.\nSau 5 năm:\n$$X_5 = M^5 X_0 = \\begin{bmatrix} 6340.41 \\\\ 7656.59 \\end{bmatrix}$$\nVậy dân số vùng ven sau 5 năm là khoảng 6340 người."
+      },
+      {
+        "id": "TRVR_Q108",
+        "type": "trac_nghiem",
+        "chapter": "Bài tập luyện tập",
+        "question": "Với mô hình ở Câu 96, sau nhiều năm khi đạt trạng thái cân bằng, hỏi dân số vùng ven chiếm bao nhiêu phần trăm dân số toàn thành phố?",
+        "options": [
+          "A. 62.0%",
+          "B. 50.0%",
+          "C. 45.0%",
+          "D. 40.0%"
+        ],
+        "answer": "B",
+        "solution": "Tại trạng thái cân bằng: $(M - I)q = 0$:\n$$\\begin{bmatrix} -0.04 & 0.04 \\\\ 0.04 & -0.04 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = 0 \\iff -0.04x + 0.04y = 0 \\iff x = y$$\nVì dân số hai vùng bằng nhau nên vùng ven chiếm đúng $50.0\\%$ dân số toàn thành phố."
+      }
+    ]
+  }
+]

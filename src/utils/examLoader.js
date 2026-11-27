@@ -62,6 +62,9 @@ function formatFileGroupLabel(fileName) {
   if (/^de_ung_dung_tich_phan_hinh_hoc$/i.test(base)) {
     return 'Bài Ứng dụng tích phân trong hình học';
   }
+  if (/^de_tri_rieng_vecto_rieng_cheo_hoa$/i.test(base)) {
+    return 'Bài Trị riêng, véc-tơ riêng & Chéo hóa';
+  }
   const simple = base.replace(/^de_/i, '').replace(/_/g, ' ');
   return `Đề ${simple}`;
 }
