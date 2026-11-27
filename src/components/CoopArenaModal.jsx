@@ -19,6 +19,7 @@ import {
   Sticker,
   Eye,
   EyeOff,
+  BookOpen,
 } from 'lucide-react';
 import MathText from './MathText';
 import UserAvatar from './UserAvatar';
@@ -83,6 +84,8 @@ export default function CoopArenaModal({
   const [editingStickers, setEditingStickers] = useState(false);
   const [hideStickers, setHideStickers] = useState(false);
   const [showChatStickerTray, setShowChatStickerTray] = useState(false);
+  const [showReview, setShowReview] = useState(false);
+  const [reviewFilter, setReviewFilter] = useState('wrong'); // 'wrong' | 'all'
 
   const chatStickerPalette = useCoopStickerPalette(user);
   const rewardedRef = useRef(false);
@@ -132,6 +135,8 @@ export default function CoopArenaModal({
       setEditingStickers(false);
       setShowChatStickerTray(false);
       setHideStickers(false);
+      setShowReview(false);
+      setReviewFilter('wrong');
     }
   }, [room]);
 
@@ -303,7 +308,7 @@ export default function CoopArenaModal({
   const handleAnswerOption = async (optKey) => {
     if (!room || room.status !== 'playing' || !user) return;
     const q = room.questions?.[activeQIdx];
-    if (!q || room.teamAnswers?.[q.idx]) return;
+    if (!q || room.teamAnswers?.[q.idx]?.selected === optKey) return;
     await submitCoopAnswer({
       roomCode: room.code,
       isCloud: room.isCloud,
@@ -315,13 +320,26 @@ export default function CoopArenaModal({
     });
   };
 
-  const membersList = useMemo(
-    () => Object.values(room?.players || room?.members || {}).sort((a, b) => (b.correctCount || 0) - (a.correctCount || 0)),
-    [room?.players, room?.members]
-  );
+  const memberAnsweredMap = useMemo(() => {
+    const map = {};
+    Object.values(room?.teamAnswers || {}).forEach((a) => {
+      if (a?.solvedByUid) {
+        map[a.solvedByUid] = (map[a.solvedByUid] || 0) + 1;
+      }
+    });
+    return map;
+  }, [room?.teamAnswers]);
 
-  const solvedCount = useMemo(
-    () => Object.values(room?.teamAnswers || {}).filter((a) => a?.isCorrect).length,
+  const membersList = useMemo(() => {
+    const list = Object.values(room?.players || room?.members || {});
+    if (room?.status === 'finished') {
+      return list.sort((a, b) => (b.correctCount || 0) - (a.correctCount || 0));
+    }
+    return list.sort((a, b) => (memberAnsweredMap[b.uid] || 0) - (memberAnsweredMap[a.uid] || 0));
+  }, [room?.players, room?.members, room?.status, memberAnsweredMap]);
+
+  const answeredCount = useMemo(
+    () => Object.keys(room?.teamAnswers || {}).length,
     [room?.teamAnswers]
   );
 
@@ -745,7 +763,7 @@ export default function CoopArenaModal({
                 <div className="flex items-center gap-3 text-xs font-extrabold">
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#2E5A36] px-2.5 py-1 text-[#F6CE46]">
                     <Sparkles className="h-3.5 w-3.5" />
-                    Đội đã giải đúng: {solvedCount}/{room.questions.length}
+                    Đội đã làm: {answeredCount}/{room.questions.length}
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#A61C1C] px-2.5 py-1">
                     <Clock className="h-3.5 w-3.5" />
@@ -759,7 +777,7 @@ export default function CoopArenaModal({
                     onClick={() => finishCoopMatch({ roomCode: room.code, isCloud: room.isCloud })}
                     className="rounded-lg border border-[#F6CE46] bg-[#F6CE46] px-3 py-1 text-xs font-black text-[#1E3528] hover:brightness-95"
                   >
-                    Tổng kết đội
+                    Nộp bài đội ({answeredCount}/{room.questions.length})
                   </button>
                 )}
               </div>
@@ -773,21 +791,21 @@ export default function CoopArenaModal({
                   >
                     <UserAvatar user={m} size="xs" />
                     <span className="max-w-[90px] truncate">{m.displayName}</span>
-                    <span className="rounded bg-[#E5ECD8] px-1.5 py-0.5 text-[10px] font-black text-[#2E5A36]">
-                      +{m.correctCount || 0}đúng
+                    <span className="rounded bg-[#EAE1CE] px-1.5 py-0.5 text-[10px] font-black text-[#1E3528]">
+                      {memberAnsweredMap[m.uid] ?? m.answeredCount ?? 0} câu
                     </span>
                   </div>
                 ))}
               </div>
 
-              {/* Question Navigator (Team shared status) */}
+              {/* Question Navigator (Team shared status — neutral until submit) */}
               <div className="flex flex-wrap gap-1.5">
                 {room.questions.map((q) => {
                   const ans = room.teamAnswers?.[q.idx];
                   const isCurrent = activeQIdx === q.idx;
-                  let cls = 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1E3528]';
-                  if (ans?.isCorrect) cls = 'border-[#2E5A36] bg-[#2E5A36] text-[#FAF7F0]';
-                  else if (ans && !ans.isCorrect) cls = 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C]';
+                  const cls = ans
+                    ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
+                    : 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1E3528]';
 
                   return (
                     <button
@@ -797,7 +815,7 @@ export default function CoopArenaModal({
                       className={`h-8 w-8 rounded-lg border-2 text-xs font-extrabold transition ${cls} ${
                         isCurrent ? 'ring-2 ring-[#F6CE46] ring-offset-1' : ''
                       }`}
-                      title={ans?.isCorrect ? `Đã giải bởi ${ans.solvedByName}` : `Câu ${q.number}`}
+                      title={ans ? `Chọn lần cuối: ${ans.solvedByName} (${ans.selected})` : `Câu ${q.number} — Chưa làm`}
                     >
                       {q.number}
                     </button>
@@ -811,18 +829,17 @@ export default function CoopArenaModal({
                   <span className="rounded-md bg-[#1E3528] px-2.5 py-0.5 text-xs font-extrabold text-[#FAF7F0]">
                     Câu {currentQuestion.number} / {room.questions.length}
                   </span>
-                  {currentTeamAns?.isCorrect ? (
-                    <span className="inline-flex items-center gap-1 rounded-md border border-[#2E5A36] bg-[#E5ECD8] px-2.5 py-0.5 text-xs font-extrabold text-[#2E5A36]">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      Đã giải đúng bởi {currentTeamAns.solvedByName}!
-                    </span>
-                  ) : currentTeamAns && !currentTeamAns.isCorrect ? (
-                    <span className="inline-flex items-center gap-1 rounded-md border border-[#A61C1C] bg-[#F8E2E2] px-2.5 py-0.5 text-xs font-extrabold text-[#A61C1C]">
-                      <XCircle className="h-3.5 w-3.5" />
-                      🔒 {currentTeamAns.solvedByName} chọn sai (Đáp án đúng: {currentQuestion.answer}) — Đã khóa câu này!
+                  {currentTeamAns ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1E3528] bg-[#EAE1CE] px-2.5 py-0.5 text-xs font-extrabold text-[#1E3528]">
+                      <span>Chọn lần cuối: {currentTeamAns.solvedByName}</span>
+                      <span className="rounded bg-[#1E3528] px-1.5 py-0.5 text-[10px] font-black text-[#F6CE46]">
+                        {currentTeamAns.selected}
+                      </span>
                     </span>
                   ) : (
-                    <span className="text-[11px] font-semibold text-[#5C6352]">Chưa có thành viên nào giải (Chọn 1 lần là khóa)</span>
+                    <span className="text-[11px] font-semibold text-[#5C6352]">
+                      Chưa có ai chọn • Có thể đổi đáp án trước khi nộp
+                    </span>
                   )}
                 </div>
 
@@ -880,27 +897,26 @@ export default function CoopArenaModal({
                         : { key: opt.key || String.fromCharCode(65 + idx), label: opt.text || '' };
                     const key = parsed.key;
                     const text = parsed.label;
-                    const isLocked = Boolean(currentTeamAns);
-                    const isSolvedRight = isLocked && key === currentQuestion.answer;
-                    const isWrongTry = isLocked && !currentTeamAns.isCorrect && currentTeamAns.selected === key;
+                    const isSelected = currentTeamAns?.selected === key;
 
                     return (
                       <button
                         key={key}
                         type="button"
-                        disabled={isLocked}
                         onClick={() => handleAnswerOption(key)}
                         className={`flex items-start gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-left text-xs font-bold transition ${
-                          isSolvedRight
-                            ? 'border-[#2E5A36] bg-[#E5ECD8] text-[#1E3528]'
-                            : isWrongTry
-                              ? 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C]'
-                              : isLocked
-                                ? 'cursor-not-allowed border-[#D5C7A9] bg-[#F4EFE2] text-[#7A806E] opacity-65'
-                                : 'border-[#D5C7A9] bg-white text-[#1F241D] hover:border-[#1E3528] hover:bg-[#F4EFE2]'
+                          isSelected
+                            ? 'border-[#1E3528] bg-[#EAE1CE] text-[#1E3528] shadow-[2px_2px_0px_#1E3528]'
+                            : 'border-[#D5C7A9] bg-white text-[#1F241D] hover:border-[#1E3528] hover:bg-[#F4EFE2]'
                         }`}
                       >
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#1E3528] bg-[#EAE1CE] text-xs font-black text-[#1E3528]">
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-black ${
+                            isSelected
+                              ? 'border-[#1E3528] bg-[#1E3528] text-[#F6CE46]'
+                              : 'border-[#1E3528] bg-[#EAE1CE] text-[#1E3528]'
+                          }`}
+                        >
                           {key}
                         </span>
                         <span className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden py-1 leading-snug">
@@ -939,6 +955,10 @@ export default function CoopArenaModal({
             <div className="space-y-4">
               {(() => {
                 const info = awardedInfo || calculateCoopRankBreakdown(room, activeUid);
+                const allQuestions = room.questions || [];
+                const wrongOrBlankQuestions = allQuestions.filter((q) => !room.teamAnswers?.[q.idx]?.isCorrect);
+                const displayedReviewQuestions = reviewFilter === 'wrong' ? wrongOrBlankQuestions : allQuestions;
+
                 return (
                   <>
                     <div className="rounded-2xl border-2 border-[#1E3528] bg-[#1E3528] p-5 text-center text-[#FAF7F0]">
@@ -963,7 +983,227 @@ export default function CoopArenaModal({
                         <span>• Đồng đội: +{info.squadBonus}</span>
                         <span>• Đóng góp cá nhân: +{info.personalBonus}</span>
                       </div>
+
+                      <div className="mt-4 flex flex-wrap justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!showReview) {
+                              setReviewFilter(wrongOrBlankQuestions.length > 0 ? 'wrong' : 'all');
+                              setShowReview(true);
+                            } else {
+                              setShowReview(false);
+                            }
+                          }}
+                          className="inline-flex items-center gap-2 rounded-xl border-2 border-[#F6CE46] bg-[#F6CE46] px-4 py-2 text-xs font-black uppercase tracking-wide text-[#1E3528] transition hover:brightness-95"
+                        >
+                          <BookOpen className="h-4 w-4" />
+                          <span>
+                            {showReview
+                              ? 'Ẩn phần xem lại bài'
+                              : wrongOrBlankQuestions.length > 0
+                                ? `Xem lại câu sai (${wrongOrBlankQuestions.length})`
+                                : `Xem lại toàn bộ bài (${allQuestions.length})`}
+                          </span>
+                        </button>
+                      </div>
                     </div>
+
+                    {/* Phần xem lại đáp án & câu sai */}
+                    {showReview && (
+                      <div className="space-y-3 rounded-2xl border-2 border-[#1E3528] bg-[#F4EFE2] p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#1E3528]">
+                            Chi tiết bài làm của đội
+                          </h4>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setReviewFilter('wrong')}
+                              className={`rounded-lg border-2 px-3 py-1 text-xs font-extrabold transition ${
+                                reviewFilter === 'wrong'
+                                  ? 'border-[#A61C1C] bg-[#A61C1C] text-[#FAF7F0]'
+                                  : 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1E3528] hover:border-[#1E3528]'
+                              }`}
+                            >
+                              Câu sai & chưa làm ({wrongOrBlankQuestions.length})
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setReviewFilter('all')}
+                              className={`rounded-lg border-2 px-3 py-1 text-xs font-extrabold transition ${
+                                reviewFilter === 'all'
+                                  ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
+                                  : 'border-[#D5C7A9] bg-[#FAF7F0] text-[#1E3528] hover:border-[#1E3528]'
+                              }`}
+                            >
+                              Tất cả ({allQuestions.length})
+                            </button>
+                          </div>
+                        </div>
+
+                        {displayedReviewQuestions.length === 0 ? (
+                          <div className="rounded-xl border-2 border-[#2E5A36] bg-[#E5ECD8] p-4 text-center text-xs font-extrabold text-[#2E5A36]">
+                            🎉 Tuyệt vời! Đội bạn làm đúng 100%, không có câu nào sai!
+                          </div>
+                        ) : (
+                          <div className="space-y-3">
+                            {displayedReviewQuestions.map((q) => {
+                              const ans = room.teamAnswers?.[q.idx];
+                              const isRight = Boolean(ans?.isCorrect);
+                              const isWrong = Boolean(ans && !ans.isCorrect);
+
+                              return (
+                                <div
+                                  key={q.idx}
+                                  className="rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4"
+                                >
+                                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="rounded-md bg-[#1E3528] px-2.5 py-0.5 text-xs font-extrabold text-[#FAF7F0]">
+                                        Câu {q.number}
+                                      </span>
+                                      {isRight ? (
+                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#2E5A36] bg-[#E5ECD8] px-2 py-0.5 text-[11px] font-extrabold text-[#2E5A36]">
+                                          <CheckCircle2 className="h-3.5 w-3.5" />
+                                          Đúng
+                                        </span>
+                                      ) : isWrong ? (
+                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#A61C1C] bg-[#F8E2E2] px-2 py-0.5 text-[11px] font-extrabold text-[#A61C1C]">
+                                          <XCircle className="h-3.5 w-3.5" />
+                                          Sai (Đáp án đúng: {q.answer})
+                                        </span>
+                                      ) : (
+                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#8A5A19] bg-[#F6E8CC] px-2 py-0.5 text-[11px] font-extrabold text-[#8A5A19]">
+                                          Chưa làm (Đáp án đúng: {q.answer})
+                                        </span>
+                                      )}
+                                    </div>
+
+                                    {ans ? (
+                                      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D5C7A9] bg-[#EAE1CE] px-2.5 py-0.5 text-[11px] font-extrabold text-[#1E3528]">
+                                        <span>Chọn lần cuối: {ans.solvedByName}</span>
+                                        <span className="rounded bg-[#1E3528] px-1.5 py-0.5 text-[10px] font-black text-[#F6CE46]">
+                                          {ans.selected}
+                                        </span>
+                                      </span>
+                                    ) : (
+                                      <span className="text-[11px] font-bold text-[#7A806E]">Chưa có ai chọn</span>
+                                    )}
+                                  </div>
+
+                                  <div className="text-sm font-semibold leading-relaxed text-[#1F241D]">
+                                    <MathText text={q.question} />
+                                  </div>
+
+                                  {q.svg && (
+                                    <div
+                                      className="my-2.5 block overflow-x-auto rounded-xl border border-[#D5C7A9] bg-white p-2 [&_svg]:mx-auto [&_svg]:block"
+                                      dangerouslySetInnerHTML={{ __html: q.svg }}
+                                    />
+                                  )}
+
+                                  {q.image && (
+                                    <img
+                                      src={q.image}
+                                      alt={q.imageCaption || 'Hình minh họa'}
+                                      className="mx-auto my-2.5 block max-h-52 rounded-xl border border-[#D5C7A9] object-contain"
+                                    />
+                                  )}
+
+                                  {q.table?.headers && Array.isArray(q.table.rows) && (
+                                    <div className="my-2.5 overflow-x-auto rounded-xl border border-[#D5C7A9] bg-white">
+                                      <table className="w-full border-collapse text-xs">
+                                        <thead>
+                                          <tr className="bg-[#EAE1CE] text-[#1E3528]">
+                                            {q.table.headers.map((h, hIdx) => (
+                                              <th key={hIdx} className="border border-[#D5C7A9] px-3 py-1.5 font-bold">
+                                                <MathText text={String(h)} />
+                                              </th>
+                                            ))}
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {q.table.rows.map((row, rIdx) => (
+                                            <tr key={rIdx}>
+                                              {row.map((cell, cIdx) => (
+                                                <td key={cIdx} className="border border-[#D5C7A9] px-3 py-1.5 text-center">
+                                                  <MathText text={String(cell)} />
+                                                </td>
+                                              ))}
+                                            </tr>
+                                          ))}
+                                        </tbody>
+                                      </table>
+                                    </div>
+                                  )}
+
+                                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                    {(q.options || []).map((opt, idx) => {
+                                      const parsed =
+                                        typeof opt === 'string'
+                                          ? parseOption(opt, idx)
+                                          : { key: opt.key || String.fromCharCode(65 + idx), label: opt.text || '' };
+                                      const key = parsed.key;
+                                      const text = parsed.label;
+                                      const isCorrectOpt = key === q.answer;
+                                      const isTeamWrongOpt = isWrong && ans?.selected === key;
+
+                                      return (
+                                        <div
+                                          key={key}
+                                          className={`flex items-start gap-2 rounded-xl border-2 px-3 py-2 text-xs font-bold ${
+                                            isCorrectOpt
+                                              ? 'border-[#2E5A36] bg-[#E5ECD8] text-[#1E3528]'
+                                              : isTeamWrongOpt
+                                                ? 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C]'
+                                                : 'border-[#D5C7A9] bg-white text-[#5C6352]'
+                                          }`}
+                                        >
+                                          <span
+                                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-black ${
+                                              isCorrectOpt
+                                                ? 'border-[#2E5A36] bg-[#2E5A36] text-[#FAF7F0]'
+                                                : isTeamWrongOpt
+                                                  ? 'border-[#A61C1C] bg-[#A61C1C] text-[#FAF7F0]'
+                                                  : 'border-[#C8B99B] bg-[#EAE1CE] text-[#1E3528]'
+                                            }`}
+                                          >
+                                            {key}
+                                          </span>
+                                          <div className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden py-0.5 leading-snug">
+                                            <MathText text={text} />
+                                          </div>
+                                          {isCorrectOpt && (
+                                            <span className="shrink-0 rounded bg-[#2E5A36] px-1.5 py-0.5 text-[9.5px] font-black text-[#FAF7F0]">
+                                              ĐÚNG
+                                            </span>
+                                          )}
+                                          {isTeamWrongOpt && (
+                                            <span className="shrink-0 rounded bg-[#A61C1C] px-1.5 py-0.5 text-[9.5px] font-black text-[#FAF7F0]">
+                                              ĐỘI CHỌN
+                                            </span>
+                                          )}
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+
+                                  {q.solution && (
+                                    <div className="mt-3 rounded-xl border border-[#C8B99B] bg-[#F4EFE2] p-3 text-xs leading-relaxed text-[#1F241D]">
+                                      <div className="mb-1 text-[11px] font-extrabold uppercase tracking-wide text-[#2E5A36]">
+                                        Lời giải chi tiết
+                                      </div>
+                                      <MathText text={q.solution} />
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     <div>
                       <h4 className="mb-2 text-xs font-extrabold uppercase tracking-wider text-[#1E3528]">
@@ -1001,6 +1241,8 @@ export default function CoopArenaModal({
                         onClick={() => {
                           setRoom(null);
                           setAwardedInfo(null);
+                          setShowReview(false);
+                          setReviewFilter('wrong');
                           rewardedRef.current = false;
                         }}
                         className="rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] px-4 py-2 text-xs font-extrabold text-[#1E3528]"

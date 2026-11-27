@@ -117,6 +117,7 @@ export async function createCoopRoom({
     avatarFrame: hostUser.avatarFrame || 'classic',
     photoURL: hostUser.photoURL || '',
     isBot: false,
+    answeredCount: 0,
     correctCount: 0,
     wrongCount: 0,
     joinedAt: now,
@@ -140,6 +141,7 @@ export async function createCoopRoom({
       question: q.question,
       options: q.options,
       answer: q.answer,
+      solution: q.solution || '',
       image: q.image || q.sharedImage || '',
       imageCaption: q.imageCaption || q.sharedImageCaption || '',
       svg: q.svg || q.sharedSvg || '',
@@ -348,8 +350,6 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
   const applyAnswer = (room) => {
     if (!room || room.status !== 'playing') return null;
     const prevAns = room.teamAnswers?.[questionIdx];
-    // Đã chọn (dù đúng hay sai) là khóa cứng ngay lập tức, không cho chọn lại!
-    if (prevAns) return null;
 
     const nextAnswers = {
       ...(room.teamAnswers || {}),
@@ -358,31 +358,35 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
         isCorrect,
         solvedByUid: userId,
         solvedByName: userName,
-        attempts: 1,
+        attempts: (prevAns?.attempts || 0) + 1,
         answeredAt: Date.now(),
       },
     };
 
     const players = room.players || room.members || {};
-    const member = players[userId];
-    const nextPlayers = { ...players };
-    if (member) {
-      nextPlayers[userId] = {
-        ...member,
-        correctCount: (member.correctCount || 0) + (isCorrect ? 1 : 0),
-        wrongCount: (member.wrongCount || 0) + (isCorrect ? 0 : 1),
+    const nextPlayers = {};
+    Object.entries(players).forEach(([uid, m]) => {
+      nextPlayers[uid] = {
+        ...m,
+        answeredCount: 0,
+        correctCount: 0,
+        wrongCount: 0,
       };
-    }
+    });
 
-    const totalQ = (room.questions || []).length;
-    const allAnswered = totalQ > 0 && Object.keys(nextAnswers).length >= totalQ;
+    Object.values(nextAnswers).forEach((ans) => {
+      const uid = ans?.solvedByUid;
+      if (uid && nextPlayers[uid]) {
+        nextPlayers[uid].answeredCount += 1;
+        if (ans.isCorrect) nextPlayers[uid].correctCount += 1;
+        else nextPlayers[uid].wrongCount += 1;
+      }
+    });
 
     return normalizeRoom({
       ...room,
       teamAnswers: nextAnswers,
       players: nextPlayers,
-      status: allAnswered ? 'finished' : room.status,
-      finishedAt: allAnswered ? Date.now() : room.finishedAt,
     });
   };
 
@@ -394,8 +398,7 @@ export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, qu
     if (!nextRoom) return;
     await updateDoc(ref, {
       [`teamAnswers.${questionIdx}`]: nextRoom.teamAnswers[questionIdx],
-      ...(nextRoom.players[userId] ? { [`players.${userId}`]: nextRoom.players[userId] } : {}),
-      ...(nextRoom.status === 'finished' ? { status: 'finished', finishedAt: nextRoom.finishedAt } : {}),
+      players: nextRoom.players,
       updatedAt: serverTimestamp(),
     });
     return;

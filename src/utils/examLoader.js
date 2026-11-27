@@ -68,6 +68,10 @@ function formatFileGroupLabel(fileName) {
   if (/^de_anh_xa_tuyen_tinh$/i.test(base)) {
     return 'Bài Ánh xạ tuyến tính';
   }
+  const onTapSoMatch = base.match(/^de_so_(\d+)_on_tap_vl1$/i);
+  if (onTapSoMatch) {
+    return `Đề số ${onTapSoMatch[1]} ôn tập`;
+  }
   const simple = base.replace(/^de_/i, '').replace(/_/g, ' ');
   return `Đề ${simple}`;
 }
