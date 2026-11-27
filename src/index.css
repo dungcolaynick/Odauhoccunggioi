@@ -462,25 +462,35 @@ html.dark-mode body {
   color: #EDE6D6;
 }
 
-/* Bề mặt nền chính & giấy kem */
+/* Bề mặt nền chính & giấy kem (kể cả biến thể có độ mờ /opacity) */
 html.dark-mode .bg-\[\#F4EFE2\],
-html.dark-mode .bg-\[\#F6F1E4\] {
-  background-color: #121915 !important;
+html.dark-mode .bg-\[\#F6F1E4\],
+html.dark-mode .bg-\[\#F4EFE2\]\/75,
+html.dark-mode .bg-\[\#F4EFE2\]\/70,
+html.dark-mode .bg-\[\#F4EFE2\]\/50,
+html.dark-mode .bg-\[\#F4EFE2\]\/40 {
+  background-color: #141D18 !important;
 }
 
 html.dark-mode .bg-\[\#FAF7F0\],
+html.dark-mode .bg-\[\#FFFDF8\],
+html.dark-mode .bg-\[\#FFFDF7\],
+html.dark-mode .bg-\[\#FAF7F0\]\/80,
+html.dark-mode .bg-\[\#FAF7F0\]\/60,
 html.dark-mode .bg-white {
   background-color: #1A241E !important;
 }
 
 html.dark-mode .bg-\[\#EAE1CE\],
+html.dark-mode .bg-\[\#EFE8D5\],
 html.dark-mode .bg-\[\#DFD3BA\] {
   background-color: #233128 !important;
 }
 
 html.dark-mode .bg-\[\#E5ECD8\],
+html.dark-mode .bg-\[\#E2EFE4\],
 html.dark-mode .bg-\[\#F4F8EC\] {
-  background-color: #1E2E22 !important;
+  background-color: #1D3123 !important;
 }
 
 html.dark-mode .bg-\[\#FFF2E5\],
@@ -489,7 +499,51 @@ html.dark-mode .bg-\[\#FDE4CA\] {
 }
 
 html.dark-mode .bg-\[\#F8E2E2\] {
-  background-color: #341D1D !important;
+  background-color: #361D1D !important;
+}
+
+/* Trạng thái :hover trên các nền sáng để không bị chói trắng ở Chế độ tối */
+html.dark-mode .hover\:bg-\[\#FAF7F0\]:hover,
+html.dark-mode .hover\:bg-\[\#FFFDF8\]:hover,
+html.dark-mode .hover\:bg-white:hover {
+  background-color: #223128 !important;
+}
+
+html.dark-mode .hover\:bg-\[\#F4EFE2\]:hover,
+html.dark-mode .hover\:bg-\[\#EAE1CE\]:hover,
+html.dark-mode .hover\:bg-\[\#EAE1CE\]\/85:hover,
+html.dark-mode .hover\:bg-\[\#DFD3BA\]:hover {
+  background-color: #27392E !important;
+}
+
+html.dark-mode .hover\:bg-\[\#D7E3C3\]:hover {
+  background-color: #263E2C !important;
+}
+
+html.dark-mode .hover\:bg-\[\#F8E2E2\]:hover {
+  background-color: #422222 !important;
+}
+
+html.dark-mode .hover\:bg-\[\#A61C1C\]:hover {
+  background-color: #A61C1C !important;
+  color: #FAF7F0 !important;
+}
+
+/* Thẻ chọn đề thi rõ nét, phân biệt rõ chưa chọn / hover / đang mở ở Chế độ tối */
+html.dark-mode .exam-picker-card {
+  background-color: #131C17 !important;
+  border-color: #344B3D !important;
+}
+
+html.dark-mode .exam-picker-card:hover {
+  background-color: #1E2E25 !important;
+  border-color: #638F74 !important;
+}
+
+html.dark-mode .exam-picker-card.exam-picker-card-active {
+  background-color: #243C2E !important;
+  border-color: #7BB390 !important;
+  box-shadow: 3px 3px 0px #0B120E !important;
 }
 
 /* Văn bản chính & phụ */
@@ -500,11 +554,20 @@ html.dark-mode .text-\[\#2B3329\] {
   color: #EDE6D6 !important;
 }
 
+html.dark-mode .text-\[\#142E19\] {
+  color: #D9F5DF !important;
+}
+
+html.dark-mode .text-\[\#5C0E0E\] {
+  color: #FFD8D8 !important;
+}
+
 html.dark-mode .text-\[\#3E4537\],
 html.dark-mode .text-\[\#5C6352\],
 html.dark-mode .text-\[\#6A705E\],
+html.dark-mode .text-\[\#6E7464\],
 html.dark-mode .text-\[\#7A806E\] {
-  color: #A8B3A0 !important;
+  color: #B0BCA8 !important;
 }
 
 html.dark-mode .text-\[\#A61C1C\] {

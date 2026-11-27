@@ -94,7 +94,15 @@ export function calculateCoopRankBreakdown(room, uid) {
   return { total, base, accuracyBonus, squadBonus, personalBonus, accuracy, solvedCorrect, totalQ, grade };
 }
 
-export async function createCoopRoom({ hostUser, subjectId, subjectName, questionCount, durationSec, questions }) {
+export async function createCoopRoom({
+  hostUser,
+  subjectId,
+  subjectName,
+  examTitle = '',
+  questionCount,
+  durationSec,
+  questions,
+}) {
   const code = genRoomCode();
   const { canCloud, cloudUid } = await ensureCloudAuthUid(hostUser.uid);
   const activeUid = canCloud ? cloudUid : hostUser.uid;
@@ -122,6 +130,7 @@ export async function createCoopRoom({ hostUser, subjectId, subjectName, questio
     maxPlayers: MAX_COOP_PLAYERS,
     subjectId,
     subjectName,
+    examTitle: examTitle || subjectName,
     questionCount: questions.length,
     durationSec,
     questions: questions.map((q, idx) => ({
@@ -130,8 +139,10 @@ export async function createCoopRoom({ hostUser, subjectId, subjectName, questio
       question: q.question,
       options: q.options,
       answer: q.answer,
-      image: q.image || '',
-      svg: q.svg || '',
+      image: q.image || q.sharedImage || '',
+      imageCaption: q.imageCaption || q.sharedImageCaption || '',
+      svg: q.svg || q.sharedSvg || '',
+      table: q.table || q.sharedTable || null,
     })),
     players: {
       [activeUid]: hostMember,

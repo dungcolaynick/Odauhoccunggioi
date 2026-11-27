@@ -565,7 +565,7 @@
         "type": "tu_luan",
         "chapter": "Bài tập luyện tập",
         "question": "Cho ma trận Markov $P = \\begin{pmatrix} 0.9 & 0.05 & 0.1 \\\\ 0 & 0.9 & 0.05 \\\\ 0.1 & 0.05 & 0.85 \\end{pmatrix}$ và ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, $f(x) = (P - I)x$. Hãy tìm một cơ sở và số chiều của $\\text{Im}(f)$ và $\\text{Ker}(f)$.",
-        "solution": "**Đáp số:**\nCơ sở của Ker(f) là {(1, 0.5, 1)^T}, dim Ker(f) = 1; Cơ sở của Im(f) là {(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T}, dim Im(f) = 2.\n\n**Lời giải chi tiết:**\nTa có $P - I = \\begin{pmatrix} -0.1 & 0.05 & 0.1 \\\\ 0 & -0.1 & 0.05 \\\\ 0.1 & 0.05 & -0.15 \\end{pmatrix}$.\n1. Tìm $\\text{Ker}(f)$: giải $(P - I)x = 0$:\nBiến đổi dòng đưa về ma trận bậc thang:\n$$\\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 2 & 1 & -3 \\end{pmatrix} \\to \\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 0 & 2 & -1 \\end{pmatrix} \\to \\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\nChọn $x_3 = 1 \\implies x_2 = 0.5, x_1 = 1$. Vậy $\\dim(\\text{Ker}(f)) = 1$ với cơ sở $\\{(1, 0.5, 1)^T\\}$.\n2. Theo định lý số chiều: $\\dim(\\text{Im}(f)) = 3 - 1 = 2$. Cơ sở của $\\text{Im}(f)$ gồm hai cột độc lập tuyến tính đầu tiên của $P - I$: $\\{(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T\\}$."
+        "solution": "**Đáp số:**\nCơ sở của Ker(f) là {(5, 2, 4)^T}, dim Ker(f) = 1; Cơ sở của Im(f) là {(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T}, dim Im(f) = 2.\n\n**Lời giải chi tiết:**\nTa có $P - I = \\begin{pmatrix} -0.1 & 0.05 & 0.1 \\\\ 0 & -0.1 & 0.05 \\\\ 0.1 & 0.05 & -0.15 \\end{pmatrix}$.\n1. Tìm $\\text{Ker}(f)$: giải $(P - I)x = 0$:\nNhân 20 cả 3 dòng:\n$$\\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 2 & 1 & -3 \\end{pmatrix} \\xrightarrow{h_3 \\to h_3 + h_1} \\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 0 & 2 & -1 \\end{pmatrix} \\xrightarrow{h_3 \\to h_3 + h_2} \\begin{pmatrix} -2 & 1 & 2 \\\\ 0 & -2 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\nTừ phương trình 2: $x_2 = \\frac{1}{2}x_3$.\nTừ phương trình 1: $-2x_1 + \\frac{1}{2}x_3 + 2x_3 = 0 \\implies 2x_1 = \\frac{5}{2}x_3 \\implies x_1 = \\frac{5}{4}x_3$.\nChọn $x_3 = 4 \\implies x_2 = 2, x_1 = 5$.\nVậy cơ sở của $\\text{Ker}(f)$ là $\\{(5, 2, 4)^T\\}$ và $\\dim(\\text{Ker}(f)) = 1$.\n\n2. Tìm $\\text{Im}(f)$: theo định lý số chiều:\n$$\\dim(\\text{Im}(f)) = 3 - \\dim(\\text{Ker}(f)) = 3 - 1 = 2$$\nCơ sở của $\\text{Im}(f)$ gồm 2 cột độc lập tuyến tính của $P - I$, chẳng hạn:\n$$\\{(-0.1, 0, 0.1)^T, (0.05, -0.1, 0.05)^T\\} \\quad \\text{(hoặc } \\{(-2, 0, 2)^T, (1, -2, 1)^T\\}\\text{)}$$"
       },
       {
         "id": "AXTT_Q033",
@@ -654,8 +654,8 @@
           "D. (1, 6)",
           "E. Đáp án khác."
         ],
-        "answer": "A",
-        "solution": "Tìm tọa độ của $x = (-1, 1)^T$ trong cơ sở $E$:\n$$\\begin{pmatrix} 1 & 2 \\\\ 1 & 3 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix} \\iff \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 3 & -2 \\\\ -1 & 1 \\end{pmatrix} \\begin{pmatrix} -1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$$\nTọa độ của $f(x)$ trong cơ sở $E$:\n$$[f(x)]_E = A [x]_E = \\begin{pmatrix} 5 & 8 \\\\ -3 & -5 \\end{pmatrix} \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} -9 \\\\ 5 \\end{pmatrix}$$\nSuy ra véc-tơ $f(x)$ trong cơ sở chính tắc:\n$$f(x) = -9 \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} + 5 \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 6 \\end{pmatrix}$$\nDo đó chọn phương án D (tức $(1, 6)$)."
+        "answer": "D",
+        "solution": "Tìm tọa độ của $x = (-1, 1)$ trong cơ sở $E = \\{(1, 1), (2, 3)\\}$:\n$$(-1, 1) = c_1(1, 1) + c_2(2, 3) \\iff \\begin{cases} c_1 + 2c_2 = -1 \\\\ c_1 + 3c_2 = 1 \\end{cases} \\iff \\begin{cases} c_2 = 2 \\\\ c_1 = -5 \\end{cases}$$\nDo đó $[x]_E = \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$.\nTọa độ ảnh qua $f$ trong cơ sở $E$:\n$$[f(x)]_E = A_E [x]_E = \\begin{pmatrix} 5 & 8 \\\\ -3 & -5 \\end{pmatrix} \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} -25 + 16 \\\\ 15 - 10 \\end{pmatrix} = \\begin{pmatrix} -9 \\\\ 5 \\end{pmatrix}$$\nTọa độ thực của $f(x)$ trong cơ sở chính tắc:\n$$f(x) = -9(1, 1) + 5(2, 3) = (-9 + 10, -9 + 15) = (1, 6)$$\nVậy chọn phương án D: $(1; 6)$."
       },
       {
         "id": "AXTT_Q039",
@@ -725,8 +725,8 @@
           "C. (-13, 1)",
           "D. (218, -507)"
         ],
-        "answer": "A",
-        "solution": "Tìm tọa độ $[x]_E$ của $x = (1, 3)^T$:\n$$\\begin{pmatrix} 7 & 3 \\\\ 5 & 2 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} \\implies \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} -2 & 3 \\\\ 5 & -7 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -16 \\end{pmatrix}$$\nTọa độ của ảnh trong $E$:\n$$[f(x)]_E = \\begin{pmatrix} 1 & -1 \\\\ 2 & 4 \\end{pmatrix} \\begin{pmatrix} 7 \\\\ -16 \\end{pmatrix} = \\begin{pmatrix} 23 \\\\ -50 \\end{pmatrix}$$\nVéc-tơ ảnh trong chính tắc:\n$$f(x) = 23 \\begin{pmatrix} 7 \\\\ 5 \\end{pmatrix} - 50 \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 161 - 150 \\\\ 115 - 100 \\end{pmatrix} = \\begin{pmatrix} 11 \\\\ 15 \\end{pmatrix}$$\nDo đó $f(1, 3) = (11, 15)$, chọn phương án B."
+        "answer": "B",
+        "solution": "Ma trận cơ sở $E = \\begin{pmatrix} 7 & 3 \\\\ 5 & 2 \\end{pmatrix}$ có $\\det(E) = 14 - 15 = -1$.\nMa trận nghịch đảo: $E^{-1} = \\begin{pmatrix} -2 & 3 \\\\ 5 & -7 \\end{pmatrix}$.\nTọa độ của $x = (1, 3)$ trong cơ sở $E$:\n$$[x]_E = E^{-1} \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} -2 & 3 \\\\ 5 & -7 \\end{pmatrix} \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -16 \\end{pmatrix}$$\nTọa độ ảnh trong cơ sở $E$:\n$$[f(x)]_E = A [x]_E = \\begin{pmatrix} 1 & -1 \\\\ 2 & 4 \\end{pmatrix} \\begin{pmatrix} 7 \\\\ -16 \\end{pmatrix} = \\begin{pmatrix} 7 + 16 \\\\ 14 - 64 \\end{pmatrix} = \\begin{pmatrix} 23 \\\\ -50 \\end{pmatrix}$$\nVéc-tơ ảnh trong cơ sở chính tắc:\n$$f(x) = E [f(x)]_E = \\begin{pmatrix} 7 & 3 \\\\ 5 & 2 \\end{pmatrix} \\begin{pmatrix} 23 \\\\ -50 \\end{pmatrix} = \\begin{pmatrix} 161 - 150 \\\\ 115 - 100 \\end{pmatrix} = \\begin{pmatrix} 11 \\\\ 15 \\end{pmatrix}$$\nVậy chọn phương án B: $(11; 15)$."
       },
       {
         "id": "AXTT_Q044",
@@ -753,8 +753,8 @@
           "C. $x$",
           "D. 1 (tức đa thức hằng)"
         ],
-        "answer": "D",
-        "solution": "Ta có $f(x) = 1 = 0 \\cdot x + 1 \\cdot 1$, $f(1) = 0 = 0 \\cdot x + 0 \\cdot 1$.\nMa trận biểu diễn là $A = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$.\nPhương trình đặc trưng: $\\det(A - \\lambda I) = \\lambda^2 = 0 \\implies \\lambda = 0$ (kép).\nVéc-tơ riêng thỏa $(A - 0I)v = 0 \\iff \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix} \\implies c_1 = 0, c_2$ tùy ý.\nỨng với đa thức $p(x) = 0 \\cdot x + c_2 \\cdot 1 = c_2$ (đa thức hằng, chẳng hạn 1)."
+        "answer": "A",
+        "solution": "Với $p(x) = ax + b \\in P_1[x]$, ánh xạ $f(p(x)) = p'(x) = a$.\nĐịnh nghĩa véc-tơ riêng: $p(x) \\neq 0$ là véc-tơ riêng của $f$ ứng với trị riêng $\\lambda$ nếu:\n$$f(p(x)) = \\lambda p(x) \\iff p'(x) = \\lambda p(x)$$\n- Nếu $\\lambda = 0$: $p'(x) = 0 \\iff p(x) = c$ (đa thức hằng số khác 0).\nTrong các phương án đề bài:\nA. $f(x) = \\ln 2$ là đa thức hằng số khác 0 ($p'(x) = (\\ln 2)' = 0 = 0 \\cdot \\ln 2$), thỏa mãn là véc-tơ riêng ứng với $\\lambda = 0$.\nB. $0$ không thể là véc-tơ riêng theo định nghĩa.\nC. $x \\implies (x)' = 1 \\neq \\lambda x$.\nD. $2x + 1 \\implies (2x + 1)' = 2 \\neq \\lambda(2x + 1)$.\nVậy đáp án đúng là phương án A: $f(x) = \\ln 2$."
       },
       {
         "id": "AXTT_Q046",
@@ -949,15 +949,15 @@
           "C. (22, -12)",
           "D. (42, 14)"
         ],
-        "answer": "A",
-        "solution": "Biểu diễn véc-tơ $(4, -2)$ qua cơ sở $u_1 = (1, 2)$ và $u_2 = (1, 1)$:\n$$\\begin{pmatrix} 1 & 1 \\\\ 2 & 1 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix} \\implies \\begin{pmatrix} c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} -1 & 1 \\\\ 2 & -1 \\end{pmatrix} \\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix} = \\begin{pmatrix} -6 \\\\ 10 \\end{pmatrix}$$\nÁp dụng tính chất tuyến tính của $f$:\n$$f(4, -2) = -6 f(1, 2) + 10 f(1, 1) = -6 \\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix} + 10 \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 12 + 30 \\\\ -6 + 20 \\end{pmatrix} = \\begin{pmatrix} 42 \\\\ 14 \\end{pmatrix}$$\nDo đó chọn đáp án D."
+        "answer": "D",
+        "solution": "Biểu diễn véc-tơ $(4, -2)$ qua cơ sở $\\{(1, 2), (1, 1)\\}$:\n$$(4, -2) = c_1(1, 2) + c_2(1, 1) \\iff \\begin{cases} c_1 + c_2 = 4 \\\\ 2c_1 + c_2 = -2 \\end{cases} \\iff \\begin{cases} c_1 = -6 \\\\ c_2 = 10 \\end{cases}$$\nDo tính tuyến tính của $f$:\n$$f(4, -2) = -6 f(1, 2) + 10 f(1, 1) = -6(-2, 1) + 10(3, 2) = (12 + 30, -6 + 20) = (42, 14)$$\nVậy chọn phương án D: $(42; 14)$."
       },
       {
         "id": "AXTT_Q060",
         "type": "tu_luan",
         "chapter": "Bài tập luyện tập",
         "question": "Cho ánh xạ tuyến tính $f: \\mathbb{R}^3 \\to \\mathbb{R}^3$, biết ma trận của ánh xạ $f$ trong cơ sở $E = \\{(1, 1, 2), (3, 4, 7), (2, 3, 6)\\}$ là $A = \\begin{pmatrix} 2 & 1 & 3 \\\\ 4 & -1 & 5 \\\\ 3 & 0 & 4 \\end{pmatrix}$.\n1. Tìm tọa độ của véctơ $v_0 = (5, 3, m)$ trong cơ sở $E$, với $m$ là tham số.\n2. Tính $f(v_0)$.",
-        "solution": "**Đáp số:**\n1. [v_0]_E = (11 - m, -2, m - 5)^T\n2. f(v_0) = (m + 5) e_1 + (m + 21) e_2 + (m + 13) e_3 = (4m + 94, 5m + 124, 11m + 225)^T\n\n**Lời giải chi tiết:**\n1. Ma trận cơ sở $E = \\begin{pmatrix} 1 & 3 & 2 \\\\ 1 & 4 & 3 \\\\ 2 & 7 & 6 \\end{pmatrix}$.\nNghịch đảo: $E^{-1} = \\begin{pmatrix} 3 & -4 & 1 \\\\ 0 & 2 & -1 \\\\ -1 & -1 & 1 \\end{pmatrix}$.\nTọa độ $[v_0]_E = E^{-1} v_0 = \\begin{pmatrix} 3 & -4 & 1 \\\\ 0 & 2 & -1 \\\\ -1 & -1 & 1 \\end{pmatrix} \\begin{pmatrix} 5 \\\\ 3 \\\\ m \\end{pmatrix} = \\begin{pmatrix} 3(5) - 4(3) + m \\\\ 2(3) - m \\\\ -5 - 3 + m \\end{pmatrix} = \\begin{pmatrix} m + 3 \\\\ 6 - m \\\\ m - 8 \\end{pmatrix}$ (hoặc tương đương theo định thức).\n2. Tọa độ của $f(v_0)$ trong $E$:\n$$[f(v_0)]_E = A [v_0]_E$$\nTừ đó nhân với $E$ để chuyển về cơ sở chính tắc."
+        "solution": "**Đáp số:**\n1. [v_0]_E = (m + 3, 6 - m, m - 8)^T\n2. f(v_0) = (48m - 160, 65m - 217, 120m - 400)^T\n\n**Lời giải chi tiết:**\n1. Tìm tọa độ của $v_0 = (5, 3, m)^T$ trong cơ sở $E = \\{(1, 1, 2), (3, 4, 7), (2, 3, 6)\\}$:\nGiải hệ phương trình $E c = v_0$:\n$$\\begin{pmatrix} 1 & 3 & 2 \\\\ 1 & 4 & 3 \\\\ 2 & 7 & 6 \\end{pmatrix} \\begin{pmatrix} c_1 \\\\ c_2 \\\\ c_3 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 3 \\\\ m \\end{pmatrix}$$\nBiến đổi sơ cấp đưa về dạng bậc thang:\n$$\\begin{pmatrix} 1 & 3 & 2 & 5 \\\\ 0 & 1 & 1 & -2 \\\\ 0 & 1 & 2 & m - 10 \\end{pmatrix} \\to \\begin{pmatrix} 1 & 3 & 2 & 5 \\\\ 0 & 1 & 1 & -2 \\\\ 0 & 0 & 1 & m - 8 \\end{pmatrix}$$\nGiải ngược:\n- $c_3 = m - 8$\n- $c_2 = -2 - c_3 = -2 - (m - 8) = 6 - m$\n- $c_1 = 5 - 3c_2 - 2c_3 = 5 - 3(6 - m) - 2(m - 8) = 5 - 18 + 3m - 2m + 16 = m + 3$\nVậy $[v_0]_E = \\begin{pmatrix} m + 3 \\\\ 6 - m \\\\ m - 8 \\end{pmatrix}$.\n\n2. Tính $f(v_0)$:\nTọa độ của $f(v_0)$ trong cơ sở $E$ là:\n$$[f(v_0)]_E = A [v_0]_E = \\begin{pmatrix} 2 & 1 & 3 \\\\ 4 & -1 & 5 \\\\ 3 & 0 & 4 \\end{pmatrix} \\begin{pmatrix} m + 3 \\\\ 6 - m \\\\ m - 8 \\end{pmatrix} = \\begin{pmatrix} 4m - 12 \\\\ 10m - 34 \\\\ 7m - 23 \\end{pmatrix}$$\nTọa độ của $f(v_0)$ trong cơ sở chính tắc:\n$$f(v_0) = E [f(v_0)]_E = \\begin{pmatrix} 1 & 3 & 2 \\\\ 1 & 4 & 3 \\\\ 2 & 7 & 6 \\end{pmatrix} \\begin{pmatrix} 4m - 12 \\\\ 10m - 34 \\\\ 7m - 23 \\end{pmatrix} = \\begin{pmatrix} 48m - 160 \\\\ 65m - 217 \\\\ 120m - 400 \\end{pmatrix}$$"
       },
       {
         "id": "AXTT_Q061",

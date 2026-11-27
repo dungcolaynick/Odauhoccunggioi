@@ -1227,10 +1227,10 @@ export default function App() {
                         key={exam.uid}
                         type="button"
                         onClick={() => setSelectedExamUid(exam.uid)}
-                        className={`flex flex-col justify-between rounded-xl border-2 p-3.5 text-left transition-all duration-200 ${
+                        className={`exam-picker-card flex flex-col justify-between rounded-xl border-2 p-3.5 text-left transition-all duration-200 ${
                           isSelected
-                            ? 'border-[#1E3528] bg-[#EAE1CE] shadow-[3px_3px_0px_#1E3528]'
-                            : 'border-[#D5C7A9] bg-[#F4EFE2]/70 hover:-translate-y-0.5 hover:border-[#1E3528] hover:bg-[#FAF7F0]'
+                            ? 'exam-picker-card-active border-[#1E3528] bg-[#EAE1CE] shadow-[3px_3px_0px_#1E3528]'
+                            : 'border-[#D5C7A9] bg-[#F4EFE2] hover:-translate-y-0.5 hover:border-[#1E3528] hover:bg-[#EAE1CE]'
                         }`}
                       >
                         <div>

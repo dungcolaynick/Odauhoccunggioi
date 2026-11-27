@@ -20,7 +20,7 @@ import {
 import MathText from './MathText';
 import UserAvatar from './UserAvatar';
 import UserProfileViewerModal from './UserProfileViewerModal';
-import { SUBJECTS } from '../utils/examLoader';
+import { SUBJECTS, parseOption } from '../utils/examLoader';
 import { getCoopRankTier, recordCoopResult } from '../utils/rankSystem';
 import {
   MAX_COOP_PLAYERS,
@@ -36,11 +36,6 @@ import {
   calculateCoopRankBreakdown,
 } from '../utils/coopService';
 
-const SUBJECT_CHOICES = [
-  { id: 'all', name: 'Tổng hợp liên môn' },
-  ...SUBJECTS.map((s) => ({ id: s.id, name: s.name })),
-];
-
 export default function CoopArenaModal({
   user,
   exams,
@@ -49,12 +44,29 @@ export default function CoopArenaModal({
   onUserUpdated,
   onClose,
 }) {
+  // Chỉ lấy các đề có câu hỏi trắc nghiệm hợp lệ để thi Hợp sức
+  const validCoopExams = useMemo(() => {
+    return (exams || [])
+      .map((ex) => {
+        const mcQuestions = (ex.questions || []).filter(
+          (q) => q.type === 'trac_nghiem' && Array.isArray(q.options) && q.options.length >= 2
+        );
+        return { ...ex, mcQuestions };
+      })
+      .filter((ex) => ex.mcQuestions.length >= 3);
+  }, [exams]);
+
+  const availableSubjects = useMemo(() => {
+    const subjSet = new Set(validCoopExams.map((ex) => ex.subjectId));
+    const list = SUBJECTS.filter((s) => subjSet.has(s.id));
+    return list.length > 0 ? list : SUBJECTS;
+  }, [validCoopExams]);
+
   const [room, setRoom] = useState(null);
   const [myMemberUid, setMyMemberUid] = useState('');
   const [roomCodeInput, setRoomCodeInput] = useState(initialRoomCode || '');
-  const [selectedSubject, setSelectedSubject] = useState('all');
-  const [questionCount, setQuestionCount] = useState(10);
-  const [durationMin, setDurationMin] = useState(10);
+  const [selectedSubject, setSelectedSubject] = useState(() => availableSubjects[0]?.id || 'giai_tich_1');
+  const [selectedExamUid, setSelectedExamUid] = useState('');
   const [activeQIdx, setActiveQIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -75,6 +87,32 @@ export default function CoopArenaModal({
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messagesList.length]);
+
+  const subjectExams = useMemo(
+    () => validCoopExams.filter((ex) => ex.subjectId === selectedSubject),
+    [validCoopExams, selectedSubject]
+  );
+
+  useEffect(() => {
+    if (!availableSubjects.some((s) => s.id === selectedSubject) && availableSubjects[0]) {
+      setSelectedSubject(availableSubjects[0].id);
+    }
+  }, [availableSubjects, selectedSubject]);
+
+  useEffect(() => {
+    if (subjectExams.length === 0) {
+      setSelectedExamUid('');
+      return;
+    }
+    if (!subjectExams.some((ex) => ex.uid === selectedExamUid)) {
+      setSelectedExamUid(subjectExams[0].uid);
+    }
+  }, [subjectExams, selectedExamUid]);
+
+  const selectedExam = useMemo(
+    () => subjectExams.find((ex) => ex.uid === selectedExamUid) || subjectExams[0] || null,
+    [subjectExams, selectedExamUid]
+  );
 
   const coopTier = useMemo(() => getCoopRankTier(user?.coopScore || 0), [user?.coopScore]);
 
@@ -133,7 +171,9 @@ export default function CoopArenaModal({
 
       const bot = bots[Math.floor(Math.random() * bots.length)];
       const targetQ = unsolved[Math.floor(Math.random() * unsolved.length)];
-      const optionKeys = (targetQ.options || []).map((o, idx) => o.key || String.fromCharCode(65 + idx));
+      const optionKeys = (targetQ.options || []).map((o, idx) =>
+        typeof o === 'string' ? parseOption(o, idx).key : o.key || String.fromCharCode(65 + idx)
+      );
       if (optionKeys.length === 0) return;
 
       // Bot trả lời đúng khoảng 75%
@@ -171,39 +211,28 @@ export default function CoopArenaModal({
     });
   }, [room, user, activeUid, onUserUpdated]);
 
-  const buildQuestionsPool = (subjectId, count) => {
-    const pool = [];
-    for (const ex of exams || []) {
-      if (subjectId !== 'all' && ex.subjectId !== subjectId) continue;
-      for (const q of ex.questions || []) {
-        if (q.type === 'trac_nghiem' && Array.isArray(q.options) && q.options.length >= 2) {
-          pool.push(q);
-        }
-      }
-    }
-    return [...pool].sort(() => Math.random() - 0.5).slice(0, count);
-  };
-
   const handleCreateRoom = async () => {
     if (!user) {
       onNeedAuth?.();
       return;
     }
     setError('');
-    const picked = buildQuestionsPool(selectedSubject, questionCount);
-    if (picked.length < 3) {
-      setError('Môn học này chưa đủ câu hỏi trắc nghiệm để tạo phòng Hợp sức.');
+    if (!selectedExam || selectedExam.mcQuestions.length < 3) {
+      setError('Đề này chưa đủ câu hỏi trắc nghiệm để tạo phòng Hợp sức.');
       return;
     }
+    const picked = selectedExam.mcQuestions;
+    const examDurationMin = Number(selectedExam.duration) || 70;
     setBusy(true);
     try {
-      const subjName = SUBJECT_CHOICES.find((s) => s.id === selectedSubject)?.name || 'Tổng hợp';
+      const subjName = SUBJECTS.find((s) => s.id === selectedExam.subjectId)?.name || 'Môn học';
       const created = await createCoopRoom({
         hostUser: user,
-        subjectId: selectedSubject,
+        subjectId: selectedExam.subjectId,
         subjectName: subjName,
+        examTitle: selectedExam.exam_title,
         questionCount: picked.length,
-        durationSec: durationMin * 60,
+        durationSec: examDurationMin * 60,
         questions: picked,
       });
       rewardedRef.current = false;
@@ -412,7 +441,7 @@ export default function CoopArenaModal({
                         onChange={(e) => setSelectedSubject(e.target.value)}
                         className="w-full rounded-xl border-2 border-[#C8B99B] bg-white px-3 py-2 text-xs font-bold text-[#1E3528] outline-none focus:border-[#1E3528]"
                       >
-                        {SUBJECT_CHOICES.map((s) => (
+                        {availableSubjects.map((s) => (
                           <option key={s.id} value={s.id}>
                             {s.name}
                           </option>
@@ -420,55 +449,38 @@ export default function CoopArenaModal({
                       </select>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div>
-                        <label className="mb-1 block text-[11px] font-extrabold uppercase text-[#1E3528]">
-                          Số câu hỏi
-                        </label>
-                        <div className="flex gap-1.5">
-                          {[10, 15, 20].map((n) => (
-                            <button
-                              key={n}
-                              type="button"
-                              onClick={() => setQuestionCount(n)}
-                              className={`flex-1 rounded-lg border-2 py-1.5 text-xs font-extrabold ${
-                                questionCount === n
-                                  ? 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
-                                  : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#1E3528]'
-                              }`}
-                            >
-                              {n}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="mb-1 block text-[11px] font-extrabold uppercase text-[#1E3528]">
-                          Thời gian (phút)
-                        </label>
-                        <div className="flex gap-1.5">
-                          {[5, 10, 15].map((m) => (
-                            <button
-                              key={m}
-                              type="button"
-                              onClick={() => setDurationMin(m)}
-                              className={`flex-1 rounded-lg border-2 py-1.5 text-xs font-extrabold ${
-                                durationMin === m
-                                  ? 'border-[#1E3528] bg-[#4A5D23] text-[#FAF7F0]'
-                                  : 'border-[#D5C7A9] bg-[#F4EFE2] text-[#1E3528]'
-                              }`}
-                            >
-                              {m}p
-                            </button>
-                          ))}
-                        </div>
-                      </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] font-extrabold uppercase text-[#1E3528]">
+                        Chọn đề thi
+                      </label>
+                      <select
+                        value={selectedExam?.uid || ''}
+                        onChange={(e) => setSelectedExamUid(e.target.value)}
+                        disabled={subjectExams.length === 0}
+                        className="w-full rounded-xl border-2 border-[#C8B99B] bg-white px-3 py-2 text-xs font-bold text-[#1E3528] outline-none focus:border-[#1E3528] disabled:opacity-60"
+                      >
+                        {subjectExams.map((ex) => (
+                          <option key={ex.uid} value={ex.uid}>
+                            {ex.exam_title} ({ex.mcQuestions.length} câu • {ex.duration} phút)
+                          </option>
+                        ))}
+                      </select>
                     </div>
+
+                    {selectedExam && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5C7A9] bg-[#F4EFE2] px-3 py-2 text-xs font-semibold text-[#5C6352]">
+                        <span>
+                          Trọn bộ: <strong className="text-[#1E3528]">{selectedExam.mcQuestions.length} câu hỏi</strong>
+                        </span>
+                        <span>
+                          Thời gian quy định: <strong className="text-[#2E5A36]">{selectedExam.duration} phút</strong>
+                        </span>
+                      </div>
+                    )}
 
                     <button
                       type="button"
-                      disabled={busy}
+                      disabled={busy || !selectedExam}
                       onClick={handleCreateRoom}
                       className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1E3528] bg-[#2E5A36] px-4 py-2.5 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[3px_3px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#23472A] disabled:opacity-60"
                     >
@@ -527,11 +539,11 @@ export default function CoopArenaModal({
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[#1E3528] bg-[#F4EFE2] p-4">
                 <div>
                   <div className="text-xs font-bold text-[#5C6352]">
-                    Môn thi: <strong className="text-[#1E3528]">{room.subjectName}</strong> •{' '}
+                    Đề thi: <strong className="text-[#1E3528]">{room.examTitle || room.subjectName}</strong> •{' '}
                     <strong>{room.questionCount} câu</strong> • <strong>{Math.round(room.durationSec / 60)} phút</strong>
                   </div>
                   <div className="mt-1 text-xs font-semibold text-[#2E5A36]">
-                    Thành viên trong đội: <strong>{membersList.length}/{MAX_COOP_PLAYERS}</strong>
+                    Môn {room.subjectName} • Thành viên trong đội: <strong>{membersList.length}/{MAX_COOP_PLAYERS}</strong>
                   </div>
                 </div>
 
@@ -737,7 +749,7 @@ export default function CoopArenaModal({
 
                 {currentQuestion.svg && (
                   <div
-                    className="my-3 flex justify-center overflow-x-auto rounded-xl border border-[#D5C7A9] bg-white p-2"
+                    className="my-3 block overflow-x-auto rounded-xl border border-[#D5C7A9] bg-white p-2 [&_svg]:mx-auto [&_svg]:block"
                     dangerouslySetInnerHTML={{ __html: currentQuestion.svg }}
                   />
                 )}
@@ -745,15 +757,46 @@ export default function CoopArenaModal({
                 {currentQuestion.image && (
                   <img
                     src={currentQuestion.image}
-                    alt="Hình minh họa"
-                    className="my-3 max-h-56 rounded-xl border border-[#D5C7A9] object-contain"
+                    alt={currentQuestion.imageCaption || 'Hình minh họa'}
+                    className="mx-auto my-3 block max-h-56 rounded-xl border border-[#D5C7A9] object-contain"
                   />
+                )}
+
+                {currentQuestion.table?.headers && Array.isArray(currentQuestion.table.rows) && (
+                  <div className="my-3 overflow-x-auto rounded-xl border border-[#D5C7A9] bg-white">
+                    <table className="w-full border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-[#EAE1CE] text-[#1E3528]">
+                          {currentQuestion.table.headers.map((h, hIdx) => (
+                            <th key={hIdx} className="border border-[#D5C7A9] px-3 py-1.5 font-bold">
+                              <MathText text={String(h)} />
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {currentQuestion.table.rows.map((row, rIdx) => (
+                          <tr key={rIdx}>
+                            {row.map((cell, cIdx) => (
+                              <td key={cIdx} className="border border-[#D5C7A9] px-3 py-1.5 text-center">
+                                <MathText text={String(cell)} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
 
                 <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {(currentQuestion.options || []).map((opt, idx) => {
-                    const key = opt.key || String.fromCharCode(65 + idx);
-                    const text = typeof opt === 'string' ? opt : opt.text;
+                    const parsed =
+                      typeof opt === 'string'
+                        ? parseOption(opt, idx)
+                        : { key: opt.key || String.fromCharCode(65 + idx), label: opt.text || '' };
+                    const key = parsed.key;
+                    const text = parsed.label;
                     const isLocked = Boolean(currentTeamAns);
                     const isSolvedRight = isLocked && key === currentQuestion.answer;
                     const isWrongTry = isLocked && !currentTeamAns.isCorrect && currentTeamAns.selected === key;
@@ -770,14 +813,14 @@ export default function CoopArenaModal({
                             : isWrongTry
                               ? 'border-[#A61C1C] bg-[#F8E2E2] text-[#A61C1C]'
                               : isLocked
-                                ? 'cursor-not-allowed border-[#D5C7A9] bg-[#F4EFE2]/50 text-[#7A806E] opacity-65'
+                                ? 'cursor-not-allowed border-[#D5C7A9] bg-[#F4EFE2] text-[#7A806E] opacity-65'
                                 : 'border-[#D5C7A9] bg-white text-[#1F241D] hover:border-[#1E3528] hover:bg-[#F4EFE2]'
                         }`}
                       >
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#1E3528] bg-[#EAE1CE] text-xs font-black text-[#1E3528]">
                           {key}
                         </span>
-                        <span className="pt-0.5 leading-snug">
+                        <span className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden py-1 leading-snug">
                           <MathText text={text} />
                         </span>
                       </button>
