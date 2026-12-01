@@ -340,6 +340,61 @@ export async function updateNoelWishHearts(wish, nextHearts) {
 }
 
 /**
+ * CHỈ DÀNH CHO ADMIN (duncar1804@gmail.com):
+ * Cộng nhanh nhiều tim (atomic transaction trên Firestore, đồng bộ online cả điều ước thật & mẫu)
+ */
+export async function boostNoelWishHeartsAsAdmin(wish, amount = 10) {
+  const safeAmount = Math.max(1, Math.min(9999, Math.round(Number(amount) || 0)));
+  if (!wish?.id || safeAmount <= 0) {
+    return { ok: false, hearts: Number(wish?.hearts) || 0 };
+  }
+
+  const baseHearts = Math.max(0, Number(wish?.hearts) || 0);
+  const fallbackHearts = baseHearts + safeAmount;
+
+  if (isFirebaseConfigured && db) {
+    const wishRef = doc(db, 'noel_wishes', wish.id);
+    try {
+      const serverHearts = await runTransaction(db, async (tx) => {
+        const snap = await tx.get(wishRef);
+        if (!snap.exists()) {
+          const initialHearts = baseHearts + safeAmount;
+          tx.set(wishRef, {
+            id: wish.id,
+            author: String(wish.author || 'ẩn danh săn A+').trim().slice(0, 36),
+            authorEmail: String(wish.authorEmail || ''),
+            isAdmin: Boolean(wish.isAdmin),
+            ornament: wish.ornament || '⭐',
+            color: wish.color || '#A61C1C',
+            text: String(wish.text || '').trim().slice(0, 220),
+            hearts: initialHearts,
+            createdAt: wish.createdAt || 'Vừa treo lên cây',
+            createdTs: Number(wish.createdTs) || Date.now(),
+          });
+          return initialHearts;
+        }
+        const current = Number(snap.data()?.hearts) || 0;
+        const next = current + safeAmount;
+        tx.update(wishRef, { hearts: next });
+        return next;
+      });
+
+      const local = loadLocalWishes().map((w) => (w.id === wish.id ? { ...w, hearts: serverHearts } : w));
+      saveLocalWishes(local, { silent: true });
+      return { ok: true, hearts: serverHearts, added: safeAmount };
+    } catch (err) {
+      console.warn('[NoelWish] Lỗi Admin boost tim trên Firestore:', err?.code || err);
+      return { ok: false, hearts: baseHearts, error: err };
+    }
+  }
+
+  // Fallback cục bộ khi không cấu hình Firebase
+  const local = loadLocalWishes().map((w) => (w.id === wish.id ? { ...w, hearts: fallbackHearts } : w));
+  saveLocalWishes(local);
+  return { ok: true, hearts: fallbackHearts, added: safeAmount };
+}
+
+/**
  * CHỈ DÀNH CHO ADMIN: Xóa lời chúc bậy bạ / nói xấu khỏi Cây Noel Ông Già Nô Ân
  */
 export async function deleteNoelWishAsAdmin(wishId) {
