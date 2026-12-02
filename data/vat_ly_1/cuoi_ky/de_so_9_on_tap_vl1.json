@@ -32,15 +32,15 @@
     {
       "id": "VL1_DE9_Q03",
       "type": "trac_nghiem",
-      "question": "Hiệu điện thế giữa hai điểm là $1\\text{ MV}$. Nếu một hạt electron di chuyển giữa hai điểm này từ nơi thế thấp đến nơi thế cao, công cần cung cấp cho hạt có độ lớn là:",
+      "question": "Hiệu điện thế giữa hai điểm là $1\\text{ MV}$. Nếu một hạt electron di chuyển giữa hai điểm này từ nơi thế thấp đến nơi thế cao thì công của lực điện trường thực hiện lên hạt là:",
       "options": [
         "A. $1,6 \\cdot 10^{-13}\\text{ J}$.",
-        "B. $1\\text{ MeV}$.",
+        "B. $1\\text{ keV}$.",
         "C. $1,6 \\cdot 10^{-16}\\text{ J}$.",
         "D. $1,6\\text{ MeV}$."
       ],
       "answer": "A",
-      "solution": "Độ lớn công của lực điện trường (hoặc công cần thiết để hạt chuyển động qua hiệu điện thế $U = 1\\text{ MV} = 10^6\\text{ V}$):\n$$A = |q \\Delta V| = (1,6 \\cdot 10^{-19}\\text{ C}) \\times (10^6\\text{ V}) = 1,6 \\cdot 10^{-13}\\text{ J} = 1\\text{ MeV}$$\nTrong hệ đơn vị SI chuẩn (Joule), độ lớn công là $1,6 \\cdot 10^{-13}\\text{ J}$ (ứng với $1\\text{ MeV}$)."
+      "solution": "Gọi $M$ là điểm thế thấp, $N$ là điểm thế cao: $V_N - V_M = U = 1\\text{ MV} = 10^6\\text{ V}$.\nCông của lực điện trường khi electron ($q = -e$) đi từ $M$ đến $N$:\n$$A_{MN} = q(V_M - V_N) = (-1,6 \\cdot 10^{-19}) \\times (-10^6) = +1,6 \\cdot 10^{-13}\\text{ J}$$\nCông dương vì electron mang điện âm tự chuyển động về phía điện thế cao dưới tác dụng của lực điện. Giá trị này ứng với $1\\text{ MeV}$, không phải $1\\text{ keV}$ hay $1,6\\text{ MeV}$; còn $1,6 \\cdot 10^{-16}\\text{ J}$ chỉ ứng với $1\\text{ keV}$. Vậy chọn A."
     },
     {
       "id": "VL1_DE9_Q04",
@@ -79,7 +79,7 @@
         "D. $20,0\\text{ J}$."
       ],
       "answer": "D",
-      "solution": "Nhiệt độ tuyệt đối: $T_2 = 23 + 273 = 296\\text{ K}$, $T_1 = 36 + 273 = 309\\text{ K}$.\nHệ số làm lạnh của máy lạnh Carnot lý tưởng cực đại:\n$$\\varepsilon_{\\text{max}} = \\frac{T_2}{T_1 - T_2} = \\frac{296}{309 - 296} = \\frac{296}{13} \\approx 22,77$$\nCông tiêu thụ tối thiểu trong 1 giây của máy lạnh lý tưởng:\n$$A_{\\text{min}} = \\frac{Q_2}{\\varepsilon_{\\text{max}}} = 1000 \\times \\frac{13}{296} \\approx 43,92\\text{ J}$$\nVì máy lạnh thực tế không lý tưởng nên hệ số làm lạnh luôn nhỏ hơn $\\varepsilon_{\\text{max}}$, nghĩa là công thực tế phải lớn hơn công cực tiểu: $A > 43,92\\text{ J}$. Giá trị $20,0\\text{ J}$ nhỏ hơn cả giới hạn lý tưởng nên hoàn toàn không thể xảy ra (vi phạm nguyên lý 2 nhiệt động lực học)."
+      "solution": "Nhiệt độ tuyệt đối: $T_2 = 23 + 273,15 = 296,15\\text{ K}$, $T_1 = 36 + 273,15 = 309,15\\text{ K}$.\nHệ số làm lạnh của máy lạnh Carnot lý tưởng cực đại:\n$$\\varepsilon_{\\text{max}} = \\frac{T_2}{T_1 - T_2} = \\frac{296,15}{13} \\approx 22,78$$\nCông tiêu thụ tối thiểu trong 1 giây của máy lạnh lý tưởng:\n$$A_{\\text{min}} = \\frac{Q_2}{\\varepsilon_{\\text{max}}} = 1000 \\times \\frac{13}{296,15} \\approx 43,90\\text{ J}$$\nVì máy lạnh thực tế không lý tưởng nên hệ số làm lạnh nhỏ hơn $\\varepsilon_{\\text{max}}$, nghĩa là công thực tế phải lớn hơn công cực tiểu: $A > 43,90\\text{ J}$. Các giá trị $43,91\\text{ J}$, $550\\text{ J}$, $1050\\text{ J}$ đều thỏa mãn điều kiện này. Giá trị $20,0\\text{ J}$ nhỏ hơn cả giới hạn lý tưởng nên hoàn toàn không thể xảy ra (vi phạm nguyên lý 2 nhiệt động lực học)."
     },
     {
       "id": "VL1_DE9_Q07",
@@ -162,7 +162,7 @@
     {
       "id": "VL1_DE9_Q13",
       "type": "trac_nghiem",
-      "question": "Quá trình giãn nở nào sau đây làm thay đổi nhiệt độ khối khí:",
+      "question": "Quá trình nhiệt động nào sau đây làm thay đổi nhiệt độ khối khí:",
       "options": [
         "A. Chỉ có đẳng áp.",
         "B. Đoạn nhiệt, đẳng áp, đẳng tích.",
@@ -170,7 +170,7 @@
         "D. Đẳng nhiệt và đoạn nhiệt."
       ],
       "answer": "B",
-      "solution": "Trong quá trình đẳng nhiệt, nhiệt độ được giữ không đổi ($T = \\text{const}$). Trong các quá trình đẳng áp (giãn nở thì nhiệt độ tăng) và đoạn nhiệt (giãn nở thì nhiệt độ giảm), nhiệt độ của khối khí đều bị thay đổi. Phương án B tập hợp các quá trình làm thay đổi nhiệt độ của chất khí."
+      "solution": "Trong quá trình đẳng nhiệt, nhiệt độ được giữ không đổi ($T = \\text{const}$). Trong các quá trình đẳng áp (giãn nở thì nhiệt độ tăng) và đoạn nhiệt (giãn nở thì nhiệt độ giảm), nhiệt độ của khối khí đều bị thay đổi. Trong quá trình đẳng tích, $\\frac{p}{T} = \\text{const}$ nên khi áp suất thay đổi thì nhiệt độ cũng thay đổi. Phương án B tập hợp các quá trình làm thay đổi nhiệt độ của chất khí."
     },
     {
       "id": "VL1_DE9_Q14",
@@ -266,7 +266,8 @@
     {
       "id": "VL1_DE9_Q21",
       "type": "trac_nghiem",
-      "question": "Cho dây dẫn đồng chất, tiết diện đều, chiều dài vô cùng, uốn thành mạch điện gồm hai dây dẫn thẳng bán vô hạn song song và một vòng tròn bán kính $R$ nằm giữa như hình vẽ. Cho dòng điện $I$ đi qua mạch điện. Độ lớn vectơ cường độ từ trường tại tâm $O$ là:",
+      "question": "Cho dây dẫn đồng chất, tiết diện đều, chiều dài vô cùng, uốn thành mạch điện gồm hai dây dẫn thẳng bán vô hạn song song và một vòng tròn tâm $O$ bán kính $R$ như hình vẽ. Dây thứ nhất nằm ngang, đi từ vô cùng bên trái tới tiếp xúc với vòng tròn tại điểm cao nhất $A$; dây thứ hai song song với dây thứ nhất, cũng kéo dài về phía bên trái ra vô cùng, tiếp xúc với vòng tròn tại điểm thấp nhất $B$ ($AB$ là đường kính). Dòng điện $I$ đi vào theo dây thứ nhất, tới $A$ thì chia theo hai nửa vòng tròn, gặp nhau tại $B$ rồi đi ra theo dây thứ hai. Độ lớn vectơ cường độ từ trường tại tâm $O$ là:",
+      "svg": "<svg viewBox='0 0 280 180' xmlns='http://www.w3.org/2000/svg' style='max-width:280px;background:#FAF7F0;border-radius:8px'><line x1='15' y1='40' x2='190' y2='40' stroke='#1E3528' stroke-width='2.2'/><line x1='190' y1='140' x2='15' y2='140' stroke='#1E3528' stroke-width='2.2'/><circle cx='190' cy='90' r='50' fill='none' stroke='#1E3528' stroke-width='2.2'/><polygon points='96,40 86,35 86,45' fill='#A61C1C'/><polygon points='84,140 94,135 94,145' fill='#A61C1C'/><polygon points='240,97 235,87 245,87' fill='#A61C1C'/><polygon points='140,97 135,87 145,87' fill='#A61C1C'/><line x1='190' y1='90' x2='225.4' y2='54.6' stroke='#4A5D23' stroke-width='1.3' stroke-dasharray='4 3'/><circle cx='190' cy='90' r='3' fill='#1E3528'/><circle cx='190' cy='40' r='2.5' fill='#1E3528'/><circle cx='190' cy='140' r='2.5' fill='#1E3528'/><g font-family='Be Vietnam Pro' font-size='13' fill='#1E3528'><text x='180' y='105'>O</text><text x='211' y='80' fill='#4A5D23' font-style='italic'>R</text><text x='186' y='32'>A</text><text x='186' y='160'>B</text><text x='86' y='30' fill='#A61C1C' font-style='italic'>I</text><text x='86' y='162' fill='#A61C1C' font-style='italic'>I</text><text x='248' y='95' fill='#A61C1C' font-style='italic'>I/2</text><text x='108' y='95' fill='#A61C1C' font-style='italic'>I/2</text><text x='8' y='30'>∞</text><text x='8' y='160'>∞</text></g></svg>",
       "options": [
         "A. $\\frac{I}{2R}$",
         "B. $\\frac{I}{2\\pi R}$",
@@ -274,7 +275,7 @@
         "D. $\\frac{I}{2R} \\left(\\frac{1}{\\pi} + 1\\right)$"
       ],
       "answer": "B",
-      "solution": "Dòng điện $I$ khi tới vòng tròn chia đều thành hai nhánh đối xứng mỗi nhánh $\\frac{I}{2}$ chạy qua hai nửa đường tròn theo hai chiều ngược nhau tạo từ trường tại tâm $O$ triệt tiêu lẫn nhau ($H_{\\text{vòng}} = 0$). Hai dây dẫn thẳng bán vô hạn song song (cách tâm khoảng $R$) cùng gây ra tại $O$ từ trường cùng chiều hướng vào mặt phẳng: mỗi dây đóng góp $H_1 = \\frac{I}{4\\pi R}$. Do đó tổng cường độ từ trường tại tâm là $H = 2 \\times \\frac{I}{4\\pi R} = \\frac{I}{2\\pi R}$."
+      "solution": "- Vòng tròn: hai nửa vòng tròn từ $A$ đến $B$ có cùng chiều dài nên cùng điện trở, dòng điện chia đều mỗi nhánh $\\frac{I}{2}$. Hai nhánh chạy theo hai chiều quay ngược nhau quanh $O$ nên từ trường tại $O$ triệt tiêu: $H_{\\text{vòng}} = \\frac{I/2}{4R} - \\frac{I/2}{4R} = 0$.\n- Mỗi dây bán vô hạn cách $O$ khoảng $R$ và có đầu mút ($A$ hoặc $B$) đúng tại chân đường vuông góc hạ từ $O$, nên:\n$$H_1 = H_2 = \\frac{I}{4\\pi R}(\\cos 0^\\circ - \\cos 90^\\circ) = \\frac{I}{4\\pi R}$$\n- Chiều: dây trên có dòng chạy sang phải, $O$ nằm phía dưới nên $\\vec{H}_1$ hướng vào mặt phẳng hình vẽ; dây dưới có dòng chạy sang trái, $O$ nằm phía trên nên $\\vec{H}_2$ cũng hướng vào mặt phẳng hình vẽ.\nDo đó: $H = H_1 + H_2 = 2 \\times \\frac{I}{4\\pi R} = \\frac{I}{2\\pi R}$."
     },
     {
       "id": "VL1_DE9_Q22",
@@ -409,15 +410,15 @@
     {
       "id": "VL1_DE9_Q32",
       "type": "trac_nghiem",
-      "question": "Một thanh dẫn điện chiều dài $L$ chuyển động với vận tốc $v$ không đổi vuông góc với một dòng điện thẳng dài vô hạn có cường độ $I$. Khoảng cách từ đầu gần nhất của thanh đến dòng điện là $d$. Suất điện động cảm ứng xuất hiện trên thanh là:",
+      "question": "Một thanh dẫn điện chiều dài $L$ đặt vuông góc với một dòng điện thẳng dài vô hạn có cường độ $I$ (thanh và dòng điện cùng nằm trong một mặt phẳng), đầu gần nhất của thanh cách dòng điện một khoảng $d$. Thanh chuyển động tịnh tiến với vận tốc $\\vec{v}$ không đổi, song song và cùng chiều với dòng điện $I$. Độ lớn suất điện động cảm ứng xuất hiện trên thanh là:",
       "options": [
-        "A. $\\mathcal{E} = +\\frac{\\mu_0 I v}{2\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$",
-        "B. $\\mathcal{E} = -\\frac{\\mu_0 I v}{4\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$",
-        "C. $\\mathcal{E} = -\\frac{\\mu_0 I v}{2\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$",
-        "D. $\\mathcal{E} = +\\frac{\\mu_0 I v}{4\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$"
+        "A. $\\mathcal{E} = \\frac{\\mu_0 I v}{2\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$",
+        "B. $\\mathcal{E} = \\frac{\\mu_0 I v}{4\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$",
+        "C. $\\mathcal{E} = \\frac{\\mu_0 I v L}{2\\pi d}$",
+        "D. $\\mathcal{E} = \\frac{\\mu_0 I v}{2\\pi} \\ln\\left(1 + \\frac{d}{L}\\right)$"
       ],
       "answer": "A",
-      "solution": "Từ trường do dòng điện thẳng dài vô hạn gây ra tại vị trí cách dây khoảng $x$ là $B(x) = \\frac{\\mu_0 I}{2\\pi x}$.\nSuất điện động chuyển động cảm ứng trên thanh dẫn:\n$$\\mathcal{E} = \\int_d^{d+L} v B(x) dx = \\frac{\\mu_0 I v}{2\\pi} \\int_d^{d+L} \\frac{dx}{x} = \\frac{\\mu_0 I v}{2\\pi} \\ln\\left(\\frac{d+L}{d}\\right) = \\frac{\\mu_0 I v}{2\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$$"
+      "solution": "Từ trường do dòng điện thẳng dài vô hạn gây ra tại vị trí cách dây khoảng $x$ là $B(x) = \\frac{\\mu_0 I}{2\\pi x}$, có phương vuông góc với mặt phẳng chứa thanh và dòng điện.\nVì $\\vec{v}$ song song với dòng điện (vuông góc với thanh) và $\\vec{B}$ vuông góc với mặt phẳng nên $\\vec{v} \\times \\vec{B}$ hướng dọc theo thanh, có độ lớn $vB(x)$. Suất điện động cảm ứng trên đoạn $dx$ là $d\\mathcal{E} = vB(x)\\,dx$.\nĐộ lớn suất điện động trên cả thanh:\n$$\\mathcal{E} = \\int_d^{d+L} v B(x)\\, dx = \\frac{\\mu_0 I v}{2\\pi} \\int_d^{d+L} \\frac{dx}{x} = \\frac{\\mu_0 I v}{2\\pi} \\ln\\left(\\frac{d+L}{d}\\right) = \\frac{\\mu_0 I v}{2\\pi} \\ln\\left(1 + \\frac{L}{d}\\right)$$\nBiểu thức C chỉ đúng gần đúng khi $L \\ll d$ (từ trường coi như đều trên thanh), nên không phải đáp án chính xác. Chọn A."
     },
     {
       "id": "VL1_DE9_Q33",
@@ -435,7 +436,8 @@
     {
       "id": "VL1_DE9_Q34",
       "type": "trac_nghiem",
-      "question": "Đặt dòng điện $I = 5\\text{ A}$, chiều dài $L = 15\\text{ cm}$ vuông góc và cách dòng điện thẳng dài vô hạn $I_0 = 2\\text{ A}$ một đoạn $a = 3\\text{ cm}$ như hình vẽ. Lực từ do $I_0$ tác dụng lên đoạn dòng điện $I$ có độ lớn và chiều là:",
+      "question": "Đặt đoạn dòng điện $I = 5\\text{ A}$, chiều dài $L = 15\\text{ cm}$ vuông góc với dòng điện thẳng dài vô hạn $I_0 = 2\\text{ A}$, đầu gần của đoạn dây cách dòng $I_0$ một đoạn $a = 3\\text{ cm}$ như hình vẽ (hai dòng điện cùng nằm trong mặt phẳng hình vẽ). Dòng $I_0$ hướng lên trên, dòng $I$ trong đoạn dây chạy theo chiều ra xa dòng $I_0$. Lực từ do $I_0$ tác dụng lên đoạn dòng điện $I$ có độ lớn và chiều là:",
+      "svg": "<svg viewBox='0 0 280 170' xmlns='http://www.w3.org/2000/svg' style='max-width:280px;background:#FAF7F0;border-radius:8px'><line x1='40' y1='155' x2='40' y2='12' stroke='#1E3528' stroke-width='2.5'/><polygon points='40,40 34,52 46,52' fill='#1E3528'/><line x1='80' y1='85' x2='230' y2='85' stroke='#A61C1C' stroke-width='3'/><polygon points='162,85 150,79 150,91' fill='#A61C1C'/><line x1='80' y1='85' x2='80' y2='130' stroke='#4A5D23' stroke-width='1' stroke-dasharray='4 3'/><line x1='230' y1='85' x2='230' y2='130' stroke='#4A5D23' stroke-width='1' stroke-dasharray='4 3'/><line x1='40' y1='125' x2='80' y2='125' stroke='#4A5D23' stroke-width='1.2'/><line x1='80' y1='125' x2='230' y2='125' stroke='#4A5D23' stroke-width='1.2'/><line x1='40' y1='120' x2='40' y2='130' stroke='#4A5D23' stroke-width='1.2'/><line x1='80' y1='120' x2='80' y2='130' stroke='#4A5D23' stroke-width='1.2'/><line x1='230' y1='120' x2='230' y2='130' stroke='#4A5D23' stroke-width='1.2'/><g font-family='Be Vietnam Pro' font-size='14' fill='#1E3528'><text x='50' y='30' font-style='italic'>I<tspan font-size='10' dy='4'>0</tspan></text><text x='150' y='72' fill='#A61C1C' font-style='italic'>I</text><text x='56' y='145' fill='#4A5D23' font-style='italic'>a</text><text x='150' y='145' fill='#4A5D23' font-style='italic'>L</text></g></svg>",
       "options": [
         "A. $3,2 \\cdot 10^{-6}\\text{ N}$, hướng cùng chiều dòng điện $I_0$.",
         "B. $3,6 \\cdot 10^{-6}\\text{ N}$, hướng ngược chiều dòng điện $I_0$.",

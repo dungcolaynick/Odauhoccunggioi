@@ -14,7 +14,7 @@
         "D. $0\\text{ N}$."
       ],
       "answer": "D",
-      "solution": "Độ lớn lực từ tác dụng lên đoạn dây dẫn dài $l$ mang dòng điện $I$ đặt trong từ trường đều $B$ là:\\n$$F = I B l \\sin\\alpha$$\\nDo dây dẫn đặt song song với các đường cảm ứng từ nên góc hợp bởi dòng điện và vectơ cảm ứng từ là $\\alpha = 0^\\circ$ hoặc $\\alpha = 180^\\circ \\Rightarrow \\sin\\alpha = 0$.\\nSuy ra lực từ tác dụng lên mỗi mét chiều dài dây dẫn là:\\n$$\\frac{F}{l} = I B \\sin\\alpha = 10 \\times 0,1 \\times 0 = 0\\text{ N}$$\\n(Lưu ý: Bản PDF/OCR gốc bị lỗi in trùng \"$0,1\\text{ N}$\" ở cả đáp án A và D; giá trị chuẩn vật lý tương ứng với đáp án D là $0\\text{ N}$.)"
+      "solution": "Độ lớn lực từ tác dụng lên đoạn dây dẫn dài $l$ mang dòng điện $I$ đặt trong từ trường đều $B$ là:\n$$F = I B l \\sin\\alpha$$\nDo dây dẫn đặt song song với các đường cảm ứng từ nên góc hợp bởi dòng điện và vectơ cảm ứng từ là $\\alpha = 0^\\circ$ hoặc $\\alpha = 180^\\circ \\Rightarrow \\sin\\alpha = 0$.\nSuy ra lực từ tác dụng lên mỗi mét chiều dài dây dẫn là:\n$$\\frac{F}{l} = I B \\sin\\alpha = 10 \\times 0,1 \\times 0 = 0\\text{ N}$$\n(Lưu ý: Bản PDF/OCR gốc bị lỗi in trùng \"$0,1\\text{ N}$\" ở cả đáp án A và D; giá trị chuẩn vật lý tương ứng với đáp án D là $0\\text{ N}$.)"
     },
     {
       "id": "VL1_DE6_Q02",
@@ -27,7 +27,7 @@
         "D. $13500$."
       ],
       "answer": "A",
-      "solution": "Khoảng cách từ mỗi điện tích đến trung điểm là $r = \\frac{4}{2} = 2\\text{ m}$.\\nTại trung điểm của hai điện tích trái dấu, vectơ cường độ điện trường $\\vec{E}_1$ (hướng ra xa $q_1 > 0$) và $\\vec{E}_2$ (hướng về phía $q_2 < 0$) cùng phương, cùng chiều nên:\\n$$E = E_1 + E_2 = k\\frac{|q_1| + |q_2|}{r^2}$$\\nThay số với $k = 9 \\cdot 10^{9}\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$:\\n$$E = 9 \\cdot 10^{9} \\cdot \\frac{8 \\cdot 10^{-9} + 2 \\cdot 10^{-9}}{2^2} = 9 \\cdot 10^{9} \\cdot \\frac{10 \\cdot 10^{-9}}{4} = 22,5\\text{ N/C}$$"
+      "solution": "Khoảng cách từ mỗi điện tích đến trung điểm là $r = \\frac{4}{2} = 2\\text{ m}$.\nTại trung điểm của hai điện tích trái dấu, vectơ cường độ điện trường $\\vec{E}_1$ (hướng ra xa $q_1 > 0$) và $\\vec{E}_2$ (hướng về phía $q_2 < 0$) cùng phương, cùng chiều nên:\n$$E = E_1 + E_2 = k\\frac{|q_1| + |q_2|}{r^2}$$\nThay số với $k = 9 \\cdot 10^{9}\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$:\n$$E = 9 \\cdot 10^{9} \\cdot \\frac{8 \\cdot 10^{-9} + 2 \\cdot 10^{-9}}{2^2} = 9 \\cdot 10^{9} \\cdot \\frac{10 \\cdot 10^{-9}}{4} = 22,5\\text{ N/C}$$"
     },
     {
       "id": "VL1_DE6_Q03",
@@ -40,7 +40,7 @@
         "D. $1515^\\circ\\text{C}$."
       ],
       "answer": "C",
-      "solution": "Đổi nhiệt độ nguồn lạnh sang Kelvin: $T_2 = 30 + 273 = 303\\text{ K}$.\\nHiệu suất chu trình Carnot:\\n$$H = 1 - \\frac{T_2}{T_1} \\Rightarrow 0,8 = 1 - \\frac{303}{T_1} \\Rightarrow \\frac{303}{T_1} = 0,2 \\Rightarrow T_1 = 1515\\text{ K}$$\\nĐổi sang độ Celsius:\\n$$t_1 = T_1 - 273 = 1515 - 273 = 1242^\\circ\\text{C}$$"
+      "solution": "Đổi nhiệt độ nguồn lạnh sang Kelvin: $T_2 = 30 + 273 = 303\\text{ K}$.\nHiệu suất chu trình Carnot:\n$$H = 1 - \\frac{T_2}{T_1} \\Rightarrow 0,8 = 1 - \\frac{303}{T_1} \\Rightarrow \\frac{303}{T_1} = 0,2 \\Rightarrow T_1 = 1515\\text{ K}$$\nĐổi sang độ Celsius:\n$$t_1 = T_1 - 273 = 1515 - 273 = 1242^\\circ\\text{C}$$"
     },
     {
       "id": "VL1_DE6_Q04",
@@ -53,7 +53,7 @@
         "D. $0$."
       ],
       "answer": "A",
-      "solution": "Vật dẫn kim loại ở trạng thái cân bằng tĩnh điện là một khối đẳng thế (cường độ điện trường bên trong vật dẫn bằng $0$). Do đó, điện thế tại mọi điểm bên trong quả cầu, bao gồm cả tâm quả cầu, đều bằng điện thế trên bề mặt quả cầu:\\n$$V_{\\text{tâm}} = V_{\\text{mặt}} = 400\\text{ V}$$"
+      "solution": "Vật dẫn kim loại ở trạng thái cân bằng tĩnh điện là một khối đẳng thế (cường độ điện trường bên trong vật dẫn bằng $0$). Do đó, điện thế tại mọi điểm bên trong quả cầu, bao gồm cả tâm quả cầu, đều bằng điện thế trên bề mặt quả cầu:\n$$V_{\\text{tâm}} = V_{\\text{mặt}} = 400\\text{ V}$$"
     },
     {
       "id": "VL1_DE6_Q05",
@@ -66,20 +66,20 @@
         "D. $10\\text{ Wb}$."
       ],
       "answer": "B",
-      "solution": "Từ thông tự cảm gởi qua ống dây được tính theo công thức:\\n$$\\Phi_m = L \\cdot I = 0,2 \\times 2 = 0,4\\text{ Wb}$$"
+      "solution": "Từ thông tự cảm gởi qua ống dây được tính theo công thức:\n$$\\Phi_m = L \\cdot I = 0,2 \\times 2 = 0,4\\text{ Wb}$$"
     },
     {
       "id": "VL1_DE6_Q06",
       "type": "trac_nghiem",
-      "question": "Nồi áp suất có van là $1$ lỗ tròn có diện tích $1\\text{ cm}^2$ luôn được áp chặt bởi $1$ lò xo có độ cứng $1300\\text{ N/m}$ và luôn bị nén $1\\text{ cm}$. Ban đầu ở áp suất khí quyển $10^5\\text{ N/m}^2$ và nhiệt độ $27^\\circ\\text{C}$. Hỏi để van mở ra thì phải đun đến nhiệt độ bằng bao nhiêu?",
+      "question": "Nồi áp suất có van là $1$ lỗ tròn có diện tích $1\\text{ cm}^2$ luôn được áp chặt bởi $1$ lò xo có độ cứng $1300\\text{ N/m}$ và luôn bị nén $1\\text{ cm}$. Ban đầu khí trong nồi ở áp suất khí quyển $p_0 = 10^5\\text{ N/m}^2$ và nhiệt độ $27^\\circ\\text{C}$. Bên ngoài van là khí quyển có áp suất $p_0$ không đổi; bỏ qua trọng lượng van và sự thay đổi thể tích của nồi. Hỏi để van mở ra thì phải đun khí trong nồi đến nhiệt độ bằng bao nhiêu?",
       "options": [
         "A. $87^\\circ\\text{C}$.",
-        "B. $17^\\circ\\text{C}$.",
-        "C. $117^\\circ\\text{C}$.",
+        "B. $117^\\circ\\text{C}$.",
+        "C. $417^\\circ\\text{C}$.",
         "D. $390^\\circ\\text{C}$."
       ],
       "answer": "C",
-      "solution": "Đổi đơn vị: $S = 1\\text{ cm}^2 = 10^{-4}\\text{ m}^2$, $\\Delta l = 1\\text{ cm} = 0,01\\text{ m}$, $T_1 = 27 + 273 = 300\\text{ K}$.\\nLực đàn hồi của lò xo ép lên van: $F_{\\text{đh}} = k \\Delta l = 1300 \\times 0,01 = 13\\text{ N}$.\\nÁp suất do lò xo gây ra lên tiết diện van:\\n$$p_{\\text{lx}} = \\frac{F_{\\text{đh}}}{S} = \\frac{13}{10^{-4}} = 1,3 \\cdot 10^5\\text{ N/m}^2$$\\nTheo đáp án ngân hàng đề (tính theo điều kiện $p_2 = p_{\\text{lx}} = 1,3 \\cdot 10^5\\text{ N/m}^2$ cho quá trình đẳng tích):\\n$$\\frac{p_1}{T_1} = \\frac{p_2}{T_2} \\Rightarrow T_2 = T_1 \\frac{p_2}{p_1} = 300 \\times \\frac{1,3 \\cdot 10^5}{10^5} = 390\\text{ K} \\Rightarrow t_2 = 390 - 273 = 117^\\circ\\text{C}$$\\n(Lưu ý học thuật: Về mặt vật lý chặt chẽ, van chịu thêm áp suất khí quyển bên ngoài nên $p_2 = p_0 + p_{\\text{lx}} = 2,3 \\cdot 10^5\\text{ N/m}^2 \\Rightarrow t_2 = 417^\\circ\\text{C}$; tuy nhiên đề bài gốc bỏ qua $p_0$ tác dụng từ bên ngoài nên đáp án chuẩn của đề là C.)"
+      "solution": "Đổi đơn vị: $S = 1\\text{ cm}^2 = 10^{-4}\\text{ m}^2$, $\\Delta l = 1\\text{ cm} = 0,01\\text{ m}$, $T_1 = 27 + 273 = 300\\text{ K}$, $p_1 = p_0 = 10^5\\text{ N/m}^2$.\nLực đàn hồi của lò xo ép lên van: $F_{\\text{đh}} = k \\Delta l = 1300 \\times 0,01 = 13\\text{ N}$.\nÁp suất do lò xo gây ra trên tiết diện van:\n$$p_{\\text{lx}} = \\frac{F_{\\text{đh}}}{S} = \\frac{13}{10^{-4}} = 1,3 \\cdot 10^5\\text{ N/m}^2$$\nVan bắt đầu mở khi lực do khí trong nồi đẩy van ra cân bằng với lực lò xo cộng lực của khí quyển bên ngoài ép vào:\n$$p_2 S = p_0 S + k\\Delta l \\Rightarrow p_2 = p_0 + p_{\\text{lx}} = 10^5 + 1,3 \\cdot 10^5 = 2,3 \\cdot 10^5\\text{ N/m}^2$$\nKhí trong nồi biến đổi đẳng tích:\n$$\\frac{p_1}{T_1} = \\frac{p_2}{T_2} \\Rightarrow T_2 = T_1 \\frac{p_2}{p_1} = 300 \\times \\frac{2,3 \\cdot 10^5}{10^5} = 690\\text{ K} \\Rightarrow t_2 = 690 - 273 = 417^\\circ\\text{C}$$\nĐáp án C. (Nếu quên áp suất khí quyển bên ngoài, chỉ lấy $p_2 = p_{\\text{lx}}$ sẽ ra sai $117^\\circ\\text{C}$.)"
     },
     {
       "id": "VL1_DE6_Q07",
@@ -92,7 +92,7 @@
         "D. $-6 \\cdot 10^{-7}\\text{ J}$."
       ],
       "answer": "B",
-      "solution": "Thế năng của lưỡng cực điện trong điện trường đều là $U = -\\vec{p} \\cdot \\vec{E} = -pE\\cos\\theta$.\\n- Trạng thái đầu ($\\theta_1 = 90^\\circ$): $U_1 = -pE\\cos 90^\\circ = 0$.\\n- Trạng thái cuối ($\\theta_2 = 0^\\circ$): $U_2 = -pE\\cos 0^\\circ = -pE$.\\nCông do điện trường thực hiện bằng độ giảm thế năng:\\n$$A = U_1 - U_2 = 0 - (-pE) = pE = 2 \\cdot 10^{-9} \\times 300 = 6 \\cdot 10^{-7}\\text{ J}$$"
+      "solution": "Thế năng của lưỡng cực điện trong điện trường đều là $U = -\\vec{p} \\cdot \\vec{E} = -pE\\cos\\theta$.\n- Trạng thái đầu ($\\theta_1 = 90^\\circ$): $U_1 = -pE\\cos 90^\\circ = 0$.\n- Trạng thái cuối ($\\theta_2 = 0^\\circ$): $U_2 = -pE\\cos 0^\\circ = -pE$.\nCông do điện trường thực hiện bằng độ giảm thế năng:\n$$A = U_1 - U_2 = 0 - (-pE) = pE = 2 \\cdot 10^{-9} \\times 300 = 6 \\cdot 10^{-7}\\text{ J}$$"
     },
     {
       "id": "VL1_DE6_Q08",
@@ -105,7 +105,7 @@
         "D. Giảm."
       ],
       "answer": "D",
-      "solution": "Theo nguyên lý I nhiệt động lực học: $\\Delta U = Q + A$ (với $Q$ là nhiệt lượng hệ nhận vào, $A$ là công hệ nhận vào).\\n- Hệ tỏa nhiệt $\\Rightarrow Q < 0$.\\n- Hệ sinh công $\\Rightarrow A < 0$.\\nDo đó $\\Delta U = Q + A < 0$, tức là nội năng của hệ giảm."
+      "solution": "Theo nguyên lý I nhiệt động lực học: $\\Delta U = Q + A$ (với $Q$ là nhiệt lượng hệ nhận vào, $A$ là công hệ nhận vào).\n- Hệ tỏa nhiệt $\\Rightarrow Q < 0$.\n- Hệ sinh công $\\Rightarrow A < 0$.\nDo đó $\\Delta U = Q + A < 0$, tức là nội năng của hệ giảm."
     },
     {
       "id": "VL1_DE6_Q09",
@@ -118,7 +118,7 @@
         "D. có chiều kim đồng hồ, nếu $B$ tăng."
       ],
       "answer": "D",
-      "solution": "Áp dụng định luật Lenz:\\n- Cảm ứng từ ngoài $\\vec{B}$ hướng từ dưới lên trên.\\n- Nếu $B$ tăng, từ thông qua vòng dây tăng nên cảm ứng từ cảm ứng $\\vec{B}_c$ phải ngược chiều $\\vec{B}$, tức là hướng từ trên xuống dưới.\\n- Áp dụng quy tắc nắm tay phải (ngón cái chỉ xuống dưới), nhìn từ trên xuống ta thấy dòng điện cảm ứng có chiều cùng chiều kim đồng hồ."
+      "solution": "Áp dụng định luật Lenz:\n- Cảm ứng từ ngoài $\\vec{B}$ hướng từ dưới lên trên.\n- Nếu $B$ tăng, từ thông qua vòng dây tăng nên cảm ứng từ cảm ứng $\\vec{B}_c$ phải ngược chiều $\\vec{B}$, tức là hướng từ trên xuống dưới.\n- Áp dụng quy tắc nắm tay phải (ngón cái chỉ xuống dưới), nhìn từ trên xuống ta thấy dòng điện cảm ứng có chiều cùng chiều kim đồng hồ."
     },
     {
       "id": "VL1_DE6_Q10",
@@ -180,10 +180,10 @@
         "A. Độ biến thiên entropy từ trạng thái $1$ sang trạng thái $2$ trong hai quá trình đoạn nhiệt và đẳng nhiệt là bằng nhau.",
         "B. Entropy là hàm trạng thái.",
         "C. Mọi quá trình không thuận nghịch trong một hệ đều diễn ra theo chiều tăng entropy.",
-        "D. Entropy của một hệ bằng tổng entropy của từng phân tử trong hệ."
+        "D. Entropy của một hệ bằng tổng entropy của các phần vĩ mô cấu thành hệ."
       ],
       "answer": "C",
-      "solution": "Nguyên lý tăng entropy chỉ đúng cho **hệ cô lập**: \"Mọi quá trình không thuận nghịch trong một hệ cô lập đều diễn ra theo chiều tăng entropy\". Đối với hệ không cô lập (có trao đổi nhiệt với môi trường), entropy của hệ hoàn toàn có thể giảm trong một quá trình không thuận nghịch (miễn là tổng entropy của hệ và môi trường tăng). Do thiếu điều kiện \"hệ cô lập\" nên phát biểu C là sai.\\n(Ghi chú thêm: A và B đúng vì entropy là hàm trạng thái, $\\Delta S = S_2 - S_1$ chỉ phụ thuộc trạng thái đầu và cuối; ở câu D, về mặt cơ học thống kê chặt chẽ tính cộng tính áp dụng cho các hệ con vĩ mô hơn là từng phân tử riêng lẻ, nhưng lỗi kinh điển trong ngân hàng đề Vật lý 1 là thiếu điều kiện hệ cô lập ở câu C.)"
+      "solution": "- A đúng, B đúng: entropy là hàm trạng thái nên $\\Delta S = S_2 - S_1$ chỉ phụ thuộc trạng thái đầu và cuối, không phụ thuộc quá trình (đoạn nhiệt hay đẳng nhiệt) nối hai trạng thái đó.\n- D đúng: entropy có tính cộng tính, entropy của hệ bằng tổng entropy của các phần vĩ mô cấu thành hệ: $S = \\sum S_i$.\n- C sai: nguyên lý tăng entropy chỉ đúng cho **hệ cô lập**: \"Mọi quá trình không thuận nghịch trong một hệ cô lập đều diễn ra theo chiều tăng entropy\". Với hệ không cô lập (có trao đổi nhiệt với môi trường), entropy của hệ vẫn có thể giảm trong một quá trình không thuận nghịch (ví dụ vật nóng tự nguội đi khi tiếp xúc với môi trường lạnh), chỉ có tổng entropy của hệ và môi trường là tăng.\nVậy phát biểu sai là C."
     },
     {
       "id": "VL1_DE6_Q15",
@@ -196,7 +196,7 @@
         "D. $100\\text{ J}$."
       ],
       "answer": "B",
-      "solution": "Đổi nhiệt độ: $T_1 = 57 + 273 = 330\\text{ K}$, $T_2 = 87 + 273 = 360\\text{ K}$.\\nVì quá trình là đẳng áp nên theo định luật Gay-Lussac:\\n$$V_2 = V_1 \\frac{T_2}{T_1} = 4 \\times \\frac{360}{330} = \\frac{48}{11}\\text{ m}^3$$\\nCông mà khối khí thực hiện khi dãn nở đẳng áp:\\n$$A' = p(V_2 - V_1) = 100 \\left(\\frac{48}{11} - 4\\right) = \\frac{400}{11} \\approx 36,4\\text{ J}$$\\nÁp dụng nguyên lý I nhiệt động lực học:\\n$$Q = \\Delta U + A' = 100 + 36,4 = 136,4\\text{ J}$$"
+      "solution": "Đổi nhiệt độ: $T_1 = 57 + 273 = 330\\text{ K}$, $T_2 = 87 + 273 = 360\\text{ K}$.\nVì quá trình là đẳng áp nên theo định luật Gay-Lussac:\n$$V_2 = V_1 \\frac{T_2}{T_1} = 4 \\times \\frac{360}{330} = \\frac{48}{11}\\text{ m}^3$$\nCông mà khối khí thực hiện khi dãn nở đẳng áp:\n$$A' = p(V_2 - V_1) = 100 \\left(\\frac{48}{11} - 4\\right) = \\frac{400}{11} \\approx 36,4\\text{ J}$$\nÁp dụng nguyên lý I nhiệt động lực học:\n$$Q = \\Delta U + A' = 100 + 36,4 = 136,4\\text{ J}$$"
     },
     {
       "id": "VL1_DE6_Q16",
@@ -222,7 +222,7 @@
         "D. tăng $2$ lần."
       ],
       "answer": "D",
-      "solution": "Trong quá trình đẳng nhiệt của $n$ mol khí lý tưởng, độ biến thiên entropy là:\\n$$\\Delta S = n R \\ln\\frac{V_2}{V_1} = n R \\ln\\frac{p_1}{p_2}$$\\nTheo đề bài $\\Delta S = -30\\text{ J/K}$, $n = 5\\text{ mol}$, $R = 8,314\\text{ J/(mol}\\cdot\\text{K)}$:\\n$$-30 = 5 \\times 8,314 \\times \\ln\\frac{p_1}{p_2} \\Rightarrow \\ln\\frac{p_2}{p_1} = \\frac{30}{5 \\times 8,314} \\approx 0,7217$$\\nSuy ra:\\n$$\\frac{p_2}{p_1} = e^{0,7217} \\approx 2,06 \\approx 2$$\\nVậy áp suất khối khí tăng khoảng $2$ lần."
+      "solution": "Trong quá trình đẳng nhiệt của $n$ mol khí lý tưởng, độ biến thiên entropy là:\n$$\\Delta S = n R \\ln\\frac{V_2}{V_1} = n R \\ln\\frac{p_1}{p_2}$$\nTheo đề bài $\\Delta S = -30\\text{ J/K}$, $n = 5\\text{ mol}$, $R = 8,314\\text{ J/(mol}\\cdot\\text{K)}$:\n$$-30 = 5 \\times 8,314 \\times \\ln\\frac{p_1}{p_2} \\Rightarrow \\ln\\frac{p_2}{p_1} = \\frac{30}{5 \\times 8,314} \\approx 0,7217$$\nSuy ra:\n$$\\frac{p_2}{p_1} = e^{0,7217} \\approx 2,06 \\approx 2$$\nVậy áp suất khối khí tăng khoảng $2$ lần."
     },
     {
       "id": "VL1_DE6_Q18",
@@ -240,7 +240,7 @@
     {
       "id": "VL1_DE6_Q19",
       "type": "trac_nghiem",
-      "question": "Hai tấm kim loại phẳng song song mang điện trái dấu đặt cách nhau $2\\text{ cm}$. Cường độ điện trường giữa chúng là $300\\text{ V/m}$. Sát bản mang điện dương ta đặt một hạt mang điện dương có khối lượng $m = 4,5 \\cdot 10^{-6}\\text{ g}$ và điện tích $q = 1,5 \\cdot 10^{-2}\\text{ C}$. Tính vận tốc hạt khi nó đập vào bản âm, bỏ qua tác dụng của trọng lực.",
+      "question": "Hai tấm kim loại phẳng song song mang điện trái dấu đặt cách nhau $2\\text{ cm}$. Cường độ điện trường giữa chúng là $300\\text{ V/m}$. Sát bản mang điện dương ta đặt một hạt mang điện dương có khối lượng $m = 4,5 \\cdot 10^{-6}\\text{ kg}$ và điện tích $q = 1,5 \\cdot 10^{-2}\\text{ C}$. Tính vận tốc hạt khi nó đập vào bản âm, bỏ qua tác dụng của trọng lực.",
       "options": [
         "A. $200\\text{ m/s}$.",
         "B. $2000\\text{ m/s}$.",
@@ -248,7 +248,7 @@
         "D. $20\\text{ m/s}$."
       ],
       "answer": "A",
-      "solution": "Áp dụng định lý động năng cho hạt chuyển động từ bản dương đến bản âm ($v_0 = 0$, $d = 2\\text{ cm} = 0,02\\text{ m}$):\\n$$\\frac{1}{2}mv^2 = qEd \\Rightarrow v = \\sqrt{\\frac{2qEd}{m}}$$\\nLưu ý đề gốc bị nhầm đơn vị khối lượng ($m = 4,5 \\cdot 10^{-6}\\text{ kg}$ bị gõ thành $\\text{g}$). Với $m = 4,5 \\cdot 10^{-6}\\text{ kg}$:\\n$$v = \\sqrt{\\frac{2 \\times 1,5 \\cdot 10^{-2} \\times 300 \\times 0,02}{4,5 \\cdot 10^{-6}}} = \\sqrt{4 \\cdot 10^{4}} = 200\\text{ m/s}$$\\n(Nếu giữ nguyên $m = 4,5 \\cdot 10^{-6}\\text{ g} = 4,5 \\cdot 10^{-9}\\text{ kg}$ thì $v = \\sqrt{4 \\cdot 10^7} \\approx 6324,6\\text{ m/s}$, không trùng đáp án nào; đáp án chuẩn của đề là A.)"
+      "solution": "Áp dụng định lý động năng cho hạt chuyển động từ bản dương đến bản âm ($v_0 = 0$, $d = 2\\text{ cm} = 0,02\\text{ m}$):\n$$\\frac{1}{2}mv^2 = qEd \\Rightarrow v = \\sqrt{\\frac{2qEd}{m}}$$\nVới $m = 4,5 \\cdot 10^{-6}\\text{ kg}$:\n$$v = \\sqrt{\\frac{2 \\times 1,5 \\cdot 10^{-2} \\times 300 \\times 0,02}{4,5 \\cdot 10^{-6}}} = \\sqrt{4 \\cdot 10^{4}} = 200\\text{ m/s}$$\nĐáp án A."
     },
     {
       "id": "VL1_DE6_Q20",
@@ -261,7 +261,7 @@
         "D. $0,75\\text{ atm}$."
       ],
       "answer": "C",
-      "solution": "Áp dụng định luật Boyle–Mariotte cho quá trình đẳng nhiệt ($p_1 V_1 = p_2 V_2$ với $p_2 = p_1 + 0,5$):\\n$$p_1 \\cdot 10 = (p_1 + 0,5) \\cdot 5 \\Rightarrow 10p_1 = 5p_1 + 2,5 \\Rightarrow 5p_1 = 2,5 \\Rightarrow p_1 = 0,5\\text{ atm}$$"
+      "solution": "Áp dụng định luật Boyle–Mariotte cho quá trình đẳng nhiệt ($p_1 V_1 = p_2 V_2$ với $p_2 = p_1 + 0,5$):\n$$p_1 \\cdot 10 = (p_1 + 0,5) \\cdot 5 \\Rightarrow 10p_1 = 5p_1 + 2,5 \\Rightarrow 5p_1 = 2,5 \\Rightarrow p_1 = 0,5\\text{ atm}$$"
     },
     {
       "id": "VL1_DE6_Q21",
@@ -274,7 +274,7 @@
         "D. $Q_1 > Q_2$."
       ],
       "answer": "D",
-      "solution": "Khi nối hai quả cầu dẫn điện (đặt xa nhau) bằng dây dẫn, chúng ở trạng thái cân bằng tĩnh điện với điện thế bằng nhau:\\n$$V_1 = V_2 \\Rightarrow k\\frac{Q_1}{R_1} = k\\frac{Q_2}{R_2} \\Rightarrow \\frac{Q_1}{Q_2} = \\frac{R_1}{R_2}$$\\nVì $R_1 > R_2$ nên xét về độ lớn (hoặc khi hệ tích điện dương), ta có $Q_1 > Q_2$."
+      "solution": "Khi nối hai quả cầu dẫn điện (đặt xa nhau) bằng dây dẫn, chúng ở trạng thái cân bằng tĩnh điện với điện thế bằng nhau:\n$$V_1 = V_2 \\Rightarrow k\\frac{Q_1}{R_1} = k\\frac{Q_2}{R_2} \\Rightarrow \\frac{Q_1}{Q_2} = \\frac{R_1}{R_2}$$\nVì $R_1 > R_2$ nên xét về độ lớn (hoặc khi hệ tích điện dương), ta có $Q_1 > Q_2$."
     },
     {
       "id": "VL1_DE6_Q22",
@@ -287,7 +287,7 @@
         "D. $E_A < E_B < E_C$."
       ],
       "answer": "B",
-      "solution": "Điện trường do một mặt phẳng kim loại vô hạn tích điện đều gây ra là điện trường đều, có độ lớn $E = \\frac{\\sigma}{\\varepsilon_0}$ không phụ thuộc vào khoảng cách từ điểm khảo sát đến tấm kim loại. Do đó:\\n$$E_A = E_B = E_C$$"
+      "solution": "Điện trường do một mặt phẳng kim loại vô hạn tích điện đều gây ra là điện trường đều, có độ lớn $E = \\frac{\\sigma}{\\varepsilon_0}$ không phụ thuộc vào khoảng cách từ điểm khảo sát đến tấm kim loại. Do đó:\n$$E_A = E_B = E_C$$"
     },
     {
       "id": "VL1_DE6_Q23",
@@ -300,7 +300,7 @@
         "D. $6,93 \\cdot 10^{-21}\\text{ N}$."
       ],
       "answer": "C",
-      "solution": "Cảm ứng từ trong không khí/chân không tương ứng với cường độ từ trường $H = 10\\text{ A/m}$ là:\\n$$B = \\mu_0 H = 4\\pi \\cdot 10^{-7} \\times 10 = 4\\pi \\cdot 10^{-6}\\text{ T}$$\\nĐộ lớn lực Lorentz tác dụng lên electron ($|e| = 1,6 \\cdot 10^{-19}\\text{ C}$):\\n$$F = |e| v B \\sin 30^\\circ = 1,6 \\cdot 10^{-19} \\times 4 \\cdot 10^{3} \\times 4\\pi \\cdot 10^{-6} \\times 0,5 \\approx 4,02 \\cdot 10^{-21}\\text{ N} \\approx 4 \\cdot 10^{-21}\\text{ N}$$"
+      "solution": "Cảm ứng từ trong không khí/chân không tương ứng với cường độ từ trường $H = 10\\text{ A/m}$ là:\n$$B = \\mu_0 H = 4\\pi \\cdot 10^{-7} \\times 10 = 4\\pi \\cdot 10^{-6}\\text{ T}$$\nĐộ lớn lực Lorentz tác dụng lên electron ($|e| = 1,6 \\cdot 10^{-19}\\text{ C}$):\n$$F = |e| v B \\sin 30^\\circ = 1,6 \\cdot 10^{-19} \\times 4 \\cdot 10^{3} \\times 4\\pi \\cdot 10^{-6} \\times 0,5 \\approx 4,02 \\cdot 10^{-21}\\text{ N} \\approx 4 \\cdot 10^{-21}\\text{ N}$$"
     },
     {
       "id": "VL1_DE6_Q24",
@@ -339,7 +339,7 @@
         "D. $0,8\\text{ Nm}$."
       ],
       "answer": "D",
-      "solution": "Diện tích khung dây: $S = 0,2 \\times 0,4 = 0,08\\text{ m}^2$.\\nVì mặt phẳng khung dây song song với đường sức từ trường nên pháp tuyến $\\vec{n}$ của khung vuông góc với $\\vec{B}$ ($\\theta = 90^\\circ \\Rightarrow \\sin\\theta = 1$).\\nĐộ lớn mômen lực từ tác dụng lên khung dây gồm $N = 100$ vòng:\\n$$M = N I B S \\sin 90^\\circ = 100 \\times 2 \\times 0,05 \\times 0,08 \\times 1 = 0,8\\text{ N}\\cdot\\text{m}$$"
+      "solution": "Diện tích khung dây: $S = 0,2 \\times 0,4 = 0,08\\text{ m}^2$.\nVì mặt phẳng khung dây song song với đường sức từ trường nên pháp tuyến $\\vec{n}$ của khung vuông góc với $\\vec{B}$ ($\\theta = 90^\\circ \\Rightarrow \\sin\\theta = 1$).\nĐộ lớn mômen lực từ tác dụng lên khung dây gồm $N = 100$ vòng:\n$$M = N I B S \\sin 90^\\circ = 100 \\times 2 \\times 0,05 \\times 0,08 \\times 1 = 0,8\\text{ N}\\cdot\\text{m}$$"
     },
     {
       "id": "VL1_DE6_Q27",
@@ -378,7 +378,7 @@
         "D. $B = 0\\text{ T}$."
       ],
       "answer": "A",
-      "solution": "Áp dụng nguyên lý chồng chất từ trường tại tâm $O$: $\\vec{B}_O = \\vec{B}_1 + \\vec{B}_2 + \\vec{B}_3$.\\n- Hai đoạn dây dẫn thẳng dài có đường kéo dài đi qua tâm $O$ nên không gây ra từ trường tại $O$: $B_1 = B_3 = 0$.\\n- Đoạn cung tròn góc ở tâm $\\alpha = 90^\\circ = \\frac{\\pi}{2}\\text{ rad}$ (tức $\\frac{1}{4}$ vòng tròn) bán kính $R = 5\\text{ cm} = 0,05\\text{ m}$ gây ra cảm ứng từ tại $O$ có độ lớn:\\n$$B_2 = \\frac{\\alpha}{2\\pi} \\cdot \\frac{\\mu_0 I}{2R} = \\frac{1}{4} \\cdot \\frac{4\\pi \\cdot 10^{-7} \\times 10}{2 \\times 0,05} = \\pi \\cdot 10^{-5} \\approx 3,14 \\cdot 10^{-5}\\text{ T}$$",
+      "solution": "Áp dụng nguyên lý chồng chất từ trường tại tâm $O$: $\\vec{B}_O = \\vec{B}_1 + \\vec{B}_2 + \\vec{B}_3$.\n- Hai đoạn dây dẫn thẳng dài có đường kéo dài đi qua tâm $O$ nên không gây ra từ trường tại $O$: $B_1 = B_3 = 0$.\n- Đoạn cung tròn góc ở tâm $\\alpha = 90^\\circ = \\frac{\\pi}{2}\\text{ rad}$ (tức $\\frac{1}{4}$ vòng tròn) bán kính $R = 5\\text{ cm} = 0,05\\text{ m}$ gây ra cảm ứng từ tại $O$ có độ lớn:\n$$B_2 = \\frac{\\alpha}{2\\pi} \\cdot \\frac{\\mu_0 I}{2R} = \\frac{1}{4} \\cdot \\frac{4\\pi \\cdot 10^{-7} \\times 10}{2 \\times 0,05} = \\pi \\cdot 10^{-5} \\approx 3,14 \\cdot 10^{-5}\\text{ T}$$",
       "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 200' width='260' height='200'><defs><marker id='arr29' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#1e293b'/></marker></defs><line x1='30' y1='155' x2='100' y2='155' stroke='#1e293b' stroke-width='2.5' marker-end='url(#arr29)'/><line x1='100' y1='155' x2='110' y2='155' stroke='#1e293b' stroke-width='2.5'/><line x1='110' y1='155' x2='200' y2='155' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='200' y1='155' x2='200' y2='65' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='5,4'/><line x1='200' y1='65' x2='200' y2='25' stroke='#1e293b' stroke-width='2.5' marker-end='url(#arr29)'/><line x1='200' y1='25' x2='200' y2='15' stroke='#1e293b' stroke-width='2.5'/><path d='M 110 155 A 90 90 0 0 1 200 65' fill='none' stroke='#1e293b' stroke-width='2.5'/><path d='M 140 89 L 148 82' fill='none' stroke='#1e293b' stroke-width='2.5' marker-end='url(#arr29)'/><path d='M 184 155 L 184 139 L 200 139' fill='none' stroke='#64748b' stroke-width='1.2'/><circle cx='200' cy='155' r='3.5' fill='#dc2626'/><text x='208' y='168' font-family='serif' font-size='15' font-style='italic' fill='#dc2626'>O</text><text x='150' y='148' font-family='serif' font-size='14' font-style='italic' fill='#334155'>R</text><text x='58' y='145' font-family='serif' font-size='15' font-style='italic' fill='#1e293b'>I</text><text x='210' y='45' font-family='serif' font-size='15' font-style='italic' fill='#1e293b'>I</text></svg>"
     },
     {
@@ -418,7 +418,7 @@
         "D. không có đủ cơ sở để tính."
       ],
       "answer": "A",
-      "solution": "Xét mặt Gauss hình cầu nằm bên trong phần vật dẫn của lớp vỏ cầu. Vì cường độ điện trường bên trong vật dẫn cân bằng tĩnh điện bằng $0$, tổng điện tích bao bọc bởi mặt Gauss phải bằng $0$:\\n$$q + q_{\\text{trong}} = 0 \\Rightarrow q_{\\text{trong}} = -q$$\\nÁp dụng định luật bảo toàn điện tích cho lớp vỏ cầu mang tổng điện tích $Q$:\\n$$q_{\\text{trong}} + q_{\\text{ngoài}} = Q \\Rightarrow q_{\\text{ngoài}} = Q - (-q) = Q + q$$"
+      "solution": "Xét mặt Gauss hình cầu nằm bên trong phần vật dẫn của lớp vỏ cầu. Vì cường độ điện trường bên trong vật dẫn cân bằng tĩnh điện bằng $0$, tổng điện tích bao bọc bởi mặt Gauss phải bằng $0$:\n$$q + q_{\\text{trong}} = 0 \\Rightarrow q_{\\text{trong}} = -q$$\nÁp dụng định luật bảo toàn điện tích cho lớp vỏ cầu mang tổng điện tích $Q$:\n$$q_{\\text{trong}} + q_{\\text{ngoài}} = Q \\Rightarrow q_{\\text{ngoài}} = Q - (-q) = Q + q$$"
     },
     {
       "id": "VL1_DE6_Q33",
@@ -436,15 +436,16 @@
     {
       "id": "VL1_DE6_Q34",
       "type": "trac_nghiem",
-      "question": "[Thiếu đề gốc: Phần nội dung và hình vẽ của Câu 34 trong file PDF là hình ảnh chưa trích xuất được văn bản. Vui lòng chụp lại Câu 34 trang 3 để bổ sung đề, SVG và lời giải chính xác.]",
+      "question": "Hai thanh ray kim loại song song nằm ngang cách nhau $l = 20\\text{ cm}$, đầu bên trái nối với điện trở $R = 1\\,\\Omega$. Thanh kim loại $AB$ ($A$ nằm trên ray trên, $B$ nằm trên ray dưới) đặt vuông góc với hai ray và trượt đều sang phải với vận tốc $v = 2\\text{ m/s}$. Toàn bộ hệ đặt trong từ trường đều $B = 0,5\\text{ T}$, vectơ cảm ứng từ vuông góc với mặt phẳng hai ray và hướng vào trong mặt phẳng hình vẽ (như hình). Bỏ qua điện trở của thanh, của ray và ma sát. Cường độ và chiều của dòng điện cảm ứng $I_C$ chạy trong thanh $AB$ là:",
       "options": [
         "A. $I_C = 0,2\\text{ A}$ từ $B$ đến $A$.",
         "B. $I_C = 0,2\\text{ A}$ từ $A$ đến $B$.",
         "C. $I_C = 20\\text{ A}$ từ $A$ đến $B$.",
         "D. $I_C = 20\\text{ A}$ từ $B$ đến $A$."
       ],
-      "answer": "",
-      "solution": "Chưa thể xác định đáp án vì đề bài và hình vẽ mạch điện/từ trường của Câu 34 trong file PDF gốc ở dạng ảnh nhúng không có lớp văn bản."
+      "answer": "A",
+      "solution": "Đổi đơn vị: $l = 20\\text{ cm} = 0,2\\text{ m}$.\nKhi thanh $AB$ chuyển động cắt các đường sức từ ($\\vec{v} \\perp \\vec{B}$, thanh $\\perp \\vec{v}$), trong thanh xuất hiện suất điện động cảm ứng:\n$$\\mathcal{E}_C = Blv = 0,5 \\times 0,2 \\times 2 = 0,2\\text{ V}$$\nCường độ dòng điện cảm ứng trong mạch kín (thanh, hai ray, điện trở $R$):\n$$I_C = \\frac{\\mathcal{E}_C}{R} = \\frac{0,2}{1} = 0,2\\text{ A}$$\nChiều dòng điện (định luật Lenz): thanh trượt sang phải làm diện tích mạch tăng nên từ thông hướng vào trong hình vẽ tăng. Dòng cảm ứng phải sinh ra từ trường hướng ra ngoài mặt phẳng hình vẽ bên trong mạch, tức dòng chạy ngược chiều kim đồng hồ: trong thanh $AB$ dòng đi từ dưới lên, **từ $B$ đến $A$**.\n(Kiểm tra bằng lực Lorentz: điện tích dương trong thanh chịu lực $\\vec{F} = q\\vec{v} \\times \\vec{B}$, với $\\vec{v}$ hướng sang phải và $\\vec{B}$ hướng vào trong thì $\\vec{F}$ hướng lên, từ $B$ về $A$.)\nVậy $I_C = 0,2\\text{ A}$, chiều từ $B$ đến $A$. Đáp án A. (Nếu quên đổi $l$ sang mét sẽ ra sai $20\\text{ A}$.)",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 210' width='320' height='210'><defs><marker id='arr34' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M 0 1 L 10 5 L 0 9 z' fill='#4A5D23'/></marker></defs><line x1='40' y1='45' x2='295' y2='45' stroke='#1E3528' stroke-width='2.5'/><line x1='40' y1='165' x2='295' y2='165' stroke='#1E3528' stroke-width='2.5'/><line x1='40' y1='45' x2='40' y2='83' stroke='#1E3528' stroke-width='2.5'/><rect x='31' y='83' width='18' height='44' fill='#FAF7F0' stroke='#1E3528' stroke-width='2'/><line x1='40' y1='127' x2='40' y2='165' stroke='#1E3528' stroke-width='2.5'/><text x='12' y='110' font-family='Be Vietnam Pro' font-size='15' font-style='italic' fill='#1E3528'>R</text><g stroke='#1E3528' stroke-width='1.5' fill='none'><circle cx='90' cy='75' r='8'/><path d='M 85 70 L 95 80 M 85 80 L 95 70'/><circle cx='145' cy='75' r='8'/><path d='M 140 70 L 150 80 M 140 80 L 150 70'/><circle cx='255' cy='75' r='8'/><path d='M 250 70 L 260 80 M 250 80 L 260 70'/><circle cx='90' cy='135' r='8'/><path d='M 85 130 L 95 140 M 85 140 L 95 130'/><circle cx='145' cy='135' r='8'/><path d='M 140 130 L 150 140 M 140 140 L 150 130'/><circle cx='255' cy='135' r='8'/><path d='M 250 130 L 260 140 M 250 140 L 260 130'/></g><text x='112' y='112' font-family='Be Vietnam Pro' font-size='15' font-style='italic' font-weight='bold' fill='#1E3528'>B</text><path d='M 111 97 L 123 97 M 120 94 L 123 97 L 120 100' fill='none' stroke='#1E3528' stroke-width='1.3'/><line x1='200' y1='33' x2='200' y2='177' stroke='#A61C1C' stroke-width='4'/><text x='207' y='30' font-family='Be Vietnam Pro' font-size='15' font-weight='bold' fill='#A61C1C'>A</text><text x='207' y='193' font-family='Be Vietnam Pro' font-size='15' font-weight='bold' fill='#A61C1C'>B</text><line x1='204' y1='105' x2='262' y2='105' stroke='#4A5D23' stroke-width='2.5' marker-end='url(#arr34)'/><text x='228' y='98' font-family='Be Vietnam Pro' font-size='15' font-style='italic' fill='#4A5D23'>v</text></svg>"
     },
     {
       "id": "VL1_DE6_Q35",
@@ -462,7 +463,7 @@
     {
       "id": "VL1_DE6_Q36",
       "type": "trac_nghiem",
-      "question": "Người ta thực hiện một công $60\\text{ kJ}$ để nén đẳng nhiệt một lượng khí lí tưởng. Độ biến thiên nội năng và nhiệt lượng do khí tỏa ra là:",
+      "question": "Người ta thực hiện một công $60\\text{ kJ}$ để nén đẳng nhiệt một lượng khí lí tưởng. Độ biến thiên nội năng $\\Delta U$ và nhiệt lượng $Q$ mà khí nhận được (theo quy ước dấu của nguyên lý I) là:",
       "options": [
         "A. $\\Delta U = -60\\text{ kJ}$ và $Q = 0$.",
         "B. $\\Delta U = 0$ và $Q = -60\\text{ kJ}$.",
@@ -470,7 +471,7 @@
         "D. $\\Delta U = 60\\text{ kJ}$ và $Q = 0$."
       ],
       "answer": "B",
-      "solution": "Vì quá trình là đẳng nhiệt của khí lí tưởng ($T = \\text{const}$) nên độ biến thiên nội năng bằng không: $\\Delta U = 0$.\\nKhí nhận công nén từ bên ngoài nên $A = +60\\text{ kJ}$. Áp dụng nguyên lý I nhiệt động lực học:\\n$$\\Delta U = Q + A \\Rightarrow 0 = Q + 60 \\Rightarrow Q = -60\\text{ kJ}$$\\n(Dấu trừ biểu thị khối khí tỏa ra nhiệt lượng $60\\text{ kJ}$.)"
+      "solution": "Vì quá trình là đẳng nhiệt của khí lí tưởng ($T = \\text{const}$) nên độ biến thiên nội năng bằng không: $\\Delta U = 0$.\nTheo quy ước dấu của nguyên lý I ($\\Delta U = Q + A$, với $Q$, $A$ là nhiệt và công mà khí **nhận được**): khí bị nén nên nhận công $A = +60\\text{ kJ}$. Do đó:\n$$\\Delta U = Q + A \\Rightarrow 0 = Q + 60 \\Rightarrow Q = -60\\text{ kJ}$$\n$Q < 0$ nghĩa là thực chất khí tỏa ra môi trường nhiệt lượng $60\\text{ kJ}$. Đáp án B."
     },
     {
       "id": "VL1_DE6_Q37",
@@ -496,7 +497,7 @@
         "D. $P_1 P_2 = D_1 D_2$."
       ],
       "answer": "C",
-      "solution": "Với cùng một khối lượng khí $m$ không đổi, thể tích $V = \\frac{m}{D}$. Trong quá trình đẳng nhiệt, áp dụng định luật Boyle–Mariotte:\\n$$P_1 V_1 = P_2 V_2 \\Rightarrow P_1 \\frac{m}{D_1} = P_2 \\frac{m}{D_2} \\Rightarrow \\frac{P_1}{D_1} = \\frac{P_2}{D_2} \\Rightarrow \\frac{P_1}{P_2} = \\frac{D_1}{D_2}$$"
+      "solution": "Với cùng một khối lượng khí $m$ không đổi, thể tích $V = \\frac{m}{D}$. Trong quá trình đẳng nhiệt, áp dụng định luật Boyle–Mariotte:\n$$P_1 V_1 = P_2 V_2 \\Rightarrow P_1 \\frac{m}{D_1} = P_2 \\frac{m}{D_2} \\Rightarrow \\frac{P_1}{D_1} = \\frac{P_2}{D_2} \\Rightarrow \\frac{P_1}{P_2} = \\frac{D_1}{D_2}$$"
     },
     {
       "id": "VL1_DE6_Q39",
@@ -509,7 +510,7 @@
         "D. $3,2\\text{ A/m}$."
       ],
       "answer": "D",
-      "solution": "Đổi đơn vị: $R = 8\\text{ cm} = 0,08\\text{ m}$, $x = 6\\text{ cm} = 0,06\\text{ m}$.\\nCường độ từ trường tại điểm $M$ nằm trên trục của vòng dây tròn mang dòng điện $I = 1\\text{ A}$:\\n$$H = \\frac{I R^2}{2(R^2 + x^2)^{3/2}} = \\frac{1 \\times (0,08)^2}{2 \\times (0,08^2 + 0,06^2)^{3/2}} = \\frac{0,0064}{2 \\times (0,1)^3} = 3,2\\text{ A/m}$$"
+      "solution": "Đổi đơn vị: $R = 8\\text{ cm} = 0,08\\text{ m}$, $x = 6\\text{ cm} = 0,06\\text{ m}$.\nCường độ từ trường tại điểm $M$ nằm trên trục của vòng dây tròn mang dòng điện $I = 1\\text{ A}$:\n$$H = \\frac{I R^2}{2(R^2 + x^2)^{3/2}} = \\frac{1 \\times (0,08)^2}{2 \\times (0,08^2 + 0,06^2)^{3/2}} = \\frac{0,0064}{2 \\times (0,1)^3} = 3,2\\text{ A/m}$$"
     },
     {
       "id": "VL1_DE6_Q40",
@@ -522,7 +523,7 @@
         "D. $7,8 \\times 10^{-4}\\text{ J}$."
       ],
       "answer": "B",
-      "solution": "Thế năng tương tác tĩnh điện của hệ hai điện tích điểm là $U = k\\frac{q_1 q_2}{r}$.\\n- Khoảng cách ban đầu: $r_1 = \\sqrt{(-5)^2 + 0^2} = 5\\text{ cm}$.\\n- Khoảng cách lúc sau: $r_2 = \\sqrt{0^2 + 5^2} = 5\\text{ cm}$.\\nVì $r_1 = r_2$ nên hai điểm nằm trên cùng một mặt đẳng thế, suy ra độ biến thiên thế năng của hệ:\\n$$\\Delta U = U_2 - U_1 = k q_1 q_2 \\left(\\frac{1}{r_2} - \\frac{1}{r_1}\\right) = 0$$"
+      "solution": "Thế năng tương tác tĩnh điện của hệ hai điện tích điểm là $U = k\\frac{q_1 q_2}{r}$.\n- Khoảng cách ban đầu: $r_1 = \\sqrt{(-5)^2 + 0^2} = 5\\text{ cm}$.\n- Khoảng cách lúc sau: $r_2 = \\sqrt{0^2 + 5^2} = 5\\text{ cm}$.\nVì $r_1 = r_2$ nên hai điểm nằm trên cùng một mặt đẳng thế, suy ra độ biến thiên thế năng của hệ:\n$$\\Delta U = U_2 - U_1 = k q_1 q_2 \\left(\\frac{1}{r_2} - \\frac{1}{r_1}\\right) = 0$$"
     }
   ]
 }

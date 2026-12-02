@@ -19,7 +19,8 @@
     {
       "id": "VL1_DE8_Q02",
       "type": "trac_nghiem",
-      "question": "Cho khung dây điện như hình vẽ, dòng điện trong mạch là 2A, bán kính R = 5cm, góc φ = 30°. Độ lớn và hướng của vectơ cường độ từ trường tại tâm O của khung là:",
+      "question": "Cho khung dây điện như hình vẽ: gồm một cung tròn tâm O, bán kính R = 5 cm, chắn góc ở tâm 300° và một đoạn dây thẳng (dây cung) nối hai đầu cung tròn; mỗi bán kính nối O với đầu dây cung hợp với đường vuông góc hạ từ O xuống dây cung một góc φ = 30°. Dòng điện I = 2 A chạy trong khung theo chiều kim đồng hồ. Độ lớn và hướng của vectơ cường độ từ trường tại tâm O của khung là:",
+      "svg": "<svg viewBox='0 0 240 215' xmlns='http://www.w3.org/2000/svg' style='background:#FAF7F0;border-radius:8px' width='240'><path d='M 85 49.4 A 70 70 0 1 0 155 49.4' fill='none' stroke='#1E3528' stroke-width='2.5'/><line x1='85' y1='49.4' x2='155' y2='49.4' stroke='#1E3528' stroke-width='2.5'/><polygon points='127,49.4 116,44.5 116,54.3' fill='#A61C1C'/><polygon points='113,180 124,175 124,185' fill='#A61C1C'/><line x1='120' y1='110' x2='85' y2='49.4' stroke='#4A5D23' stroke-width='1.2' stroke-dasharray='4 3'/><line x1='120' y1='110' x2='155' y2='49.4' stroke='#4A5D23' stroke-width='1.2' stroke-dasharray='4 3'/><line x1='120' y1='110' x2='120' y2='49.4' stroke='#4A5D23' stroke-width='1.2' stroke-dasharray='4 3'/><path d='M 120 88 A 22 22 0 0 1 131 90.9' fill='none' stroke='#A61C1C' stroke-width='1.3'/><circle cx='120' cy='110' r='3' fill='#1E3528'/><g font-family='Be Vietnam Pro' font-size='13' fill='#1E3528'><text x='108' y='126'>O</text><text x='141' y='86' font-style='italic'>R</text><text x='122' y='82' font-size='12' fill='#A61C1C' font-style='italic'>φ</text><text x='116' y='42' fill='#A61C1C' font-style='italic'>I</text><text x='116' y='202' fill='#A61C1C' font-style='italic'>I</text></g></svg>",
       "options": [
         "A. 10,2 A/m, hướng vào trong mặt phẳng giấy.",
         "B. 20,3 A/m, hướng vào trong mặt phẳng giấy.",
@@ -27,7 +28,7 @@
         "D. 10,2 A/m, hướng ra ngoài mặt phẳng giấy."
       ],
       "answer": "B",
-      "solution": "Khung dây gồm một cung tròn lớn có góc ở tâm 2π - 2φ = 360° - 60° = 300° và một đoạn dây thẳng nối hai đầu mút (cách O khoảng cách d = R cos φ).\nCường độ từ trường do cung tròn lớn gây ra tại tâm O:\n$$H_1 = \\frac{I (2\\pi - 2\\varphi)}{4\\pi R} = \\frac{2 \\cdot (300^\\circ / 360^\\circ)}{2 \\cdot 0,05} = \\frac{2 \\cdot 5/6}{0,1} \\approx 16,67\\text{ A/m}$$\nCường độ từ trường do đoạn dây thẳng gây ra:\n$$H_2 = \\frac{I}{4\\pi d} (\\sin\\varphi - \\sin(-\\varphi)) = \\frac{I \\cdot 2\\sin\\varphi}{4\\pi R\\cos\\varphi} = \\frac{2 \\cdot 2 \\cdot 0,5}{4\\pi \\cdot 0,05 \\cdot \\frac{\\sqrt{3}}{2}} \\approx 3,68\\text{ A/m}$$\nVì dòng điện chạy khép kín cùng chiều quay quanh tâm O nên hai vectơ này cùng hướng vào trong mặt phẳng giấy:\n$$H = H_1 + H_2 = 16,67 + 3,68 = 20,35\\text{ A/m} \\approx 20,3\\text{ A/m}$$\nVậy độ lớn là 20,3 A/m, hướng vào trong mặt phẳng giấy."
+      "solution": "Khung dây gồm một cung tròn lớn có góc ở tâm 2π - 2φ = 360° - 60° = 300° và một đoạn dây thẳng nối hai đầu mút (cách O khoảng cách d = R cos φ).\nCường độ từ trường do cung tròn lớn gây ra tại tâm O:\n$$H_1 = \\frac{I (2\\pi - 2\\varphi)}{4\\pi R} = \\frac{2 \\cdot (300^\\circ / 360^\\circ)}{2 \\cdot 0,05} = \\frac{2 \\cdot 5/6}{0,1} \\approx 16,67\\text{ A/m}$$\nCường độ từ trường do đoạn dây thẳng gây ra:\n$$H_2 = \\frac{I}{4\\pi d} (\\sin\\varphi - \\sin(-\\varphi)) = \\frac{I \\cdot 2\\sin\\varphi}{4\\pi R\\cos\\varphi} = \\frac{2 \\cdot 2 \\cdot 0,5}{4\\pi \\cdot 0,05 \\cdot \\frac{\\sqrt{3}}{2}} \\approx 3,68\\text{ A/m}$$\nVì dòng điện trên cả cung tròn và dây cung đều chạy theo chiều kim đồng hồ quanh tâm O nên theo quy tắc nắm tay phải, hai vectơ này cùng hướng vào trong mặt phẳng giấy:\n$$H = H_1 + H_2 = 16,67 + 3,68 = 20,35\\text{ A/m} \\approx 20,3\\text{ A/m}$$\nVậy độ lớn là 20,3 A/m, hướng vào trong mặt phẳng giấy."
     },
     {
       "id": "VL1_DE8_Q03",
@@ -45,15 +46,15 @@
     {
       "id": "VL1_DE8_Q04",
       "type": "trac_nghiem",
-      "question": "Một cuộn cảm có độ tự cảm L và điện trở R được mắc trong mạch kín. Khi ngắt nguồn điện, dòng điện tự cảm i(t) trong mạch biến thiên theo thời gian theo quy luật nào sau đây:",
+      "question": "Một cuộn cảm có độ tự cảm $L = 0{,}1\\text{ H}$ và điện trở $R = 10\\ \\Omega$ đang có dòng điện ổn định $I_0 = 1\\text{ A}$ chạy qua. Tại thời điểm $t = 0$, ngắt nguồn điện và đồng thời nối tắt hai đầu cuộn cảm. Dòng điện tự cảm $i(t)$ trong cuộn cảm ($i$ tính bằng A, $t$ tính bằng s) biến thiên theo quy luật nào sau đây:",
       "options": [
-        "A. i = e^{-0,01t}.",
-        "B. i = 1 - 5t².",
-        "C. i = 1 - 5t.",
-        "D. i = e^{-100t}."
+        "A. $i = e^{-0{,}01t}$.",
+        "B. $i = 1 - 5t^2$.",
+        "C. $i = 1 - 5t$.",
+        "D. $i = e^{-100t}$."
       ],
       "answer": "D",
-      "solution": "Phương trình vi phân dòng điện trong mạch RL khi ngắt nguồn là:\n$$L \\frac{di}{dt} + R i = 0 \\implies i(t) = I_0 e^{-\\frac{R}{L}t}$$\nVới thông số mạch có hằng số thời gian τ = L/R = 0,01 s, ta có tỉ số R/L = 100 s⁻¹. Do đó dòng điện biến thiên theo quy luật hàm số mũ: i = e^{-100t}."
+      "solution": "Khi ngắt nguồn và nối tắt cuộn cảm, mạch chỉ còn cuộn cảm $L$ và điện trở $R$. Theo định luật Ohm cho mạch kín:\n$$L \\frac{di}{dt} + R i = 0 \\implies i(t) = I_0 e^{-\\frac{R}{L}t}$$\nHằng số thời gian:\n$$\\tau = \\frac{L}{R} = \\frac{0{,}1}{10} = 0{,}01\\text{ s} \\implies \\frac{R}{L} = 100\\text{ s}^{-1}$$\nVới $I_0 = 1\\text{ A}$:\n$$i = e^{-100t}\\ (\\text{A})$$\nChọn D."
     },
     {
       "id": "VL1_DE8_Q05",
@@ -97,15 +98,15 @@
     {
       "id": "VL1_DE8_Q08",
       "type": "trac_nghiem",
-      "question": "Cho một mặt phẳng rộng vô hạn, tích điện đều với mật độ điện mặt σ = 6nC/m², đặt trong không khí. Tìm điện thông do mặt phẳng tích điện gửi qua quả cầu tâm O, bán kính 7cm, biết khoảng cách từ tâm O đến mặt phẳng là 5cm?",
+      "question": "Cho một mặt phẳng rộng vô hạn, tích điện đều với mật độ điện mặt σ = 6nC/m², đặt trong không khí. Tìm thông lượng cảm ứng điện (điện thông) $\\Phi_D$ do mặt phẳng tích điện gửi qua quả cầu tâm O, bán kính 7cm, biết khoảng cách từ tâm O đến mặt phẳng là 5cm?",
       "options": [
-        "A. 5,8.10⁻⁸ Wb.",
-        "B. 5,8.10⁻¹² Wb.",
-        "C. 4,5.10⁻¹¹ Wb.",
-        "D. 4,5.10⁻⁷ Wb."
+        "A. 5,8.10⁻⁸ C.",
+        "B. 5,8.10⁻¹² C.",
+        "C. 4,5.10⁻¹¹ C.",
+        "D. 4,5.10⁻⁷ C."
       ],
       "answer": "C",
-      "solution": "Mặt phẳng cắt quả cầu theo một hình tròn có bán kính:\n$$r = \\sqrt{R^2 - d^2} = \\sqrt{7^2 - 5^2} = \\sqrt{24}\\text{ cm} = \\sqrt{24} \\cdot 10^{-2}\\text{ m}$$\nDiện tích phần mặt phẳng nằm trong quả cầu:\n$$S = \\pi r^2 = \\pi \\cdot 24 \\cdot 10^{-4}\\text{ m}^2$$\nĐiện tích nằm bên trong quả cầu (chính là thông lượng cảm ứng điện D qua mặt cầu):\n$$\\Phi = q_{\\text{in}} = \\sigma S = (6 \\cdot 10^{-9}) \\cdot (\\pi \\cdot 24 \\cdot 10^{-4}) \\approx 4,52 \\cdot 10^{-11}\\text{ C (hoặc Wb)}$$\nDo đó chọn C."
+      "solution": "Mặt phẳng cắt quả cầu theo một hình tròn có bán kính:\n$$r = \\sqrt{R^2 - d^2} = \\sqrt{7^2 - 5^2} = \\sqrt{24}\\text{ cm} = \\sqrt{24} \\cdot 10^{-2}\\text{ m}$$\nDiện tích phần mặt phẳng nằm trong quả cầu:\n$$S = \\pi r^2 = \\pi \\cdot 24 \\cdot 10^{-4}\\text{ m}^2$$\nĐiện tích nằm bên trong quả cầu (theo định lý Ostrogradsky – Gauss, chính là thông lượng cảm ứng điện $\\Phi_D$ qua mặt cầu):\n$$\\Phi_D = q_{\\text{in}} = \\sigma S = (6 \\cdot 10^{-9}) \\cdot (\\pi \\cdot 24 \\cdot 10^{-4}) \\approx 4,52 \\cdot 10^{-11}\\text{ C}$$\nDo đó chọn C."
     },
     {
       "id": "VL1_DE8_Q09",
@@ -182,8 +183,8 @@
         "C. - 2,2.10⁻⁷ C/m².",
         "D. Không thể xác định được vì chưa biết môi trường giữa 2 bản tụ."
       ],
-      "answer": "A",
-      "solution": "Bản tụ có kích thước lớn là mặt cầu ngoài bán kính R₂ = 18 cm = 0,18 m.\nDiện tích bề mặt của bản ngoài:\n$$S_2 = 4\\pi R_2^2 = 4\\pi (0,18)^2 \\approx 0,40715\\text{ m}^2$$\nMật độ điện mặt của bản ngoài:\n$$|\\sigma_2| = \\frac{|Q|}{S_2} = \\frac{9 \\cdot 10^{-8}}{0,40715} \\approx 2,21 \\cdot 10^{-7}\\text{ C/m}^2$$"
+      "answer": "B",
+      "solution": "Bản tụ có kích thước lớn là mặt cầu ngoài bán kính $R_2 = 18\\text{ cm} = 0{,}18\\text{ m}$.\nDiện tích bề mặt của bản ngoài:\n$$S_2 = 4\\pi R_2^2 = 4\\pi (0{,}18)^2 \\approx 0{,}40715\\text{ m}^2$$\nĐề chỉ cho độ lớn điện tích mỗi bản là $|Q| = 9 \\cdot 10^{-8}\\text{ C}$, không cho biết bản ngoài tích điện dương hay âm (hai bản luôn tích điện trái dấu). Do đó mật độ điện mặt của bản ngoài:\n$$\\sigma_2 = \\pm\\frac{|Q|}{4\\pi R_2^2} = \\pm\\frac{9 \\cdot 10^{-8}}{0{,}40715} \\approx \\pm 2{,}21 \\cdot 10^{-7}\\text{ C/m}^2$$\nMật độ điện mặt không phụ thuộc môi trường giữa hai bản nên loại D. Chọn B."
     },
     {
       "id": "VL1_DE8_Q15",
@@ -306,14 +307,15 @@
       "id": "VL1_DE8_Q24",
       "type": "trac_nghiem",
       "question": "Một quả cầu rắn cách điện bán kính R mang điện tích dương được phân bố theo một mật độ điện tích thể tích ρ đặt trong không khí. Biết rằng ρ không phụ thuộc vào góc, và tỉ lệ thuận với khoảng cách tính từ tâm của quả cầu. Đồ thị nào thể hiện mối quan hệ giữa điện trường E với khoảng cách r tính từ tâm quả cầu:",
+      "svg": "<svg viewBox='0 0 320 240' xmlns='http://www.w3.org/2000/svg' style='background:#FAF7F0;border-radius:8px' width='320'><g transform='translate(0,0)'><line x1='20' y1='95' x2='140' y2='95' stroke='#1E3528' stroke-width='1.3'/><polygon points='144,95 136,91.5 136,98.5' fill='#1E3528'/><line x1='20' y1='95' x2='20' y2='12' stroke='#1E3528' stroke-width='1.3'/><polygon points='20,8 16.5,16 23.5,16' fill='#1E3528'/><line x1='70' y1='25' x2='70' y2='95' stroke='#4A5D23' stroke-width='1' stroke-dasharray='3 3'/><polyline points='20,95 70,25 70,25 80,46.4 90,59.3 100,67.7 110,73.4 120,77.5 135,81.8' fill='none' stroke='#A61C1C' stroke-width='2'/><g font-family='Be Vietnam Pro' font-size='11' fill='#1E3528'><text x='6' y='16' font-style='italic'>E</text><text x='136' y='110' font-style='italic'>r</text><text x='10' y='108'>O</text><text x='66' y='108' font-style='italic'>R</text><text x='112' y='24' font-size='14' font-weight='bold' fill='#A61C1C'>A</text></g></g><g transform='translate(160,0)'><line x1='20' y1='95' x2='140' y2='95' stroke='#1E3528' stroke-width='1.3'/><polygon points='144,95 136,91.5 136,98.5' fill='#1E3528'/><line x1='20' y1='95' x2='20' y2='12' stroke='#1E3528' stroke-width='1.3'/><polygon points='20,8 16.5,16 23.5,16' fill='#1E3528'/><line x1='70' y1='25' x2='70' y2='95' stroke='#4A5D23' stroke-width='1' stroke-dasharray='3 3'/><polyline points='20,95 70,95' fill='none' stroke='#A61C1C' stroke-width='2'/><polyline points='70,25 80,46.4 90,59.3 100,67.7 110,73.4 120,77.5 135,81.8' fill='none' stroke='#A61C1C' stroke-width='2'/><g font-family='Be Vietnam Pro' font-size='11' fill='#1E3528'><text x='6' y='16' font-style='italic'>E</text><text x='136' y='110' font-style='italic'>r</text><text x='10' y='108'>O</text><text x='66' y='108' font-style='italic'>R</text><text x='112' y='24' font-size='14' font-weight='bold' fill='#A61C1C'>B</text></g></g><g transform='translate(0,120)'><line x1='20' y1='95' x2='140' y2='95' stroke='#1E3528' stroke-width='1.3'/><polygon points='144,95 136,91.5 136,98.5' fill='#1E3528'/><line x1='20' y1='95' x2='20' y2='12' stroke='#1E3528' stroke-width='1.3'/><polygon points='20,8 16.5,16 23.5,16' fill='#1E3528'/><line x1='70' y1='25' x2='70' y2='95' stroke='#4A5D23' stroke-width='1' stroke-dasharray='3 3'/><polyline points='20,95 25,72.9 30,63.7 40,50.7 50,40.8 60,32.4 70,25 80,46.4 90,59.3 100,67.7 110,73.4 120,77.5 135,81.8' fill='none' stroke='#A61C1C' stroke-width='2'/><g font-family='Be Vietnam Pro' font-size='11' fill='#1E3528'><text x='6' y='16' font-style='italic'>E</text><text x='136' y='110' font-style='italic'>r</text><text x='10' y='108'>O</text><text x='66' y='108' font-style='italic'>R</text><text x='112' y='24' font-size='14' font-weight='bold' fill='#A61C1C'>C</text></g></g><g transform='translate(160,120)'><line x1='20' y1='95' x2='140' y2='95' stroke='#1E3528' stroke-width='1.3'/><polygon points='144,95 136,91.5 136,98.5' fill='#1E3528'/><line x1='20' y1='95' x2='20' y2='12' stroke='#1E3528' stroke-width='1.3'/><polygon points='20,8 16.5,16 23.5,16' fill='#1E3528'/><line x1='70' y1='25' x2='70' y2='95' stroke='#4A5D23' stroke-width='1' stroke-dasharray='3 3'/><polyline points='20,95 30,92.2 40,83.8 50,69.8 60,50.2 70,25 80,46.4 90,59.3 100,67.7 110,73.4 120,77.5 135,81.8' fill='none' stroke='#A61C1C' stroke-width='2'/><g font-family='Be Vietnam Pro' font-size='11' fill='#1E3528'><text x='6' y='16' font-style='italic'>E</text><text x='136' y='110' font-style='italic'>r</text><text x='10' y='108'>O</text><text x='66' y='108' font-style='italic'>R</text><text x='112' y='24' font-size='14' font-weight='bold' fill='#A61C1C'>D</text></g></g></svg>",
       "options": [
         "A. Đồ thị A.",
         "B. Đồ thị B.",
         "C. Đồ thị C.",
-        "D. Đồ thị D (đường parabol uốn cong lên đến r = R sau đó giảm theo hyperbol)."
+        "D. Đồ thị D."
       ],
       "answer": "D",
-      "solution": "Mật độ điện tích tỉ lệ thuận với khoảng cách r: ρ(r) = k r.\n1. Với r ≤ R: Điện tích chứa trong mặt cầu bán kính r là:\n$$q(r) = \\int_0^r (k r') 4\\pi r'^2 dr' = 4\\pi k \\frac{r^4}{4} = \\pi k r^4$$\nTheo định luật Gauss: E · 4π r² = q(r)/ε₀ = (π k r⁴)/ε₀ ⟹ E = (k / 4ε₀) r² ∝ r².\nĐồ thị là một nhánh cong parabol tăng dần uốn cong lên từ gốc tọa độ đến r = R.\n2. Với r > R: Toàn bộ điện tích khối cầu Q đã nằm bên trong mặt Gauss:\n$$E = \\frac{Q}{4\\pi \\varepsilon_0 r^2} \\propto \\frac{1}{r^2}$$\nĐồ thị giảm hyperbol bậc 2. Do đó đồ thị D là hình vẽ chính xác."
+      "solution": "Mật độ điện tích tỉ lệ thuận với khoảng cách r: ρ(r) = k r.\n1. Với r ≤ R: Điện tích chứa trong mặt cầu bán kính r là:\n$$q(r) = \\int_0^r (k r') 4\\pi r'^2 dr' = 4\\pi k \\frac{r^4}{4} = \\pi k r^4$$\nTheo định luật Gauss: E · 4π r² = q(r)/ε₀ = (π k r⁴)/ε₀ ⟹ E = (k / 4ε₀) r² ∝ r².\nĐồ thị là một nhánh parabol đi qua gốc tọa độ, lõm lên (tiếp tuyến tại O nằm ngang), tăng đến giá trị cực đại tại r = R. Điều này loại đồ thị A (E tăng tuyến tính – ứng với quả cầu tích điện đều), B (E = 0 bên trong – ứng với vật dẫn) và C (đường cong lồi, dốc đứng tại O).\n2. Với r > R: Toàn bộ điện tích khối cầu Q đã nằm bên trong mặt Gauss:\n$$E = \\frac{Q}{4\\pi \\varepsilon_0 r^2} \\propto \\frac{1}{r^2}$$\nĐồ thị giảm theo 1/r², liên tục tại r = R. Do đó đồ thị D là hình vẽ chính xác."
     },
     {
       "id": "VL1_DE8_Q25",
@@ -448,15 +450,16 @@
     {
       "id": "VL1_DE8_Q35",
       "type": "trac_nghiem",
-      "question": "Cho một đĩa tròn tích điện đều với tổng điện tích là Q quay đều quanh trục đối xứng với vận tốc góc ω (hình vẽ). Từ trường do đĩa tròn gây ra tại tâm có chiều hướng theo chiều dương trục quay. Chọn phát biểu đúng:",
+      "question": "Cho một đĩa tròn tích điện đều với tổng điện tích là Q quay đều quanh trục đối xứng Oz với vận tốc góc ω (hình vẽ). Từ trường do đĩa tròn gây ra tại tâm có chiều hướng theo chiều dương trục quay. Chiều quay được xét khi nhìn từ phía chiều dương của trục quay xuống đĩa. Chọn phát biểu đúng:",
+      "svg": "<svg viewBox='0 0 280 200' xmlns='http://www.w3.org/2000/svg' style='background:#FAF7F0;border-radius:8px' width='280'><line x1='120' y1='190' x2='120' y2='135' stroke='#1E3528' stroke-width='1.5' stroke-dasharray='5 4'/><ellipse cx='120' cy='125' rx='85' ry='26' fill='#E8E2D0' stroke='#1E3528' stroke-width='2'/><line x1='120' y1='125' x2='120' y2='22' stroke='#1E3528' stroke-width='1.5'/><polygon points='120,12 115,24 125,24' fill='#1E3528'/><line x1='126' y1='125' x2='126' y2='62' stroke='#A61C1C' stroke-width='3'/><polygon points='126,50 120,64 132,64' fill='#A61C1C'/><circle cx='120' cy='125' r='3' fill='#1E3528'/><g font-family='Be Vietnam Pro' font-size='13' fill='#1E3528'><text x='132' y='70' fill='#A61C1C' font-weight='bold' font-style='italic'>B</text><text x='100' y='130'>O</text><text x='128' y='20' font-style='italic'>z</text><text x='140' y='34' font-size='11'>(chiều dương trục quay)</text><text x='190' y='150' font-style='italic'>Q</text></g></svg>",
       "options": [
         "A. Đĩa tròn tích điện Q > 0 và quay theo chiều ngược chiều kim đồng hồ.",
         "B. Điện tích của đĩa tròn có thể dương hoặc âm và quay theo chiều ngược chiều kim đồng hồ.",
         "C. Đĩa tròn tích điện Q > 0 và quay theo chiều kim đồng hồ.",
-        "D. Đĩa tròn tích điện Q < 0 và quay theo chiều kim đồng hồ."
+        "D. Đĩa tròn tích điện Q < 0 và quay theo chiều ngược chiều kim đồng hồ."
       ],
       "answer": "A",
-      "solution": "Theo quy tắc nắm tay phải, để vectơ cảm ứng từ B tại tâm hướng lên trên thì dòng điện tròn tương đương phải chạy ngược chiều kim đồng hồ. Vì điện tích Q > 0, chiều dòng điện chuyển động trùng với chiều chuyển động quay của các điện tích, do đó đĩa tròn phải quay ngược chiều kim đồng hồ."
+      "solution": "Khi đĩa quay, các điện tích chuyển động tròn tạo thành các dòng điện tròn đồng tâm. Theo quy tắc nắm tay phải, để vectơ cảm ứng từ $\\vec{B}$ tại tâm hướng theo chiều dương trục quay (lên trên) thì các dòng điện tròn tương đương phải chạy ngược chiều kim đồng hồ khi nhìn từ trên xuống.\n- Nếu $Q > 0$: chiều dòng điện trùng chiều quay, nên đĩa phải quay ngược chiều kim đồng hồ ⟹ A đúng, C sai.\n- Nếu $Q < 0$: chiều dòng điện ngược chiều quay, nên đĩa phải quay theo chiều kim đồng hồ. Khi đó $Q < 0$ quay ngược chiều kim đồng hồ sẽ cho $\\vec{B}$ hướng xuống ⟹ D sai, và B sai (không thể vừa dương vừa âm với cùng chiều quay).\nChọn A."
     },
     {
       "id": "VL1_DE8_Q36",
@@ -487,7 +490,8 @@
     {
       "id": "VL1_DE8_Q38",
       "type": "trac_nghiem",
-      "question": "Trên hình vẽ là sơ đồ của các dòng điện tròn, đồng trục, có cùng cường độ dòng điện, theo chiều như trên hình. Hãy sắp xếp các sơ đồ theo độ lớn của từ trường tại điểm ở giữa các vòng dây điện và trên trục của các vòng dây điện từ nhỏ đến lớn:",
+      "question": "Trên hình vẽ là sơ đồ của các dòng điện tròn, đồng trục, có cùng bán kính R và cùng cường độ dòng điện I, theo chiều như trên hình: sơ đồ (1) gồm hai vòng cách nhau R, dòng điện cùng chiều; sơ đồ (2) gồm hai vòng cách nhau R, dòng điện ngược chiều; sơ đồ (3) gồm hai vòng cách nhau 2R, dòng điện cùng chiều. Hãy sắp xếp các sơ đồ theo độ lớn của từ trường tại điểm M ở chính giữa hai vòng dây và trên trục của các vòng dây, từ nhỏ đến lớn:",
+      "svg": "<svg viewBox='0 0 390 140' xmlns='http://www.w3.org/2000/svg' style='background:#FAF7F0;border-radius:8px' width='390'><g transform='translate(0,0)' font-family='Be Vietnam Pro' font-size='12' fill='#1E3528'><line x1='8' y1='60' x2='122' y2='60' stroke='#1E3528' stroke-width='1' stroke-dasharray='4 3'/><ellipse cx='50' cy='60' rx='7' ry='30' fill='none' stroke='#1E3528' stroke-width='2'/><polygon points='57,52 52.5,62 61.5,62' fill='#A61C1C'/><ellipse cx='80' cy='60' rx='7' ry='30' fill='none' stroke='#1E3528' stroke-width='2'/><polygon points='87,52 82.5,62 91.5,62' fill='#A61C1C'/><circle cx='65' cy='60' r='2.8' fill='#A61C1C'/><text x='60' y='52' fill='#A61C1C'>M</text><line x1='50' y1='104' x2='80' y2='104' stroke='#4A5D23' stroke-width='1'/><line x1='50' y1='99' x2='50' y2='109' stroke='#4A5D23' stroke-width='1'/><line x1='80' y1='99' x2='80' y2='109' stroke='#4A5D23' stroke-width='1'/><text x='65' y='100' text-anchor='middle' fill='#4A5D23' font-style='italic'>R</text><text x='65' y='130' text-anchor='middle' font-weight='bold'>(1)</text></g><g transform='translate(130,0)' font-family='Be Vietnam Pro' font-size='12' fill='#1E3528'><line x1='8' y1='60' x2='122' y2='60' stroke='#1E3528' stroke-width='1' stroke-dasharray='4 3'/><ellipse cx='50' cy='60' rx='7' ry='30' fill='none' stroke='#1E3528' stroke-width='2'/><polygon points='57,52 52.5,62 61.5,62' fill='#A61C1C'/><ellipse cx='80' cy='60' rx='7' ry='30' fill='none' stroke='#1E3528' stroke-width='2'/><polygon points='87,68 82.5,58 91.5,58' fill='#A61C1C'/><circle cx='65' cy='60' r='2.8' fill='#A61C1C'/><text x='60' y='52' fill='#A61C1C'>M</text><line x1='50' y1='104' x2='80' y2='104' stroke='#4A5D23' stroke-width='1'/><line x1='50' y1='99' x2='50' y2='109' stroke='#4A5D23' stroke-width='1'/><line x1='80' y1='99' x2='80' y2='109' stroke='#4A5D23' stroke-width='1'/><text x='65' y='100' text-anchor='middle' fill='#4A5D23' font-style='italic'>R</text><text x='65' y='130' text-anchor='middle' font-weight='bold'>(2)</text></g><g transform='translate(260,0)' font-family='Be Vietnam Pro' font-size='12' fill='#1E3528'><line x1='8' y1='60' x2='122' y2='60' stroke='#1E3528' stroke-width='1' stroke-dasharray='4 3'/><ellipse cx='35' cy='60' rx='7' ry='30' fill='none' stroke='#1E3528' stroke-width='2'/><polygon points='42,52 37.5,62 46.5,62' fill='#A61C1C'/><ellipse cx='95' cy='60' rx='7' ry='30' fill='none' stroke='#1E3528' stroke-width='2'/><polygon points='102,52 97.5,62 106.5,62' fill='#A61C1C'/><circle cx='65' cy='60' r='2.8' fill='#A61C1C'/><text x='60' y='52' fill='#A61C1C'>M</text><line x1='35' y1='104' x2='95' y2='104' stroke='#4A5D23' stroke-width='1'/><line x1='35' y1='99' x2='35' y2='109' stroke='#4A5D23' stroke-width='1'/><line x1='95' y1='99' x2='95' y2='109' stroke='#4A5D23' stroke-width='1'/><text x='65' y='100' text-anchor='middle' fill='#4A5D23' font-style='italic'>2R</text><text x='65' y='130' text-anchor='middle' font-weight='bold'>(3)</text></g></svg>",
       "options": [
         "A. 2, 3, 1.",
         "B. 1, 2, 3.",
@@ -495,7 +499,7 @@
         "D. 2, 1, 3."
       ],
       "answer": "A",
-      "solution": "- Ở sơ đồ (2), hai dòng điện tròn chạy ngược chiều nhau nên vectơ cảm ứng từ do hai cuộn dây gây ra tại điểm đối xứng ở giữa có độ lớn bằng nhau nhưng ngược chiều, hoàn toàn triệt tiêu nhau: B₂ = 0.\n- Ở sơ đồ (1), hai dòng điện chạy cùng chiều nên vectơ cảm ứng từ tại điểm giữa cùng phương cùng chiều, cộng hưởng tăng cường: B₁ = 2B₀.\n- Do đó từ trường tại điểm giữa nhỏ nhất là sơ đồ (2), tiếp theo là sơ đồ (3) và lớn nhất là sơ đồ (1). Thứ tự từ nhỏ đến lớn là: 2, 3, 1."
+      "solution": "Cảm ứng từ do một vòng dây bán kính $R$ gây ra tại điểm trên trục, cách tâm vòng khoảng $a$:\n$$B(a) = \\frac{\\mu_0 I R^2}{2(R^2 + a^2)^{3/2}}$$\nĐặt $B_0 = \\dfrac{\\mu_0 I}{2R}$ (cảm ứng từ tại tâm một vòng).\n- Sơ đồ (1): $a = \\dfrac{R}{2}$, hai dòng cùng chiều nên hai vectơ cùng chiều:\n$$B_1 = 2 \\cdot \\frac{\\mu_0 I R^2}{2\\left(R^2 + \\frac{R^2}{4}\\right)^{3/2}} = \\frac{2B_0}{(1{,}25)^{3/2}} \\approx 1{,}43\\,B_0$$\n- Sơ đồ (2): $a = \\dfrac{R}{2}$, hai dòng ngược chiều nên hai vectơ cùng độ lớn, ngược chiều, triệt tiêu nhau:\n$$B_2 = 0$$\n- Sơ đồ (3): $a = R$, hai dòng cùng chiều:\n$$B_3 = 2 \\cdot \\frac{\\mu_0 I R^2}{2(2R^2)^{3/2}} = \\frac{2B_0}{2^{3/2}} \\approx 0{,}71\\,B_0$$\nVậy $B_2 < B_3 < B_1$, thứ tự từ nhỏ đến lớn là: 2, 3, 1. Chọn A."
     }
   ]
 }

@@ -60,13 +60,13 @@
       "type": "trac_nghiem",
       "question": "Độ biến thiên entropy trên đoạn giữa hai quá trình đoạn nhiệt trong chu trình Carnot bằng $5\\text{ kcal/K}$. Hiệu số nhiệt độ giữa hai đường đẳng nhiệt là $200^\\circ\\text{C}$. Nhiệt lượng đã chuyển hóa thành công trong chu trình này là:",
       "options": [
-        "A. $2,4 \\cdot 10^6\\text{ cal/K}$.",
-        "B. $4,18 \\cdot 10^6\\text{ cal/K}$.",
-        "C. $10 \\cdot 10^6\\text{ cal/K}$.",
-        "D. $10^6\\text{ cal/K}$."
+        "A. $2,4 \\cdot 10^6\\text{ cal}$.",
+        "B. $4,18 \\cdot 10^6\\text{ cal}$.",
+        "C. $10 \\cdot 10^6\\text{ cal}$.",
+        "D. $10^6\\text{ cal}$."
       ],
       "answer": "D",
-      "solution": "Độ biến thiên entropy trên đường đẳng nhiệt nhận nhiệt ở nhiệt độ cao $T_1$: $\\Delta S = \\frac{Q_1}{T_1} = 5\\text{ kcal/K} = 5 \\cdot 10^3\\text{ cal/K}$.\nHiệu suất chu trình Carnot: $\\eta = \\frac{W}{Q_1} = \\frac{T_1 - T_2}{T_1}$.\nNhiệt lượng chuyển hóa thành công cơ học trong chu trình:\n$$W = Q_1 \\frac{T_1 - T_2}{T_1} = \\Delta S \\cdot (T_1 - T_2) = (5 \\cdot 10^3\\text{ cal/K}) \\times 200\\text{ K} = 10^6\\text{ cal}$$\n(Đơn vị cal/K trong đề là lỗi in ấn, độ lớn công là $10^6\\text{ cal}$)."
+      "solution": "Độ biến thiên entropy trên đường đẳng nhiệt nhận nhiệt ở nhiệt độ cao $T_1$: $\\Delta S = \\frac{Q_1}{T_1} = 5\\text{ kcal/K} = 5 \\cdot 10^3\\text{ cal/K}$.\nHiệu suất chu trình Carnot: $\\eta = \\frac{W}{Q_1} = \\frac{T_1 - T_2}{T_1}$.\nNhiệt lượng chuyển hóa thành công cơ học trong chu trình:\n$$W = Q_1 \\frac{T_1 - T_2}{T_1} = \\Delta S \\cdot (T_1 - T_2) = (5 \\cdot 10^3\\text{ cal/K}) \\times 200\\text{ K} = 10^6\\text{ cal}$$\n(Hiệu nhiệt độ $200^\\circ\\text{C}$ bằng hiệu $200\\text{ K}$.)"
     },
     {
       "id": "VL1_DE5_Q06",
@@ -149,15 +149,16 @@
     {
       "id": "VL1_DE5_Q12",
       "type": "trac_nghiem",
-      "question": "Một động cơ nhiệt hoạt động theo chu trình gồm 2 quá trình đẳng tích và 2 quá trình đoạn nhiệt (chu trình Otto). Tác nhân là khí lý tưởng có hệ số Poisson $\\gamma$. Nhiệt độ ở trạng thái A và B lần lượt là $T_A$ và $T_B$. Hiệu suất của động cơ trên là:",
+      "question": "Một động cơ nhiệt hoạt động theo chu trình gồm 2 quá trình đẳng tích và 2 quá trình đoạn nhiệt (chu trình Otto) như hình vẽ: $A \\to B$ là giãn đoạn nhiệt, $B \\to C$ là đẳng tích (giảm áp), $C \\to D$ là nén đoạn nhiệt, $D \\to A$ là đẳng tích (tăng áp). Tác nhân là khí lý tưởng có hệ số Poisson $\\gamma$. Nhiệt độ ở trạng thái A và B lần lượt là $T_A$ và $T_B$ ($T_A > T_B$). Hiệu suất của động cơ trên là:",
+      "svg": "<svg viewBox='0 0 260 230' xmlns='http://www.w3.org/2000/svg' style='max-width:260px;background:#FAF7F0;border-radius:8px' font-family=\"'Be Vietnam Pro', sans-serif\"><line x1='40' y1='200' x2='245' y2='200' stroke='#1E3528' stroke-width='1.5'/><polygon points='245,200 237,196 237,204' fill='#1E3528'/><line x1='40' y1='200' x2='40' y2='15' stroke='#1E3528' stroke-width='1.5'/><polygon points='40,15 36,23 44,23' fill='#1E3528'/><text x='26' y='22' font-size='14' fill='#1E3528' font-style='italic'>p</text><text x='240' y='218' font-size='14' fill='#1E3528' font-style='italic'>V</text><text x='28' y='214' font-size='12' fill='#1E3528'>O</text><line x1='80' y1='140' x2='80' y2='200' stroke='#1E3528' stroke-width='1' stroke-dasharray='4 3'/><line x1='220' y1='180' x2='220' y2='200' stroke='#1E3528' stroke-width='1' stroke-dasharray='4 3'/><text x='72' y='216' font-size='12' fill='#1E3528'>V₁</text><text x='212' y='216' font-size='12' fill='#1E3528'>V₂</text><path d='M80,35 Q110,105 220,120' fill='none' stroke='#A61C1C' stroke-width='2'/><path d='M220,180 Q115,172 80,140' fill='none' stroke='#4A5D23' stroke-width='2'/><line x1='220' y1='120' x2='220' y2='180' stroke='#1E3528' stroke-width='2'/><line x1='80' y1='140' x2='80' y2='35' stroke='#1E3528' stroke-width='2'/><polygon points='136.1,94.6 125.4,92.8 129.6,86.0' fill='#A61C1C'/><polygon points='127.7,164.6 138.4,163.6 136.2,171.2' fill='#4A5D23'/><polygon points='220,155 216,145 224,145' fill='#1E3528'/><polygon points='80,83 76,93 84,93' fill='#1E3528'/><circle cx='80' cy='35' r='3' fill='#1E3528'/><circle cx='220' cy='120' r='3' fill='#1E3528'/><circle cx='220' cy='180' r='3' fill='#1E3528'/><circle cx='80' cy='140' r='3' fill='#1E3528'/><text x='64' y='36' font-size='14' font-weight='bold' fill='#1E3528'>A</text><text x='228' y='122' font-size='14' font-weight='bold' fill='#1E3528'>B</text><text x='228' y='186' font-size='14' font-weight='bold' fill='#1E3528'>C</text><text x='64' y='146' font-size='14' font-weight='bold' fill='#1E3528'>D</text><text x='140' y='86' font-size='11' fill='#A61C1C'>đoạn nhiệt</text><text x='110' y='188' font-size='11' fill='#4A5D23'>đoạn nhiệt</text></svg>",
       "options": [
         "A. $\\eta = 1 - T_B / T_A$.",
         "B. $\\eta = 1 - T_A / T_B$.",
         "C. $\\eta = 1 - (T_B - T_C) / [\\gamma(T_A - T_D)]$.",
-        "D. $\\eta = (T_B - T_A) / T_B$."
+        "D. $\\eta = T_B / T_A$."
       ],
       "answer": "A",
-      "solution": "Trong chu trình, nhiệt nhận vào ở quá trình đẳng tích $D \\to A$: $Q_1 = \\nu C_V(T_A - T_D)$. Nhiệt tỏa ra ở quá trình đẳng tích $B \\to C$: $Q_2 = \\nu C_V(T_B - T_C)$.\nVì hai quá trình đoạn nhiệt $A \\to B$ và $C \\to D$ có cùng tỷ số giãn thể tích $\\frac{V_B}{V_A} = \\frac{V_C}{V_D}$ nên:\n$$\\frac{T_B}{T_A} = \\frac{T_C}{T_D} = \\left(\\frac{V_A}{V_B}\\right)^{\\gamma - 1} \\implies \\frac{T_B - T_C}{T_A - T_D} = \\frac{T_B}{T_A}$$\nHiệu suất động cơ: $\\eta = 1 - \\frac{Q_2}{Q_1} = 1 - \\frac{T_B - T_C}{T_A - T_D} = 1 - \\frac{T_B}{T_A}$."
+      "solution": "Trong chu trình, nhiệt nhận vào ở quá trình đẳng tích $D \\to A$: $Q_1 = \\nu C_V(T_A - T_D)$. Nhiệt tỏa ra ở quá trình đẳng tích $B \\to C$: $Q_2 = \\nu C_V(T_B - T_C)$.\nVì hai quá trình đoạn nhiệt $A \\to B$ và $C \\to D$ có cùng tỷ số giãn thể tích $\\frac{V_B}{V_A} = \\frac{V_C}{V_D}$ nên:\n$$\\frac{T_B}{T_A} = \\frac{T_C}{T_D} = \\left(\\frac{V_A}{V_B}\\right)^{\\gamma - 1} \\implies \\frac{T_B - T_C}{T_A - T_D} = \\frac{T_B}{T_A}$$\nHiệu suất động cơ: $\\eta = 1 - \\frac{Q_2}{Q_1} = 1 - \\frac{T_B - T_C}{T_A - T_D} = 1 - \\frac{T_B}{T_A}$.\nĐối chiếu: phương án B cho $\\eta < 0$ (vì $T_A > T_B$), phương án D chính là $1 - \\eta = \\frac{Q_2}{Q_1}$, phương án C sai do $C_V$ ở cả tử và mẫu nên không có thừa số $\\gamma$. Vậy chọn A."
     },
     {
       "id": "VL1_DE5_Q13",
@@ -222,7 +223,7 @@
         "D. 2000 m/s."
       ],
       "answer": "C",
-      "solution": "Đổi đơn vị: $d = 0,02\\text{ m}$, $m = 4,5 \\cdot 10^{-9}\\text{ kg}$.\nÁp dụng định lý động năng: $\\Delta W_d = \\frac{1}{2}mv^2 - 0 = A_{lực điện} = qEd$.\n$$v = \\sqrt{\\frac{2qEd}{m}} = \\sqrt{\\frac{2 \\times (1,5 \\cdot 10^{-2}) \\times 3000 \\times 0,02}{4,5 \\cdot 10^{-9}}} = \\sqrt{\\frac{1,8}{4,5 \\cdot 10^{-9}}} = \\sqrt{4 \\cdot 10^8} = 20000\\text{ m/s}$$"
+      "solution": "Đổi đơn vị: $d = 0,02\\text{ m}$, $m = 4,5 \\cdot 10^{-9}\\text{ kg}$.\nÁp dụng định lý động năng: $\\Delta W_d = \\frac{1}{2}mv^2 - 0 = A_{\\text{lực điện}} = qEd$.\n$$v = \\sqrt{\\frac{2qEd}{m}} = \\sqrt{\\frac{2 \\times (1,5 \\cdot 10^{-2}) \\times 3000 \\times 0,02}{4,5 \\cdot 10^{-9}}} = \\sqrt{\\frac{1,8}{4,5 \\cdot 10^{-9}}} = \\sqrt{4 \\cdot 10^8} = 20000\\text{ m/s}$$"
     },
     {
       "id": "VL1_DE5_Q18",
@@ -435,7 +436,8 @@
     {
       "id": "VL1_DE5_Q34",
       "type": "trac_nghiem",
-      "question": "Cho dây điện uốn thành hình nửa vòng tròn bán kính $R = 50\\text{ mm}$ nối với hai dây thẳng dài vô hạn song song như hình vẽ. Dòng điện qua dây là $I = 8\\text{ A}$. Độ lớn của vectơ cảm ứng từ tại tâm O là:",
+      "question": "Cho dây điện uốn thành hình nửa vòng tròn bán kính $R = 50\\text{ mm}$ nối với hai dây thẳng dài vô hạn song song như hình vẽ (phối cảnh). Hai dây thẳng nằm trong cùng một mặt phẳng và vuông góc với đường kính nối hai đầu nửa vòng tròn; mặt phẳng chứa nửa vòng tròn vuông góc với mặt phẳng chứa hai dây thẳng. Dòng điện $I = 8\\text{ A}$ đi vào theo một dây thẳng, qua nửa vòng tròn rồi đi ra theo dây thẳng kia. Độ lớn của vectơ cảm ứng từ tại tâm O của nửa vòng tròn là:",
+      "svg": "<svg viewBox='0 0 260 230' xmlns='http://www.w3.org/2000/svg' style='max-width:260px;background:#FAF7F0;border-radius:8px' font-family=\"'Be Vietnam Pro', sans-serif\"><polygon points='92,150 212,150 128,215 8,215' fill='#4A5D23' fill-opacity='0.08' stroke='#4A5D23' stroke-width='1' stroke-dasharray='4 3'/><line x1='100' y1='150' x2='200' y2='150' stroke='#1E3528' stroke-width='1' stroke-dasharray='4 3'/><line x1='100' y1='150' x2='20' y2='207' stroke='#A61C1C' stroke-width='2.2'/><line x1='200' y1='150' x2='120' y2='207' stroke='#A61C1C' stroke-width='2.2'/><path d='M100,150 A50,50 0 0 1 200,150' fill='none' stroke='#A61C1C' stroke-width='2.2'/><polygon points='64.1,175.6 58.2,184.7 53.6,178.1' fill='#A61C1C'/><polygon points='155.9,181.4 166.4,178.9 161.8,172.3' fill='#A61C1C'/><polygon points='155,100 145,96 145,104' fill='#A61C1C'/><line x1='150' y1='150' x2='185.4' y2='114.6' stroke='#1E3528' stroke-width='1.2'/><text x='170' y='140' font-size='13' fill='#1E3528' font-style='italic'>R</text><circle cx='150' cy='150' r='3' fill='#1E3528'/><text x='144' y='166' font-size='13' font-weight='bold' fill='#1E3528'>O</text><text x='40' y='176' font-size='13' fill='#A61C1C' font-style='italic'>I</text><text x='150' y='94' font-size='13' fill='#A61C1C' font-style='italic'>I</text><text x='170' y='190' font-size='13' fill='#A61C1C' font-style='italic'>I</text><text x='0' y='228' font-size='11' fill='#4A5D23'>mặt phẳng chứa hai dây</text><text x='205' y='92' font-size='11' fill='#1E3528'>nửa vòng</text><text x='205' y='105' font-size='11' fill='#1E3528'>tròn đứng</text><text x='4' y='205' font-size='11' fill='#1E3528'>∞</text><text x='104' y='212' font-size='11' fill='#1E3528'>∞</text></svg>",
       "options": [
         "A. $10\\,\\mu\\text{T}$.",
         "B. $30\\,\\mu\\text{T}$.",
@@ -443,7 +445,7 @@
         "D. $60\\,\\mu\\text{T}$."
       ],
       "answer": "D",
-      "solution": "Tại tâm O, từ trường gồm hai thành phần vuông góc với nhau:\n1. Phần hai nửa dây thẳng dài vô hạn tạo cảm ứng từ theo phương trục $z$ vuông góc với mặt phẳng chứa hai dây: $B_{\\text{thẳng}} = 2 \\times \\frac{\\mu_0 I}{4\\pi R} = \\frac{\\mu_0 I}{2\\pi R}$.\n2. Phần nửa vòng tròn trong mặt phẳng vuông góc tạo cảm ứng từ theo phương trục $x$: $B_{\\text{tròn}} = \\frac{1}{2}\\frac{\\mu_0 I}{2R} = \\frac{\\mu_0 I}{4R}$.\nVì $\\vec{B}_{\\text{thẳng}} \\perp \\vec{B}_{\\text{tròn}}$ nên:\n$$B = \\sqrt{B_{\\text{thẳng}}^2 + B_{\\text{tròn}}^2} = \\frac{\\mu_0 I}{2R} \\sqrt{\\frac{1}{\\pi^2} + \\frac{1}{4}} = \\frac{4\\pi \\cdot 10^{-7} \\times 8}{2 \\times 0,05} \\sqrt{\\frac{1}{\\pi^2} + 0,25} \\approx 1,0053 \\cdot 10^{-4} \\times 0,5927 \\approx 59,6\\,\\mu\\text{T} \\approx 60\\,\\mu\\text{T}$$"
+      "solution": "Tại tâm O, từ trường gồm hai thành phần vuông góc với nhau:\n1. Mỗi dây thẳng là nửa dây dài vô hạn, đầu dây cách O một đoạn $R$ và đường nối O với đầu dây vuông góc với dây; hai dòng ngược chiều nằm hai bên O nên từ trường của chúng cùng chiều, vuông góc với mặt phẳng chứa hai dây: $B_{\\text{thẳng}} = 2 \\times \\frac{\\mu_0 I}{4\\pi R} = \\frac{\\mu_0 I}{2\\pi R}$.\n2. Nửa vòng tròn tạo tại tâm từ trường vuông góc với mặt phẳng nửa vòng tròn, tức là song song với hai dây thẳng (nằm trong mặt phẳng chứa hai dây): $B_{\\text{tròn}} = \\frac{1}{2}\\frac{\\mu_0 I}{2R} = \\frac{\\mu_0 I}{4R}$.\nVì $\\vec{B}_{\\text{thẳng}} \\perp \\vec{B}_{\\text{tròn}}$ nên:\n$$B = \\sqrt{B_{\\text{thẳng}}^2 + B_{\\text{tròn}}^2} = \\frac{\\mu_0 I}{2R} \\sqrt{\\frac{1}{\\pi^2} + \\frac{1}{4}} = \\frac{4\\pi \\cdot 10^{-7} \\times 8}{2 \\times 0,05} \\sqrt{\\frac{1}{\\pi^2} + 0,25} \\approx 1,0053 \\cdot 10^{-4} \\times 0,5927 \\approx 59,6\\,\\mu\\text{T} \\approx 60\\,\\mu\\text{T}$$"
     },
     {
       "id": "VL1_DE5_Q35",
@@ -469,7 +471,7 @@
         "D. Động cơ là thiết bị chuyển đổi các loại năng lượng khác thành cơ năng."
       ],
       "answer": "A",
-      "solution": "Entropy là một đại lượng vật lý hoàn toàn định lượng, là một hàm trạng thái nhiệt động lực học có thể tính toán chính xác bằng vi phân $dS = \\frac{\\delta Q_{thuận nghịch}}{T}$ hoặc theo cơ học thống kê $S = k_B \\ln \\Omega$."
+      "solution": "Entropy là một đại lượng vật lý hoàn toàn định lượng, là một hàm trạng thái nhiệt động lực học có thể tính toán chính xác bằng vi phân $dS = \\frac{\\delta Q_{\\text{thuận nghịch}}}{T}$ hoặc theo cơ học thống kê $S = k_B \\ln \\Omega$."
     },
     {
       "id": "VL1_DE5_Q37",
@@ -508,7 +510,7 @@
         "D. $-3,6\\text{ V}$."
       ],
       "answer": "B",
-      "solution": "Điện tích quả cầu: $Q = \\sigma \\cdot 4\\pi R^2 = (-6 \\cdot 10^{-9}) \\times 4\\pi (0,2)^2 = -2,4\\pi \\cdot 10^{-9}\\text{ C}$.\nĐiện thế tại khoảng cách $r \\ge R$ với gốc ở vô cùng: $V(r) = \\frac{kQ}{r}$.\nĐiện thế tại điểm M với gốc điện thế chọn tại bề mặt quả cầu ($r = R$):\n$$V_M = V(r) - V(R) = kQ\\left(\\frac{1}{r} - \\frac{1}{R}\\right) = \\frac{\\sigma R^2}{\\varepsilon_0}\\left(\\frac{1}{r} - \\frac{1}{R}\\right)$$\n$$V_M = (9 \\cdot 10^9) \\times (-2,4\\pi \\cdot 10^{-9}) \\times \\left(\\frac{1}{0,33} - \\frac{1}{0,20}\\right) = -21,6\\pi \\times (-1,9697) \\approx +53,44\\text{ V} \\approx 53,4\\text{ V}$$"
+      "solution": "Điện tích quả cầu: $Q = \\sigma \\cdot 4\\pi R^2 = (-6 \\cdot 10^{-9}) \\times 4\\pi (0,2)^2 = -0,96\\pi \\cdot 10^{-9}\\text{ C}$.\nĐiện thế tại khoảng cách $r \\ge R$ với gốc ở vô cùng: $V(r) = \\frac{kQ}{r}$.\nĐiện thế tại điểm M với gốc điện thế chọn tại bề mặt quả cầu ($r = R$):\n$$V_M = V(r) - V(R) = kQ\\left(\\frac{1}{r} - \\frac{1}{R}\\right)$$\nVới $kQ = (9 \\cdot 10^9) \\times (-0,96\\pi \\cdot 10^{-9}) = -8,64\\pi\\text{ V}\\cdot\\text{m}$:\n$$V_M = -8,64\\pi \\times \\left(\\frac{1}{0,33} - \\frac{1}{0,20}\\right) = -8,64\\pi \\times (-1,9697) \\approx +53,46\\text{ V} \\approx 53,4\\text{ V}$$"
     },
     {
       "id": "VL1_DE5_Q40",

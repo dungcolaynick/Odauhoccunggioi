@@ -62,15 +62,15 @@
       {
         "id": "VL2485_Q05",
         "type": "trac_nghiem",
-        "question": "(L.O.2) Độ biến thiên entropy trên đoạn giữa hai quá trình đoạn nhiệt trong chu trình Carnot bằng $5000\\text{ cal}\\cdot\\text{K}^{-1}$ (lưu ý: giá trị số trước $K^{-1}$ bị mất nét trong bản scan PDF gốc). Hiệu số nhiệt độ giữa hai đường đẳng nhiệt là $200^\\circ\\text{C}$. Nhiệt lượng đã chuyển hóa thành công trong chu trình này là:",
+        "question": "(L.O.2) Độ biến thiên entropy trên đoạn giữa hai quá trình đoạn nhiệt trong chu trình Carnot bằng $5 \\cdot 10^3\\text{ cal}\\cdot\\text{K}^{-1}$. Hiệu số nhiệt độ giữa hai đường đẳng nhiệt là $200^\\circ\\text{C}$. Nhiệt lượng đã chuyển hóa thành công trong chu trình này là:",
         "options": [
-          "A. $2,4 \\cdot 10^6\\text{ cal/K}$.",
-          "B. $4,18 \\cdot 10^6\\text{ cal/K}$.",
-          "C. $10 \\cdot 10^6\\text{ cal/K}$.",
-          "D. $10^6\\text{ cal/K}$."
+          "A. $2,4 \\cdot 10^6\\text{ cal}$.",
+          "B. $4,18 \\cdot 10^6\\text{ cal}$.",
+          "C. $10 \\cdot 10^6\\text{ cal}$.",
+          "D. $10^6\\text{ cal}$."
         ],
         "answer": "D",
-        "solution": "**Bản chất cực hay của chu trình Carnot trên đồ thị $T-S$:**\nMột chu trình Carnot gồm 2 đoạn đẳng nhiệt ($T_1, T_2$) và 2 đoạn đoạn nhiệt ($S_1, S_2$). Khi vẽ lên hệ trục Nhiệt độ – Entropy ($T - S$), chu trình Carnot là một **hình chữ nhật** có:\n- Chiều cao là hiệu nhiệt độ $\\Delta T = T_1 - T_2$.\n- Chiều rộng là độ biến thiên entropy $\\Delta S = S_2 - S_1$ trên mỗi nhánh đẳng nhiệt (đoạn nối giữa hai quá trình đoạn nhiệt).\n\n**Công thức tính nhanh:**\nTổng nhiệt lượng chuyển hóa thành công trong cả chu trình chính bằng công $A$ (bằng diện tích hình chữ nhật $T-S$):\n$$A = Q_1 - |Q_2| = T_1 \\Delta S - T_2 \\Delta S = (T_1 - T_2)\\Delta S$$\n\n**Thay số:**\n- Hiệu nhiệt độ $\\Delta T = 200^\\circ\\text{C} = 200\\text{ K}$ (lưu ý: độ chia của thang Celsius và Kelvin bằng nhau nên **hiệu số** nhiệt độ không cần cộng 273!).\n- Với $\\Delta S = 5000\\text{ cal/K}$ (khớp đáp án gốc D):\n$$A = 200 \\times 5000 = 10^6\\text{ cal}$$\n*(Ghi chú: Đề gốc in nhầm đơn vị của 4 đáp án là `cal/K` thay vì `cal`, nhưng giá trị số chuẩn là $10^6$).*\n**Chốt đáp án: D.**"
+        "solution": "**Bản chất cực hay của chu trình Carnot trên đồ thị $T-S$:**\nMột chu trình Carnot gồm 2 đoạn đẳng nhiệt ($T_1, T_2$) và 2 đoạn đoạn nhiệt ($S_1, S_2$). Khi vẽ lên hệ trục Nhiệt độ – Entropy ($T - S$), chu trình Carnot là một **hình chữ nhật** có:\n- Chiều cao là hiệu nhiệt độ $\\Delta T = T_1 - T_2$.\n- Chiều rộng là độ biến thiên entropy $\\Delta S = S_2 - S_1$ trên mỗi nhánh đẳng nhiệt (đoạn nối giữa hai quá trình đoạn nhiệt).\n\n**Công thức tính nhanh:**\nTổng nhiệt lượng chuyển hóa thành công trong cả chu trình chính bằng công $A$ (bằng diện tích hình chữ nhật $T-S$):\n$$A = Q_1 - |Q_2| = T_1 \\Delta S - T_2 \\Delta S = (T_1 - T_2)\\Delta S$$\n\n**Thay số:**\n- Hiệu nhiệt độ $\\Delta T = 200^\\circ\\text{C} = 200\\text{ K}$ (lưu ý: độ chia của thang Celsius và Kelvin bằng nhau nên **hiệu số** nhiệt độ không cần cộng 273!).\n- Với $\\Delta S = 5 \\cdot 10^3\\text{ cal/K}$:\n$$A = 200 \\times 5000 = 10^6\\text{ cal}$$\n**Chốt đáp án: D.**"
       },
       {
         "id": "VL2485_Q06",
@@ -134,8 +134,8 @@
           "C. Không có đáp án đúng.",
           "D. Nam châm sẽ tương tác lực với dây, tăng khoảng cách lên gấp đôi, lực sẽ giảm đi 2 lần."
         ],
-        "answer": "D",
-        "solution": "**Phân tích từng đáp án:**\n- **A sai:** Dù dây làm bằng đồng hay vàng (không bị nam châm hút khi không có điện), nhưng hễ **có dòng điện chạy qua** thì xung quanh dây sinh ra từ trường và chắc chắn tương tác từ mạnh với nam châm (định luật Ampère).\n- **B sai:** Nam châm có thể hút hoặc đẩy dây tùy thuộc vào chiều dòng điện và cực của nam châm đặt gần dây.\n- **D đúng (theo mô hình Vật lý đại cương):** Từ trường do dây thẳng dài vô hạn sinh ra tại khoảng cách $r$ có độ lớn:\n$$B = \\frac{\\mu_0 I}{2\\pi r}$$\nDo $B$ tỉ lệ nghịch bậc nhất với khoảng cách $r$, khi tăng khoảng cách $r$ lên gấp đôi thì từ trường $B$ giảm đi 2 lần, dẫn đến tương tác từ giữa dây và nam châm giảm đi 2 lần.\n**Chốt đáp án: D.**"
+        "answer": "C",
+        "solution": "**Phân tích từng đáp án:**\n- **A sai:** Dù dây làm bằng đồng hay vàng, hễ **có dòng điện chạy qua** thì xung quanh dây có từ trường, nên dây luôn tương tác từ với nam châm (không phụ thuộc vật liệu dây).\n- **B sai:** Lực có thể là hút hoặc đẩy, tùy chiều dòng điện và cách đặt các cực của nam châm.\n- **D sai:** Nam châm (kích thước nhỏ so với khoảng cách) tương đương một **lưỡng cực từ** có moment từ $\\vec{m}$. Lực tác dụng lên lưỡng cực từ trong từ trường không đều là:\n$$\\vec{F} = \\nabla\\left(\\vec{m}\\cdot\\vec{B}\\right)$$\nTừ trường của dây thẳng dài vô hạn: $B = \\dfrac{\\mu_0 I}{2\\pi r}$. Khi $\\vec{m}$ cùng phương với $\\vec{B}$:\n$$F = m\\left|\\frac{dB}{dr}\\right| = \\frac{\\mu_0 I m}{2\\pi r^2} \\propto \\frac{1}{r^2}$$\nNhư vậy lực tỉ lệ với **độ biến thiên** của $B$ theo khoảng cách (gradient), chứ không tỉ lệ với $B$. Khi tăng khoảng cách lên gấp đôi, lực giảm $2^2 = 4$ lần, không phải 2 lần. (Ý D nhầm lẫn giữa $B \\propto \\dfrac{1}{r}$ và lực $F$; nam châm trong từ trường đều chỉ chịu ngẫu lực, không chịu lực tổng hợp.)\n\nCả A, B, D đều sai.\n**Chốt đáp án: C.**"
       },
       {
         "id": "VL2485_Q11",
@@ -186,11 +186,11 @@
         "options": [
           "A. Nhiệt trong tự nhiên chỉ truyền từ vật nóng sang vật lạnh.",
           "B. Nguyên lý thứ 2 Nhiệt động lực học có thể phát biểu đại ý là: hệ kín sẽ luôn có xu hướng trở nên trật tự.",
-          "C. Nguyên lý 1 Nhiệt động lực học bản chất là định luật bảo toàn năng lượng (đề gốc in nhầm thành 'động năng').",
+          "C. Nguyên lý 1 Nhiệt động lực học bản chất là định luật bảo toàn năng lượng.",
           "D. Nhiệt độ khối khí càng cao, khi nhận cùng một lượng nhiệt Entropy của khối khí càng tăng ít."
         ],
         "answer": "B",
-        "solution": "**Bản chất Entropy và Nguyên lý II Nhiệt động lực học:**\nEntropy ($S$) là thước đo mức độ **hỗn loạn (mất trật tự)** của một hệ. Nguyên lý II khẳng định: trong một hệ kín (cô lập), mọi quá trình tự phát luôn diễn ra theo chiều **làm tăng Entropy**, nghĩa là hệ luôn có xu hướng trở nên **hỗn loạn hơn** (ví dụ: thả giọt mực vào nước thì mực tự loang ra chứ không bao giờ tự gom lại thành giọt).\nVì vậy, câu **B** nói hệ có xu hướng trở nên **trật tự** là **sai ngược hoàn toàn bản chất**!\n\n**Kiểm tra các câu đúng:**\n- **A đúng:** Đây là phát biểu Clausius của Nguyên lý II.\n- **D đúng:** Từ công thức $\\Delta S = \\frac{\\delta Q}{T}$, vì $T$ nằm ở mẫu số nên khi $T$ càng cao, cùng một nhiệt lượng $\\delta Q$ sẽ làm $\\Delta S$ tăng càng ít (giống như tiếng hét ở sân vận động đang ồn sẵn sẽ ít gây xáo trộn hơn ở thư viện yên tĩnh).\n- *(Lưu ý nhỏ: Ở câu C, bản in đề gốc có lỗi gõ chữ 'năng lượng' thành 'động năng', nhưng theo đáp án chính thức của trường thì **B** mới là phát biểu sai rõ ràng nhất cần chọn).*\n**Chốt đáp án: B.**"
+        "solution": "**Bản chất Entropy và Nguyên lý II Nhiệt động lực học:**\nEntropy ($S$) là thước đo mức độ **hỗn loạn (mất trật tự)** của một hệ. Nguyên lý II khẳng định: trong một hệ kín (cô lập), mọi quá trình tự phát luôn diễn ra theo chiều **làm tăng Entropy**, nghĩa là hệ luôn có xu hướng trở nên **hỗn loạn hơn** (ví dụ: thả giọt mực vào nước thì mực tự loang ra chứ không bao giờ tự gom lại thành giọt).\nVì vậy, câu **B** nói hệ có xu hướng trở nên **trật tự** là **sai ngược hoàn toàn bản chất**!\n\n**Kiểm tra các câu đúng:**\n- **A đúng:** Đây là phát biểu Clausius của Nguyên lý II.\n- **D đúng:** Từ công thức $\\Delta S = \\frac{\\delta Q}{T}$, vì $T$ nằm ở mẫu số nên khi $T$ càng cao, cùng một nhiệt lượng $\\delta Q$ sẽ làm $\\Delta S$ tăng càng ít (giống như tiếng hét ở sân vận động đang ồn sẵn sẽ ít gây xáo trộn hơn ở thư viện yên tĩnh).\n- **C đúng:** Nguyên lý I ($Q = \\Delta U + A$) chính là định luật bảo toàn và chuyển hóa năng lượng áp dụng cho các quá trình nhiệt.\n**Chốt đáp án: B.**"
       },
       {
         "id": "VL2485_Q15",
