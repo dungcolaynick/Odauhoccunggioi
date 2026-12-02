@@ -1,3 +1,7 @@
+import examStats from 'virtual:exam-stats';
+
+export const EXAM_STATS = examStats?.bySubject || {};
+
 export const SUBJECTS = [
   {
     id: 'giai_tich_1',
@@ -41,7 +45,32 @@ export const TERMS = [
   { id: 'cuoi_ky', name: 'Cuối kỳ' },
 ];
 
-const rawModules = import.meta.glob('/data/**/*.json', { eager: true });
+// Lazy-load theo môn: không nhồi 1.45 MB dữ liệu câu hỏi vào Trang chủ
+const rawModuleLoaders = import.meta.glob('/data/**/*.json');
+
+const allExamEntries = Object.entries(rawModuleLoaders)
+  .filter(([filePath]) => /\/de_[^/]+\.json$/i.test(filePath))
+  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }));
+
+function inferSubjectFromFilePath(filePath) {
+  const lowerPath = filePath.toLowerCase();
+  if (lowerPath.includes('dai_so_tuyen_tinh') || lowerPath.includes('dstt')) return 'dai_so_tuyen_tinh';
+  if (lowerPath.includes('vat_ly_1') || lowerPath.includes('vl1')) return 'vat_ly_1';
+  if (lowerPath.includes('hoa_dai_cuong') || lowerPath.includes('hdc')) return 'hoa_dai_cuong';
+  if (lowerPath.includes('anh_van_1') || lowerPath.includes('av1')) return 'anh_van_1';
+  return 'giai_tich_1';
+}
+
+export function countAnsweredForSubject(progress, subjectId) {
+  if (!progress || !subjectId) return 0;
+  const prefix = `${subjectId}__`;
+  let count = 0;
+  for (const [uid, rec] of Object.entries(progress)) {
+    if (!uid.startsWith(prefix) || !rec) continue;
+    if (rec.selected || rec.essayStatus) count += 1;
+  }
+  return count;
+}
 
 function formatFileGroupLabel(fileName) {
   const base = fileName.replace(/\.json$/i, '');
@@ -133,128 +162,183 @@ export function parseOption(optionText, index) {
   };
 }
 
-export function loadAllExamData() {
-  const entries = Object.entries(rawModules)
-    .filter(([filePath]) => /\/de_[^/]+\.json$/i.test(filePath))
-    .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }));
+const loadedGroupByFile = new Map();
+const subjectLoadPromises = new Map();
+let allExamsPromise = null;
 
+function normalizeExamFile(filePath, mod) {
+  const fileName = filePath.split('/').pop() || filePath;
+  const fileKey = filePath.replace(/^\/data\//, '').replace(/\.json$/i, '').replace(/\//g, '__');
+  const fileLabel = formatFileGroupLabel(fileName);
+  const payload = mod?.default ?? mod;
+  const examList = Array.isArray(payload) ? payload : payload ? [payload] : [];
+
+  const normalizedExams = examList.map((exam, idx) => {
+    const { subjectId, termId } = detectSubjectAndTerm(filePath, exam);
+    const examId = exam.exam_id || `DE_${idx + 1}`;
+    const uid = `${fileKey}__${examId}`;
+    const questions = Array.isArray(exam.questions)
+      ? exam.questions.map((q, qIdx) => {
+          const qId = q.id || `${examId}_Q${String(qIdx + 1).padStart(2, '0')}`;
+          return {
+            ...q,
+            id: qId,
+            uid: `${fileKey}__${qId}`,
+            number: qIdx + 1,
+            type: q.type || (Array.isArray(q.options) && q.options.length > 0 ? 'trac_nghiem' : 'tu_luan'),
+            chapter: q.chapter || q.topic || q.category || null,
+            hint: q.hint || null,
+            image: q.image || null,
+            imageCaption: q.imageCaption || null,
+            svg: normalizeSvgMarkup(q.svg),
+            table: q.table || null,
+            searchHaystack: `câu ${qIdx + 1} ${q.question || ''} ${(q.options || []).join(' ')}`.toLowerCase(),
+          };
+        })
+      : [];
+
+    // Gắn hình/biểu đồ/bảng dùng chung cho các câu cùng nhóm (hữu ích khi xáo câu ở PK/PvP)
+    for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
+      const src = questions[qIdx];
+      if (!src.image && !src.svg && !src.table) continue;
+      const text = src.question || '';
+      const rangeMatch = text.match(/dùng\s+cho\s+câu\s+(\d+)\s*(?:[–\-]|đến(?:\s+câu)?|và(?:\s+câu)?)\s*(\d+)/i);
+      if (rangeMatch) {
+        const startNum = parseInt(rangeMatch[1], 10);
+        const endNum = parseInt(rangeMatch[2], 10);
+        for (let n = startNum; n <= endNum; n += 1) {
+          const target = questions[n - 1];
+          if (!target || target === src) continue;
+          if (!target.image && !target.svg && src.image) {
+            target.sharedImage = src.image;
+            target.sharedImageCaption = src.imageCaption || null;
+          }
+          if (!target.image && !target.svg && src.svg) {
+            target.sharedSvg = src.svg;
+            target.sharedImageCaption = target.sharedImageCaption || src.imageCaption || null;
+          }
+          if (!target.table && src.table) {
+            target.sharedTable = src.table;
+          }
+        }
+      }
+    }
+
+    for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
+      const q = questions[qIdx];
+      if (q.image || q.svg || q.table || q.sharedImage || q.sharedSvg || q.sharedTable) continue;
+      const text = q.question || '';
+      const refMatch = text.match(/(?:hình|đồ thị|biểu đồ|bảng|như|trong|ở|từ|\()\s*câu\s+(\d+)/i);
+      if (refMatch) {
+        const refNum = parseInt(refMatch[1], 10);
+        const src = questions[refNum - 1];
+        if (src && src !== q && (src.image || src.svg || src.table)) {
+          if (src.image) {
+            q.sharedImage = src.image;
+            q.sharedImageCaption = src.imageCaption || null;
+          } else if (src.svg) {
+            q.sharedSvg = src.svg;
+            q.sharedImageCaption = src.imageCaption || null;
+          }
+          if (src.table) {
+            q.sharedTable = src.table;
+          }
+        }
+      }
+    }
+
+    const defaultDuration =
+      subjectId === 'vat_ly_1' && termId === 'cuoi_ky'
+        ? 90
+        : (subjectId === 'giai_tich_1' || subjectId === 'dai_so_tuyen_tinh') && termId === 'cuoi_ky'
+        ? 70
+        : 60;
+
+    return {
+      uid,
+      exam_id: examId,
+      exam_title: exam.exam_title || `${fileLabel} - Đề ${idx + 1}`,
+      duration: Number(exam.duration) || defaultDuration,
+      subjectId,
+      termId,
+      fileKey,
+      fileLabel,
+      theory: exam.theory || null,
+      questions,
+    };
+  });
+
+  if (normalizedExams.length === 0) return null;
+
+  return {
+    fileKey,
+    fileLabel,
+    subjectId: normalizedExams[0].subjectId,
+    termId: normalizedExams[0].termId,
+    exams: normalizedExams,
+    totalQuestions: normalizedExams.reduce((sum, e) => sum + e.questions.length, 0),
+  };
+}
+
+export function getLoadedExamSnapshot() {
   const fileGroups = [];
   const exams = [];
-
-  for (const [filePath, mod] of entries) {
-    const fileName = filePath.split('/').pop() || filePath;
-    const fileKey = filePath.replace(/^\/data\//, '').replace(/\.json$/i, '').replace(/\//g, '__');
-    const fileLabel = formatFileGroupLabel(fileName);
-    const payload = mod?.default ?? mod;
-    const examList = Array.isArray(payload) ? payload : payload ? [payload] : [];
-
-    const normalizedExams = examList.map((exam, idx) => {
-      const { subjectId, termId } = detectSubjectAndTerm(filePath, exam);
-      const examId = exam.exam_id || `DE_${idx + 1}`;
-      const uid = `${fileKey}__${examId}`;
-      const questions = Array.isArray(exam.questions)
-        ? exam.questions.map((q, qIdx) => {
-            const qId = q.id || `${examId}_Q${String(qIdx + 1).padStart(2, '0')}`;
-            return {
-              ...q,
-              id: qId,
-              uid: `${fileKey}__${qId}`,
-              number: qIdx + 1,
-              type: q.type || (Array.isArray(q.options) && q.options.length > 0 ? 'trac_nghiem' : 'tu_luan'),
-              chapter: q.chapter || q.topic || q.category || null,
-              hint: q.hint || null,
-              image: q.image || null,
-              imageCaption: q.imageCaption || null,
-              svg: normalizeSvgMarkup(q.svg),
-              table: q.table || null,
-              searchHaystack: `câu ${qIdx + 1} ${q.question || ''} ${(q.options || []).join(' ')}`.toLowerCase(),
-            };
-          })
-        : [];
-
-      // Gắn hình/biểu đồ/bảng dùng chung cho các câu cùng nhóm (hữu ích khi xáo câu ở PK/PvP)
-      for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
-        const src = questions[qIdx];
-        if (!src.image && !src.svg && !src.table) continue;
-        const text = src.question || '';
-        const rangeMatch = text.match(/dùng\s+cho\s+câu\s+(\d+)\s*(?:[–\-]|đến(?:\s+câu)?|và(?:\s+câu)?)\s*(\d+)/i);
-        if (rangeMatch) {
-          const startNum = parseInt(rangeMatch[1], 10);
-          const endNum = parseInt(rangeMatch[2], 10);
-          for (let n = startNum; n <= endNum; n += 1) {
-            const target = questions[n - 1];
-            if (!target || target === src) continue;
-            if (!target.image && !target.svg && src.image) {
-              target.sharedImage = src.image;
-              target.sharedImageCaption = src.imageCaption || null;
-            }
-            if (!target.image && !target.svg && src.svg) {
-              target.sharedSvg = src.svg;
-              target.sharedImageCaption = target.sharedImageCaption || src.imageCaption || null;
-            }
-            if (!target.table && src.table) {
-              target.sharedTable = src.table;
-            }
-          }
-        }
-      }
-
-      for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
-        const q = questions[qIdx];
-        if (q.image || q.svg || q.table || q.sharedImage || q.sharedSvg || q.sharedTable) continue;
-        const text = q.question || '';
-        const refMatch = text.match(/(?:hình|đồ thị|biểu đồ|bảng|như|trong|ở|từ|\()\s*câu\s+(\d+)/i);
-        if (refMatch) {
-          const refNum = parseInt(refMatch[1], 10);
-          const src = questions[refNum - 1];
-          if (src && src !== q && (src.image || src.svg || src.table)) {
-            if (src.image) {
-              q.sharedImage = src.image;
-              q.sharedImageCaption = src.imageCaption || null;
-            } else if (src.svg) {
-              q.sharedSvg = src.svg;
-              q.sharedImageCaption = src.imageCaption || null;
-            }
-            if (src.table) {
-              q.sharedTable = src.table;
-            }
-          }
-        }
-      }
-
-      const defaultDuration =
-        subjectId === 'vat_ly_1' && termId === 'cuoi_ky'
-          ? 90
-          : (subjectId === 'giai_tich_1' || subjectId === 'dai_so_tuyen_tinh') && termId === 'cuoi_ky'
-          ? 70
-          : 60;
-
-      return {
-        uid,
-        exam_id: examId,
-        exam_title: exam.exam_title || `${fileLabel} - Đề ${idx + 1}`,
-        duration: Number(exam.duration) || defaultDuration,
-        subjectId,
-        termId,
-        fileKey,
-        fileLabel,
-        theory: exam.theory || null,
-        questions,
-      };
-    });
-
-    if (normalizedExams.length > 0) {
-      fileGroups.push({
-        fileKey,
-        fileLabel,
-        subjectId: normalizedExams[0].subjectId,
-        termId: normalizedExams[0].termId,
-        exams: normalizedExams,
-        totalQuestions: normalizedExams.reduce((sum, e) => sum + e.questions.length, 0),
-      });
-      exams.push(...normalizedExams);
+  for (const [filePath] of allExamEntries) {
+    const group = loadedGroupByFile.get(filePath);
+    if (group) {
+      fileGroups.push(group);
+      exams.push(...group.exams);
     }
   }
-
   return { fileGroups, exams };
+}
+
+export async function loadSubjectExamData(subjectId) {
+  if (!subjectId) return getLoadedExamSnapshot();
+  if (!subjectLoadPromises.has(subjectId)) {
+    const entries = allExamEntries.filter(([filePath]) => inferSubjectFromFilePath(filePath) === subjectId);
+    const p = Promise.all(
+      entries.map(async ([filePath, loader]) => {
+        if (loadedGroupByFile.has(filePath)) return;
+        const mod = await loader();
+        const group = normalizeExamFile(filePath, mod);
+        if (group) loadedGroupByFile.set(filePath, group);
+      })
+    )
+      .then(() => getLoadedExamSnapshot())
+      .catch((err) => {
+        subjectLoadPromises.delete(subjectId);
+        throw err;
+      });
+    subjectLoadPromises.set(subjectId, p);
+  }
+  return subjectLoadPromises.get(subjectId);
+}
+
+export function preloadSubjectExamData(subjectId) {
+  if (!subjectId) return;
+  loadSubjectExamData(subjectId).catch(() => {});
+}
+
+export async function loadAllExamDataAsync() {
+  if (!allExamsPromise) {
+    allExamsPromise = Promise.all(
+      allExamEntries.map(async ([filePath, loader]) => {
+        if (loadedGroupByFile.has(filePath)) return;
+        const mod = await loader();
+        const group = normalizeExamFile(filePath, mod);
+        if (group) loadedGroupByFile.set(filePath, group);
+      })
+    )
+      .then(() => getLoadedExamSnapshot())
+      .catch((err) => {
+        allExamsPromise = null;
+        throw err;
+      });
+  }
+  return allExamsPromise;
+}
+
+export function loadAllExamData() {
+  return getLoadedExamSnapshot();
 }

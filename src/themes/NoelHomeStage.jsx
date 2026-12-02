@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { countAnsweredForSubject } from '../utils/examLoader';
 
 /**
  * Thẻ môn học kèm dải tuyết đọng vẽ tay + tất Noel / quả châu treo mép thẻ y đúc bản mẫu
@@ -8,23 +9,21 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
   subj,
   style,
   exams,
+  examStats,
   progress,
   onOpenSubject,
+  onPrefetchSubject,
   leftDecor = 'stocking', // 'stocking' | 'ornament' | 'none'
   rightOrnament = null, // 'red' | 'blue' | 'striped' | null
 }) {
   const IconComp = style.Icon;
+  const statsMeta = examStats?.[subj.id];
   const subjExams = exams.filter((e) => e.subjectId === subj.id);
-  const subjQuestions = subjExams.reduce((sum, e) => sum + e.questions.length, 0);
-  const subjAnswered = subjExams.reduce(
-    (sum, e) =>
-      sum +
-      e.questions.filter((q) => {
-        const r = progress[q.uid];
-        return q.type === 'trac_nghiem' ? Boolean(r?.selected) : Boolean(r?.essayStatus);
-      }).length,
-    0
-  );
+  const examCount = statsMeta ? statsMeta.examCount : subjExams.length;
+  const subjQuestions = statsMeta
+    ? statsMeta.questionCount
+    : subjExams.reduce((sum, e) => sum + e.questions.length, 0);
+  const subjAnswered = Math.min(subjQuestions, countAnsweredForSubject(progress, subj.id));
 
   return (
     <div className="relative pt-2.5">
@@ -118,6 +117,8 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
       <button
         type="button"
         onClick={() => onOpenSubject(subj.id)}
+        onMouseEnter={() => onPrefetchSubject && onPrefetchSubject(subj.id)}
+        onFocus={() => onPrefetchSubject && onPrefetchSubject(subj.id)}
         className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-5 text-left shadow-[4px_4px_0px_#D5C7A9] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFDF8] hover:shadow-[6px_6px_0px_#1E3528]"
       >
         <span className={`absolute inset-x-0 top-0 h-2.5 ${style.accentBar}`} />
@@ -130,7 +131,7 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
           </div>
 
           <span className={`rounded-md px-2.5 py-1 text-[11px] font-bold ${style.pill}`}>
-            {subjExams.length > 0 ? `${subjExams.length} đề • ${subjQuestions} câu` : 'Sắp cập nhật'}
+            {examCount > 0 ? `${examCount} đề • ${subjQuestions} câu` : 'Sắp cập nhật'}
           </span>
         </div>
 
@@ -251,6 +252,7 @@ function NoelHomeStage({
   subjects,
   subjectStyles,
   exams,
+  examStats,
   progress,
   currentQuote,
   quoteIdx,
@@ -258,6 +260,7 @@ function NoelHomeStage({
   quotesCount,
   onSwitchQuote,
   onOpenSubject,
+  onPrefetchSubject,
   onOpenShrine,
   onSubmitQuickWish,
 }) {
@@ -287,8 +290,10 @@ function NoelHomeStage({
               subj={subj}
               style={subjectStyles[subj.accent] || subjectStyles.blue}
               exams={exams}
+              examStats={examStats}
               progress={progress}
               onOpenSubject={onOpenSubject}
+              onPrefetchSubject={onPrefetchSubject}
               leftDecor={leftDecor}
               rightOrnament={rightOrnament}
             />
@@ -430,8 +435,10 @@ function NoelHomeStage({
               subj={subj}
               style={subjectStyles[subj.accent] || subjectStyles.blue}
               exams={exams}
+              examStats={examStats}
               progress={progress}
               onOpenSubject={onOpenSubject}
+              onPrefetchSubject={onPrefetchSubject}
               leftDecor={leftDecor}
               rightOrnament={rightOrnament}
             />

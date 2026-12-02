@@ -29,8 +29,22 @@ import {
   ShoppingBag,
   Moon,
   Sun,
+  ArrowUp,
+  ListChecks,
+  Keyboard,
+  X,
 } from 'lucide-react';
-import { loadAllExamData, SUBJECTS, TERMS } from './utils/examLoader';
+import {
+  EXAM_STATS,
+  SUBJECTS,
+  TERMS,
+  countAnsweredForSubject,
+  getLoadedExamSnapshot,
+  loadSubjectExamData,
+  preloadSubjectExamData,
+  loadAllExamDataAsync,
+  parseOption,
+} from './utils/examLoader';
 import {
   POINTS,
   DAILY_QUESTS,
@@ -45,8 +59,6 @@ import {
 } from './utils/rankSystem';
 import { trackAnonymousVisit } from './utils/visitorService';
 import { REPORT_REASONS, submitQuestionReport } from './utils/questionReportService';
-import QuestionCard from './components/QuestionCard';
-import TheoryCard from './components/TheoryCard';
 import MieuOngAn from './components/MieuOngAn';
 import UserAvatar from './components/UserAvatar';
 import { isEventActive } from './themes/seasonalConfig';
@@ -56,6 +68,8 @@ import {
 } from './themes/SeasonalDecorations';
 import NoelHomeStage from './themes/NoelHomeStage';
 
+const QuestionCard = lazy(() => import('./components/QuestionCard'));
+const TheoryCard = lazy(() => import('./components/TheoryCard'));
 const OngGiaNoAn = lazy(() => import('./themes/OngGiaNoAn'));
 const AuthNameModal = lazy(() => import('./components/AuthNameModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
@@ -147,7 +161,34 @@ function formatTimer(totalSeconds) {
 }
 
 export default function App() {
-  const { fileGroups, exams } = useMemo(() => loadAllExamData(), []);
+  const [{ fileGroups, exams }, setExamStore] = useState(() => getLoadedExamSnapshot());
+  const [loadingSubjectId, setLoadingSubjectId] = useState(null);
+  const [focusedQuestionUid, setFocusedQuestionUid] = useState(null);
+  const [showMobileNav, setShowMobileNav] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const ensureSubjectExamsLoaded = useCallback(async (subjectId) => {
+    if (!subjectId || subjectId === 'vip_mix') return;
+    setLoadingSubjectId(subjectId);
+    try {
+      const snapshot = await loadSubjectExamData(subjectId);
+      setExamStore(snapshot);
+    } finally {
+      setLoadingSubjectId((cur) => (cur === subjectId ? null : cur));
+    }
+  }, []);
+
+  const ensureAllExamsLoaded = useCallback(async () => {
+    const snapshot = await loadAllExamDataAsync();
+    setExamStore(snapshot);
+    return snapshot;
+  }, []);
+
+  const handlePrefetchSubject = useCallback((subjectId) => {
+    preloadSubjectExamData(subjectId);
+    // Preload sẵn chunk KaTeX + QuestionCard khi người dùng di chuột lên thẻ môn học
+    import('./components/QuestionCard').catch(() => {});
+  }, []);
 
   // null = đang ở Trang chủ chọn môn học; string = đã chọn 1 môn cụ thể
   const [selectedSubjectId, setSelectedSubjectId] = useState(null);
@@ -236,9 +277,17 @@ export default function App() {
     trackAnonymousVisit(user);
   }, [authReady, user?.isGoogle]);
 
+  // Nạp đủ dữ liệu tất cả các môn khi mở Đấu trường PK / PvP / Hợp sức
+  useEffect(() => {
+    if (showPkModal || showPvpModal || showCoopModal) {
+      ensureAllExamsLoaded();
+    }
+  }, [showPkModal, showPvpModal, showCoopModal, ensureAllExamsLoaded]);
+
   // Cổng đăng nhập trước khi vào PK 1v1 hoặc PvP nhiều người để tránh đè cửa sổ
   const handleRequestPk = useCallback(
     (roomCode = '') => {
+      ensureAllExamsLoaded();
       if (roomCode) setInitialPkCode(roomCode.toUpperCase());
       if (!user) {
         setPendingArena('pk');
@@ -247,11 +296,12 @@ export default function App() {
         setShowPkModal(true);
       }
     },
-    [user]
+    [user, ensureAllExamsLoaded]
   );
 
   const handleRequestPvp = useCallback(
     (roomCode = '') => {
+      ensureAllExamsLoaded();
       if (roomCode) setInitialPvpCode(roomCode.toUpperCase());
       if (!user) {
         setPendingArena('pvp');
@@ -260,11 +310,12 @@ export default function App() {
         setShowPvpModal(true);
       }
     },
-    [user]
+    [user, ensureAllExamsLoaded]
   );
 
   const handleRequestCoop = useCallback(
     (roomCode = '') => {
+      ensureAllExamsLoaded();
       if (roomCode) setInitialCoopCode(roomCode.toUpperCase());
       if (!user) {
         setPendingArena('coop');
@@ -273,7 +324,7 @@ export default function App() {
         setShowCoopModal(true);
       }
     },
-    [user]
+    [user, ensureAllExamsLoaded]
   );
 
   // Tự mở phòng PK, PvP hoặc Hợp sức từ link mời (?pk=CODE, ?pvp=CODE, ?coop=CODE)
@@ -514,17 +565,25 @@ export default function App() {
   const handleOpenSubject = useCallback(
     (subjectId) => {
       setSelectedSubjectId(subjectId);
-      const hasFinal = exams.some((e) => e.subjectId === subjectId && e.termId === 'cuoi_ky');
-      const hasMid = exams.some((e) => e.subjectId === subjectId && e.termId === 'giua_ky');
+      setShowMobileNav(false);
+      const termStats = EXAM_STATS[subjectId]?.terms;
+      const hasFinal = termStats
+        ? (termStats.cuoi_ky || 0) > 0
+        : exams.some((e) => e.subjectId === subjectId && e.termId === 'cuoi_ky');
+      const hasMid = termStats
+        ? (termStats.giua_ky || 0) > 0
+        : exams.some((e) => e.subjectId === subjectId && e.termId === 'giua_ky');
       setSelectedTermId(hasFinal || !hasMid ? 'cuoi_ky' : 'giua_ky');
+      ensureSubjectExamsLoaded(subjectId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    [exams]
+    [exams, ensureSubjectExamsLoaded]
   );
 
-  const handleLaunchVipExam = useCallback(() => {
+  const handleLaunchVipExam = useCallback(async () => {
+    const { exams: allExams } = await ensureAllExamsLoaded();
     const pool = [];
-    for (const ex of exams) {
+    for (const ex of allExams) {
       for (const q of ex.questions || []) {
         if (q.type === 'trac_nghiem' && Array.isArray(q.options) && q.options.length >= 2) {
           pool.push(q);
@@ -543,6 +602,7 @@ export default function App() {
       subjectId: 'vip_mix',
       termId: 'cuoi_ky',
       fileKey: 'vip',
+      exam_title: 'Đề Tổng Hợp VIP — 25 Câu Liên Môn',
       title: 'Đề Tổng Hợp VIP — 25 Câu Liên Môn',
       subtitle: 'Trộn ngẫu nhiên từ Giải tích 1, Vật lý 1, Đại số tuyến tính & Anh văn 1',
       duration: 45,
@@ -556,7 +616,7 @@ export default function App() {
     setExamSubmitted(false);
     setStatusFilter('all');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [exams]);
+  }, [ensureAllExamsLoaded]);
 
   const handleSelectOption = useCallback(
     (qUid, optionKey, correctAnswer) => {
@@ -726,12 +786,128 @@ export default function App() {
     }
   };
 
-  const scrollToQuestion = (qUid) => {
+  const scrollToQuestion = useCallback((qUid) => {
+    setFocusedQuestionUid(qUid);
     const el = document.getElementById(`q-${qUid}`);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  };
+  }, []);
+
+  // Tự động đồng bộ câu đang tập trung (focus) khi đổi đề hoặc đổi bộ lọc
+  useEffect(() => {
+    if (!selectedSubjectId || filteredQuestions.length === 0) {
+      setFocusedQuestionUid(null);
+      return;
+    }
+    setFocusedQuestionUid((prev) =>
+      prev && filteredQuestions.some((q) => q.uid === prev) ? prev : filteredQuestions[0].uid
+    );
+  }, [selectedSubjectId, activeExam?.uid, filteredQuestions]);
+
+  // Hiện nút Lên đầu trang khi cuộn xuống sâu trong màn hình làm bài
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 420);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Phím tắt làm bài nhanh trên máy tính: A-D / 1-4 chọn đáp án, ← / → (hoặc J/K) chuyển câu, F đánh dấu ôn lại
+  useEffect(() => {
+    if (!selectedSubjectId || !activeExam || filteredQuestions.length === 0) return;
+    const hasBlockingModal =
+      showAuthModal ||
+      showLeaderboardModal ||
+      showPkModal ||
+      showPvpModal ||
+      showCoopModal ||
+      showStreakShopModal ||
+      showExamConfirmModal ||
+      openNoAnModal ||
+      showMobileNav ||
+      Boolean(reportingQuestion);
+    if (hasBlockingModal) return;
+
+    const handleKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+
+      const curIndex = Math.max(
+        0,
+        filteredQuestions.findIndex((q) => q.uid === focusedQuestionUid)
+      );
+      const currentQ = filteredQuestions[curIndex];
+      if (!currentQ) return;
+
+      const key = e.key.toLowerCase();
+
+      if (e.key === 'ArrowRight' || key === 'j') {
+        const nextQ = filteredQuestions[Math.min(filteredQuestions.length - 1, curIndex + 1)];
+        if (nextQ && nextQ.uid !== currentQ.uid) {
+          e.preventDefault();
+          scrollToQuestion(nextQ.uid);
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft' || key === 'k') {
+        const prevQ = filteredQuestions[Math.max(0, curIndex - 1)];
+        if (prevQ && prevQ.uid !== currentQ.uid) {
+          e.preventDefault();
+          scrollToQuestion(prevQ.uid);
+        }
+        return;
+      }
+
+      if (key === 'f') {
+        e.preventDefault();
+        handleToggleFlag(currentQ.uid);
+        return;
+      }
+
+      if (currentQ.type === 'trac_nghiem' && Array.isArray(currentQ.options) && currentQ.options.length > 0) {
+        if (mode === 'exam' && examSubmitted) return;
+        const digitMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+        if (Object.prototype.hasOwnProperty.call(digitMap, key)) {
+          const optIdx = digitMap[key];
+          if (optIdx < currentQ.options.length) {
+            const parsed = parseOption(currentQ.options[optIdx], optIdx);
+            if (parsed?.key) {
+              e.preventDefault();
+              handleSelectOption(currentQ.uid, parsed.key, currentQ.answer);
+            }
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [
+    selectedSubjectId,
+    activeExam,
+    filteredQuestions,
+    focusedQuestionUid,
+    mode,
+    examSubmitted,
+    showAuthModal,
+    showLeaderboardModal,
+    showPkModal,
+    showPvpModal,
+    showCoopModal,
+    showStreakShopModal,
+    showExamConfirmModal,
+    openNoAnModal,
+    showMobileNav,
+    reportingQuestion,
+    scrollToQuestion,
+    handleSelectOption,
+    handleToggleFlag,
+  ]);
 
   const activeTerm = TERMS.find((t) => t.id === selectedTermId) || TERMS[1];
   const progressPercent = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
@@ -987,6 +1163,7 @@ export default function App() {
               subjects={SUBJECTS}
               subjectStyles={SUBJECT_STYLES}
               exams={exams}
+              examStats={EXAM_STATS}
               progress={progress}
               currentQuote={currentQuote}
               quoteIdx={quoteIdx}
@@ -994,6 +1171,7 @@ export default function App() {
               quotesCount={INSPIRATION_QUOTES.length}
               onSwitchQuote={switchQuoteTo}
               onOpenSubject={handleOpenSubject}
+              onPrefetchSubject={handlePrefetchSubject}
               onOpenShrine={() => setOpenNoAnModal(true)}
               onSubmitQuickWish={(text) => setQuickWishPayload({ text, ts: Date.now() })}
             />
@@ -1056,17 +1234,13 @@ export default function App() {
             {SUBJECTS.map((subj, idx) => {
               const style = SUBJECT_STYLES[subj.accent] || SUBJECT_STYLES.blue;
               const IconComp = style.Icon;
+              const statsMeta = EXAM_STATS[subj.id];
               const subjExams = exams.filter((e) => e.subjectId === subj.id);
-              const subjQuestions = subjExams.reduce((sum, e) => sum + e.questions.length, 0);
-              const subjAnswered = subjExams.reduce(
-                (sum, e) =>
-                  sum +
-                  e.questions.filter((q) => {
-                    const r = progress[q.uid];
-                    return q.type === 'trac_nghiem' ? Boolean(r?.selected) : Boolean(r?.essayStatus);
-                  }).length,
-                0
-              );
+              const examCount = statsMeta ? statsMeta.examCount : subjExams.length;
+              const subjQuestions = statsMeta
+                ? statsMeta.questionCount
+                : subjExams.reduce((sum, e) => sum + e.questions.length, 0);
+              const subjAnswered = Math.min(subjQuestions, countAnsweredForSubject(progress, subj.id));
 
               return (
                 <button
@@ -1074,6 +1248,8 @@ export default function App() {
                   type="button"
                   style={{ animationDelay: `${idx * 55}ms` }}
                   onClick={() => handleOpenSubject(subj.id)}
+                  onMouseEnter={() => handlePrefetchSubject(subj.id)}
+                  onFocus={() => handlePrefetchSubject(subj.id)}
                   className="animate-view-enter group relative flex min-h-[212px] flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-6 text-left shadow-[4px_4px_0px_#D5C7A9] transition-all duration-250 hover:-translate-y-1 hover:bg-[#FFFDF8] hover:shadow-[6px_6px_0px_#1E3528] active:translate-y-0 sm:p-7"
                 >
                   {/* Thanh nhấn màu phẳng trên đầu thẻ */}
@@ -1087,7 +1263,7 @@ export default function App() {
                     </div>
 
                     <span className={`rounded-md px-3 py-1 text-xs font-bold ${style.pill}`}>
-                      {subjExams.length > 0 ? `${subjExams.length} đề • ${subjQuestions} câu` : 'Sắp cập nhật'}
+                      {examCount > 0 ? `${examCount} đề • ${subjQuestions} câu` : 'Sắp cập nhật'}
                     </span>
                   </div>
 
@@ -1151,9 +1327,11 @@ export default function App() {
 
                 <div className="inline-flex rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] p-1">
                   {TERMS.map((term) => {
-                    const count = exams.filter(
+                    const loadedCount = exams.filter(
                       (e) => e.subjectId === selectedSubjectId && e.termId === term.id
                     ).length;
+                    const statCount = EXAM_STATS[selectedSubjectId]?.terms?.[term.id];
+                    const count = loadedCount > 0 ? loadedCount : (statCount ?? 0);
                     const isActive = selectedTermId === term.id;
                     return (
                       <button
@@ -1266,7 +1444,19 @@ export default function App() {
             </div>
           </section>
 
-          {!activeExam ? (
+          {loadingSubjectId === selectedSubjectId && !activeExam ? (
+            <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] px-6 py-14 text-center shadow-[4px_4px_0px_#D5C7A9]">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] text-[#1E3528]">
+                <BookOpen className="h-6 w-6 animate-pulse" />
+              </div>
+              <h3 className="font-display text-lg font-bold uppercase text-[#1E3528]">
+                Đang tải bộ đề {activeSubject?.name}...
+              </h3>
+              <p className="mt-1 text-xs font-medium text-[#5C6352]">
+                Chỉ tải riêng dữ liệu môn bạn chọn để web chạy siêu mượt.
+              </p>
+            </div>
+          ) : !activeExam ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#C8B99B] bg-[#FAF7F0] px-6 py-14 text-center">
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[#C8B99B] bg-[#EAE1CE] text-[#5C6352]">
                 <FolderOpen className="h-6 w-6" />
@@ -1438,32 +1628,42 @@ export default function App() {
                   </div>
                 </div>
 
-                {mode === 'practice' && activeExam?.theory && (
-                  <TheoryCard key={activeExam.uid} theory={activeExam.theory} />
-                )}
+                <Suspense
+                  fallback={
+                    <div className="rounded-2xl border-2 border-[#D5C7A9] bg-[#FAF7F0] p-8 text-center text-xs font-semibold text-[#5C6352]">
+                      Đang hiển thị câu hỏi và công thức toán học...
+                    </div>
+                  }
+                >
+                  {mode === 'practice' && activeExam?.theory && (
+                    <TheoryCard key={activeExam.uid} theory={activeExam.theory} />
+                  )}
 
-                {filteredQuestions.length === 0 ? (
-                  <div className="rounded-2xl border-2 border-[#D5C7A9] bg-[#FAF7F0] p-10 text-center text-sm font-medium text-[#5C6352]">
-                    Không có câu hỏi nào phù hợp với bộ lọc hiện tại.
-                  </div>
-                ) : (
-                  filteredQuestions.map((question) => (
-                    <QuestionCard
-                      key={question.uid}
-                      question={question}
-                      record={progress[question.uid]}
-                      mode={mode}
-                      examSubmitted={examSubmitted}
-                      autoShowSolution={autoShowSolution}
-                      globalShowSolutions={globalShowSolutions}
-                      onSelectOption={handleSelectOption}
-                      onClearAnswer={handleClearAnswer}
-                      onMarkEssay={handleMarkEssay}
-                      onToggleFlag={handleToggleFlag}
-                      onReportQuestion={handleOpenReportQuestion}
-                    />
-                  ))
-                )}
+                  {filteredQuestions.length === 0 ? (
+                    <div className="rounded-2xl border-2 border-[#D5C7A9] bg-[#FAF7F0] p-10 text-center text-sm font-medium text-[#5C6352]">
+                      Không có câu hỏi nào phù hợp với bộ lọc hiện tại.
+                    </div>
+                  ) : (
+                    filteredQuestions.map((question) => (
+                      <QuestionCard
+                        key={question.uid}
+                        question={question}
+                        record={progress[question.uid]}
+                        mode={mode}
+                        examSubmitted={examSubmitted}
+                        autoShowSolution={autoShowSolution}
+                        globalShowSolutions={globalShowSolutions}
+                        isFocused={focusedQuestionUid === question.uid}
+                        onFocusQuestion={setFocusedQuestionUid}
+                        onSelectOption={handleSelectOption}
+                        onClearAnswer={handleClearAnswer}
+                        onMarkEssay={handleMarkEssay}
+                        onToggleFlag={handleToggleFlag}
+                        onReportQuestion={handleOpenReportQuestion}
+                      />
+                    ))
+                  )}
+                </Suspense>
 
                 {/* Nút Nộp bài nằm ở dưới cùng góc phải ngay dưới bài thi (chế độ Thi thử) */}
                 {mode === 'exam' && !examSubmitted && filteredQuestions.length > 0 && (
@@ -1550,6 +1750,7 @@ export default function App() {
                         btnStyle = 'border-[#A61C1C] bg-[#A61C1C] text-[#FAF7F0]';
                       }
 
+                      const isFocusedBtn = focusedQuestionUid === q.uid;
                       return (
                         <button
                           key={q.uid}
@@ -1560,7 +1761,9 @@ export default function App() {
                             setSearchQuery('');
                             setTimeout(() => scrollToQuestion(q.uid), 30);
                           }}
-                          className={`relative flex h-9 items-center justify-center rounded-lg border text-xs font-bold transition ${btnStyle}`}
+                          className={`relative flex h-9 items-center justify-center rounded-lg border text-xs font-bold transition ${btnStyle} ${
+                            isFocusedBtn ? 'ring-2 ring-[#F6CE46] ring-offset-1 ring-offset-[#FAF7F0]' : ''
+                          }`}
                           title={`Đi tới Câu ${q.number}`}
                         >
                           {q.number}
@@ -1584,6 +1787,14 @@ export default function App() {
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <i className="h-2.5 w-2.5 rounded-full bg-[#A61C1C]" /> Cần ôn lại
+                    </span>
+                  </div>
+
+                  {/* Gợi ý phím tắt bàn phím (chỉ hiện trên desktop) */}
+                  <div className="mt-3 hidden items-start gap-1.5 rounded-lg border border-[#D5C7A9] bg-[#F4EFE2] px-2.5 py-2 text-[10.5px] leading-snug font-semibold text-[#4A5240] lg:flex">
+                    <Keyboard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1E3528]" />
+                    <span>
+                      <strong className="text-[#1E3528]">Phím tắt:</strong> A–D / 1–4 chọn đáp án • ← → chuyển câu • F đánh dấu
                     </span>
                   </div>
                 </div>
@@ -1646,6 +1857,134 @@ export default function App() {
             </div>
           )}
           </main>
+
+          {/* Cụm nút nổi nhanh: Phiếu tô câu hỏi (Mobile/Tablet) + Lên đầu trang */}
+          {activeExam && (
+            <div className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2">
+              {showBackToTop && (
+                <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0] text-[#1E3528] shadow-[3px_3px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#EAE1CE]"
+                  title="Cuộn lên đầu trang"
+                  aria-label="Cuộn lên đầu trang"
+                >
+                  <ArrowUp className="h-4 w-4" />
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setShowMobileNav(true)}
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#1E3528] bg-[#1E3528] px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-[#FAF7F0] shadow-[3px_3px_0px_#A61C1C] transition hover:bg-[#294636] lg:hidden"
+                title="Mở phiếu tô câu hỏi nhanh"
+              >
+                <ListChecks className="h-4 w-4 text-[#F6CE46]" />
+                <span>
+                  Phiếu câu ({stats.answered}/{stats.total})
+                </span>
+                {mode === 'exam' && !examSubmitted && (
+                  <span className="rounded bg-[#A61C1C] px-1.5 py-0.5 font-mono text-[10px] font-black text-[#FAF7F0]">
+                    {formatTimer(timeLeft)}
+                  </span>
+                )}
+              </button>
+            </div>
+          )}
+
+          {/* Drawer Phiếu tô câu hỏi nhanh cho Mobile / Tablet */}
+          {showMobileNav && activeExam && (
+            <div
+              className="fixed inset-0 z-50 flex items-end justify-center bg-[#142018]/70 p-2 sm:items-center sm:p-4 lg:hidden"
+              onClick={() => setShowMobileNav(false)}
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="animate-modal-pop flex max-h-[82vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] shadow-[6px_6px_0px_#1E3528]"
+              >
+                <div className="flex items-center justify-between border-b-2 border-[#1E3528] bg-[#1E3528] px-4 py-3 text-[#FAF7F0]">
+                  <div className="flex items-center gap-2">
+                    <ListChecks className="h-4 w-4 text-[#F6CE46]" />
+                    <h3 className="font-display text-base font-bold uppercase tracking-wider">
+                      Phiếu Câu Hỏi ({stats.answered}/{stats.total})
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowMobileNav(false)}
+                    className="rounded-lg border border-[#4A5D23] bg-[#294636] p-1 text-[#FAF7F0]"
+                    aria-label="Đóng phiếu câu hỏi"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="overflow-y-auto p-4">
+                  <div className="mb-3 h-2 w-full overflow-hidden rounded-full border border-[#C8B99B] bg-[#EAE1CE]">
+                    <div className="h-full bg-[#4A5D23] transition-all duration-300" style={{ width: `${progressPercent}%` }} />
+                  </div>
+
+                  <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8">
+                    {activeExam.questions.map((q) => {
+                      const rec = progress[q.uid];
+                      const hasAnswer = q.type === 'trac_nghiem' ? Boolean(rec?.selected) : Boolean(rec?.essayStatus);
+                      const isRight =
+                        q.type === 'trac_nghiem' ? rec?.selected === q.answer : rec?.essayStatus === 'correct';
+                      const isWrong =
+                        q.type === 'trac_nghiem'
+                          ? Boolean(rec?.selected) && rec.selected !== q.answer
+                          : rec?.essayStatus === 'wrong';
+
+                      let btnStyle = 'border-[#C8B99B] bg-[#F4EFE2] text-[#3E4537]';
+                      if (mode === 'exam' && !examSubmitted) {
+                        if (hasAnswer) btnStyle = 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]';
+                      } else if (isRight) {
+                        btnStyle = 'border-[#2E5A36] bg-[#2E5A36] text-[#FAF7F0]';
+                      } else if (isWrong) {
+                        btnStyle = 'border-[#A61C1C] bg-[#A61C1C] text-[#FAF7F0]';
+                      }
+
+                      return (
+                        <button
+                          key={q.uid}
+                          type="button"
+                          onClick={() => {
+                            setStatusFilter('all');
+                            setChapterFilter('all');
+                            setSearchQuery('');
+                            setShowMobileNav(false);
+                            setTimeout(() => scrollToQuestion(q.uid), 40);
+                          }}
+                          className={`relative flex h-9 items-center justify-center rounded-lg border text-xs font-bold ${btnStyle} ${
+                            focusedQuestionUid === q.uid ? 'ring-2 ring-[#F6CE46]' : ''
+                          }`}
+                        >
+                          {q.number}
+                          {rec?.flagged && (
+                            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#A61C1C] ring-2 ring-[#FAF7F0]" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {mode === 'exam' && !examSubmitted && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowMobileNav(false);
+                        handleSubmitExam();
+                      }}
+                      className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-4 py-2.5 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[3px_3px_0px_#1E3528]"
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      Nộp bài ngay ({stats.answered}/{stats.total})
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
 

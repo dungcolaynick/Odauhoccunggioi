@@ -20,6 +20,8 @@ function QuestionCard({
   examSubmitted,
   autoShowSolution,
   globalShowSolutions,
+  isFocused = false,
+  onFocusQuestion,
   onSelectOption,
   onClearAnswer,
   onMarkEssay,
@@ -77,7 +79,10 @@ function QuestionCard({
   return (
     <article
       id={`q-${question.uid}`}
-      className={`question-card-opt scroll-mt-24 rounded-xl border-2 bg-[#FAF7F0] p-5 sm:p-6 transition-colors ${cardBorder}`}
+      onClick={() => onFocusQuestion && onFocusQuestion(question.uid)}
+      className={`question-card-opt scroll-mt-24 rounded-xl border-2 bg-[#FAF7F0] p-5 sm:p-6 transition-colors ${cardBorder} ${
+        isFocused ? 'ring-2 ring-[#4A5D23] ring-offset-2 ring-offset-[#F4EFE2]' : ''
+      }`}
     >
       {/* Header */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE1CE] pb-3">

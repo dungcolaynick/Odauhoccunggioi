@@ -1,5 +1,6 @@
 import { memo, useMemo } from 'react';
 import katex from 'katex';
+import 'katex/dist/katex.min.css';
 
 const HTML_CACHE = new Map();
 const MAX_CACHE_SIZE = 3000;
