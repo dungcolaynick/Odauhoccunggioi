@@ -250,10 +250,35 @@ function normalizeExamFile(filePath, mod) {
     // Gắn trực tiếp dữ kiện đề bài chung cho các câu hỏi phụ (Đại số tuyến tính & Vật lý 1)
     // để người học không phải lướt ngược lên câu chính đọc lại đề!
     if (subjectId === 'dai_so_tuyen_tinh' || subjectId === 'vat_ly_1') {
-      const cleanLeadStem = (rawText) =>
-        String(rawText || '')
+      const cleanLeadStem = (rawText) => {
+        let s = String(rawText || '')
           .replace(/^\s*(?:Mô hình\s*\d+\s*)?\(\s*(?:Sử dụng\s+[^)]*?|Dùng)\s+cho\s+(?:các\s+)?Câu\s+\d+[^)]*\)\s*:?\s*/i, '')
           .trim();
+
+        // Nếu có tách đoạn rõ ràng (\n\n) và đoạn cuối là câu hỏi riêng của câu 1 -> bỏ đoạn hỏi riêng, chỉ giữ dữ kiện chung
+        const paras = s.split(/\n{2,}/);
+        if (paras.length >= 2) {
+          const lastPara = paras[paras.length - 1].trim();
+          const rest = paras.slice(0, -1).join('\n\n').trim();
+          if (
+            rest.length >= 30 &&
+            /^(?:Tìm|Hãy\s+tìm|Tính|Hãy\s+tính|Hỏi|Xác\s+định|Khẳng\s+định|Ma\s+trận\s+của|Trị\s+riêng|Tích\s+vô\s+hướng|Với\s+m\s*=|Chéo\s+hóa)/i.test(
+              lastPara
+            )
+          ) {
+            return rest;
+          }
+        }
+
+        // Tách câu hỏi riêng ở cuối đoạn (sau dấu chấm + khoảng trắng) để chỉ giữ lại phần ngữ liệu/giả thiết chung
+        const trailingQRegex =
+          /\.\s+((?:Tìm|Hãy\s+tìm|Tính|Hãy\s+tính|Hỏi|Xác\s+định|Khẳng\s+định\s+nào|Ma\s+trận\s+của\s+[^.]+là|Trị\s+riêng\s+[^.]+là|Tích\s+vô\s+hướng\s+của\s+[^.]+là|Véc[\s-]?tơ\s+nào|Chéo\s+hóa)[\s\S]*)$/i;
+        const m = s.match(trailingQRegex);
+        if (m && m.index >= 30) {
+          return `${s.slice(0, m.index + 1).trim()}`;
+        }
+        return s;
+      };
 
       const addContextToQuestion = (target, src) => {
         if (!target || !src || target === src) return;

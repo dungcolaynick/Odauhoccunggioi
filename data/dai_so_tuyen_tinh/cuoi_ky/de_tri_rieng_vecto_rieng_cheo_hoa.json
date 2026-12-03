@@ -665,7 +665,7 @@
         "id": "TRVR_Q047",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Tìm số người dùng sản phẩm A sau một thời gian rất dài (làm tròn đến số tự nhiên gần nhất):",
+        "question": "Với mô hình ở Câu 44, tìm số người dùng sản phẩm A sau một thời gian rất dài (làm tròn đến số tự nhiên gần nhất):",
         "options": [
           "A. 400",
           "B. 698",
