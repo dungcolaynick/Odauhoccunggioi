@@ -141,6 +141,37 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // 8. Chat Thế Giới & Chia sẻ bài học (có AI tự lọc + Admin xóa)
+    match /world_chat/{msgId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt is number;
+      allow delete, update: if isAdmin();
+    }
+
+    // 9. Kết bạn giữa người dùng
+    match /friendships/{pairId} {
+      allow read: if request.auth != null && (isAdmin() || request.auth.uid in resource.data.users);
+      allow create: if request.auth != null && request.auth.uid in request.resource.data.users;
+      allow update, delete: if request.auth != null && (isAdmin() || request.auth.uid in resource.data.users);
+    }
+
+    // 10. Nhắn tin riêng 1-1 giữa bạn bè
+    match /dm_threads/{pairId} {
+      allow read: if request.auth != null && (isAdmin() || request.auth.uid in resource.data.users);
+      allow create, update: if request.auth != null && (isAdmin() || request.auth.uid in request.resource.data.users);
+      allow delete: if isAdmin();
+    }
+
+    // 11. Báo cáo vi phạm chat / gạ gẫm & AI tự động ghi nhận (chỉ Admin xem & xử lý)
+    match /chat_reports/{reportId} {
+      allow create: if request.auth != null
+        && request.resource.data.reason is string
+        && request.resource.data.createdAt is number;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Chặn toàn bộ các collection lạ khác
     match /{document=**} {
       allow read, write: if false;

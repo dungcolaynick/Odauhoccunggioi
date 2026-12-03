@@ -9,6 +9,7 @@ import {
   ChevronUp,
   RotateCcw,
   Flag,
+  Share2,
 } from 'lucide-react';
 import MathText from './MathText';
 import { parseOption } from '../utils/examLoader';
@@ -27,6 +28,7 @@ function QuestionCard({
   onMarkEssay,
   onToggleFlag,
   onReportQuestion,
+  onShareQuestion,
 }) {
   const [showHint, setShowHint] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
@@ -150,6 +152,17 @@ function QuestionCard({
             <Bookmark className={`h-3.5 w-3.5 ${isFlagged ? 'fill-current' : ''}`} />
             <span>{isFlagged ? 'Cần ôn lại' : 'Đánh dấu'}</span>
           </button>
+          {onShareQuestion && (
+            <button
+              type="button"
+              onClick={() => onShareQuestion(question)}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#D5C7A9] bg-[#E5ECD8] px-2 py-1 text-xs font-semibold text-[#1E3528] transition hover:border-[#1E3528] hover:bg-[#D7E3C3]"
+              title="Chia sẻ câu hỏi này lên Chat Thế Giới để hỏi bạn bè"
+            >
+              <Share2 className="h-3.5 w-3.5 text-[#2E5A36]" />
+              <span className="hidden sm:inline">Chia sẻ</span>
+            </button>
+          )}
           {onReportQuestion && (
             <button
               type="button"

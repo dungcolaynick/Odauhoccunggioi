@@ -78,6 +78,7 @@ const PvpArenaModal = lazy(() => import('./components/PvpArenaModal'));
 const CoopArenaModal = lazy(() => import('./components/CoopArenaModal'));
 const StreakShopModal = lazy(() => import('./components/StreakShopModal'));
 const StudyRoomStickerLayer = lazy(() => import('./components/StudyRoomStickerLayer'));
+const CommunityHubModal = lazy(() => import('./components/CommunityHubModal'));
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
 const THEME_STORAGE_KEY = 'odauhoccunggioi_theme_v1';
@@ -235,6 +236,8 @@ export default function App() {
   const [quickWishPayload, setQuickWishPayload] = useState(null);
   const [showStreakShopModal, setShowStreakShopModal] = useState(false);
   const [streakShopInitialTab, setStreakShopInitialTab] = useState('streak');
+  const [showCommunityModal, setShowCommunityModal] = useState(false);
+  const [communityShareItem, setCommunityShareItem] = useState(null);
   const [showExamConfirmModal, setShowExamConfirmModal] = useState(false);
   const [editingRoom, setEditingRoom] = useState(false);
   const [reportingQuestion, setReportingQuestion] = useState(null);
@@ -744,6 +747,20 @@ export default function App() {
     setReportSuccess(false);
   }, []);
 
+  const handleShareQuestionToChat = useCallback(
+    (question) => {
+      setCommunityShareItem({
+        subjectId: activeSubject?.id || selectedSubjectId || 'giai_tich_1',
+        subjectName: activeSubject?.name || 'Đại cương',
+        examTitle: activeExam?.exam_title || activeExam?.title || 'Đề ôn tập',
+        questionNumber: question.number,
+        snippet: String(question.question || '').replace(/\s+/g, ' ').trim().slice(0, 140),
+      });
+      setShowCommunityModal(true);
+    },
+    [activeSubject, activeExam, selectedSubjectId]
+  );
+
   const handleSubmitQuestionReport = async (e) => {
     e.preventDefault();
     if (!reportingQuestion || reportSending) return;
@@ -983,6 +1000,20 @@ export default function App() {
             >
               <Trophy className="h-3.5 w-3.5 text-[#A61C1C]" />
               <span className="hidden sm:inline">Xếp hạng</span>
+            </button>
+
+            {/* Cộng đồng: Chat Thế Giới, Kết bạn & Chia sẻ bài */}
+            <button
+              type="button"
+              onClick={() => {
+                setCommunityShareItem(null);
+                setShowCommunityModal(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] px-2.5 py-1.5 text-xs font-extrabold text-[#1E3528] transition hover:bg-[#EAE1CE]"
+              title="Chat Thế Giới, Kết bạn, Nhắn tin riêng & Chia sẻ bài học (có AI kiểm duyệt)"
+            >
+              <span>💬</span>
+              <span className="hidden md:inline">Cộng đồng</span>
             </button>
 
             {/* Chuỗi ngày học & Nhiệm vụ ngày */}
@@ -1660,6 +1691,7 @@ export default function App() {
                         onMarkEssay={handleMarkEssay}
                         onToggleFlag={handleToggleFlag}
                         onReportQuestion={handleOpenReportQuestion}
+                        onShareQuestion={handleShareQuestionToChat}
                       />
                     ))
                   )}
@@ -2212,6 +2244,28 @@ export default function App() {
             }}
             onUserUpdated={(u) => setUser(u)}
             onClose={() => setShowCoopModal(false)}
+          />
+        )}
+
+        {showCommunityModal && (
+          <CommunityHubModal
+            user={user}
+            activeSubject={activeSubject}
+            activeExam={activeExam}
+            initialSharedItem={communityShareItem}
+            onUserUpdated={(u) => setUser(u)}
+            onNeedAuth={() => {
+              setShowCommunityModal(false);
+              setAuthInitialTab('profile');
+              setShowAuthModal(true);
+            }}
+            onOpenSharedExam={(subjectId) => {
+              if (subjectId) handleOpenSubject(subjectId);
+            }}
+            onClose={() => {
+              setShowCommunityModal(false);
+              setCommunityShareItem(null);
+            }}
           />
         )}
       </Suspense>
