@@ -635,7 +635,7 @@
         "id": "TRVR_Q045",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Tìm tất cả các trị riêng của ma trận chuyển Markov M ở Câu 33:",
+        "question": "Tìm tất cả các trị riêng của ma trận chuyển Markov M ở Câu 44:",
         "options": [
           "A. Các câu khác sai",
           "B. 0.5, 0.75, 1",
@@ -650,7 +650,7 @@
         "id": "TRVR_Q046",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Tìm một véc-tơ riêng ứng với trị riêng bé nhất (λ = 0.47) của ma trận Markov ở Câu 33:",
+        "question": "Tìm một véc-tơ riêng ứng với trị riêng bé nhất (λ = 0.47) của ma trận Markov ở Câu 44:",
         "options": [
           "A. (-10, 7, 3)ᵀ",
           "B. (80, 79, 106)ᵀ",
@@ -785,7 +785,7 @@
         "id": "TRVR_Q055",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với ma trận $A$ ở Câu 43, hãy tính véc-tơ $v = A^2(u_1 + 2u_2 - u_3)$:",
+        "question": "Với ma trận $A$ ở Câu 54, hãy tính véc-tơ $v = A^2(u_1 + 2u_2 - u_3)$:",
         "options": [
           "A. [9, 9, -27]ᵀ",
           "B. [5, 2, -6]ᵀ",
@@ -800,7 +800,7 @@
         "id": "TRVR_Q056",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với các thông số ở Câu 43, hãy xác định ma trận $A$:",
+        "question": "Với các thông số ở Câu 54, hãy xác định ma trận $A$:",
         "options": [
           "A. [[-16, 17, 17], [-52, 62, 62], [38, -49, -49]]",
           "B. [[15, 117, 51], [6, 48, 21], [-18, -144, -63]]",
@@ -923,7 +923,7 @@
         "id": "TRVR_Q066",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với ma trận $A$ ở Câu 54, véc-tơ nào sau đây là một véc-tơ riêng của ma trận $A$?",
+        "question": "Với ma trận $A$ ở Câu 65, véc-tơ nào sau đây là một véc-tơ riêng của ma trận $A$?",
         "options": [
           "A. (2, 0, 1)ᵀ",
           "B. (1, 1, 2)ᵀ",
@@ -1013,7 +1013,7 @@
         "id": "TRVR_Q072",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với dữ liệu ở Câu 60, hỏi sau 3 năm có bao nhiêu hộ sử dụng dịch vụ C?",
+        "question": "Với dữ liệu ở Câu 71, hỏi sau 3 năm có bao nhiêu hộ sử dụng dịch vụ C?",
         "options": [
           "A. 3025.78",
           "B. Đáp án khác",
@@ -1028,7 +1028,7 @@
         "id": "TRVR_Q073",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với dữ liệu ở Câu 60, khi mô hình đạt trạng thái cân bằng thì có bao nhiêu hộ sử dụng dịch vụ C?",
+        "question": "Với dữ liệu ở Câu 71, khi mô hình đạt trạng thái cân bằng thì có bao nhiêu hộ sử dụng dịch vụ C?",
         "options": [
           "A. 5111",
           "B. 3790",
@@ -1073,7 +1073,7 @@
         "id": "TRVR_Q076",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với ma trận $A = \\begin{bmatrix} 4 & 2 \\\\ 2 & 7 \\end{bmatrix}$ ở Câu 64, hãy tìm tất cả các trị riêng của ma trận $A$:",
+        "question": "Với ma trận $A = \\begin{bmatrix} 4 & 2 \\\\ 2 & 7 \\end{bmatrix}$ ở Câu 75, hãy tìm tất cả các trị riêng của ma trận $A$:",
         "options": [
           "A. {6, 7}",
           "B. {3, 8}",
@@ -1118,7 +1118,7 @@
         "id": "TRVR_Q079",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với dữ liệu ở Câu 67, hãy dự đoán số hộ sử dụng dịch vụ C sau 2 năm (làm tròn đến số nguyên):",
+        "question": "Với dữ liệu ở Câu 78, hãy dự đoán số hộ sử dụng dịch vụ C sau 2 năm (làm tròn đến số nguyên):",
         "options": [
           "A. Các câu khác sai",
           "B. 5084",
@@ -1133,7 +1133,7 @@
         "id": "TRVR_Q080",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với dữ liệu ở Câu 67, khi mô hình đạt trạng thái cân bằng thì có bao nhiêu hộ sử dụng dịch vụ C (làm tròn đến số nguyên)?",
+        "question": "Với dữ liệu ở Câu 78, khi mô hình đạt trạng thái cân bằng thì có bao nhiêu hộ sử dụng dịch vụ C (làm tròn đến số nguyên)?",
         "options": [
           "A. 5599",
           "B. Các câu khác sai",
@@ -1163,7 +1163,7 @@
         "id": "TRVR_Q082",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với các giả thiết ở Câu 70, tìm tập hợp tất cả các giá trị của $m$ để $u = e_1 + m e_2$ là một véc-tơ riêng của $A$:",
+        "question": "Với các giả thiết ở Câu 81, tìm tập hợp tất cả các giá trị của $m$ để $u = e_1 + m e_2$ là một véc-tơ riêng của $A$:",
         "options": [
           "A. {0}",
           "B. Các câu khác sai",
@@ -1178,7 +1178,7 @@
         "id": "TRVR_Q083",
         "type": "trac_nghiem",
         "chapter": "Bài tập luyện tập",
-        "question": "Với các giả thiết ở Câu 70, cho $e_1 = (1, 3)^T, e_2 = (2, 5)^T$. Hãy tìm ma trận chính tắc $A$:",
+        "question": "Với các giả thiết ở Câu 81, cho $e_1 = (1, 3)^T, e_2 = (2, 5)^T$. Hãy tìm ma trận chính tắc $A$:",
         "options": [
           "A. Các câu khác sai",
           "B. [[-1, 2], [2, 2]]",

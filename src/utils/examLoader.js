@@ -247,6 +247,62 @@ function normalizeExamFile(filePath, mod) {
       }
     }
 
+    // Gắn trực tiếp dữ kiện đề bài chung cho các câu hỏi phụ (Đại số tuyến tính & Vật lý 1)
+    // để người học không phải lướt ngược lên câu chính đọc lại đề!
+    if (subjectId === 'dai_so_tuyen_tinh' || subjectId === 'vat_ly_1') {
+      const cleanLeadStem = (rawText) =>
+        String(rawText || '')
+          .replace(/^\s*(?:Mô hình\s*\d+\s*)?\(\s*(?:Sử dụng\s+[^)]*?|Dùng)\s+cho\s+(?:các\s+)?Câu\s+\d+[^)]*\)\s*:?\s*/i, '')
+          .trim();
+
+      const addContextToQuestion = (target, src) => {
+        if (!target || !src || target === src) return;
+        if (!Array.isArray(target.sharedContexts)) target.sharedContexts = [];
+        if (target.sharedContexts.some((c) => c.fromNumber === src.number)) return;
+        target.sharedContexts.push({
+          fromNumber: src.number,
+          text: cleanLeadStem(src.question),
+          image: !target.image && !target.svg ? src.image || null : null,
+          svg: !target.image && !target.svg ? src.svg || null : null,
+          imageCaption: src.imageCaption || null,
+          table: !target.table ? src.table || null : null,
+        });
+      };
+
+      const rangeHeaderRegex = /(?:dùng|sử dụng\s+[^()]*?)\s+cho\s+(?:các\s+)?câu\s+(\d+)\s*(?:[–\-]|đến(?:\s+câu)?|và(?:\s+câu)?)\s*(\d+)/i;
+      for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
+        const src = questions[qIdx];
+        const m = String(src.question || '').match(rangeHeaderRegex);
+        if (!m) continue;
+        const startNum = parseInt(m[1], 10);
+        const endNum = parseInt(m[2], 10);
+        if (Number.isNaN(startNum) || Number.isNaN(endNum) || endNum < startNum) continue;
+        for (let n = startNum; n <= endNum; n += 1) {
+          const target = questions[n - 1];
+          if (target && target !== src) addContextToQuestion(target, src);
+        }
+      }
+
+      const backRefRegex = /(?:ở|từ|của|theo|như|trong)\s+câu\s+(\d+)(?:\s*[–\-]\s*(\d+))?/gi;
+      for (let qIdx = 0; qIdx < questions.length; qIdx += 1) {
+        const q = questions[qIdx];
+        const text = String(q.question || '');
+        let match;
+        backRefRegex.lastIndex = 0;
+        while ((match = backRefRegex.exec(text)) !== null) {
+          const refStart = parseInt(match[1], 10);
+          const refEnd = match[2] ? parseInt(match[2], 10) : refStart;
+          if (Number.isNaN(refStart) || Number.isNaN(refEnd)) continue;
+          const lo = Math.min(refStart, refEnd);
+          const hi = Math.max(refStart, refEnd);
+          if (hi - lo > 5) continue;
+          for (let n = lo; n <= hi; n += 1) {
+            if (n >= 1 && n < q.number) addContextToQuestion(q, questions[n - 1]);
+          }
+        }
+      }
+    }
+
     const defaultDuration =
       subjectId === 'vat_ly_1' && termId === 'cuoi_ky'
         ? 90

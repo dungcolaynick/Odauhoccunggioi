@@ -30,6 +30,7 @@ function QuestionCard({
 }) {
   const [showHint, setShowHint] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
+  const [showSharedContext, setShowSharedContext] = useState(true);
 
   const isMultipleChoice = question.type === 'trac_nghiem';
   const parsedOptions = useMemo(
@@ -162,6 +163,90 @@ function QuestionCard({
           )}
         </div>
       </div>
+
+      {/* Dữ kiện đề bài chung trích từ câu chính (không cần lướt lên xem lại đề) */}
+      {Array.isArray(question.sharedContexts) && question.sharedContexts.length > 0 && (
+        <div className="mb-4 rounded-xl border-2 border-[#C8B99B] bg-[#F4EFE2] p-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-[#4A5D23]">
+              <span>📌</span>
+              <span>
+                Dữ kiện đề bài ({question.sharedContexts.map((c) => `Câu ${c.fromNumber}`).join(', ')})
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowSharedContext((prev) => !prev)}
+              className="inline-flex items-center gap-1 rounded-md border border-[#C8B99B] bg-[#FAF7F0] px-2 py-0.5 text-[10.5px] font-bold text-[#1E3528] hover:bg-[#EAE1CE]"
+            >
+              {showSharedContext ? (
+                <>
+                  <ChevronUp className="h-3 w-3" /> Thu gọn
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="h-3 w-3" /> Xem dữ kiện
+                </>
+              )}
+            </button>
+          </div>
+
+          {showSharedContext && (
+            <div className="mt-2.5 space-y-2.5 border-t border-[#D5C7A9] pt-2.5 text-[13.5px] leading-relaxed text-[#2B3329]">
+              {question.sharedContexts.map((ctx) => (
+                <div key={ctx.fromNumber} className="space-y-2">
+                  {question.sharedContexts.length > 1 && (
+                    <div className="text-[11px] font-extrabold text-[#1E3528]">• Từ Câu {ctx.fromNumber}:</div>
+                  )}
+                  <MathText text={ctx.text} multiline />
+                  {ctx.image && (
+                    <img
+                      src={ctx.image}
+                      alt={ctx.imageCaption || `Hình minh họa Câu ${ctx.fromNumber}`}
+                      className="max-h-56 w-auto max-w-full rounded-lg border border-[#D5C7A9] bg-white p-2 object-contain"
+                      loading="lazy"
+                    />
+                  )}
+                  {!ctx.image && ctx.svg && (
+                    <div
+                      className="w-full overflow-x-auto rounded-lg border border-[#D5C7A9] bg-white p-2 [&_svg]:mx-auto [&_svg]:block [&_svg]:h-auto [&_svg]:max-h-60 [&_svg]:max-w-full"
+                      dangerouslySetInnerHTML={{ __html: ctx.svg }}
+                    />
+                  )}
+                  {ctx.table && (Array.isArray(ctx.table.rows) || Array.isArray(ctx.table.headers)) && (
+                    <div className="w-full overflow-x-auto rounded-lg border border-[#C8B99B] bg-white">
+                      <table className="w-full border-collapse text-center text-xs">
+                        {Array.isArray(ctx.table.headers) && ctx.table.headers.length > 0 && (
+                          <thead>
+                            <tr className="bg-[#EAE1CE] font-bold text-[#1E3528]">
+                              {ctx.table.headers.map((cell, cIdx) => (
+                                <th key={cIdx} className="border border-[#C8B99B] px-2.5 py-1.5 whitespace-nowrap">
+                                  <MathText text={String(cell)} />
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                        )}
+                        <tbody>
+                          {(ctx.table.rows || []).map((row, rIdx) => (
+                            <tr key={rIdx} className="bg-white text-[#1F241D]">
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx} className="border border-[#D5C7A9] px-2.5 py-1.5">
+                                  <MathText text={String(cell)} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Nội dung câu hỏi */}
       <div className="mb-4 text-[15.5px] leading-relaxed text-[#1F241D]">
