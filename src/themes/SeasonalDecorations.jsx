@@ -129,9 +129,9 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({
           className="pointer-events-none absolute inset-0 h-full w-full"
           style={{
             backgroundImage: `url('${banner.stripImageUrl}')`,
-            backgroundRepeat: 'repeat-x',
-            backgroundSize: 'auto 100%',
-            backgroundPosition: 'top center',
+            backgroundRepeat: banner.bgMode === 'cover' ? 'no-repeat' : 'repeat-x',
+            backgroundSize: banner.bgMode === 'cover' ? 'cover' : 'auto 100%',
+            backgroundPosition: 'center center',
           }}
         />
       )}
@@ -154,6 +154,18 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({
             alt="Nhân vật sự kiện"
             draggable={false}
             className="h-[96px] w-auto object-contain sm:h-[124px] lg:h-[146px]"
+          />
+        </div>
+      )}
+
+      {/* Linh vật góc phải banner (VD: Ông Thần Tài cưỡi mây dịp Tết) */}
+      {banner.rightMascotImageUrl && (
+        <div className="animate-cat-waddle pointer-events-none absolute bottom-0 right-[8%] z-15 w-[98px] select-none sm:right-[11%] sm:w-[132px] lg:right-[15%] lg:w-[160px]">
+          <img
+            src={banner.rightMascotImageUrl}
+            alt={banner.rightMascotAlt || 'Nhân vật sự kiện'}
+            draggable={false}
+            className="h-auto w-full object-contain drop-shadow-[0_4px_8px_rgba(80,35,10,0.18)]"
           />
         </div>
       )}

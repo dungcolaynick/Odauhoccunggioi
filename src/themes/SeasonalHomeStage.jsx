@@ -17,11 +17,11 @@ function CardLeftDecor({ decorStyle, leftDecor }) {
         className="pointer-events-none absolute top-1.5 -left-3 z-20 h-14 w-10"
         aria-hidden="true"
       >
-        <line x1="23" y1="0" x2="23" y2="16" stroke="#1D241E" strokeWidth="2.4" />
-        <circle cx="23" cy="3" r="2.6" fill="#F6CE46" stroke="#1D241E" strokeWidth="1.6" />
-        <rect x="9" y="15" width="28" height="40" rx="5" fill="#C62828" stroke="#1D241E" strokeWidth="2.6" />
-        <path d="M9,24 L23,32 L37,24" fill="none" stroke="#F6CE46" strokeWidth="2.4" strokeLinejoin="round" />
-        <circle cx="23" cy="39" r="6" fill="#F6CE46" stroke="#1D241E" strokeWidth="1.8" />
+        <line x1="23" y1="0" x2="23" y2="16" stroke="#7F1D1D" strokeWidth="2.4" />
+        <circle cx="23" cy="3" r="2.6" fill="#F6CE46" stroke="#7F1D1D" strokeWidth="1.6" />
+        <rect x="9" y="15" width="28" height="40" rx="5" fill="#C62828" stroke="#7F1D1D" strokeWidth="2.6" />
+        <path d="M9,24 L23,32 L37,24" fill="none" stroke="#F6CE46" strokeWidth="2.6" strokeLinejoin="round" />
+        <circle cx="23" cy="39" r="6" fill="#F6CE46" stroke="#7F1D1D" strokeWidth="1.8" />
       </svg>
     );
   }
@@ -112,11 +112,11 @@ function CardRightDecor({ decorStyle, rightOrnament }) {
             cy={22 + 9 * Math.sin((deg * Math.PI) / 180)}
             r="7"
             fill="#F6CE46"
-            stroke="#1D241E"
+            stroke="#7F1D1D"
             strokeWidth="2"
           />
         ))}
-        <circle cx="22" cy="22" r="5" fill="#C62828" stroke="#1D241E" strokeWidth="1.8" />
+        <circle cx="22" cy="22" r="5" fill="#C62828" stroke="#7F1D1D" strokeWidth="1.8" />
       </svg>
     );
   }
@@ -168,6 +168,39 @@ function CardRightDecor({ decorStyle, rightOrnament }) {
   );
 }
 
+const TET_CARD_PALETTES = {
+  giai_tich_1: {
+    accentBar: 'bg-[#B91C1C]',
+    iconBg: 'bg-[#B91C1C] text-[#F6CE46] border-2 border-[#7F1D1D]',
+    pill: 'bg-[#FEF3C7] text-[#92400E] border border-[#D97706]/40',
+    cta: 'text-[#B91C1C]',
+  },
+  dai_so_tuyen_tinh: {
+    accentBar: 'bg-[#D97706]',
+    iconBg: 'bg-[#F6CE46] text-[#991B1B] border-2 border-[#991B1B]',
+    pill: 'bg-[#FEE2E2] text-[#991B1B] border border-[#B91C1C]/35',
+    cta: 'text-[#B91C1C]',
+  },
+  anh_van_1: {
+    accentBar: 'bg-[#991B1B]',
+    iconBg: 'bg-[#991B1B] text-[#FDE047] border-2 border-[#5C1D12]',
+    pill: 'bg-[#FEF3C7] text-[#92400E] border border-[#D97706]/40',
+    cta: 'text-[#B91C1C]',
+  },
+  vat_ly_1: {
+    accentBar: 'bg-[#C62828]',
+    iconBg: 'bg-[#C62828] text-[#F6CE46] border-2 border-[#7F1D1D]',
+    pill: 'bg-[#FEF3C7] text-[#92400E] border border-[#D97706]/40',
+    cta: 'text-[#B91C1C]',
+  },
+  hoa_dai_cuong: {
+    accentBar: 'bg-[#D97706]',
+    iconBg: 'bg-[#F6CE46] text-[#991B1B] border-2 border-[#991B1B]',
+    pill: 'bg-[#FEE2E2] text-[#991B1B] border border-[#B91C1C]/35',
+    cta: 'text-[#B91C1C]',
+  },
+};
+
 /**
  * Thẻ môn học theo sự kiện (hỗ trợ dải tuyết Noel, bao lì xì/hoa mai Tết, tim Valentine, tối giản)
  */
@@ -187,6 +220,8 @@ const SeasonalSubjectCard = memo(function SeasonalSubjectCard({
   rightOrnament = null,
 }) {
   const IconComp = style.Icon;
+  const effectiveStyle =
+    decorStyle === 'tet' ? { ...style, ...(TET_CARD_PALETTES[subj.id] || TET_CARD_PALETTES.giai_tich_1) } : style;
   const statsMeta = examStats?.[subj.id];
   const subjExams = exams.filter((e) => e.subjectId === subj.id);
   const examCount = statsMeta ? statsMeta.examCount : subjExams.length;
@@ -230,18 +265,22 @@ const SeasonalSubjectCard = memo(function SeasonalSubjectCard({
         onMouseEnter={() => onPrefetchSubject && onPrefetchSubject(subj.id)}
         onFocus={() => onPrefetchSubject && onPrefetchSubject(subj.id)}
         style={{ backgroundColor: surfaceBg }}
-        className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#1E3528] p-5 text-left shadow-[4px_4px_0px_#D5C7A9] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1E3528]"
+        className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border-2 p-5 text-left shadow-[4px_4px_0px_#D5C7A9] transition-all duration-200 hover:-translate-y-0.5 ${
+          decorStyle === 'tet'
+            ? 'border-[#5C1D12] hover:shadow-[6px_6px_0px_#7F1D1D]'
+            : 'border-[#1E3528] hover:shadow-[6px_6px_0px_#1E3528]'
+        }`}
       >
-        <span className={`absolute inset-x-0 top-0 h-2.5 ${style.accentBar}`} />
+        <span className={`absolute inset-x-0 top-0 h-2.5 ${effectiveStyle.accentBar}`} />
 
         <div className="flex items-start justify-between gap-3 pt-1.5">
           <div
-            className={`flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${style.iconBg}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${effectiveStyle.iconBg}`}
           >
             <IconComp className="h-5 w-5" />
           </div>
 
-          <span className={`rounded-md px-2.5 py-1 text-[11px] font-bold ${style.pill}`}>
+          <span className={`rounded-md px-2.5 py-1 text-[11px] font-bold ${effectiveStyle.pill}`}>
             {examCount > 0
               ? `${examCount} đề • ${subjQuestions} câu`
               : subj.id === 'hoa_dai_cuong'
@@ -253,7 +292,11 @@ const SeasonalSubjectCard = memo(function SeasonalSubjectCard({
         </div>
 
         <div className="mt-3.5">
-          <h2 className="font-display text-xl font-bold uppercase tracking-wide text-[#1E3528] transition-colors group-hover:text-[#A61C1C]">
+          <h2
+            className={`font-display text-xl font-bold uppercase tracking-wide transition-colors group-hover:text-[#A61C1C] ${
+              decorStyle === 'tet' ? 'text-[#5C1D12]' : 'text-[#1E3528]'
+            }`}
+          >
             {subj.name}
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[#5C6352]">{subj.subtitle}</p>
@@ -268,7 +311,7 @@ const SeasonalSubjectCard = memo(function SeasonalSubjectCard({
                 : 'Giữa kỳ & Cuối kỳ'}
           </span>
           <span
-            className={`inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wide transition-transform duration-200 group-hover:translate-x-1 ${style.cta}`}
+            className={`inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wide transition-transform duration-200 group-hover:translate-x-1 ${effectiveStyle.cta}`}
           >
             Vào học
             <ArrowRight className="h-3.5 w-3.5" />
@@ -375,45 +418,58 @@ const EventShrineWidget = memo(function EventShrineWidget({
     );
   }
 
-  // Fallback khung phẳng đẹp mắt khi sự kiện mới chưa tải ảnh ngôi miếu
+  // Khung miếu phẳng retro (có thể gắn mái ngói vẽ tay `shrine.roofImageUrl` phía trên như Miếu Ông Thần Tài)
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ backgroundColor: shrine?.cardBgColor || '#9E1B1B' }}
-      className="relative flex w-full flex-col items-center justify-between gap-3 rounded-2xl border-2 border-[#1D241E] p-4 text-center shadow-[4px_4px_0px_#1D241E]"
-    >
-      <div className="w-full">
-        <button
-          type="button"
+    <div className="relative mx-auto w-full max-w-[400px]">
+      {shrine?.roofImageUrl && (
+        <img
+          src={shrine.roofImageUrl}
+          alt={`Mái ${title}`}
+          draggable={false}
           onClick={onOpenShrine}
-          className="font-display text-xl leading-tight font-bold uppercase tracking-wide text-[#FAF7F0] transition hover:text-[#F6CE46]"
-        >
-          {leftEmoji} {title} {rightEmoji}
-        </button>
-        <p className="mt-1 whitespace-pre-line text-xs font-medium text-[#FAF7F0]/95">
-          {subtitle}
-        </p>
-      </div>
-
-      <input
-        type="text"
-        maxLength={220}
-        value={quickText}
-        onChange={(e) => setQuickText(e.target.value)}
-        placeholder={placeholder}
-        className="w-full rounded-xl border-2 border-[#1D241E] bg-[#FAF7F0] px-3 py-2 text-xs font-semibold text-[#1F241D] placeholder-[#6E7464] outline-none focus:border-[#F6CE46]"
-      />
-
-      <button
-        type="submit"
-        style={{ backgroundColor: shrine?.buttonBgColor || '#D97706' }}
-        className="flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#1D241E] px-3 py-2 font-display text-sm font-bold uppercase tracking-wider text-[#FAF7F0] shadow-[0_3px_0_#1D241E] transition hover:brightness-110 active:translate-y-0.5"
+          className="relative z-20 mx-auto -mb-3.5 w-[104%] max-w-none cursor-pointer select-none object-contain"
+        />
+      )}
+      <form
+        onSubmit={handleSubmit}
+        style={{ backgroundColor: shrine?.cardBgColor || '#BA3F30' }}
+        className={`relative z-10 flex w-full flex-col items-center justify-between gap-3 rounded-2xl border-2 border-[#4A1C15] p-4 text-center shadow-[4px_4px_0px_#D5C7A9] ${
+          shrine?.roofImageUrl ? 'pt-5' : ''
+        }`}
       >
-        <span>{leftEmoji}</span>
-        <span>{buttonText}</span>
-        <span>{rightEmoji}</span>
-      </button>
-    </form>
+        <div className="w-full">
+          <button
+            type="button"
+            onClick={onOpenShrine}
+            className="font-display text-xl leading-tight font-bold uppercase tracking-wide text-[#FAF7F0] transition hover:text-[#F6CE46]"
+          >
+            {title}
+          </button>
+          <p className="mt-1 whitespace-pre-line text-xs font-medium text-[#FAF7F0]/95">
+            {subtitle}
+          </p>
+        </div>
+
+        <input
+          type="text"
+          maxLength={220}
+          value={quickText}
+          onChange={(e) => setQuickText(e.target.value)}
+          placeholder={placeholder}
+          className="w-full rounded-xl border-2 border-[#4A1C15] bg-[#FAF7F0] px-3 py-2 text-xs font-semibold text-[#1F241D] placeholder-[#6E7464] outline-none focus:border-[#F6CE46]"
+        />
+
+        <button
+          type="submit"
+          style={{ backgroundColor: shrine?.buttonBgColor || '#9E2A1E' }}
+          className="flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#4A1C15] px-3 py-2 font-display text-sm font-bold uppercase tracking-wider text-[#FAF7F0] shadow-[0_3px_0_#4A1C15] transition hover:brightness-110 active:translate-y-0.5"
+        >
+          <span>{buttonText}</span>
+          <span>{leftEmoji}</span>
+          <span>{rightEmoji}</span>
+        </button>
+      </form>
+    </div>
   );
 });
 
@@ -512,7 +568,9 @@ function SeasonalHomeStage({
         <div className="order-1 relative z-20 flex flex-col items-center lg:order-2">
           <div
             className={`relative z-10 flex flex-col items-center text-center ${
-              hero?.showCenterpiece && hero?.centerpieceImageUrl ? 'lg:ml-28 lg:pt-2' : 'lg:pt-3'
+              hero?.showCenterpiece && hero?.centerpieceImageUrl && decorStyle === 'noel'
+                ? 'lg:ml-28 lg:pt-2'
+                : 'lg:pt-2'
             }`}
           >
             {hero?.showSideDoodles && decorStyle === 'noel' && (
@@ -608,13 +666,21 @@ function SeasonalHomeStage({
 
           {/* Vật phẩm trung tâm (Cây thông Noel / Cây mai / Ảnh sự kiện tùy chỉnh) */}
           {hero?.showCenterpiece && (
-            <div className="pointer-events-none relative -mt-1 flex w-full justify-center lg:-mt-4 lg:-ml-24">
+            <div
+              className={`pointer-events-none relative -mt-1 flex w-full justify-center ${
+                decorStyle === 'noel' ? 'lg:-mt-4 lg:-ml-24' : 'lg:-mt-2'
+              }`}
+            >
               {hero.centerpieceImageUrl ? (
                 <button
                   type="button"
                   onClick={onOpenShrine}
                   title={hero.centerpieceHint || 'Bấm xem bảng điều ước sự kiện!'}
-                  className="animate-tree-wobble pointer-events-auto block w-[320px] cursor-pointer select-none focus:outline-none sm:w-[390px] lg:w-[460px] xl:w-[495px]"
+                  className={`animate-tree-wobble pointer-events-auto block cursor-pointer select-none focus:outline-none ${
+                    decorStyle === 'tet'
+                      ? 'w-[290px] sm:w-[340px] lg:w-[385px] xl:w-[415px]'
+                      : 'w-[320px] sm:w-[390px] lg:w-[460px] xl:w-[495px]'
+                  }`}
                 >
                   <img
                     src={hero.centerpieceImageUrl}

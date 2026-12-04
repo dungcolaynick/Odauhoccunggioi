@@ -5,11 +5,11 @@ import { PRESET_THEMES, mergeThemeWithBase } from '../themes/themeTemplates';
 
 const THEME_COLLECTION = 'site_themes';
 const THEME_DOC_ID = 'active_config';
-const LOCAL_THEME_CACHE_KEY = 'odauhoccunggioi_site_theme_v1';
+const LOCAL_THEME_CACHE_KEY = 'odauhoccunggioi_site_theme_v2';
 const LOCAL_PREVIEW_KEY = 'odauhoccunggioi_admin_theme_preview_v1';
 
 export const DEFAULT_SITE_THEME_STATE = {
-  activeEventId: 'noel',
+  activeEventId: 'tet',
   customThemes: {}, // { [eventId]: partialOrFullThemeObject }
   updatedBy: '',
   updatedAt: null,
@@ -19,7 +19,7 @@ function sanitizeThemeState(raw) {
   if (!raw || typeof raw !== 'object') return { ...DEFAULT_SITE_THEME_STATE };
   const activeEventId = typeof raw.activeEventId === 'string' && raw.activeEventId.trim()
     ? raw.activeEventId.trim()
-    : 'noel';
+    : 'tet';
   const customThemes = raw.customThemes && typeof raw.customThemes === 'object' ? raw.customThemes : {};
   return {
     activeEventId,
