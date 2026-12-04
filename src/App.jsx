@@ -32,6 +32,7 @@ import {
   ArrowUp,
   ListChecks,
   Keyboard,
+  Palette,
   X,
 } from 'lucide-react';
 import {
@@ -67,12 +68,18 @@ import {
 } from './utils/chemistryAccessService';
 import MieuOngAn from './components/MieuOngAn';
 import UserAvatar from './components/UserAvatar';
-import { isEventActive } from './themes/seasonalConfig';
 import {
   SeasonalHeaderBanner,
   SeasonalBackground,
 } from './themes/SeasonalDecorations';
-import NoelHomeStage from './themes/NoelHomeStage';
+import SeasonalHomeStage from './themes/SeasonalHomeStage';
+import {
+  loadLocalThemeState,
+  loadLocalThemePreview,
+  saveLocalThemePreview,
+  subscribeSiteTheme,
+  resolveActiveTheme,
+} from './utils/themeService';
 
 const QuestionCard = lazy(() => import('./components/QuestionCard'));
 const TheoryCard = lazy(() => import('./components/TheoryCard'));
@@ -87,6 +94,7 @@ const CoopArenaModal = lazy(() => import('./components/CoopArenaModal'));
 const StreakShopModal = lazy(() => import('./components/StreakShopModal'));
 const StudyRoomStickerLayer = lazy(() => import('./components/StudyRoomStickerLayer'));
 const CommunityHubModal = lazy(() => import('./components/CommunityHubModal'));
+const AdminThemeStudioModal = lazy(() => import('./components/AdminThemeStudioModal'));
 
 const STORAGE_KEY = 'odauhoccunggioi_progress_v2';
 const THEME_STORAGE_KEY = 'odauhoccunggioi_theme_v1';
@@ -242,6 +250,9 @@ export default function App() {
   const [initialCoopCode, setInitialCoopCode] = useState('');
   const [openNoAnModal, setOpenNoAnModal] = useState(false);
   const [showCatAiModal, setShowCatAiModal] = useState(false);
+  const [showThemeStudioModal, setShowThemeStudioModal] = useState(false);
+  const [publishedThemeState, setPublishedThemeState] = useState(() => loadLocalThemeState());
+  const [previewThemeState, setPreviewThemeState] = useState(() => loadLocalThemePreview());
   const [customShopItems, setCustomShopItems] = useState(() => loadLocalCustomShopItems());
   const [chemistryAccess, setChemistryAccess] = useState(() => loadLocalChemistryAccess());
   const [quickWishPayload, setQuickWishPayload] = useState(null);
@@ -264,7 +275,22 @@ export default function App() {
       return false;
     }
   });
-  const isNoelMode = isEventActive('noel');
+  const effectiveThemeState = useMemo(() => {
+    if (isAdminUser(user) && previewThemeState) return previewThemeState;
+    return publishedThemeState;
+  }, [user, previewThemeState, publishedThemeState]);
+  const activeTheme = useMemo(() => resolveActiveTheme(effectiveThemeState), [effectiveThemeState]);
+  const isSeasonal3ColMode = activeTheme?.layoutMode === 'seasonal_3col';
+
+  useEffect(() => {
+    const unsub = subscribeSiteTheme(setPublishedThemeState);
+    return () => unsub && unsub();
+  }, []);
+
+  const handleSetThemePreview = useCallback((nextPreview) => {
+    setPreviewThemeState(nextPreview);
+    saveLocalThemePreview(nextPreview);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark-mode', darkMode);
@@ -877,6 +903,7 @@ export default function App() {
       showExamConfirmModal ||
       openNoAnModal ||
       showCatAiModal ||
+      showThemeStudioModal ||
       showMobileNav ||
       Boolean(reportingQuestion);
     if (hasBlockingModal) return;
@@ -953,6 +980,7 @@ export default function App() {
     showExamConfirmModal,
     openNoAnModal,
     showCatAiModal,
+    showThemeStudioModal,
     showMobileNav,
     reportingQuestion,
     scrollToQuestion,
@@ -975,12 +1003,36 @@ export default function App() {
   const currentQuote = INSPIRATION_QUOTES[quoteIdx] || INSPIRATION_QUOTES[0];
 
   return (
-    <div className="relative min-h-screen bg-[#F4EFE2] text-[#1F241D]">
-      {/* Nền trang trí theo sự kiện (tách riêng trong src/themes/) */}
-      <SeasonalBackground />
+    <div
+      style={{ backgroundColor: darkMode ? undefined : activeTheme?.colors?.pageBg || '#F4EFE2' }}
+      className="relative min-h-screen bg-[#F4EFE2] text-[#1F241D]"
+    >
+      {/* Thanh báo Admin đang bật chế độ xem thử giao diện */}
+      {isAdminUser(user) && previewThemeState && (
+        <div className="relative z-50 flex flex-wrap items-center justify-center gap-3 border-b-2 border-[#1E3528] bg-[#F6CE46] px-4 py-1.5 text-xs font-extrabold text-[#1E3528]">
+          <span>👁️ Bạn đang XEM THỬ giao diện "{activeTheme?.name}" (chỉ mình Admin thấy).</span>
+          <button
+            type="button"
+            onClick={() => setShowThemeStudioModal(true)}
+            className="rounded-lg border border-[#1E3528] bg-[#FAF7F0] px-2.5 py-0.5 text-[11px] font-black hover:bg-[#EAE1CE]"
+          >
+            Mở Studio chỉnh tiếp
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSetThemePreview(null)}
+            className="rounded-lg border border-[#1E3528] bg-[#A61C1C] px-2.5 py-0.5 text-[11px] font-black text-[#FAF7F0] hover:bg-[#8E1616]"
+          >
+            Thoát xem thử
+          </button>
+        </div>
+      )}
 
-      {/* Banner sự kiện lớn phía trên thanh điều hướng — Click vào con Mèo Noel để mở Gia sư AI */}
-      <SeasonalHeaderBanner onOpenCatAi={() => setShowCatAiModal(true)} />
+      {/* Nền & hiệu ứng trang trí theo sự kiện (tách riêng trong src/themes/) */}
+      <SeasonalBackground theme={activeTheme} />
+
+      {/* Banner sự kiện lớn phía trên thanh điều hướng — Click vào bé Mèo để mở Gia sư AI */}
+      <SeasonalHeaderBanner theme={activeTheme} onOpenCatAi={() => setShowCatAiModal(true)} />
 
       {/* Top Header — Nền Kem Giấy phẳng, viền Xanh Rêu Cộng, nhấn Đỏ Gạch */}
       <header className="sticky top-0 z-40 border-b-2 border-[#1E3528] bg-[#FAF7F0]">
@@ -1109,21 +1161,32 @@ export default function App() {
               {darkMode ? <Sun className="h-4 w-4 text-[#E8A317]" /> : <Moon className="h-4 w-4 text-[#1E3528]" />}
             </button>
 
-            {/* Nút Quản trị nhanh — CHỈ HIỆN VỚI ADMIN (duncar1804@gmail.com) */}
+            {/* Nút Quản trị nhanh & Tùy biến Giao Diện — CHỈ HIỆN VỚI ADMIN (duncar1804@gmail.com) */}
             {isAdminUser(user) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setPendingArena(null);
-                  setAuthInitialTab('admin');
-                  setShowAuthModal(true);
-                }}
-                className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1E3528] bg-[#F6CE46] px-2.5 py-1.5 text-xs font-black uppercase tracking-wide text-[#1E3528] shadow-[2px_2px_0px_#1E3528] transition hover:-translate-y-0.5"
-                title="Bảng điều khiển Admin (Lượt truy cập, Gmail & Duyệt lời chúc)"
-              >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#A61C1C]" />
-                <span>Admin</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setShowThemeStudioModal(true)}
+                  className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1E3528] bg-[#E5ECD8] px-2.5 py-1.5 text-xs font-black uppercase tracking-wide text-[#1E3528] shadow-[2px_2px_0px_#1E3528] transition hover:-translate-y-0.5 hover:bg-[#D5E4C1]"
+                  title="Admin Studio: Đổi sự kiện (Noel, Tết, Valentine...), thay hình nền, mèo & các thành phần"
+                >
+                  <Palette className="h-3.5 w-3.5 text-[#A61C1C]" />
+                  <span className="hidden sm:inline">Giao diện</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPendingArena(null);
+                    setAuthInitialTab('admin');
+                    setShowAuthModal(true);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border-2 border-[#1E3528] bg-[#F6CE46] px-2.5 py-1.5 text-xs font-black uppercase tracking-wide text-[#1E3528] shadow-[2px_2px_0px_#1E3528] transition hover:-translate-y-0.5"
+                  title="Bảng điều khiển Admin (Lượt truy cập, Gmail & Duyệt lời chúc)"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#A61C1C]" />
+                  <span>Admin</span>
+                </button>
+              </>
             )}
 
             {/* Hồ sơ / Đăng nhập */}
@@ -1229,11 +1292,12 @@ export default function App() {
         </div>
       </header>
 
-      {/* TRANG CHỦ: HỖ TRỢ GIAO DIỆN SỰ KIỆN TÁCH RIÊNG (NOEL 3 CỘT CHUẨN MẪU) HOẶC MẶC ĐỊNH */}
+      {/* TRANG CHỦ: HỖ TRỢ GIAO DIỆN SỰ KIỆN TÁCH RIÊNG (3 CỘT HOẶC LƯỚI PHẲNG) */}
       {!selectedSubjectId ? (
-        isNoelMode ? (
+        isSeasonal3ColMode ? (
           <>
-            <NoelHomeStage
+            <SeasonalHomeStage
+              theme={activeTheme}
               subjects={visibleSubjects}
               subjectStyles={SUBJECT_STYLES}
               exams={exams}
@@ -1254,6 +1318,7 @@ export default function App() {
             <Suspense fallback={null}>
               <OngGiaNoAn
                 user={user}
+                theme={activeTheme}
                 hideFloatingWidget
                 externalOpen={openNoAnModal}
                 onExternalClose={() => setOpenNoAnModal(false)}
@@ -2371,6 +2436,17 @@ export default function App() {
             currentQuestion={focusedQuestion}
             subjectName={activeSubject?.name || ''}
             isExamLocked={mode === 'exam' && !examSubmitted}
+          />
+        )}
+
+        {showThemeStudioModal && isAdminUser(user) && (
+          <AdminThemeStudioModal
+            user={user}
+            publishedThemeState={publishedThemeState}
+            previewThemeState={previewThemeState}
+            onSetPreviewState={handleSetThemePreview}
+            onPublishedSuccess={(saved) => setPublishedThemeState(saved)}
+            onClose={() => setShowThemeStudioModal(false)}
           />
         )}
       </Suspense>

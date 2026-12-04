@@ -1,0 +1,325 @@
+/**
+ * Hệ thống Template Giao Diện & Thành Phần Theo Sự Kiện (Theme Slot Architecture)
+ *
+ * Mỗi template tách biệt rõ từng thành phần của trang web:
+ * - colors: Bảng màu nền trang, khung thẻ, banner, chữ nhấn
+ * - background: Ảnh nền toàn trang (tùy chọn), kiểu lặp/phủ, độ mờ, hiệu ứng hạt rơi
+ * - headerBanner: Banner phía trên navbar (màu nền, dải ảnh họa tiết, nhân vật bay ngang)
+ * - mascot: Bé mèo góc trái banner (ảnh chính, ảnh chớp mắt, câu thoại, chữ nút AI)
+ * - heroCenter: Tiêu đề trung tâm 3 cột + vật phẩm trung tâm (Cây thông / Cây mai / ...)
+ * - shrine: Ngôi miếu / Khung gửi điều ước góc phải dưới
+ * - cards: Kiểu trang trí bám mép thẻ môn học (tất Noel, lì xì Tết, tim Valentine, tối giản)
+ *
+ * Để thêm sự kiện mới từ code hoặc từ Admin Studio, chỉ cần tạo 1 object theo đúng cấu trúc này.
+ */
+
+export const PRESET_THEMES = {
+  noel: {
+    id: 'noel',
+    name: 'Giáng Sinh An Lành',
+    badge: 'Mùa Giáng Sinh • Ông Già Nô Ân',
+    layoutMode: 'seasonal_3col',
+    colors: {
+      pageBg: '#F4EFE2',
+      surfaceBg: '#FAF7F0',
+      sandBg: '#EAE1CE',
+      heroTitle: '#173B2A',
+      accent: '#A61C1C',
+      olive: '#4A5D23',
+    },
+    background: {
+      imageUrl: '',
+      repeatMode: 'cover', // 'cover' | 'repeat' | 'contain'
+      opacity: 0.22,
+      particleType: 'snow', // 'snow' | 'blossom' | 'heart' | 'sparkle' | 'none'
+      particleColor: '#355E43',
+    },
+    headerBanner: {
+      enabled: true,
+      bgColor: '#0F3F2E',
+      borderColor: '#14251B',
+      stripImageUrl: '/images/noel/header-banner-bg.png',
+      flyingSceneType: 'santa', // 'santa' | 'custom_image' | 'none'
+      flyingImageUrl: '',
+    },
+    mascot: {
+      enabled: true,
+      imageUrl: '/images/noel/cat-mascot.png',
+      blinkImageUrl: '/images/noel/cat-mascot-blink.png',
+      alt: 'Mèo Cây Thông Noel',
+      aiButtonText: 'Hỏi bài AI 🐾',
+      quotes: [
+        'Meow~ Chúc bạn qua môn A+ nha! 🎄',
+        'Gửi điều ước cho Ông Già Nô Ân đi nè! ⭐',
+        'Bấm máy chuẩn xác, không sai dấu nha! 🐾',
+        'Noel ấm áp, thi đâu trúng đó! 🎁',
+      ],
+    },
+    heroCenter: {
+      line1: 'Góc Học Tập',
+      line2: 'Đại Cương',
+      showCenterpiece: true,
+      centerpieceImageUrl: '/images/noel/christmas-tree.png?v=3',
+      centerpieceAlt: 'Cây thông Noel',
+      centerpieceHint: 'Bấm mở Cây Noel của Ông Già Nô Ân & xem các điều ước!',
+      showSideDoodles: true,
+    },
+    shrine: {
+      enabled: true,
+      imageUrl: '/images/noel/shrine-cabin.png',
+      title: 'MIẾU ÔNG GIÀ NÔ ÂN',
+      subtitle: 'Viết điều ước của con năm nay gửi đến\nÔng Già Nô Ân...',
+      inputPlaceholder: 'Viết điều ước của con tại đây...',
+      buttonText: 'Gửi Điều Ước',
+      buttonLeftEmoji: '🎄',
+      buttonRightEmoji: '🌟',
+      cardBgColor: '#B92020',
+      titleHoverColor: '#F6CE46',
+      buttonBgColor: '#D91E1E',
+    },
+    cards: {
+      decorStyle: 'noel', // 'noel' | 'tet' | 'valentine' | 'minimal' | 'none'
+    },
+  },
+
+  tet: {
+    id: 'tet',
+    name: 'Tết Nguyên Đán — Khai Xuân',
+    badge: 'Tết Sum Vầy • Ông Thần Tài',
+    layoutMode: 'seasonal_3col',
+    colors: {
+      pageBg: '#F9F1DF',
+      surfaceBg: '#FFFBF0',
+      sandBg: '#F2E2BF',
+      heroTitle: '#8F1616',
+      accent: '#C62828',
+      olive: '#9A6700',
+    },
+    background: {
+      imageUrl: '',
+      repeatMode: 'cover',
+      opacity: 0.25,
+      particleType: 'blossom',
+      particleColor: '#E09F1F',
+    },
+    headerBanner: {
+      enabled: true,
+      bgColor: '#7D1414',
+      borderColor: '#4A0B0B',
+      stripImageUrl: '',
+      flyingSceneType: 'none',
+      flyingImageUrl: '',
+    },
+    mascot: {
+      enabled: true,
+      // Giữ nguyên dáng mèo cũ làm mặc định cho tới khi Admin thay ảnh trang phục Tết
+      imageUrl: '/images/noel/cat-mascot.png',
+      blinkImageUrl: '/images/noel/cat-mascot-blink.png',
+      alt: 'Mèo Thần Tài Chúc Tết',
+      aiButtonText: 'Hỏi bài AI 🧧',
+      quotes: [
+        'Meow~ Chúc mừng năm mới, điểm A+ đầy túi! 🧧',
+        'Khai bút đầu xuân, thi đâu đỗ đó! 🌸',
+        'Xin vía Ông Thần Tài qua môn mượt mà nha! 🪙',
+        'Chúc bạn học kỳ mới vạn sự hanh thông! 🏮',
+      ],
+    },
+    heroCenter: {
+      line1: 'Khai Xuân',
+      line2: 'Đỗ Đạt A+',
+      showCenterpiece: true,
+      centerpieceImageUrl: '',
+      centerpieceAlt: 'Cây Mai Vàng Treo Lì Xì',
+      centerpieceHint: 'Bấm mở Cây Lộc Đầu Xuân & gửi điều ước năm mới!',
+      showSideDoodles: true,
+    },
+    shrine: {
+      enabled: true,
+      imageUrl: '',
+      title: 'MIẾU ÔNG THẦN TÀI',
+      subtitle: 'Viết lời cầu chúc năm mới gửi đến\nÔng Thần Tài...',
+      inputPlaceholder: 'Viết điều ước đầu xuân tại đây...',
+      buttonText: 'Xin Lộc Đầu Xuân',
+      buttonLeftEmoji: '🧧',
+      buttonRightEmoji: '🏮',
+      cardBgColor: '#9E1B1B',
+      titleHoverColor: '#F6CE46',
+      buttonBgColor: '#D97706',
+    },
+    cards: {
+      decorStyle: 'tet',
+    },
+  },
+
+  valentine: {
+    id: 'valentine',
+    name: 'Mùa Valentine Ngọt Ngào',
+    badge: 'Valentine • Góc Học Tập',
+    layoutMode: 'seasonal_3col',
+    colors: {
+      pageBg: '#FDF2F4',
+      surfaceBg: '#FFF9FA',
+      sandBg: '#F7DCE2',
+      heroTitle: '#7A1C38',
+      accent: '#BE185D',
+      olive: '#831843',
+    },
+    background: {
+      imageUrl: '',
+      repeatMode: 'cover',
+      opacity: 0.24,
+      particleType: 'heart',
+      particleColor: '#D9467A',
+    },
+    headerBanner: {
+      enabled: true,
+      bgColor: '#6D1833',
+      borderColor: '#480E20',
+      stripImageUrl: '',
+      flyingSceneType: 'none',
+      flyingImageUrl: '',
+    },
+    mascot: {
+      enabled: true,
+      imageUrl: '/images/noel/cat-mascot.png',
+      blinkImageUrl: '/images/noel/cat-mascot-blink.png',
+      alt: 'Mèo Valentine Cute',
+      aiButtonText: 'Hỏi bài AI 💗',
+      quotes: [
+        'Meow~ Học giỏi rồi crush sẽ tự đổ thôi! 💗',
+        'Đừng để môn học làm trái tim tan vỡ nha! 💌',
+        'Cùng nhau cày đề, cùng nhau qua môn! 🎀',
+      ],
+    },
+    heroCenter: {
+      line1: 'Góc Học Tập',
+      line2: 'Mùa Yêu Thương',
+      showCenterpiece: true,
+      centerpieceImageUrl: '',
+      centerpieceAlt: 'Cây Tình Yêu Valentine',
+      centerpieceHint: 'Bấm gửi lời chúc ngọt ngào mùa thi!',
+      showSideDoodles: true,
+    },
+    shrine: {
+      enabled: true,
+      imageUrl: '',
+      title: 'HỘP THƯ VALENTINE',
+      subtitle: 'Gửi điều ước học tập hoặc lời nhắn\nđến người ấy...',
+      inputPlaceholder: 'Viết lời nhắn ngọt ngào tại đây...',
+      buttonText: 'Gửi Lời Chúc',
+      buttonLeftEmoji: '💌',
+      buttonRightEmoji: '💖',
+      cardBgColor: '#881337',
+      titleHoverColor: '#FDE047',
+      buttonBgColor: '#DB2777',
+    },
+    cards: {
+      decorStyle: 'valentine',
+    },
+  },
+
+  default: {
+    id: 'default',
+    name: 'Mặc định (Cộng Cà Phê)',
+    badge: null,
+    layoutMode: 'clean_grid',
+    colors: {
+      pageBg: '#F4EFE2',
+      surfaceBg: '#FAF7F0',
+      sandBg: '#EAE1CE',
+      heroTitle: '#1E3528',
+      accent: '#A61C1C',
+      olive: '#4A5D23',
+    },
+    background: {
+      imageUrl: '',
+      repeatMode: 'cover',
+      opacity: 0.2,
+      particleType: 'none',
+      particleColor: '#4A5D23',
+    },
+    headerBanner: {
+      enabled: false,
+      bgColor: '#1E3528',
+      borderColor: '#14241B',
+      stripImageUrl: '',
+      flyingSceneType: 'none',
+      flyingImageUrl: '',
+    },
+    mascot: {
+      enabled: false,
+      imageUrl: '/images/noel/cat-mascot.png',
+      blinkImageUrl: '/images/noel/cat-mascot-blink.png',
+      alt: 'Mèo Học Tập',
+      aiButtonText: 'Hỏi bài AI 🐾',
+      quotes: ['Meow~ Chúc bạn học tốt nha! 🐾'],
+    },
+    heroCenter: {
+      line1: 'Góc Học Tập Đại Cương',
+      line2: '',
+      showCenterpiece: false,
+      centerpieceImageUrl: '',
+      centerpieceAlt: '',
+      centerpieceHint: '',
+      showSideDoodles: false,
+    },
+    shrine: {
+      enabled: false,
+      imageUrl: '',
+      title: 'MIẾU ÔNG ÂN',
+      subtitle: 'Góc tâm linh mùa thi',
+      inputPlaceholder: 'Viết điều ước của con tại đây...',
+      buttonText: 'Gửi Điều Ước',
+      buttonLeftEmoji: '⛩️',
+      buttonRightEmoji: '🔥',
+      cardBgColor: '#1E3528',
+      titleHoverColor: '#F6CE46',
+      buttonBgColor: '#A61C1C',
+    },
+    cards: {
+      decorStyle: 'none',
+    },
+  },
+};
+
+export const PARTICLE_OPTIONS = [
+  { id: 'snow', label: 'Tuyết rơi (❄)', symbol: '❄' },
+  { id: 'blossom', label: 'Hoa mai / Hoa đào (🌸)', symbol: '🌸' },
+  { id: 'heart', label: 'Trái tim (💗)', symbol: '💗' },
+  { id: 'sparkle', label: 'Ngôi sao lấp lánh (✨)', symbol: '✨' },
+  { id: 'none', label: 'Tắt hiệu ứng rơi', symbol: '' },
+];
+
+export const CARD_DECOR_OPTIONS = [
+  { id: 'noel', label: 'Noel (Tuyết đọng, Tất & Châu)' },
+  { id: 'tet', label: 'Tết (Bao lì xì & Cành mai)' },
+  { id: 'valentine', label: 'Valentine (Trái tim & Nơ)' },
+  { id: 'minimal', label: 'Tối giản (Viền sao nhẹ)' },
+  { id: 'none', label: 'Không trang trí mép thẻ' },
+];
+
+/**
+ * Hợp nhất 1 theme tùy chỉnh với template gốc tương ứng để đảm bảo mọi field luôn đầy đủ.
+ */
+export function mergeThemeWithBase(baseTheme, override = {}) {
+  const base = baseTheme || PRESET_THEMES.noel;
+  if (!override || typeof override !== 'object') return base;
+  return {
+    ...base,
+    ...override,
+    colors: { ...base.colors, ...(override.colors || {}) },
+    background: { ...base.background, ...(override.background || {}) },
+    headerBanner: { ...base.headerBanner, ...(override.headerBanner || {}) },
+    mascot: {
+      ...base.mascot,
+      ...(override.mascot || {}),
+      quotes:
+        Array.isArray(override.mascot?.quotes) && override.mascot.quotes.length > 0
+          ? override.mascot.quotes
+          : base.mascot.quotes,
+    },
+    heroCenter: { ...base.heroCenter, ...(override.heroCenter || {}) },
+    shrine: { ...base.shrine, ...(override.shrine || {}) },
+    cards: { ...base.cards, ...(override.cards || {}) },
+  };
+}

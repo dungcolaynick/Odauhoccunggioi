@@ -184,6 +184,12 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // 14. Cấu hình Giao diện & Sự kiện toàn trang (Noel, Tết, Valentine, Sự kiện tùy chỉnh - chỉ Admin chỉnh sửa)
+    match /site_themes/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
     // Chặn toàn bộ các collection lạ khác
     match /{document=**} {
       allow read, write: if false;

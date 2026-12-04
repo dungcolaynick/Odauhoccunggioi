@@ -1,28 +1,16 @@
+import { PRESET_THEMES } from './themeTemplates';
+
 /**
- * Cấu hình giao diện & trang trí theo sự kiện / lễ lớn.
- * Đổi ACTIVE_EVENT sang 'default' để trở về giao diện gốc,
- * hoặc 'noel' (và các sự kiện tương lai như 'tet', 'trung_thu'...) để bật trang trí.
+ * Cấu hình giao diện mặc định ban đầu (khi chưa tải từ Firestore / localStorage).
+ * Admin có thể đổi sự kiện đang chạy & chỉnh sửa từng thành phần trực tiếp trên web qua Studio Giao Diện.
  */
 export const ACTIVE_EVENT = 'noel';
-
-export const SEASONAL_EVENTS = {
-  default: {
-    id: 'default',
-    name: 'Mặc định',
-    badge: null,
-  },
-  noel: {
-    id: 'noel',
-    name: 'Giáng Sinh An Lành',
-    badge: 'Mùa Giáng Sinh • Ông Già Nô Ân',
-    shrineName: 'Miếu Ông Già Nô Ân',
-  },
-};
+export const SEASONAL_EVENTS = PRESET_THEMES;
 
 export function isEventActive(eventId) {
   return ACTIVE_EVENT === eventId;
 }
 
-export function getActiveEventConfig() {
-  return SEASONAL_EVENTS[ACTIVE_EVENT] || SEASONAL_EVENTS.default;
+export function getActiveEventConfig(eventId = ACTIVE_EVENT) {
+  return PRESET_THEMES[eventId] || PRESET_THEMES.default;
 }

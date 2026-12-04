@@ -44,6 +44,7 @@ const ORNAMENT_CHOICES = [
 
 function OngGiaNoAn({
   user,
+  theme = null,
   externalOpen = false,
   onExternalClose,
   hideFloatingWidget = false,
@@ -433,8 +434,8 @@ function OngGiaNoAn({
                 {/* Cả cây VÀ toàn bộ thẻ điều ước nằm chung trong 1 khối animate-tree-wobble -> rung rinh cùng nhau 100%! */}
                 <div className="animate-tree-wobble relative mx-auto my-1 aspect-[323/506] w-full max-w-[390px] select-none">
                   <img
-                    src="/images/noel/christmas-tree.png?v=3"
-                    alt="Cây Noel của Ông Già Nô Ân"
+                    src={theme?.heroCenter?.centerpieceImageUrl || '/images/noel/christmas-tree.png?v=3'}
+                    alt={theme?.heroCenter?.centerpieceAlt || 'Cây Noel của Ông Già Nô Ân'}
                     draggable={false}
                     className="h-full w-full object-contain"
                   />
@@ -494,7 +495,13 @@ function OngGiaNoAn({
 
                 {/* Bé mèo đứng canh dưới chân khung cây */}
                 <div className="pointer-events-none absolute bottom-2 left-3 hidden sm:block">
-                  <CatTreeMascot className="w-20" interactive={false} />
+                  <CatTreeMascot
+                    className="w-20"
+                    interactive={false}
+                    imageUrl={theme?.mascot?.imageUrl}
+                    blinkImageUrl={theme?.mascot?.blinkImageUrl}
+                    alt={theme?.mascot?.alt}
+                  />
                 </div>
               </div>
 
