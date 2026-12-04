@@ -1294,9 +1294,9 @@ export async function claimDailyQuest(profile, questId) {
 /**
  * Mua vật phẩm trong Cửa hàng đổi thưởng (Point Shop)
  */
-export async function purchaseShopItem(profile, itemId) {
+export async function purchaseShopItem(profile, itemId, customItemObj = null) {
   if (!profile) return { ok: false, error: 'Vui lòng đăng nhập để đổi thưởng.' };
-  const item = SHOP_ITEMS.find((x) => x.id === itemId);
+  const item = SHOP_ITEMS.find((x) => x.id === itemId) || (customItemObj && customItemObj.id === itemId ? customItemObj : null);
   if (!item) return { ok: false, error: 'Vật phẩm không tồn tại.' };
 
   const owned = Array.isArray(profile.ownedItems) ? profile.ownedItems : [];
@@ -1430,7 +1430,7 @@ export async function claimAchievementReward(profile, achievementId) {
 /**
  * Trang bị hoặc gỡ Sticker Mèo hiển thị ở góc khung làm bài
  */
-export async function equipCatSticker(profile, stickerId = '') {
+export async function equipCatSticker(profile, stickerId = '', customStickerObj = null) {
   if (!profile) return { ok: false, error: 'Vui lòng đăng nhập.' };
   const admin = isAdminUser(profile);
   const ownedStickers = Array.isArray(profile.ownedStickers) ? profile.ownedStickers : [];
@@ -1438,7 +1438,9 @@ export async function equipCatSticker(profile, stickerId = '') {
     return { ok: false, error: 'Bạn chưa sở hữu ảnh mèo này.' };
   }
 
-  const stickerObj = CAT_STICKERS.find((s) => s.id === stickerId);
+  const stickerObj =
+    CAT_STICKERS.find((s) => s.id === stickerId) ||
+    (customStickerObj && customStickerObj.id === stickerId ? customStickerObj : null);
   const updated = {
     ...profile,
     equippedSticker: stickerId || '',

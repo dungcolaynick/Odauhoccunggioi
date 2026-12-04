@@ -59,6 +59,12 @@ import {
 } from './utils/rankSystem';
 import { trackAnonymousVisit } from './utils/visitorService';
 import { REPORT_REASONS, submitQuestionReport } from './utils/questionReportService';
+import { loadLocalCustomShopItems, subscribeCustomShopItems } from './utils/shopCatalogService';
+import {
+  canAccessChemistry,
+  loadLocalChemistryAccess,
+  subscribeChemistryAccess,
+} from './utils/chemistryAccessService';
 import MieuOngAn from './components/MieuOngAn';
 import UserAvatar from './components/UserAvatar';
 import { isEventActive } from './themes/seasonalConfig';
@@ -70,7 +76,9 @@ import NoelHomeStage from './themes/NoelHomeStage';
 
 const QuestionCard = lazy(() => import('./components/QuestionCard'));
 const TheoryCard = lazy(() => import('./components/TheoryCard'));
+const ChemistryBookViewer = lazy(() => import('./components/ChemistryBookViewer'));
 const OngGiaNoAn = lazy(() => import('./themes/OngGiaNoAn'));
+const NoelCatAiModal = lazy(() => import('./components/NoelCatAiModal'));
 const AuthNameModal = lazy(() => import('./components/AuthNameModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
 const PkBattleModal = lazy(() => import('./components/PkBattleModal'));
@@ -233,6 +241,9 @@ export default function App() {
   const [showCoopModal, setShowCoopModal] = useState(false);
   const [initialCoopCode, setInitialCoopCode] = useState('');
   const [openNoAnModal, setOpenNoAnModal] = useState(false);
+  const [showCatAiModal, setShowCatAiModal] = useState(false);
+  const [customShopItems, setCustomShopItems] = useState(() => loadLocalCustomShopItems());
+  const [chemistryAccess, setChemistryAccess] = useState(() => loadLocalChemistryAccess());
   const [quickWishPayload, setQuickWishPayload] = useState(null);
   const [showStreakShopModal, setShowStreakShopModal] = useState(false);
   const [streakShopInitialTab, setStreakShopInitialTab] = useState('streak');
@@ -273,6 +284,27 @@ export default function App() {
     });
     return () => unsub && unsub();
   }, []);
+
+  useEffect(() => {
+    const unsub = subscribeCustomShopItems(setCustomShopItems);
+    return () => unsub && unsub();
+  }, []);
+
+  // Đồng bộ quyền truy cập môn Hóa đại cương (mặc định tạm ẩn, Admin bật chia sẻ hoặc cấp quyền từng Gmail)
+  useEffect(() => {
+    const unsub = subscribeChemistryAccess(setChemistryAccess);
+    return () => unsub && unsub();
+  }, []);
+
+  const canViewChemistry = useMemo(
+    () => canAccessChemistry(user, chemistryAccess),
+    [user, chemistryAccess]
+  );
+
+  const visibleSubjects = useMemo(
+    () => SUBJECTS.filter((s) => s.id !== 'hoa_dai_cuong' || canViewChemistry),
+    [canViewChemistry]
+  );
 
   // Ghi nhận khách truy cập ẩn danh (chưa đăng nhập Google) để Admin theo dõi
   useEffect(() => {
@@ -844,6 +876,7 @@ export default function App() {
       showStreakShopModal ||
       showExamConfirmModal ||
       openNoAnModal ||
+      showCatAiModal ||
       showMobileNav ||
       Boolean(reportingQuestion);
     if (hasBlockingModal) return;
@@ -919,12 +952,22 @@ export default function App() {
     showStreakShopModal,
     showExamConfirmModal,
     openNoAnModal,
+    showCatAiModal,
     showMobileNav,
     reportingQuestion,
     scrollToQuestion,
     handleSelectOption,
     handleToggleFlag,
   ]);
+
+  const focusedQuestion = useMemo(() => {
+    if (!activeExam || !selectedSubjectId) return null;
+    if (focusedQuestionUid) {
+      const found = activeExam.questions.find((q) => q.uid === focusedQuestionUid);
+      if (found) return found;
+    }
+    return filteredQuestions[0] || activeExam.questions[0] || null;
+  }, [activeExam, selectedSubjectId, focusedQuestionUid, filteredQuestions]);
 
   const activeTerm = TERMS.find((t) => t.id === selectedTermId) || TERMS[1];
   const progressPercent = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
@@ -936,8 +979,8 @@ export default function App() {
       {/* Nền trang trí theo sự kiện (tách riêng trong src/themes/) */}
       <SeasonalBackground />
 
-      {/* Banner sự kiện lớn phía trên thanh điều hướng (giống 100% thiết kế mẫu) */}
-      <SeasonalHeaderBanner onOpenShrine={() => setOpenNoAnModal(true)} />
+      {/* Banner sự kiện lớn phía trên thanh điều hướng — Click vào con Mèo Noel để mở Gia sư AI */}
+      <SeasonalHeaderBanner onOpenCatAi={() => setShowCatAiModal(true)} />
 
       {/* Top Header — Nền Kem Giấy phẳng, viền Xanh Rêu Cộng, nhấn Đỏ Gạch */}
       <header className="sticky top-0 z-40 border-b-2 border-[#1E3528] bg-[#FAF7F0]">
@@ -1191,11 +1234,13 @@ export default function App() {
         isNoelMode ? (
           <>
             <NoelHomeStage
-              subjects={SUBJECTS}
+              subjects={visibleSubjects}
               subjectStyles={SUBJECT_STYLES}
               exams={exams}
               examStats={EXAM_STATS}
               progress={progress}
+              isAdmin={isAdminUser(user)}
+              chemistryAccess={chemistryAccess}
               currentQuote={currentQuote}
               quoteIdx={quoteIdx}
               quoteFadingOut={quoteFadingOut}
@@ -1262,7 +1307,7 @@ export default function App() {
 
           {/* Lưới thẻ môn học phong cách Cộng Cà Phê (Kem Be chủ đạo, phẳng, không gradient) */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {SUBJECTS.map((subj, idx) => {
+            {visibleSubjects.map((subj, idx) => {
               const style = SUBJECT_STYLES[subj.accent] || SUBJECT_STYLES.blue;
               const IconComp = style.Icon;
               const statsMeta = EXAM_STATS[subj.id];
@@ -1294,7 +1339,13 @@ export default function App() {
                     </div>
 
                     <span className={`rounded-md px-3 py-1 text-xs font-bold ${style.pill}`}>
-                      {examCount > 0 ? `${examCount} đề • ${subjQuestions} câu` : 'Sắp cập nhật'}
+                      {examCount > 0
+                        ? `${examCount} đề • ${subjQuestions} câu`
+                        : subj.id === 'hoa_dai_cuong'
+                          ? !chemistryAccess?.isPublic && isAdminUser(user)
+                            ? '🔒 Đang ẩn • Admin'
+                            : 'Sách 13 đề • 307 trang'
+                          : 'Sắp cập nhật'}
                     </span>
                   </div>
 
@@ -1309,7 +1360,9 @@ export default function App() {
                     <span className="text-xs font-semibold text-[#5C6352]">
                       {subjQuestions > 0
                         ? `Đã luyện ${subjAnswered}/${subjQuestions} câu`
-                        : 'Giữa kỳ & Cuối kỳ'}
+                        : subj.id === 'hoa_dai_cuong'
+                          ? 'EBook lật trang • ThS. Nguyễn Quốc Vương'
+                          : 'Giữa kỳ & Cuối kỳ'}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide transition-transform duration-200 group-hover:translate-x-1 ${style.cta}`}
@@ -1487,6 +1540,45 @@ export default function App() {
                 Chỉ tải riêng dữ liệu môn bạn chọn để web chạy siêu mượt.
               </p>
             </div>
+          ) : selectedSubjectId === 'hoa_dai_cuong' && !activeExam ? (
+            !canViewChemistry ? (
+              <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] px-6 py-14 text-center shadow-[4px_4px_0px_#D5C7A9]">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#1E3528] bg-[#EAE1CE] text-[#A61C1C]">
+                  <ShieldCheck className="h-6 w-6" />
+                </div>
+                <h3 className="font-display text-lg font-bold uppercase text-[#1E3528]">
+                  Hóa đại cương đang tạm ẩn
+                </h3>
+                <p className="mt-1 max-w-md text-sm text-[#5C6352]">
+                  Mục này hiện chỉ mở cho Admin và các tài khoản đã được cấp quyền truy cập.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSubjectId(null)}
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1E3528] bg-[#1E3528] px-4 py-2 text-xs font-bold text-[#FAF7F0] hover:bg-[#2C4A39]"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Về trang chọn môn
+                </button>
+              </div>
+            ) : (
+              <Suspense
+                fallback={
+                  <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] px-6 py-14 text-center shadow-[4px_4px_0px_#D5C7A9]">
+                    <BookOpen className="mb-3 h-8 w-8 animate-pulse text-[#A61C1C]" />
+                    <h3 className="font-display text-lg font-bold uppercase text-[#1E3528]">
+                      Đang mở sách lật trang Hóa đại cương...
+                    </h3>
+                  </div>
+                }
+              >
+                <ChemistryBookViewer
+                  user={user}
+                  accessConfig={chemistryAccess}
+                  onAccessConfigChange={setChemistryAccess}
+                />
+              </Suspense>
+            )
           ) : !activeExam ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#C8B99B] bg-[#FAF7F0] px-6 py-14 text-center">
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-[#C8B99B] bg-[#EAE1CE] text-[#5C6352]">
@@ -1831,9 +1923,13 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Góc Sticker Mèo trang trí khung làm bài (Trang bị từ Túi đồ) */}
+                {/* Góc Sticker Mèo trang trí khung làm bài (Trang bị từ Túi đồ, hỗ trợ cả Sticker do Admin đăng) */}
                 {(() => {
-                  const equippedSticker = CAT_STICKERS.find((s) => s.id === user?.equippedSticker);
+                  const allStickerList = [
+                    ...customShopItems.filter((i) => i.kind === 'sticker'),
+                    ...CAT_STICKERS,
+                  ];
+                  const equippedSticker = allStickerList.find((s) => s.id === user?.equippedSticker);
                   if (equippedSticker) {
                     return (
                       <div className="flex items-center gap-3 rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-3.5 shadow-[4px_4px_0px_#D5C7A9]">
@@ -2246,7 +2342,6 @@ export default function App() {
             onClose={() => setShowCoopModal(false)}
           />
         )}
-
         {showCommunityModal && (
           <CommunityHubModal
             user={user}
@@ -2266,6 +2361,16 @@ export default function App() {
               setShowCommunityModal(false);
               setCommunityShareItem(null);
             }}
+          />
+        )}
+
+        {showCatAiModal && (
+          <NoelCatAiModal
+            open={showCatAiModal}
+            onClose={() => setShowCatAiModal(false)}
+            currentQuestion={focusedQuestion}
+            subjectName={activeSubject?.name || ''}
+            isExamLocked={mode === 'exam' && !examSubmitted}
           />
         )}
       </Suspense>

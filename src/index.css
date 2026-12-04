@@ -632,3 +632,40 @@ html.dark-mode textarea::placeholder {
 html.dark-mode .katex {
   color: #F3EDE0;
 }
+
+/* Hiệu ứng lật trang sách 3D cho EBook Hóa đại cương */
+.book-perspective {
+  perspective: 1600px;
+}
+
+@keyframes bookFlipNext {
+  0% {
+    transform: rotateY(-9deg) scale(0.985);
+    opacity: 0.78;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bookFlipPrev {
+  0% {
+    transform: rotateY(9deg) scale(0.985);
+    opacity: 0.78;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-book-flip-next {
+  animation: bookFlipNext 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+.animate-book-flip-prev {
+  animation: bookFlipPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}

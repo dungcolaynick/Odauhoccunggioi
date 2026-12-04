@@ -94,7 +94,7 @@ export const CatTreeMascot = memo(function CatTreeMascot({
  * - Ông Già Noel cưỡi đàn 5 chú tuần lộc bay ngang từ trái sang phải ngay trong khuôn viền banner
  * - Bé Mèo Cây Thông bên trái chớp mắt & lạch bạch
  */
-export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner() {
+export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({ onOpenCatAi }) {
   if (!isEventActive('noel')) return null;
 
   return (
@@ -116,9 +116,19 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner() {
       {/* Ông Già Noel cưỡi đàn 5 chú tuần lộc bay từ trái sang phải trong khuôn viền banner */}
       <SantaSleighScene />
 
-      {/* Bé Mèo Cây Thông chớp mắt & nhún nhảy ở góc trái dưới */}
-      <div className="absolute -bottom-[6px] left-[4%] z-20 w-[108px] sm:left-[7%] sm:w-[146px] lg:left-[10%] lg:w-[178px]">
-        <CatTreeMascot className="w-full" />
+      {/* Bé Mèo Cây Thông chớp mắt & nhún nhảy ở góc trái dưới — Click để mở Gia Sư Mèo Nô Ân AI */}
+      <div className="group absolute -bottom-[6px] left-[4%] z-20 w-[108px] sm:left-[7%] sm:w-[146px] lg:left-[10%] lg:w-[178px]">
+        <CatTreeMascot className="w-full" onClick={onOpenCatAi} />
+        {onOpenCatAi && (
+          <button
+            type="button"
+            onClick={onOpenCatAi}
+            className="absolute bottom-2.5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#A61C1C] shadow-[2px_2px_0px_#1E3528] transition hover:bg-[#F6CE46] hover:text-[#1E3528]"
+            title="Bấm vào Mèo Noel để mở Gia sư AI giải thích bài tập"
+          >
+            Hỏi bài AI 🐾
+          </button>
+        )}
       </div>
     </div>
   );

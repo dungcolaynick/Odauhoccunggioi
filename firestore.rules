@@ -172,6 +172,18 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // 12. Vật phẩm Cửa hàng tùy chỉnh (Avatar / Sticker do Admin duncar1804@gmail.com đăng trực tiếp)
+    match /custom_shop_items/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // 13. Phân quyền truy cập môn học / EBook (Hóa đại cương mặc định ẩn, chỉ Admin bật chia sẻ hoặc cấp quyền từng người)
+    match /subject_access/{subjectId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
     // Chặn toàn bộ các collection lạ khác
     match /{document=**} {
       allow read, write: if false;

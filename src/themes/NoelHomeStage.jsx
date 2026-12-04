@@ -11,6 +11,8 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
   exams,
   examStats,
   progress,
+  isAdmin = false,
+  chemistryAccess = null,
   onOpenSubject,
   onPrefetchSubject,
   leftDecor = 'stocking', // 'stocking' | 'ornament' | 'none'
@@ -131,7 +133,13 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
           </div>
 
           <span className={`rounded-md px-2.5 py-1 text-[11px] font-bold ${style.pill}`}>
-            {examCount > 0 ? `${examCount} đề • ${subjQuestions} câu` : 'Sắp cập nhật'}
+            {examCount > 0
+              ? `${examCount} đề • ${subjQuestions} câu`
+              : subj.id === 'hoa_dai_cuong'
+                ? !chemistryAccess?.isPublic && isAdmin
+                  ? '🔒 Đang ẩn • Admin'
+                  : 'Sách 13 đề • 307 trang'
+                : 'Sắp cập nhật'}
           </span>
         </div>
 
@@ -144,7 +152,11 @@ const NoelSubjectCard = memo(function NoelSubjectCard({
 
         <div className="mt-3.5 flex items-center justify-between border-t border-[#D5C7A9] pt-3">
           <span className="text-[11px] font-semibold text-[#5C6352]">
-            {subjQuestions > 0 ? `Đã luyện ${subjAnswered}/${subjQuestions} câu` : 'Giữa kỳ & Cuối kỳ'}
+            {subjQuestions > 0
+              ? `Đã luyện ${subjAnswered}/${subjQuestions} câu`
+              : subj.id === 'hoa_dai_cuong'
+                ? 'EBook lật trang • ThS. Nguyễn Quốc Vương'
+                : 'Giữa kỳ & Cuối kỳ'}
           </span>
           <span
             className={`inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wide transition-transform duration-200 group-hover:translate-x-1 ${style.cta}`}
@@ -254,6 +266,8 @@ function NoelHomeStage({
   exams,
   examStats,
   progress,
+  isAdmin = false,
+  chemistryAccess = null,
   currentQuote,
   quoteIdx,
   quoteFadingOut,
@@ -292,6 +306,8 @@ function NoelHomeStage({
               exams={exams}
               examStats={examStats}
               progress={progress}
+              isAdmin={isAdmin}
+              chemistryAccess={chemistryAccess}
               onOpenSubject={onOpenSubject}
               onPrefetchSubject={onPrefetchSubject}
               leftDecor={leftDecor}
@@ -437,6 +453,8 @@ function NoelHomeStage({
               exams={exams}
               examStats={examStats}
               progress={progress}
+              isAdmin={isAdmin}
+              chemistryAccess={chemistryAccess}
               onOpenSubject={onOpenSubject}
               onPrefetchSubject={onPrefetchSubject}
               leftDecor={leftDecor}

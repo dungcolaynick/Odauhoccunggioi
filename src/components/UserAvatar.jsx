@@ -25,8 +25,8 @@ function UserAvatar({ user, size = 'md', className = '' }) {
     ? PRESET_AVATARS.find((p) => `preset:${p.id}` === custom)
     : null;
 
-  // 1. Ảnh tự tải lên (data URL) hoặc ảnh preset (Mèo Cây Thông, Cây Thông)
-  if (custom.startsWith('data:image/') || custom.startsWith('/images/')) {
+  // 1. Ảnh tự tải lên (data URL), ảnh preset (/images/) hoặc ảnh từ Shop Admin (https://)
+  if (custom.startsWith('data:image/') || custom.startsWith('/images/') || custom.startsWith('https://')) {
     return (
       <img
         src={custom}

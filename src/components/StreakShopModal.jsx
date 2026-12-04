@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Flame,
   Shield,
@@ -12,6 +12,10 @@ import {
   Coins,
   BookOpenCheck,
   Gift,
+  Plus,
+  Upload,
+  Trash2,
+  Crown,
 } from 'lucide-react';
 import {
   DAILY_QUESTS,
@@ -31,6 +35,13 @@ import {
   equipCatSticker,
   updateUserProfileSettings,
 } from '../utils/rankSystem';
+import {
+  loadLocalCustomShopItems,
+  subscribeCustomShopItems,
+  addCustomShopItemAsAdmin,
+  deleteCustomShopItemAsAdmin,
+  processAdminShopImageFile,
+} from '../utils/shopCatalogService';
 
 export default function StreakShopModal({
   user,
@@ -41,12 +52,35 @@ export default function StreakShopModal({
   onClose,
 }) {
   const [activeTab, setActiveTab] = useState(initialTab); // 'streak' | 'shop' | 'inventory' | 'badges'
-  const [shopCategory, setShopCategory] = useState('all'); // 'all' | 'sticker' | 'frame' | 'title' | 'vip'
+  const [shopCategory, setShopCategory] = useState('all'); // 'all' | 'avatar' | 'sticker' | 'frame' | 'title' | 'vip'
   const [achGroupFilter, setAchGroupFilter] = useState('all'); // 'all' | 'practice' | 'pk' | 'exam' | 'shop'
   const [busyId, setBusyId] = useState('');
   const [feedback, setFeedback] = useState(null);
 
+  // Vật phẩm Cửa hàng tùy chỉnh do Admin đăng trực tiếp (đồng bộ Firestore realtime)
+  const [customItems, setCustomItems] = useState(() => loadLocalCustomShopItems());
+  const [showAdminCreator, setShowAdminCreator] = useState(false);
+  const [newKind, setNewKind] = useState('avatar'); // 'avatar' | 'sticker'
+  const [newName, setNewName] = useState('');
+  const [newCost, setNewCost] = useState('50');
+  const [newDesc, setNewDesc] = useState('');
+  const [newQuote, setNewQuote] = useState('');
+  const [newImage, setNewImage] = useState('');
+  const [newAnimated, setNewAnimated] = useState(false);
+  const [uploadingImg, setUploadingImg] = useState(false);
+  const [savingCustom, setSavingCustom] = useState(false);
+
+  useEffect(() => {
+    const unsub = subscribeCustomShopItems(setCustomItems);
+    return () => unsub && unsub();
+  }, []);
+
   const isAdmin = isAdminUser(user);
+  const allShopItems = useMemo(() => [...customItems, ...SHOP_ITEMS], [customItems]);
+  const allStickers = useMemo(() => {
+    const customStickers = customItems.filter((i) => i.kind === 'sticker');
+    return [...customStickers, ...CAT_STICKERS];
+  }, [customItems]);
   const daily = useMemo(() => getDailyProgressState(user), [user]);
   const availablePoints = useMemo(() => getAvailableShopPoints(user), [user]);
   const ownedItems = useMemo(() => (Array.isArray(user?.ownedItems) ? user.ownedItems : []), [user]);
@@ -70,10 +104,10 @@ export default function StreakShopModal({
   );
 
   const filteredShopItems = useMemo(() => {
-    if (shopCategory === 'all') return SHOP_ITEMS;
-    if (shopCategory === 'vip') return SHOP_ITEMS.filter((i) => i.category === 'item' || i.category === 'vip');
-    return SHOP_ITEMS.filter((i) => i.category === shopCategory);
-  }, [shopCategory]);
+    if (shopCategory === 'all') return allShopItems;
+    if (shopCategory === 'vip') return allShopItems.filter((i) => i.category === 'item' || i.category === 'vip');
+    return allShopItems.filter((i) => i.category === shopCategory);
+  }, [shopCategory, allShopItems]);
 
   const filteredAchievements = useMemo(() => {
     if (achGroupFilter === 'all') return ACHIEVEMENTS;
@@ -81,8 +115,8 @@ export default function StreakShopModal({
   }, [achGroupFilter]);
 
   const ownedStickerObjects = useMemo(
-    () => (isAdmin ? CAT_STICKERS : CAT_STICKERS.filter((s) => ownedStickers.includes(s.id))),
-    [ownedStickers, isAdmin]
+    () => (isAdmin ? allStickers : allStickers.filter((s) => ownedStickers.includes(s.id))),
+    [ownedStickers, isAdmin, allStickers]
   );
 
   const streakPercent = Math.min(100, Math.round((daily.dailyQuestionsToday / DAILY_STREAK_TARGET) * 100));
@@ -117,7 +151,7 @@ export default function StreakShopModal({
       return;
     }
     setBusyId(item.id);
-    const res = await purchaseShopItem(user, item.id);
+    const res = await purchaseShopItem(user, item.id, item.isCustom ? item : null);
     setBusyId('');
     if (!res.ok) {
       showToast('err', res.error);
@@ -128,6 +162,8 @@ export default function StreakShopModal({
       'ok',
       item.stickerId
         ? `Đã mua "${item.name}" và gắn vào góc màn hình làm bài!`
+        : item.category === 'avatar'
+        ? `Đã mua & đổi ảnh đại diện "${item.name}"!`
         : `Đổi thành công "${item.name}"!`
     );
   };
@@ -136,7 +172,7 @@ export default function StreakShopModal({
     if (!user) return;
     setBusyId(`equip_${item.id}`);
     if (item.stickerId) {
-      const res = await equipCatSticker(user, item.stickerId);
+      const res = await equipCatSticker(user, item.stickerId, item.isCustom ? item : null);
       setBusyId('');
       if (res.ok) {
         onUserChange?.(res.profile);
@@ -147,6 +183,7 @@ export default function StreakShopModal({
     const patch = {};
     if (item.frameId) patch.avatarFrame = item.frameId;
     if (item.titleValue) patch.customTitle = item.titleValue;
+    if (item.category === 'avatar' && item.image) patch.customAvatar = item.image;
     const updated = await updateUserProfileSettings(user, patch);
     setBusyId('');
     onUserChange?.(updated);
@@ -157,7 +194,7 @@ export default function StreakShopModal({
     if (!user) return;
     const nextId = user.equippedSticker === sticker.id ? '' : sticker.id;
     setBusyId(`inv_${sticker.id}`);
-    const res = await equipCatSticker(user, nextId);
+    const res = await equipCatSticker(user, nextId, sticker.isCustom ? sticker : null);
     setBusyId('');
     if (res.ok) {
       onUserChange?.(res.profile);
@@ -179,6 +216,69 @@ export default function StreakShopModal({
     }
     onUserChange?.(res.profile);
     showToast('ok', `🎉 Nhận thành tựu "${ach.name}": ${ach.rewardLabel}!`);
+  };
+
+  const handleAdminUploadShopImage = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingImg(true);
+    try {
+      const { dataUrl, animated } = await processAdminShopImageFile(file);
+      setNewImage(dataUrl);
+      setNewAnimated(animated);
+      if (!newName.trim()) {
+        setNewName(file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 40));
+      }
+    } catch (err) {
+      showToast('err', err?.message || 'Không thể xử lý ảnh này.');
+    } finally {
+      setUploadingImg(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleAdminCreateShopItem = async (e) => {
+    e.preventDefault();
+    if (!isAdmin || savingCustom) return;
+    setSavingCustom(true);
+    const res = await addCustomShopItemAsAdmin({
+      kind: newKind,
+      name: newName,
+      description: newDesc,
+      quote: newQuote,
+      cost: Number(newCost) || 0,
+      image: newImage,
+      animated: newAnimated,
+      createdBy: user?.email || '',
+    });
+    setSavingCustom(false);
+    if (!res.ok) {
+      showToast('err', res.error || 'Không thể đăng vật phẩm.');
+      return;
+    }
+    setCustomItems((prev) => (prev.some((x) => x.id === res.item.id) ? prev : [res.item, ...prev]));
+    setNewName('');
+    setNewCost('50');
+    setNewDesc('');
+    setNewQuote('');
+    setNewImage('');
+    setNewAnimated(false);
+    setShowAdminCreator(false);
+    showToast(
+      'ok',
+      res.warning
+        ? res.warning
+        : `Đã đăng "${res.item.name}" (${res.item.cost} xu) lên Cửa hàng!`
+    );
+  };
+
+  const handleAdminDeleteCustomItem = async (item) => {
+    if (!isAdmin || !item?.isCustom) return;
+    setBusyId(`del_${item.id}`);
+    await deleteCustomShopItemAsAdmin(item.id);
+    setCustomItems((prev) => prev.filter((x) => x.id !== item.id));
+    setBusyId('');
+    showToast('ok', `Đã gỡ "${item.name}" khỏi Cửa hàng.`);
   };
 
   return (
@@ -438,16 +538,192 @@ export default function StreakShopModal({
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5C7A9] bg-[#F4EFE2] px-3.5 py-2.5 text-xs text-[#1E3528]">
                 <span>
-                  Mua <strong>Sticker Mèo</strong> để gắn góc màn hình làm bài, đổi <strong>Khung Avatar</strong>, <strong>Danh hiệu BXH</strong> hoặc <strong>Đề VIP</strong>.{' '}
+                  Mua <strong>Ảnh đại diện / Sticker</strong> để gắn góc màn hình làm bài, đổi <strong>Khung Avatar</strong>, <strong>Danh hiệu BXH</strong> hoặc <strong>Đề VIP</strong>.{' '}
                   <strong className="text-[#2E5A36]">Không làm giảm điểm Xếp hạng!</strong>
                 </span>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAdminCreator((v) => !v)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#F6CE46] px-3 py-1.5 text-xs font-black uppercase tracking-wide text-[#1E3528] shadow-[2px_2px_0px_#1E3528] transition hover:-translate-y-0.5"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>{showAdminCreator ? 'Đóng form Admin' : 'Admin: Thêm Avatar / Sticker'}</span>
+                  </button>
+                )}
               </div>
+
+              {/* FORM QUẢN TRỊ ADMIN: ĐĂNG TRỰC TIẾP ẢNH ĐẠI DIỆN / STICKER LÊN SHOP */}
+              {isAdmin && showAdminCreator && (
+                <form
+                  onSubmit={handleAdminCreateShopItem}
+                  className="space-y-3 rounded-2xl border-2 border-[#1E3528] bg-[#F6E7C1] p-4 shadow-[4px_4px_0px_#1E3528]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C8B99B] pb-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1E3528] bg-[#F6CE46] px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#1E3528]">
+                      <Crown className="h-3.5 w-3.5 text-[#A61C1C]" />
+                      Quyền Admin: Đăng vật phẩm mới lên Shop
+                    </span>
+                    <div className="inline-flex rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setNewKind('avatar')}
+                        className={`rounded-md px-2.5 py-1 text-[11px] font-extrabold transition ${
+                          newKind === 'avatar' ? 'bg-[#1E3528] text-[#FAF7F0]' : 'text-[#3E4537]'
+                        }`}
+                      >
+                        🖼️ Ảnh đại diện
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setNewKind('sticker')}
+                        className={`rounded-md px-2.5 py-1 text-[11px] font-extrabold transition ${
+                          newKind === 'sticker' ? 'bg-[#A61C1C] text-[#FAF7F0]' : 'text-[#3E4537]'
+                        }`}
+                      >
+                        🐱 Sticker
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-[96px_1fr]">
+                    {/* Khung xem trước ảnh */}
+                    <div className="flex flex-col items-center gap-1.5">
+                      <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl border-2 border-[#1E3528] bg-[#FAF7F0]">
+                        {newImage ? (
+                          <img
+                            src={newImage}
+                            alt="Xem trước"
+                            className={`h-full w-full ${newAnimated ? 'object-contain p-1' : 'object-cover'}`}
+                          />
+                        ) : (
+                          <span className="px-2 text-center text-[10px] font-bold text-[#7A806E]">
+                            Xem trước ảnh
+                          </span>
+                        )}
+                        {newAnimated && (
+                          <span className="absolute right-1 top-1 rounded bg-[#A61C1C] px-1 text-[8.5px] font-black text-[#FAF7F0]">
+                            GIF
+                          </span>
+                        )}
+                      </div>
+                      <label className="inline-flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] px-2 py-1 text-[11px] font-extrabold text-[#1E3528] transition hover:bg-[#EAE1CE]">
+                        <Upload className="h-3 w-3" />
+                        <span>{uploadingImg ? 'Đang tải...' : 'Chọn ảnh'}</span>
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp,image/gif"
+                          onChange={handleAdminUploadShopImage}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_110px]">
+                        <div>
+                          <label className="mb-1 block text-[10.5px] font-extrabold uppercase text-[#1E3528]">
+                            Tên vật phẩm *
+                          </label>
+                          <input
+                            type="text"
+                            maxLength={48}
+                            value={newName}
+                            onChange={(e) => setNewName(e.target.value)}
+                            placeholder={newKind === 'avatar' ? 'VD: Avatar Mèo Thủ Khoa' : 'VD: Sticker Mèo Qua Môn'}
+                            className="w-full rounded-lg border-2 border-[#C8B99B] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1F241D] outline-none focus:border-[#1E3528]"
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-[10.5px] font-extrabold uppercase text-[#1E3528]">
+                            Giá (xu/điểm) *
+                          </label>
+                          <input
+                            type="number"
+                            min={0}
+                            max={99999}
+                            value={newCost}
+                            onChange={(e) => setNewCost(e.target.value)}
+                            className="w-full rounded-lg border-2 border-[#C8B99B] bg-white px-2.5 py-1.5 text-xs font-extrabold text-[#A61C1C] outline-none focus:border-[#1E3528]"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="mb-1 block text-[10.5px] font-extrabold uppercase text-[#1E3528]">
+                          Hoặc dán đường dẫn ảnh (URL /images/... hoặc https://...)
+                        </label>
+                        <input
+                          type="text"
+                          value={newImage.startsWith('data:') ? '' : newImage}
+                          onChange={(e) => {
+                            const val = e.target.value.trim();
+                            setNewImage(val);
+                            setNewAnimated(/\.gif(\?|$)/i.test(val));
+                          }}
+                          placeholder={newImage.startsWith('data:') ? 'Đã chọn ảnh từ máy tính (dán link nếu muốn thay)' : 'https://... hoặc /images/stickers/...'}
+                          className="w-full rounded-lg border-2 border-[#C8B99B] bg-white px-2.5 py-1.5 text-xs text-[#1F241D] outline-none focus:border-[#1E3528]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="mb-1 block text-[10.5px] font-extrabold uppercase text-[#1E3528]">
+                          Mô tả (Description) *
+                        </label>
+                        <textarea
+                          rows={2}
+                          maxLength={220}
+                          value={newDesc}
+                          onChange={(e) => setNewDesc(e.target.value)}
+                          placeholder="Mô tả vui nhộn hoặc ý nghĩa của ảnh đại diện / sticker này..."
+                          className="w-full resize-none rounded-lg border-2 border-[#C8B99B] bg-white px-2.5 py-1.5 text-xs text-[#1F241D] outline-none focus:border-[#1E3528]"
+                        />
+                      </div>
+
+                      {newKind === 'sticker' && (
+                        <div>
+                          <label className="mb-1 block text-[10.5px] font-extrabold uppercase text-[#1E3528]">
+                            Câu thoại khi gắn ở góc làm bài (không bắt buộc)
+                          </label>
+                          <input
+                            type="text"
+                            maxLength={120}
+                            value={newQuote}
+                            onChange={(e) => setNewQuote(e.target.value)}
+                            placeholder="VD: Cố lên sen ơi, qua môn phát ăn mừng!"
+                            className="w-full rounded-lg border-2 border-[#C8B99B] bg-white px-2.5 py-1.5 text-xs text-[#1F241D] outline-none focus:border-[#1E3528]"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2 border-t border-[#C8B99B] pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setShowAdminCreator(false)}
+                      className="rounded-lg border-2 border-[#C8B99B] bg-[#FAF7F0] px-3 py-1.5 text-xs font-bold text-[#3E4537]"
+                    >
+                      Hủy
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={savingCustom || uploadingImg || !newName.trim() || !newImage.trim()}
+                      className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1E3528] bg-[#2E5A36] px-4 py-1.5 text-xs font-black uppercase tracking-wide text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] transition hover:bg-[#1E3528] disabled:opacity-50"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      {savingCustom ? 'Đang đăng...' : 'Đăng lên Cửa hàng'}
+                    </button>
+                  </div>
+                </form>
+              )}
 
               {/* Category Filter */}
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'all', label: 'Tất cả' },
-                  { id: 'sticker', label: '🐱 Sticker Mèo (50–100 xu)' },
+                  { id: 'avatar', label: '🖼️ Ảnh đại diện' },
+                  { id: 'sticker', label: '🐱 Sticker Mèo' },
                   { id: 'frame', label: 'Khung Avatar' },
                   { id: 'title', label: 'Danh hiệu BXH' },
                   { id: 'vip', label: 'Khiên & Đề VIP' },
@@ -477,6 +753,7 @@ export default function StreakShopModal({
                       (item.stickerId && ownedStickers.includes(item.stickerId)));
                   const isEquipped =
                     (item.stickerId && (user?.equippedSticker === item.stickerId || user?.customAvatar === item.image)) ||
+                    (item.category === 'avatar' && item.image && user?.customAvatar === item.image) ||
                     (item.frameId && user?.avatarFrame === item.frameId) ||
                     (item.titleValue && user?.customTitle === item.titleValue);
                   const canAfford = isAdmin || availablePoints >= item.cost;
@@ -512,17 +789,37 @@ export default function StreakShopModal({
                               </span>
                             )}
                             <div>
-                              <h4 className="text-xs font-extrabold text-[#1E3528]">{item.name}</h4>
+                              <div className="flex flex-wrap items-center gap-1">
+                                <h4 className="text-xs font-extrabold text-[#1E3528]">{item.name}</h4>
+                                {item.isCustom && (
+                                  <span className="rounded bg-[#F6CE46] px-1 py-0.2 text-[9px] font-black text-[#1E3528]">
+                                    MỚI
+                                  </span>
+                                )}
+                              </div>
                               <span className="text-[11px] font-black text-[#A61C1C]">
-                                {item.cost} {item.category === 'sticker' ? 'xu' : 'điểm'}
+                                {item.cost} {item.category === 'sticker' || item.category === 'avatar' ? 'xu' : 'điểm'}
                               </span>
                             </div>
                           </div>
-                          {isOwned && (
-                            <span className="shrink-0 rounded border border-[#2E5A36] bg-[#E5ECD8] px-1.5 py-0.5 text-[10px] font-extrabold text-[#2E5A36]">
-                              Đã sở hữu
-                            </span>
-                          )}
+                          <div className="flex shrink-0 items-center gap-1">
+                            {isOwned && (
+                              <span className="rounded border border-[#2E5A36] bg-[#E5ECD8] px-1.5 py-0.5 text-[10px] font-extrabold text-[#2E5A36]">
+                                Đã sở hữu
+                              </span>
+                            )}
+                            {isAdmin && item.isCustom && (
+                              <button
+                                type="button"
+                                disabled={busyId === `del_${item.id}`}
+                                onClick={() => handleAdminDeleteCustomItem(item)}
+                                className="rounded border border-[#A61C1C] bg-[#F8E2E2] p-1 text-[#A61C1C] transition hover:bg-[#A61C1C] hover:text-[#FAF7F0]"
+                                title="Admin: Gỡ vật phẩm này khỏi Cửa hàng"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
                         </div>
                         <p className="mt-2 text-[11px] leading-relaxed text-[#5C6352]">{item.description}</p>
                       </div>
