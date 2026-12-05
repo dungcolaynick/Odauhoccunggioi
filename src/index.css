@@ -446,6 +446,26 @@
   animation: heartPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hiệu ứng cặp Thỏ Cupid Valentine bay lơ lửng trên mây hồng */
+@keyframes cupidFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(1.5deg);
+  }
+}
+
+.animate-cupid-float {
+  animation: cupidFloat 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cupid-float-delay {
+  animation: cupidFloat 3.2s ease-in-out 0.7s infinite;
+  will-change: transform;
+}
+
 /* =========================================================
    CHẾ ĐỘ NỀN TỐI (DARK MODE) — PHẲNG PHONG CÁCH CỘNG BAN ĐÊM
    Không gradient, độ tương phản dịu mắt khi cày đề ban đêm
@@ -474,6 +494,8 @@ html.dark-mode .bg-\[\#F4EFE2\]\/40 {
 html.dark-mode .bg-\[\#FAF7F0\],
 html.dark-mode .bg-\[\#FFFDF8\],
 html.dark-mode .bg-\[\#FFFDF7\],
+html.dark-mode .bg-\[\#FFF8F9\],
+html.dark-mode .bg-\[\#FFF5F7\],
 html.dark-mode .bg-\[\#FAF7F0\]\/80,
 html.dark-mode .bg-\[\#FAF7F0\]\/60,
 html.dark-mode .bg-white {
@@ -482,7 +504,9 @@ html.dark-mode .bg-white {
 
 html.dark-mode .bg-\[\#EAE1CE\],
 html.dark-mode .bg-\[\#EFE8D5\],
-html.dark-mode .bg-\[\#DFD3BA\] {
+html.dark-mode .bg-\[\#DFD3BA\],
+html.dark-mode .bg-\[\#FADCE4\],
+html.dark-mode .bg-\[\#FCE7F3\] {
   background-color: #233128 !important;
 }
 

@@ -103,6 +103,7 @@ export const CatTreeMascot = memo(function CatTreeMascot({
  * Header Banner phía trên thanh điều hướng — Đọc toàn bộ từ theme template:
  * - Màu nền banner, ảnh dải họa tiết (stripImageUrl)
  * - Cảnh bay ngang (Santa tuần lộc cho Noel hoặc ảnh tùy chỉnh / tắt)
+ * - Linh vật góc phải (1 linh vật như Thần Tài Tết, hoặc cặp Thỏ Cupid Valentine)
  * - Bé Mèo Mascot góc trái dưới + nút Hỏi bài AI
  */
 export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({
@@ -111,6 +112,7 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({
 }) {
   const banner = theme?.headerBanner || DEFAULT_NOEL.headerBanner;
   const mascot = theme?.mascot || DEFAULT_NOEL.mascot;
+  const isValentine = theme?.id === 'valentine' || theme?.cards?.decorStyle === 'valentine';
 
   if (!banner?.enabled) return null;
 
@@ -158,8 +160,23 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({
         </div>
       )}
 
-      {/* Linh vật góc phải banner (VD: Ông Thần Tài cưỡi mây dịp Tết) */}
-      {banner.rightMascotImageUrl && (
+      {/* Linh vật góc phải banner: Hỗ trợ cặp Thỏ Cupid Valentine hoặc 1 linh vật (Ông Thần Tài) */}
+      {banner.rightMascotImageUrl && banner.rightMascotSecondImageUrl ? (
+        <div className="pointer-events-none absolute right-[2%] bottom-1 z-15 flex items-end gap-1 select-none sm:right-[5%] sm:gap-2 lg:right-[8%]">
+          <img
+            src={banner.rightMascotImageUrl}
+            alt={banner.rightMascotAlt || 'Thỏ Cupid Bắn Cung'}
+            draggable={false}
+            className="animate-cupid-float h-auto w-[84px] object-contain drop-shadow-[0_4px_6px_rgba(92,29,46,0.16)] sm:w-[114px] lg:w-[138px]"
+          />
+          <img
+            src={banner.rightMascotSecondImageUrl}
+            alt={banner.rightMascotSecondAlt || 'Thỏ Thiên Thần'}
+            draggable={false}
+            className="animate-cupid-float-delay h-auto w-[72px] object-contain drop-shadow-[0_4px_6px_rgba(92,29,46,0.16)] sm:w-[96px] lg:w-[116px]"
+          />
+        </div>
+      ) : banner.rightMascotImageUrl ? (
         <div className="animate-cat-waddle pointer-events-none absolute bottom-0 right-[8%] z-15 w-[98px] select-none sm:right-[11%] sm:w-[132px] lg:right-[15%] lg:w-[160px]">
           <img
             src={banner.rightMascotImageUrl}
@@ -168,11 +185,11 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({
             className="h-auto w-full object-contain drop-shadow-[0_4px_8px_rgba(80,35,10,0.18)]"
           />
         </div>
-      )}
+      ) : null}
 
       {/* Bé Mèo Mascot góc trái dưới — Click để mở Gia sư AI */}
       {mascot?.enabled !== false && (
-        <div className="group absolute -bottom-[6px] left-[4%] z-20 w-[108px] sm:left-[7%] sm:w-[146px] lg:left-[10%] lg:w-[178px]">
+        <div className="group absolute -bottom-[4px] left-[4%] z-20 w-[108px] sm:left-[7%] sm:w-[144px] lg:left-[10%] lg:w-[172px]">
           <CatTreeMascot
             className="w-full"
             imageUrl={mascot?.imageUrl}
@@ -185,7 +202,11 @@ export const SeasonalHeaderBanner = memo(function SeasonalHeaderBanner({
             <button
               type="button"
               onClick={onOpenCatAi}
-              className="absolute bottom-2.5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border-2 border-[#1E3528] bg-[#FAF7F0] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#A61C1C] shadow-[2px_2px_0px_#1E3528] transition hover:bg-[#F6CE46] hover:text-[#1E3528]"
+              className={`absolute bottom-2 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap border-2 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide transition ${
+                isValentine
+                  ? 'rounded-full border-[#5C1D2E] bg-[#FFF8F9] text-[#B91C4A] shadow-[2px_2px_0px_#5C1D2E] hover:bg-[#FADCE4] hover:text-[#6B162C]'
+                  : 'rounded-lg border-[#1E3528] bg-[#FAF7F0] text-[#A61C1C] shadow-[2px_2px_0px_#1E3528] hover:bg-[#F6CE46] hover:text-[#1E3528]'
+              }`}
               title="Bấm vào bé Mèo để mở Gia sư AI giải thích bài tập"
             >
               {mascot?.aiButtonText || 'Hỏi bài AI 🐾'}

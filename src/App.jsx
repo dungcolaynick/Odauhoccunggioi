@@ -282,6 +282,7 @@ export default function App() {
   const activeTheme = useMemo(() => resolveActiveTheme(effectiveThemeState), [effectiveThemeState]);
   const isSeasonal3ColMode = activeTheme?.layoutMode === 'seasonal_3col';
   const isTetTheme = activeTheme?.id === 'tet' || activeTheme?.cards?.decorStyle === 'tet';
+  const isValentineTheme = activeTheme?.id === 'valentine' || activeTheme?.cards?.decorStyle === 'valentine';
 
   useEffect(() => {
     const unsub = subscribeSiteTheme(setPublishedThemeState);
@@ -1035,8 +1036,14 @@ export default function App() {
       {/* Banner sự kiện lớn phía trên thanh điều hướng — Click vào bé Mèo để mở Gia sư AI */}
       <SeasonalHeaderBanner theme={activeTheme} onOpenCatAi={() => setShowCatAiModal(true)} />
 
-      {/* Top Header — Nền Kem Giấy phẳng, viền Xanh Rêu Cộng, nhấn Đỏ Gạch */}
-      <header className="sticky top-0 z-40 border-b-2 border-[#1E3528] bg-[#FAF7F0]">
+      {/* Top Header — Nền Kem Giấy phẳng, viền Xanh Rêu Cộng / Đỏ Tết / Nâu Hồng Valentine */}
+      <header
+        className={`sticky top-0 z-40 border-b-2 ${
+          isValentineTheme
+            ? 'border-[#5C1D2E] bg-[#FFF8F9]'
+            : 'border-[#1E3528] bg-[#FAF7F0]'
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
@@ -1048,20 +1055,30 @@ export default function App() {
               className={`relative flex h-10 w-10 items-center justify-center rounded-lg border-2 text-xl font-bold transition-transform duration-200 group-hover:-translate-y-0.5 ${
                 isTetTheme
                   ? 'border-[#5C1D12] bg-[#B91C1C] text-[#F6CE46]'
-                  : 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] bg-[#B91C4A] text-[#FFF5F7]'
+                    : 'border-[#1E3528] bg-[#1E3528] text-[#FAF7F0]'
               }`}
             >
-              ∫
+              {isValentineTheme ? '♥' : '∫'}
               <span
                 className={`absolute -bottom-1 left-1.5 right-1.5 h-1 rounded-full ${
-                  isTetTheme ? 'bg-[#F6CE46]' : 'bg-[#A61C1C]'
+                  isTetTheme
+                    ? 'bg-[#F6CE46]'
+                    : isValentineTheme
+                      ? 'bg-[#F472B6]'
+                      : 'bg-[#A61C1C]'
                 }`}
               />
             </div>
             <div>
               <span
                 className={`font-display block text-lg font-bold uppercase tracking-wider sm:text-xl ${
-                  isTetTheme ? 'text-[#7F1D1D]' : 'text-[#1E3528]'
+                  isTetTheme
+                    ? 'text-[#7F1D1D]'
+                    : isValentineTheme
+                      ? 'text-[#6B162C]'
+                      : 'text-[#1E3528]'
                 }`}
               >
                 Ở đâu học cũng giỏi
@@ -1070,47 +1087,53 @@ export default function App() {
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Nút PK 1v1 — Đỏ Gạch Cộng / Đỏ Vàng Tết */}
+            {/* Nút PK 1v1 — Đỏ Gạch Cộng / Đỏ Vàng Tết / Đỏ Dâu Valentine */}
             <button
               type="button"
               onClick={() => handleRequestPk('')}
-              className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide shadow-[2px_2px_0px_#5C1D12] transition hover:-translate-y-0.5 active:translate-y-0 ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide transition hover:-translate-y-0.5 active:translate-y-0 ${
                 isTetTheme
-                  ? 'border-[#5C1D12] bg-[#B91C1C] text-[#FEF3C7] hover:bg-[#991B1B]'
-                  : 'border-[#1E3528] bg-[#A61C1C] text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] hover:bg-[#8E1616]'
+                  ? 'border-[#5C1D12] bg-[#B91C1C] text-[#FEF3C7] shadow-[2px_2px_0px_#5C1D12] hover:bg-[#991B1B]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] bg-[#B91C4A] text-[#FFF5F7] shadow-[2px_2px_0px_#5C1D2E] hover:bg-[#9F1239]'
+                    : 'border-[#1E3528] bg-[#A61C1C] text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] hover:bg-[#8E1616]'
               }`}
             >
-              <Swords className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#F6CE46]' : ''}`} />
+              <Swords className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#F6CE46]' : isValentineTheme ? 'text-[#FBCFE8]' : ''}`} />
               <span>PK 1v1</span>
             </button>
 
-            {/* Nút PvP (10) — Vàng Kim Tết / Xanh Ô-liu Cộng */}
+            {/* Nút PvP (10) — Vàng Kim Tết / Hồng Đỏ Valentine / Xanh Ô-liu Cộng */}
             <button
               type="button"
               onClick={() => handleRequestPvp('')}
               className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide transition hover:-translate-y-0.5 active:translate-y-0 ${
                 isTetTheme
                   ? 'border-[#5C1D12] bg-[#D97706] text-[#FFFBEB] shadow-[2px_2px_0px_#5C1D12] hover:bg-[#B45309]'
-                  : 'border-[#1E3528] bg-[#4A5D23] text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] hover:bg-[#3B4B1B]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] bg-[#C83254] text-[#FFF5F7] shadow-[2px_2px_0px_#5C1D2E] hover:bg-[#AD2544]'
+                    : 'border-[#1E3528] bg-[#4A5D23] text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] hover:bg-[#3B4B1B]'
               }`}
               title="Phòng PvP tối đa 10 người (không tính xếp hạng)"
             >
-              <Users className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#FEF08A]' : ''}`} />
+              <Users className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#FEF08A]' : isValentineTheme ? 'text-[#FBCFE8]' : ''}`} />
               <span>PvP (10)</span>
             </button>
 
-            {/* Nút Hợp sức (5) — Đỏ Son Tết / Xanh Rêu Hợp Tác */}
+            {/* Nút Hợp sức (5) — Đỏ Son Tết / Đỏ Rượu Valentine / Xanh Rêu Hợp Tác */}
             <button
               type="button"
               onClick={() => handleRequestCoop('')}
               className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide transition hover:-translate-y-0.5 active:translate-y-0 ${
                 isTetTheme
                   ? 'border-[#5C1D12] bg-[#991B1B] text-[#FDE047] shadow-[2px_2px_0px_#5C1D12] hover:bg-[#7F1D1D]'
-                  : 'border-[#1E3528] bg-[#2E5A36] text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] hover:bg-[#23472A]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] bg-[#881337] text-[#FDE047] shadow-[2px_2px_0px_#5C1D2E] hover:bg-[#6B162C]'
+                    : 'border-[#1E3528] bg-[#2E5A36] text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] hover:bg-[#23472A]'
               }`}
               title="Hợp sức nhóm tối đa 5 người cùng làm bài — Tính điểm Rank Hợp Tác riêng!"
             >
-              <span>🤝</span>
+              <span>{isValentineTheme ? '❤️' : '🤝'}</span>
               <span>Hợp sức (5)</span>
             </button>
 
@@ -1121,10 +1144,12 @@ export default function App() {
               className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 text-xs font-bold transition ${
                 isTetTheme
                   ? 'border-[#5C1D12] bg-[#FEF3C7] text-[#7F1D1D] hover:bg-[#FDE68A]'
-                  : 'border-[#1E3528] bg-[#EAE1CE] text-[#1E3528] hover:bg-[#DFD3BA]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] bg-[#FCE7F3] text-[#881337] hover:bg-[#FBCFE8]'
+                    : 'border-[#1E3528] bg-[#EAE1CE] text-[#1E3528] hover:bg-[#DFD3BA]'
               }`}
             >
-              <Trophy className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#B91C1C]' : 'text-[#A61C1C]'}`} />
+              <Trophy className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#B91C1C]' : isValentineTheme ? 'text-[#E11D48]' : 'text-[#A61C1C]'}`} />
               <span className="hidden sm:inline">Xếp hạng</span>
             </button>
 
@@ -1138,11 +1163,13 @@ export default function App() {
               className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 text-xs font-extrabold transition ${
                 isTetTheme
                   ? 'border-[#5C1D12] bg-[#FAF7F0] text-[#7F1D1D] hover:bg-[#FEF3C7]'
-                  : 'border-[#1E3528] bg-[#FAF7F0] text-[#1E3528] hover:bg-[#EAE1CE]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] bg-[#FFF5F7] text-[#881337] hover:bg-[#FCE7F3]'
+                    : 'border-[#1E3528] bg-[#FAF7F0] text-[#1E3528] hover:bg-[#EAE1CE]'
               }`}
               title="Chat Thế Giới, Kết bạn, Nhắn tin riêng & Chia sẻ bài học (có AI kiểm duyệt)"
             >
-              <span>💬</span>
+              <span>{isValentineTheme ? '💗' : '💬'}</span>
               <span className="hidden md:inline">Cộng đồng</span>
             </button>
 
@@ -1160,7 +1187,11 @@ export default function App() {
                     setShowStreakShopModal(true);
                   }}
                   className={`relative inline-flex items-center gap-1 rounded-lg border-2 bg-[#FFF2E5] px-2.5 py-1.5 text-xs font-extrabold text-[#C2410C] transition hover:bg-[#FDE4CA] ${
-                    isTetTheme ? 'border-[#5C1D12]' : 'border-[#1E3528]'
+                    isTetTheme
+                      ? 'border-[#5C1D12]'
+                      : isValentineTheme
+                        ? 'border-[#5C1D2E]'
+                        : 'border-[#1E3528]'
                   }`}
                   title="Chuỗi ngày học liên tiếp (Daily Streak) & Nhiệm vụ ngày"
                 >
@@ -1183,11 +1214,13 @@ export default function App() {
               className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 text-xs font-bold transition ${
                 isTetTheme
                   ? 'border-[#5C1D12] bg-[#FEF3C7] text-[#7F1D1D] hover:bg-[#FDE68A]'
-                  : 'border-[#1E3528] bg-[#E5ECD8] text-[#1E3528] hover:bg-[#D7E3C3]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] bg-[#FCE7F3] text-[#881337] hover:bg-[#FBCFE8]'
+                    : 'border-[#1E3528] bg-[#E5ECD8] text-[#1E3528] hover:bg-[#D7E3C3]'
               }`}
               title="Cửa hàng Đổi thưởng (Khung Avatar, Danh hiệu BXH & Đề VIP)"
             >
-              <ShoppingBag className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#B91C1C]' : 'text-[#4A5D23]'}`} />
+              <ShoppingBag className={`h-3.5 w-3.5 ${isTetTheme ? 'text-[#B91C1C]' : isValentineTheme ? 'text-[#BE185D]' : 'text-[#4A5D23]'}`} />
               <span className="hidden md:inline">Cửa hàng</span>
             </button>
 
@@ -1198,7 +1231,9 @@ export default function App() {
               className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 bg-[#FAF7F0] transition ${
                 isTetTheme
                   ? 'border-[#5C1D12] text-[#B91C1C] hover:bg-[#FEF3C7]'
-                  : 'border-[#1E3528] text-[#1E3528] hover:bg-[#EAE1CE]'
+                  : isValentineTheme
+                    ? 'border-[#5C1D2E] text-[#B91C4A] hover:bg-[#FCE7F3]'
+                    : 'border-[#1E3528] text-[#1E3528] hover:bg-[#EAE1CE]'
               }`}
               title={darkMode ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang Chế độ Nền tối (Dark Mode)'}
               aria-label="Chuyển chế độ Sáng/Tối"
@@ -1206,7 +1241,7 @@ export default function App() {
               {darkMode ? (
                 <Sun className="h-4 w-4 text-[#E8A317]" />
               ) : (
-                <Moon className={`h-4 w-4 ${isTetTheme ? 'text-[#B91C1C]' : 'text-[#1E3528]'}`} />
+                <Moon className={`h-4 w-4 ${isTetTheme ? 'text-[#B91C1C]' : isValentineTheme ? 'text-[#B91C4A]' : 'text-[#1E3528]'}`} />
               )}
             </button>
 
@@ -1219,7 +1254,9 @@ export default function App() {
                   className={`inline-flex items-center gap-1 rounded-lg border-2 px-2.5 py-1.5 text-xs font-black uppercase tracking-wide transition hover:-translate-y-0.5 ${
                     isTetTheme
                       ? 'border-[#5C1D12] bg-[#FEF3C7] text-[#7F1D1D] shadow-[2px_2px_0px_#5C1D12] hover:bg-[#FDE68A]'
-                      : 'border-[#1E3528] bg-[#E5ECD8] text-[#1E3528] shadow-[2px_2px_0px_#1E3528] hover:bg-[#D5E4C1]'
+                      : isValentineTheme
+                        ? 'border-[#5C1D2E] bg-[#FADCE4] text-[#6B162C] shadow-[2px_2px_0px_#5C1D2E] hover:bg-[#FBCFE8]'
+                        : 'border-[#1E3528] bg-[#E5ECD8] text-[#1E3528] shadow-[2px_2px_0px_#1E3528] hover:bg-[#D5E4C1]'
                   }`}
                   title="Admin Studio: Đổi sự kiện (Noel, Tết, Valentine...), thay hình nền, mèo & các thành phần"
                 >
@@ -1236,7 +1273,9 @@ export default function App() {
                   className={`inline-flex items-center gap-1 rounded-lg border-2 bg-[#F6CE46] px-2.5 py-1.5 text-xs font-black uppercase tracking-wide transition hover:-translate-y-0.5 ${
                     isTetTheme
                       ? 'border-[#5C1D12] text-[#7F1D1D] shadow-[2px_2px_0px_#5C1D12]'
-                      : 'border-[#1E3528] text-[#1E3528] shadow-[2px_2px_0px_#1E3528]'
+                      : isValentineTheme
+                        ? 'border-[#5C1D2E] text-[#6B162C] shadow-[2px_2px_0px_#5C1D2E]'
+                        : 'border-[#1E3528] text-[#1E3528] shadow-[2px_2px_0px_#1E3528]'
                   }`}
                   title="Bảng điều khiển Admin (Lượt truy cập, Gmail & Duyệt lời chúc)"
                 >
