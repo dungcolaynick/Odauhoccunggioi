@@ -14,33 +14,142 @@ import {
 } from '../utils/noelWishService';
 
 /**
- * Tọa độ điểm móc (x%, y%) nằm CHÍNH XÁC trên các cành thông & dây ren của christmas-tree.png (323x506).
- * Mỗi thẻ có chốt tròn vàng tại đúng (x%, y%) trên tán cây và rủ dây treo thẻ giấy xuống dưới!
+ * Cấu hình tách biệt hoàn toàn cách treo, tọa độ móc & kiểu thẻ điều ước cho TỪNG sự kiện:
+ * - noel: Tọa độ hình tam giác bám cành cây thông Noel + thẻ giấy trắng viền màu
+ * - tet: Tọa độ bám tán hoa mai vàng & dải lụa đỏ của apricot-tree.png + Bao Lì Xì đỏ viền vàng
+ * - valentine / sự kiện khác: Bố cục riêng không ảnh hưởng lẫn nhau
  */
-const TREE_BRANCH_HOOKS = [
-  { x: 50, y: 17 }, // Ngay dưới ngôi sao đỉnh cây (Ngài Santa)
-  { x: 37, y: 30 }, // Dây ren tầng 1 trái
-  { x: 64, y: 31 }, // Dây ren tầng 1 phải
-  { x: 29, y: 44 }, // Cành tầng 2 trái
-  { x: 51, y: 45 }, // Giữa tán tầng 2
-  { x: 73, y: 44 }, // Cành tầng 2 phải
-  { x: 23, y: 58 }, // Dây ren tầng 3 trái ngoài
-  { x: 42, y: 59 }, // Dây ren tầng 3 giữa-trái
-  { x: 61, y: 59 }, // Dây ren tầng 3 giữa-phải
-  { x: 80, y: 58 }, // Dây ren tầng 3 phải ngoài
-  { x: 31, y: 72 }, // Tán dưới trái (cho điều ước mới)
-  { x: 52, y: 73 }, // Tán dưới giữa
-  { x: 73, y: 72 }, // Tán dưới phải
-];
+const TREE_EVENT_LAYOUTS = {
+  noel: {
+    aspectClass: 'aspect-[323/506]',
+    tagVariant: 'noel_card',
+    modalTitle: 'Cây Noel Của Ông Già Nô Ân',
+    modalSubtitle: 'Bấm vào bất kỳ thẻ điều ước nào móc trên cành thông để phóng to đọc & thả tim!',
+    witnessText: 'Ông Già Nô Ân chứng giám 🎅',
+    headerEmoji: '🎅',
+    headerBg: '#1E3528',
+    badgeBg: '#4A5D23',
+    formTitle: 'Mắc điều ước của con lên cây',
+    formPlaceholder: 'Viết điều ước lầy lội hoặc lời chúc gửi Ông Già Nô Ân...',
+    submitLabel: 'Móc lên cây',
+    postedBadge: 'Đã móc lên cành! 🎄',
+    cardBadgeLabel: 'Thẻ treo trên Cây Nô Ân',
+    defaultDateText: 'Mùa Noel này',
+    floatingLabel: 'Miếu Ông Già Nô Ân',
+    defaultQuickOrnament: '🌟',
+    ornamentChoices: [
+      { icon: '⭐', color: '#D49B27', label: 'Sao vàng' },
+      { icon: '🎄', color: '#2E5A36', label: 'Cây thông' },
+      { icon: '🎁', color: '#A61C1C', label: 'Hộp quà' },
+      { icon: '🔔', color: '#8C2323', label: 'Chuông đỏ' },
+      { icon: '🧦', color: '#4A5D23', label: 'Tất Noel' },
+      { icon: '⛄', color: '#1E3528', label: 'Người tuyết' },
+    ],
+    hooks: [
+      { x: 50, y: 17 }, // Ngay dưới ngôi sao đỉnh cây (Ngài Santa)
+      { x: 37, y: 30 }, // Dây ren tầng 1 trái
+      { x: 64, y: 31 }, // Dây ren tầng 1 phải
+      { x: 29, y: 44 }, // Cành tầng 2 trái
+      { x: 51, y: 45 }, // Giữa tán tầng 2
+      { x: 73, y: 44 }, // Cành tầng 2 phải
+      { x: 23, y: 58 }, // Dây ren tầng 3 trái ngoài
+      { x: 42, y: 59 }, // Dây ren tầng 3 giữa-trái
+      { x: 61, y: 59 }, // Dây ren tầng 3 giữa-phải
+      { x: 80, y: 58 }, // Dây ren tầng 3 phải ngoài
+      { x: 31, y: 72 }, // Tán dưới trái
+      { x: 52, y: 73 }, // Tán dưới giữa
+      { x: 73, y: 72 }, // Tán dưới phải
+    ],
+  },
+  tet: {
+    aspectClass: 'aspect-[338/496]',
+    tagVariant: 'tet_lixi',
+    modalTitle: 'Cây Mai Lộc Xuân Của Ông Thần Tài',
+    modalSubtitle: 'Bấm vào bất kỳ bao lì xì nào treo trên cành mai để mở lời chúc & thả tim!',
+    witnessText: 'Ông Thần Tài chứng giám 🧧',
+    headerEmoji: '🧧',
+    headerBg: '#8B1515',
+    badgeBg: '#D97706',
+    formTitle: 'Treo bao lì xì điều ước lên cây mai',
+    formPlaceholder: 'Viết điều ước đầu xuân hoặc lời chúc gửi Ông Thần Tài...',
+    submitLabel: 'Treo lì xì',
+    postedBadge: 'Đã treo lên cành mai! 🧧',
+    cardBadgeLabel: 'Bao lì xì trên Cây Mai Vàng',
+    defaultDateText: 'Xuân năm nay',
+    floatingLabel: 'Miếu Ông Thần Tài',
+    defaultQuickOrnament: '🧧',
+    ornamentChoices: [
+      { icon: '🧧', color: '#B91C1C', label: 'Bao lì xì' },
+      { icon: '🌼', color: '#D97706', label: 'Hoa mai vàng' },
+      { icon: '🏮', color: '#991B1B', label: 'Đèn lồng đỏ' },
+      { icon: '🪙', color: '#B45309', label: 'Tiền vàng' },
+      { icon: '✨', color: '#C2410C', label: 'Lộc phát' },
+      { icon: '🍊', color: '#EA580C', label: 'Quýt cát tường' },
+    ],
+    // Tọa độ móc tách riêng cho dáng nghiêng tỏa tán lên trên & sang phải của apricot-tree.png
+    hooks: [
+      { x: 48, y: 7 },  // Đỉnh tán mai giữa
+      { x: 24, y: 14 }, // Tán mai trên trái
+      { x: 70, y: 15 }, // Cành mai vươn phải trên
+      { x: 42, y: 24 }, // Giữa tán hoa mai tầng 1
+      { x: 83, y: 29 }, // Cành hoa mai vươn phải ngoài
+      { x: 23, y: 33 }, // Nhánh trái gần thân
+      { x: 61, y: 34 }, // Dải lụa đỏ trung tâm
+      { x: 40, y: 44 }, // Nhánh giữa-trái
+      { x: 75, y: 46 }, // Cành hoa mai phải giữa
+      { x: 54, y: 55 }, // Dải ruy-băng đỏ giữa
+      { x: 29, y: 59 }, // Nhánh dưới trái
+      { x: 68, y: 64 }, // Dải lụa đỏ dưới phải
+      { x: 47, y: 72 }, // Dải lụa đỏ thấp nhất
+    ],
+  },
+  valentine: {
+    aspectClass: 'aspect-[323/506]',
+    tagVariant: 'noel_card',
+    modalTitle: 'Cây Điều Ước Mùa Yêu Thương',
+    modalSubtitle: 'Bấm vào bất kỳ thẻ lời nhắn nào trên cây để đọc & thả tim!',
+    witnessText: 'Thần Tình Yêu chứng giám 💌',
+    headerEmoji: '💌',
+    headerBg: '#7A1C38',
+    badgeBg: '#DB2777',
+    formTitle: 'Treo lời nhắn ngọt ngào lên cây',
+    formPlaceholder: 'Viết lời chúc học tập hoặc lời nhắn dễ thương...',
+    submitLabel: 'Treo lời nhắn',
+    postedBadge: 'Đã treo lên cây! 💗',
+    cardBadgeLabel: 'Thẻ lời nhắn Valentine',
+    defaultDateText: 'Mùa Valentine này',
+    floatingLabel: 'Hộp Thư Valentine',
+    defaultQuickOrnament: '💌',
+    ornamentChoices: [
+      { icon: '💌', color: '#BE185D', label: 'Thư tình' },
+      { icon: '💗', color: '#DB2777', label: 'Trái tim' },
+      { icon: '🎀', color: '#9D174D', label: 'Nơ hồng' },
+      { icon: '🌹', color: '#B91C1C', label: 'Hoa hồng' },
+      { icon: '✨', color: '#D97706', label: 'Lấp lánh' },
+      { icon: '🍫', color: '#78350F', label: 'Sô-cô-la' },
+    ],
+    hooks: [
+      { x: 50, y: 18 },
+      { x: 34, y: 31 },
+      { x: 66, y: 31 },
+      { x: 26, y: 45 },
+      { x: 50, y: 46 },
+      { x: 74, y: 45 },
+      { x: 24, y: 60 },
+      { x: 43, y: 61 },
+      { x: 62, y: 61 },
+      { x: 79, y: 60 },
+      { x: 35, y: 74 },
+      { x: 54, y: 75 },
+      { x: 71, y: 74 },
+    ],
+  },
+};
 
-const ORNAMENT_CHOICES = [
-  { icon: '⭐', color: '#D49B27', label: 'Sao vàng' },
-  { icon: '🎄', color: '#2E5A36', label: 'Cây thông' },
-  { icon: '🎁', color: '#A61C1C', label: 'Hộp quà' },
-  { icon: '🔔', color: '#8C2323', label: 'Chuông đỏ' },
-  { icon: '🧦', color: '#4A5D23', label: 'Tất Noel' },
-  { icon: '⛄', color: '#1E3528', label: 'Người tuyết' },
-];
+function resolveTreeEventLayout(theme) {
+  const key = theme?.cards?.decorStyle || theme?.id || 'noel';
+  return TREE_EVENT_LAYOUTS[key] || TREE_EVENT_LAYOUTS.noel;
+}
 
 function OngGiaNoAn({
   user,
@@ -52,6 +161,9 @@ function OngGiaNoAn({
   onQuickWishConsumed,
 }) {
   const isAdmin = isAdminUser(user);
+  const treeLayout = useMemo(() => resolveTreeEventLayout(theme), [theme]);
+  const treeHooks = treeLayout.hooks;
+  const ornamentChoices = treeLayout.ornamentChoices;
   const likedUserKey = user?.uid || 'guest';
   const [open, setOpen] = useState(false);
   const [wishes, setWishes] = useState(() => loadLocalWishes());
@@ -62,8 +174,12 @@ function OngGiaNoAn({
 
   const [wishText, setWishText] = useState('');
   const [authorName, setAuthorName] = useState('');
-  const [pickedOrnament, setPickedOrnament] = useState(ORNAMENT_CHOICES[0]);
+  const [pickedOrnament, setPickedOrnament] = useState(() => treeLayout.ornamentChoices[0]);
   const [justPosted, setJustPosted] = useState(false);
+
+  useEffect(() => {
+    setPickedOrnament(treeLayout.ornamentChoices[0]);
+  }, [treeLayout]);
 
   // State & refs dành riêng cho Admin (duncar1804@gmail.com) Boost Tim & Auto-Boost
   const wishesRef = useRef(wishes);
@@ -146,7 +262,7 @@ function OngGiaNoAn({
       author: cleanAuthor,
       authorEmail: user?.email || '',
       isAdmin,
-      ornament: '🌟',
+      ornament: treeLayout.defaultQuickOrnament || '🌟',
       color: '#A61C1C',
       text: incomingQuickWish.text,
     }).then((newWish) => {
@@ -169,7 +285,7 @@ function OngGiaNoAn({
     [wishes]
   );
 
-  const treeWishes = useMemo(() => wishes.slice(0, TREE_BRANCH_HOOKS.length), [wishes]);
+  const treeWishes = useMemo(() => wishes.slice(0, treeHooks.length), [wishes, treeHooks.length]);
 
   const selectedWishIndex = useMemo(
     () => (selectedWishId ? wishes.findIndex((w) => w.id === selectedWishId) : -1),
@@ -288,7 +404,7 @@ function OngGiaNoAn({
         if (mode === 'single') {
           target = pool.find((w) => w.id === wishId) || null;
         } else {
-          const onTree = pool.slice(0, TREE_BRANCH_HOOKS.length);
+          const onTree = pool.slice(0, treeHooks.length);
           const candidates = onTree.length > 0 ? onTree : pool;
           if (candidates.length > 0) {
             target = candidates[Math.floor(Math.random() * candidates.length)];
@@ -372,13 +488,13 @@ function OngGiaNoAn({
             onClick={() => setOpen(true)}
             className="flex items-center gap-2 rounded-2xl border-2 border-[#1E3528] bg-[#A61C1C] px-4 py-3 text-xs font-extrabold uppercase text-[#FAF7F0] shadow-[4px_4px_0px_#1E3528]"
           >
-            <span>🎅</span>
-            <span>Miếu Ông Già Nô Ân ({wishes.length})</span>
+            <span>{treeLayout.headerEmoji}</span>
+            <span>{treeLayout.floatingLabel} ({wishes.length})</span>
           </button>
         </div>
       )}
 
-      {/* MODAL CÂY NOEL CỦA ÔNG GIÀ NÔ ÂN */}
+      {/* MODAL CÂY ĐIỀU ƯỚC THEO TỪNG SỰ KIỆN */}
       {open && (
         <div
           className="fixed inset-0 z-[60] flex items-center justify-center bg-[#142018]/75 p-2 sm:p-4"
@@ -388,23 +504,29 @@ function OngGiaNoAn({
             onClick={(e) => e.stopPropagation()}
             className="animate-modal-pop relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-2 border-[#1E3528] bg-[#F4EFE2] shadow-[8px_8px_0px_#1E3528]"
           >
-            {/* Header Modal phẳng */}
-            <div className="flex shrink-0 items-center justify-between border-b-2 border-[#1E3528] bg-[#1E3528] px-4 py-3.5 text-[#FAF7F0] sm:px-6">
+            {/* Header Modal phẳng theo sự kiện */}
+            <div
+              style={{ backgroundColor: treeLayout.headerBg }}
+              className="flex shrink-0 items-center justify-between border-b-2 border-[#1E3528] px-4 py-3.5 text-[#FAF7F0] sm:px-6"
+            >
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#FAF7F0]/30 bg-[#A61C1C] text-xl">
-                  🎅
+                  {treeLayout.headerEmoji}
                 </span>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-display text-lg font-bold uppercase tracking-wider sm:text-xl">
-                      Cây Noel Của Ông Già Nô Ân
+                      {treeLayout.modalTitle}
                     </h2>
-                    <span className="rounded bg-[#4A5D23] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FAF7F0]">
+                    <span
+                      style={{ backgroundColor: treeLayout.badgeBg }}
+                      className="rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FAF7F0]"
+                    >
                       {wishes.length} điều ước • {totalHearts} tim
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#D5C7A9]">
-                    Bấm vào bất kỳ thẻ điều ước nào móc trên cành thông để phóng to đọc &amp; thả tim!
+                  <p className="text-[11px] text-[#F4E6C8]">
+                    {treeLayout.modalSubtitle}
                   </p>
                 </div>
               </div>
@@ -412,7 +534,7 @@ function OngGiaNoAn({
               <button
                 type="button"
                 onClick={handleClose}
-                className="rounded-lg border border-[#4A5D23] bg-[#294636] p-1.5 text-[#FAF7F0] transition hover:bg-[#A61C1C]"
+                className="rounded-lg border border-[#FAF7F0]/30 bg-black/20 p-1.5 text-[#FAF7F0] transition hover:bg-[#A61C1C]"
                 aria-label="Đóng"
               >
                 <X className="h-5 w-5" />
@@ -421,33 +543,97 @@ function OngGiaNoAn({
 
             {/* Body 2 cột */}
             <div className="grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-4 lg:grid-cols-[1.12fr_0.88fr] sm:p-6">
-              {/* CỘT TRÁI: CÂY THÔNG MẮC THẺ ĐIỀU ƯỚC TRỰC TIẾP TRÊN CÀNH */}
+              {/* CỘT TRÁI: CÂY SỰ KIỆN MẮC ĐIỀU ƯỚC TRỰC TIẾP TRÊN CÀNH */}
               <div className="relative flex flex-col items-center justify-between rounded-2xl border-2 border-[#1E3528] bg-[#FAF7F0] p-4 shadow-[4px_4px_0px_#D5C7A9]">
                 <div className="mb-1 flex w-full items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-[#C8B99B] bg-[#EAE1CE] px-2.5 py-1 text-[11px] font-bold text-[#1E3528]">
                     <Sparkles className="h-3.5 w-3.5 text-[#A61C1C]" />
-                    Bấm vào thẻ mắc trên cành để phóng to
+                    {treeLayout.tagVariant === 'tet_lixi'
+                      ? 'Bấm vào bao lì xì treo trên cành để mở'
+                      : 'Bấm vào thẻ mắc trên cành để phóng to'}
                   </span>
-                  <span className="text-[11px] font-bold text-[#4A5D23]">Ông Già Nô Ân chứng giám 🎅</span>
+                  <span className="text-[11px] font-bold text-[#8B1515]">{treeLayout.witnessText}</span>
                 </div>
 
-                {/* Cả cây VÀ toàn bộ thẻ điều ước nằm chung trong 1 khối animate-tree-wobble -> rung rinh cùng nhau 100%! */}
-                <div className="animate-tree-wobble relative mx-auto my-1 aspect-[323/506] w-full max-w-[390px] select-none">
+                {/* Cả cây VÀ toàn bộ thẻ/bao lì xì nằm chung trong 1 khối animate-tree-wobble -> rung rinh cùng nhau 100%! */}
+                <div
+                  className={`animate-tree-wobble relative mx-auto my-1 w-full max-w-[390px] select-none ${treeLayout.aspectClass}`}
+                >
                   <img
                     src={theme?.heroCenter?.centerpieceImageUrl || '/images/noel/christmas-tree.png?v=3'}
-                    alt={theme?.heroCenter?.centerpieceAlt || 'Cây Noel của Ông Già Nô Ân'}
+                    alt={theme?.heroCenter?.centerpieceAlt || treeLayout.modalTitle}
                     draggable={false}
                     className="h-full w-full object-contain"
                   />
 
-                  {/* Các thẻ giấy điều ước có móc kim loại + dây treo mắc thẳng vào cành thông */}
+                  {/* Các thẻ / bao lì xì treo theo đúng tọa độ riêng của từng sự kiện */}
                   {treeWishes.map((wish, idx) => {
-                    const hook = TREE_BRANCH_HOOKS[idx];
+                    const hook = treeHooks[idx];
                     if (!hook) return null;
                     const isSelected = selectedWishId === wish.id;
                     const shortName =
                       wish.author.length > 7 ? `${wish.author.slice(0, 6)}…` : wish.author;
 
+                    // DẠNG BAO LÌ XÌ ĐỎ VIỀN VÀNG RIÊNG CHO TẾT
+                    if (treeLayout.tagVariant === 'tet_lixi') {
+                      return (
+                        <button
+                          key={wish.id}
+                          type="button"
+                          onClick={() => setSelectedWishId(wish.id)}
+                          style={{
+                            left: `${hook.x}%`,
+                            top: `${hook.y}%`,
+                            animationDelay: `${(idx % 5) * 0.45}s`,
+                          }}
+                          title={`${wish.author}: "${wish.text}"`}
+                          className={`animate-ornament-sway group absolute flex cursor-pointer flex-col items-center transition-transform duration-150 hover:z-30 hover:scale-112 focus:z-30 ${
+                            isSelected ? 'z-30 scale-112' : 'z-20'
+                          }`}
+                        >
+                          {/* Khoen tròn vàng móc lên cành mai */}
+                          <span className="h-2.5 w-2.5 rounded-full border-[1.6px] border-[#5C1D12] bg-[#F6CE46] shadow-xs" />
+                          {/* Dây chỉ vàng treo bao lì xì */}
+                          <span className="-mt-0.5 h-2.5 w-[2px] bg-[#D97706]" />
+                          {/* Thân bao lì xì đỏ viền vàng */}
+                          <div
+                            className={`relative -mt-0.5 flex w-[50px] flex-col items-center overflow-hidden rounded-md border-[1.8px] border-[#5C1D12] bg-[#C62828] px-1 pt-0 pb-1 shadow-[2px_2px_0px_#5C1D12] ${
+                              isSelected ? 'ring-2 ring-[#F6CE46]' : ''
+                            }`}
+                          >
+                            {/* Nắp tam giác viền vàng của bao lì xì */}
+                            <svg viewBox="0 0 50 13" className="w-full shrink-0" aria-hidden="true">
+                              <path d="M0,0 L50,0 L25,10 Z" fill="#991B1B" />
+                              <path
+                                d="M0,1 L25,10 L50,1"
+                                fill="none"
+                                stroke="#F6CE46"
+                                strokeWidth="1.6"
+                                strokeLinejoin="round"
+                              />
+                              <circle cx="25" cy="9.5" r="2.6" fill="#F6CE46" stroke="#5C1D12" strokeWidth="0.9" />
+                            </svg>
+
+                            <span className="mt-0.5 w-full truncate text-center text-[8.5px] leading-tight font-extrabold text-[#FEF3C7]">
+                              {shortName}
+                            </span>
+
+                            <span
+                              className={`mt-0.5 inline-flex items-center gap-0.5 rounded-sm bg-[#F6CE46] px-1 text-[8px] font-black text-[#7F1D1D] ${
+                                heartBurstId === wish.id ? 'animate-heart-pop bg-[#FFFBEB] text-[#B91C1C]' : ''
+                              }`}
+                            >
+                              ❤️ {wish.hearts}
+                            </span>
+                          </div>
+                          {/* Tua rua đỏ vàng nhỏ dưới đáy bao lì xì */}
+                          <span className="-mt-0.5 h-2 w-[2px] bg-[#F6CE46]" />
+                          <span className="-mt-0.5 h-1.5 w-1.5 rounded-full bg-[#B91C1C] border border-[#5C1D12]" />
+                        </button>
+                      );
+                    }
+
+                    // DẠNG THẺ GIẤY MẶC ĐỊNH CHO NOEL & SỰ KIỆN KHÁC
                     return (
                       <button
                         key={wish.id}
@@ -614,11 +800,11 @@ function OngGiaNoAn({
                 >
                   <div className="mb-2.5 flex items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold uppercase tracking-wide text-[#1E3528]">
-                      Mắc điều ước của con lên cây
+                      {treeLayout.formTitle}
                     </h3>
                     {justPosted && (
                       <span className="rounded bg-[#E2EFE4] px-2 py-0.5 text-[11px] font-bold text-[#1E4620]">
-                        Đã móc lên cành! 🎄
+                        {treeLayout.postedBadge}
                       </span>
                     )}
                   </div>
@@ -638,13 +824,13 @@ function OngGiaNoAn({
                       maxLength={220}
                       value={wishText}
                       onChange={(e) => setWishText(e.target.value)}
-                      placeholder="Viết điều ước lầy lội hoặc lời chúc gửi Ông Già Nô Ân..."
+                      placeholder={treeLayout.formPlaceholder}
                       className="w-full resize-none rounded-xl border-2 border-[#C8B99B] bg-white px-3 py-2 text-xs leading-relaxed text-[#1F241D] outline-none focus:border-[#1E3528]"
                     />
 
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
-                        {ORNAMENT_CHOICES.map((opt) => {
+                        {ornamentChoices.map((opt) => {
                           const active = pickedOrnament.icon === opt.icon;
                           return (
                             <button
@@ -670,7 +856,7 @@ function OngGiaNoAn({
                         className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#1E3528] bg-[#A61C1C] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-[#FAF7F0] shadow-[2px_2px_0px_#1E3528] transition hover:bg-[#8B1616] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <Send className="h-3.5 w-3.5" />
-                        Móc lên cây
+                        {treeLayout.submitLabel}
                       </button>
                     </div>
                   </div>
@@ -799,12 +985,12 @@ function OngGiaNoAn({
                     </span>
                     <div>
                       <span className="inline-block rounded bg-[#EAE1CE] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#A61C1C]">
-                        Thẻ treo trên Cây Nô Ân
+                        {treeLayout.cardBadgeLabel}
                       </span>
                       <h4 className="font-display mt-0.5 text-lg font-bold text-[#1E3528]">
                         {selectedWish.author}
                       </h4>
-                      <span className="text-[11px] text-[#5C6352]">{selectedWish.createdAt || 'Mùa Noel này'}</span>
+                      <span className="text-[11px] text-[#5C6352]">{selectedWish.createdAt || treeLayout.defaultDateText}</span>
                     </div>
                   </div>
 
