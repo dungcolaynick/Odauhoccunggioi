@@ -25,6 +25,7 @@ import MathText from './MathText';
 import UserAvatar from './UserAvatar';
 import UserProfileViewerModal from './UserProfileViewerModal';
 import CoopStickerOverlay, { useCoopStickerPalette } from './CoopStickerOverlay';
+import CoopBossBattleStage from './CoopBossBattleStage';
 import { SUBJECTS, parseOption } from '../utils/examLoader';
 import { getCoopRankTier, recordCoopResult } from '../utils/rankSystem';
 import {
@@ -782,6 +783,15 @@ export default function CoopArenaModal({
                 )}
               </div>
 
+              {/* Sân đấu Hoạt họa: Đồng đội vs Boss Hải Cẩu */}
+              <CoopBossBattleStage
+                mode="playing"
+                members={membersList}
+                teamAnswers={room.teamAnswers}
+                totalQuestions={room.questions.length}
+                memberAnsweredMap={memberAnsweredMap}
+              />
+
               {/* Teammates contribution strip */}
               <div className="flex flex-wrap gap-2">
                 {membersList.map((m) => (
@@ -961,6 +971,17 @@ export default function CoopArenaModal({
 
                 return (
                   <>
+                    {/* Hoạt họa Kết thúc: Hạ gục Boss Hải Cẩu hoặc bị Hải Cẩu phản công */}
+                    <CoopBossBattleStage
+                      mode="finished"
+                      members={membersList}
+                      teamAnswers={room.teamAnswers}
+                      totalQuestions={info.totalQ}
+                      solvedCorrect={info.solvedCorrect}
+                      accuracy={info.accuracy}
+                      memberAnsweredMap={memberAnsweredMap}
+                    />
+
                     <div className="rounded-2xl border-2 border-[#1E3528] bg-[#1E3528] p-5 text-center text-[#FAF7F0]">
                       <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[#F6CE46] bg-[#A61C1C] font-display text-2xl font-black text-[#F6CE46]">
                         {info.grade}

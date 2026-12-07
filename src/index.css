@@ -693,3 +693,162 @@ html.dark-mode .katex {
   animation: bookFlipPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: center center;
 }
+
+/* =========================================================
+   HOẠT HỌA ĐẤU BOSS HẢI CẨU — CHẾ ĐỘ HỢP SỨC (CO-OP)
+   ========================================================= */
+@keyframes coopLunge {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(38px, -10px, 0) scale(1.16) rotate(8deg);
+  }
+  70% {
+    transform: translate3d(14px, -3px, 0) scale(1.04) rotate(-3deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-coop-lunge {
+  animation: coopLunge 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes coopRush {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  45% {
+    transform: translate3d(44px, -12px, 0) scale(1.18) rotate(10deg);
+  }
+  100% {
+    transform: translate3d(16px, 0, 0) scale(1.06);
+  }
+}
+
+.animate-coop-rush {
+  animation: coopRush 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes coopCelebrate {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(0, -12px, 0) rotate(-6deg) scale(1.08);
+  }
+  70% {
+    transform: translate3d(0, -6px, 0) rotate(6deg) scale(1.05);
+  }
+}
+
+.animate-coop-celebrate {
+  animation: coopCelebrate 0.9s ease-in-out infinite;
+}
+
+@keyframes coopKnockout {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translate3d(-26px, -16px, 0) rotate(-28deg) scale(0.95);
+  }
+  100% {
+    transform: translate3d(-10px, 6px, 0) rotate(-68deg) scale(0.88);
+  }
+}
+
+.animate-coop-knockout {
+  animation: coopKnockout 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bossHit {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(12px, -6px, 0) rotate(5deg) scale(0.96);
+  }
+  50% {
+    transform: translate3d(-8px, 3px, 0) rotate(-4deg) scale(1.02);
+  }
+  80% {
+    transform: translate3d(6px, -2px, 0) rotate(2deg);
+  }
+}
+
+.animate-boss-hit {
+  animation: bossHit 0.45s ease-out;
+}
+
+@keyframes bossDizzy {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(4px, -4px, 0) rotate(6deg);
+  }
+}
+
+.animate-boss-dizzy {
+  animation: bossDizzy 0.55s ease-in-out infinite;
+}
+
+@keyframes bossSlam {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(12px, -16px, 0) scale(1.14) rotate(4deg);
+  }
+  65% {
+    transform: translate3d(-52px, 4px, 0) scale(1.22) rotate(-8deg);
+  }
+  100% {
+    transform: translate3d(-12px, 0, 0) scale(1.08) rotate(0deg);
+  }
+}
+
+.animate-boss-slam {
+  animation: bossSlam 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes projectileFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 8px, 0) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(110px, -4px, 0) scale(0.95) rotate(20deg);
+  }
+}
+
+.animate-projectile-fly {
+  animation: projectileFly 0.55s ease-out forwards;
+}
+
+@keyframes dmgFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.75);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.95);
+  }
+}
+
+.animate-dmg-float {
+  animation: dmgFloat 0.85s ease-out forwards;
+}
