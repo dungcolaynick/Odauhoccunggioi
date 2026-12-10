@@ -343,6 +343,25 @@ export async function startCoopMatch({ roomCode, isCloud }) {
   writeLocalRoom(code, normalizeRoom({ ...local, status: 'playing', startedAt }));
 }
 
+export async function updateCoopDuration({ roomCode, isCloud, durationSec }) {
+  const code = String(roomCode || '').trim().toUpperCase();
+  const safeDuration = Math.max(0, Math.round(Number(durationSec) || 0));
+  if (isCloud && isFirebaseConfigured && db) {
+    try {
+      await updateDoc(doc(db, COOP_COLLECTION, code), {
+        durationSec: safeDuration,
+        updatedAt: serverTimestamp(),
+      });
+      return;
+    } catch {
+      // Fallback local
+    }
+  }
+  const local = readLocalRoom(code);
+  if (!local) return;
+  writeLocalRoom(code, normalizeRoom({ ...local, durationSec: safeDuration }));
+}
+
 export async function submitCoopAnswer({ roomCode, isCloud, userId, userName, questionIdx, selectedKey, correctKey }) {
   const code = String(roomCode || '').trim().toUpperCase();
   const isCorrect = selectedKey === correctKey;

@@ -35,6 +35,7 @@ import {
   addCoopBotTeammate,
   kickCoopMember,
   startCoopMatch,
+  updateCoopDuration,
   submitCoopAnswer,
   finishCoopMatch,
   sendCoopChatMessage,
@@ -73,6 +74,8 @@ export default function CoopArenaModal({
   const [roomCodeInput, setRoomCodeInput] = useState(initialRoomCode || '');
   const [selectedSubject, setSelectedSubject] = useState(() => availableSubjects[0]?.id || 'giai_tich_1');
   const [selectedExamUid, setSelectedExamUid] = useState('');
+  const [customDurationMin, setCustomDurationMin] = useState(70);
+  const [isUnlimitedTime, setIsUnlimitedTime] = useState(false);
   const [activeQIdx, setActiveQIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -129,6 +132,12 @@ export default function CoopArenaModal({
     [subjectExams, selectedExamUid]
   );
 
+  useEffect(() => {
+    if (selectedExam?.duration) {
+      setCustomDurationMin(Number(selectedExam.duration) || 70);
+    }
+  }, [selectedExam?.uid, selectedExam?.duration]);
+
   const coopTier = useMemo(() => getCoopRankTier(user?.coopScore || 0), [user?.coopScore]);
 
   useEffect(() => {
@@ -166,12 +175,17 @@ export default function CoopArenaModal({
 
   const activeUid = myMemberUid || user?.uid || '';
 
-  // Đếm ngược thời gian khi đang làm bài
+  // Đếm ngược thời gian khi đang làm bài (hoặc đếm xuôi nếu chọn Không giới hạn)
   useEffect(() => {
     if (!room || room.status !== 'playing' || !room.startedAt) return undefined;
+    const isUnlimited = !room.durationSec || room.durationSec <= 0;
     const tick = () => {
-      const elapsed = Math.floor((Date.now() - room.startedAt) / 1000);
-      const rem = Math.max(0, (room.durationSec || 600) - elapsed);
+      const elapsed = Math.max(0, Math.floor((Date.now() - room.startedAt) / 1000));
+      if (isUnlimited) {
+        setTimeLeft(elapsed);
+        return;
+      }
+      const rem = Math.max(0, room.durationSec - elapsed);
       setTimeLeft(rem);
       if (rem <= 0 && room.hostUid === activeUid) {
         finishCoopMatch({ roomCode: room.code, isCloud: room.isCloud });
@@ -247,7 +261,8 @@ export default function CoopArenaModal({
       return;
     }
     const picked = selectedExam.mcQuestions;
-    const examDurationMin = Number(selectedExam.duration) || 70;
+    const parsedMin = Math.max(1, Math.min(999, Math.round(Number(customDurationMin) || Number(selectedExam.duration) || 70)));
+    const finalDurationSec = isUnlimitedTime ? 0 : parsedMin * 60;
     setBusy(true);
     try {
       const subjName = SUBJECTS.find((s) => s.id === selectedExam.subjectId)?.name || 'Môn học';
@@ -257,7 +272,7 @@ export default function CoopArenaModal({
         subjectName: subjName,
         examTitle: selectedExam.exam_title,
         questionCount: picked.length,
-        durationSec: examDurationMin * 60,
+        durationSec: finalDurationSec,
         questions: picked,
       });
       rewardedRef.current = false;
@@ -570,13 +585,87 @@ export default function CoopArenaModal({
                     </div>
 
                     {selectedExam && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5C7A9] bg-[#F4EFE2] px-3 py-2 text-xs font-semibold text-[#5C6352]">
-                        <span>
-                          Trọn bộ: <strong className="text-[#1E3528]">{selectedExam.mcQuestions.length} câu hỏi</strong>
-                        </span>
-                        <span>
-                          Thời gian quy định: <strong className="text-[#2E5A36]">{selectedExam.duration} phút</strong>
-                        </span>
+                      <div className="space-y-2.5 rounded-xl border border-[#D5C7A9] bg-[#F4EFE2] p-3 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-[#5C6352]">
+                          <span>
+                            Trọn bộ: <strong className="text-[#1E3528]">{selectedExam.mcQuestions.length} câu hỏi</strong>
+                          </span>
+                          <span>
+                            Mặc định đề: <strong className="text-[#2E5A36]">{selectedExam.duration} phút</strong>
+                          </span>
+                        </div>
+
+                        <div className="border-t border-[#D5C7A9] pt-2">
+                          <div className="mb-1.5 flex items-center justify-between gap-2">
+                            <label className="text-[11px] font-extrabold uppercase text-[#1E3528]">
+                              ⏱️ Thời gian làm bài (tùy chỉnh)
+                            </label>
+                            <span className="text-[11px] font-black text-[#A61C1C]">
+                              {isUnlimitedTime ? '∞ Không giới hạn' : `${customDurationMin || 1} phút`}
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap gap-1.5">
+                            {[10, 15, 30, 45, 60, 90, 120].map((m) => {
+                              const active = !isUnlimitedTime && Number(customDurationMin) === m;
+                              return (
+                                <button
+                                  key={m}
+                                  type="button"
+                                  onClick={() => {
+                                    setIsUnlimitedTime(false);
+                                    setCustomDurationMin(m);
+                                  }}
+                                  className={`rounded-lg border px-2 py-1 text-[11px] font-extrabold transition ${
+                                    active
+                                      ? 'border-[#1E3528] bg-[#1E3528] text-[#F6CE46]'
+                                      : 'border-[#C8B99B] bg-[#FAF7F0] text-[#1E3528] hover:border-[#1E3528]'
+                                  }`}
+                                >
+                                  {m}p
+                                </button>
+                              );
+                            })}
+                            <button
+                              type="button"
+                              onClick={() => setIsUnlimitedTime((v) => !v)}
+                              className={`rounded-lg border px-2 py-1 text-[11px] font-extrabold transition ${
+                                isUnlimitedTime
+                                  ? 'border-[#1E3528] bg-[#2E5A36] text-[#F6CE46]'
+                                  : 'border-[#C8B99B] bg-[#FAF7F0] text-[#1E3528] hover:border-[#1E3528]'
+                              }`}
+                            >
+                              ∞ Không giới hạn
+                            </button>
+                          </div>
+
+                          {!isUnlimitedTime && (
+                            <div className="mt-2 flex items-center gap-2">
+                              <span className="text-[11px] font-bold text-[#5C6352]">Hoặc nhập tự do:</span>
+                              <input
+                                type="number"
+                                min={1}
+                                max={999}
+                                value={customDurationMin}
+                                onChange={(e) => {
+                                  const raw = e.target.value;
+                                  if (raw === '') {
+                                    setCustomDurationMin('');
+                                  } else {
+                                    setCustomDurationMin(Math.max(1, Math.min(999, Number(raw) || 1)));
+                                  }
+                                }}
+                                onBlur={() => {
+                                  if (!customDurationMin || Number(customDurationMin) < 1) {
+                                    setCustomDurationMin(Number(selectedExam.duration) || 70);
+                                  }
+                                }}
+                                className="w-20 rounded-lg border-2 border-[#C8B99B] bg-white px-2 py-1 text-center text-xs font-black text-[#1E3528] outline-none focus:border-[#1E3528]"
+                              />
+                              <span className="text-[11px] font-bold text-[#1E3528]">phút (1–999)</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     )}
 
@@ -642,11 +731,56 @@ export default function CoopArenaModal({
                 <div>
                   <div className="text-xs font-bold text-[#5C6352]">
                     Đề thi: <strong className="text-[#1E3528]">{room.examTitle || room.subjectName}</strong> •{' '}
-                    <strong>{room.questionCount} câu</strong> • <strong>{Math.round(room.durationSec / 60)} phút</strong>
+                    <strong>{room.questionCount} câu</strong> •{' '}
+                    <strong className="text-[#A61C1C]">
+                      {room.durationSec > 0 ? `${Math.round(room.durationSec / 60)} phút` : '∞ Không giới hạn'}
+                    </strong>
                   </div>
                   <div className="mt-1 text-xs font-semibold text-[#2E5A36]">
                     Môn {room.subjectName} • Thành viên trong đội: <strong>{membersList.length}/{MAX_COOP_PLAYERS}</strong>
                   </div>
+                  {isHost && (
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[11px] font-extrabold text-[#1E3528]">⏱️ Đổi nhanh:</span>
+                      {[15, 30, 60, 90, 120].map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() =>
+                            updateCoopDuration({
+                              roomCode: room.code,
+                              isCloud: room.isCloud,
+                              durationSec: m * 60,
+                            })
+                          }
+                          className={`rounded-md border px-2 py-0.5 text-[10.5px] font-extrabold transition ${
+                            room.durationSec === m * 60
+                              ? 'border-[#1E3528] bg-[#1E3528] text-[#F6CE46]'
+                              : 'border-[#C8B99B] bg-[#FAF7F0] text-[#1E3528] hover:border-[#1E3528]'
+                          }`}
+                        >
+                          {m}p
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateCoopDuration({
+                            roomCode: room.code,
+                            isCloud: room.isCloud,
+                            durationSec: 0,
+                          })
+                        }
+                        className={`rounded-md border px-2 py-0.5 text-[10.5px] font-extrabold transition ${
+                          !room.durationSec || room.durationSec <= 0
+                            ? 'border-[#1E3528] bg-[#2E5A36] text-[#F6CE46]'
+                            : 'border-[#C8B99B] bg-[#FAF7F0] text-[#1E3528] hover:border-[#1E3528]'
+                        }`}
+                      >
+                        ∞ Không giới hạn
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -768,7 +902,9 @@ export default function CoopArenaModal({
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#A61C1C] px-2.5 py-1">
                     <Clock className="h-3.5 w-3.5" />
-                    {formatClock(timeLeft)}
+                    {!room.durationSec || room.durationSec <= 0
+                      ? `∞ Không giới hạn (${formatClock(timeLeft)})`
+                      : formatClock(timeLeft)}
                   </span>
                 </div>
 
