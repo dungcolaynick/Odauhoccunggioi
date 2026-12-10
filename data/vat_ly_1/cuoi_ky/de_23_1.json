@@ -1,0 +1,356 @@
+[
+  {
+    "exam_id": "VL1_K23",
+    "exam_title": "Đề cuối kỳ Vật lý 1 K23 (Đề phục dựng 03)",
+    "duration": 90,
+    "questions": [
+      {
+        "id": "VLK23_Q01",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một mol khí lý tưởng đơn nguyên tử thực hiện quá trình đẳng tích từ $400\\text{ K}$ xuống $300\\text{ K}$. Hãy tính công tác dụng lên hệ.",
+        "options": [
+          "A. $-1246{,}5\\text{ J}$",
+          "B. $1246{,}5\\text{ J}$",
+          "C. $-2077{,}5\\text{ J}$",
+          "D. $0$"
+        ],
+        "answer": "D",
+        "solution": "Trong quá trình **đẳng tích**, thể tích không đổi ($dV = 0$), nên công cơ học bằng $0$:\n$$A = \\int p\\,dV = 0$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q02",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một hệ trải qua quá trình đoạn nhiệt, trong đó nội năng của hệ tăng $20\\text{ J}$. Phát biểu nào sau đây là **đúng**?",
+        "options": [
+          "A. Hệ nhận được $20\\text{ J}$ công.",
+          "B. Hệ thực hiện $20\\text{ J}$ công.",
+          "C. Hệ nhận được $20\\text{ J}$ năng lượng dưới dạng nhiệt.",
+          "D. Hệ mất $20\\text{ J}$ năng lượng dưới dạng nhiệt."
+        ],
+        "answer": "A",
+        "solution": "Quá trình đoạn nhiệt không trao đổi nhiệt ($Q = 0$). Theo Nguyên lý I Nhiệt động lực học ($\\Delta U = +20\\text{ J}$):\n$$Q = \\Delta U + A = 0 \\Rightarrow A = -\\Delta U = -20\\text{ J}$$\nCông hệ thực hiện bằng $-20\\text{ J}$, nghĩa là **hệ nhận được $20\\text{ J}$ công** từ bên ngoài.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VLK23_Q03",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Nhiệt ẩn chuyển pha nước – hơi nước của một lượng nước ở $p = 17\\text{ atm}$, $V = 4\\text{ m}^3$, $T = 100^\\circ\\text{C}$ là $2356\\text{ kJ/kg}$ ($1\\text{ atm} = 1{,}013 \\times 10^5\\text{ Pa}$, $R = 8{,}31\\text{ J/mol}\\cdot\\text{K}$). Độ biến thiên entropy $\\Delta S$ khi chất lỏng hóa hơi là bao nhiêu?",
+        "options": [
+          "A. $-123{,}7\\text{ kJ/K}$",
+          "B. $-252{,}7\\text{ kJ/K}$",
+          "C. $123{,}7\\text{ kJ/K}$",
+          "D. $252{,}7\\text{ kJ/K}$"
+        ],
+        "answer": "D",
+        "solution": "Khối lượng hơi nước ($M = 18\\text{ g/mol} = 0{,}018\\text{ kg/mol}$, $T = 373\\text{ K}$):\n$$m = \\frac{p V M}{R T} = \\frac{17 \\cdot 1{,}013 \\cdot 10^5 \\cdot 4 \\cdot 0{,}018}{8{,}31 \\cdot 373} \\approx 40{,}0\\text{ kg}$$\nNhiệt lượng cần để hóa hơi đẳng nhiệt ở $373\\text{ K}$:\n$$Q = m L = 40{,}0 \\cdot 2356 = 94240\\text{ kJ}$$\nĐộ biến thiên entropy:\n$$\\Delta S = \\frac{Q}{T} = \\frac{94240}{373} \\approx 252{,}7\\text{ kJ/K}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q04",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một điện tích dương được đặt lên một quả cầu dẫn điện. Điện tích sẽ phân bố:",
+        "options": [
+          "A. Không đều trên bề mặt quả cầu.",
+          "B. Không đều trong toàn bộ thể tích quả cầu.",
+          "C. Đều trong toàn bộ thể tích quả cầu.",
+          "D. Đều trên bề mặt quả cầu."
+        ],
+        "answer": "D",
+        "solution": "Khi quả cầu dẫn điện ở trạng thái cân bằng tĩnh điện, điện trường bên trong bằng $0$ nên điện tích chỉ nằm ở bề mặt ngoài. Do tính đối xứng cầu, điện tích phân bố **đều trên bề mặt quả cầu**.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q05",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một vật nhỏ có điện tích $Q$. Lấy ra một phần điện tích $q$ từ nó và đặt lên một vật nhỏ thứ hai. Hai vật được đặt cách nhau $1\\text{ m}$. Để lực tương tác điện giữa hai vật đạt giá trị lớn nhất, thì $q$ phải bằng bao nhiêu?",
+        "options": [
+          "A. $2Q$",
+          "B. $Q$",
+          "C. $Q/2$",
+          "D. $Q/4$"
+        ],
+        "answer": "C",
+        "solution": "Lực tương tác giữa hai vật sau khi chia điện tích ($q$ và $Q - q$):\n$$F = \\frac{k\\, q(Q - q)}{r^2}$$\nTheo bất đẳng thức Cauchy, tích $q(Q - q)$ đạt giá trị lớn nhất khi $q = Q - q \\Rightarrow q = Q/2$.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VLK23_Q06",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Cường độ dòng điện cần thiết trong các vòng dây của một ống dây dài có $2000$ vòng, phân bố đều trên chiều dài $4\\text{ dm}$, để tạo ra tại tâm ống dây một từ trường có độ lớn $10^{-4}\\text{ T}$ là bao nhiêu?",
+        "options": [
+          "A. $23\\text{ mA}$",
+          "B. $40\\text{ mA}$",
+          "C. $31\\text{ mA}$",
+          "D. $16\\text{ mA}$"
+        ],
+        "answer": "D",
+        "solution": "Đổi $l = 4\\text{ dm} = 0{,}4\\text{ m}$. Từ công thức cảm ứng từ trong lòng ống dây:\n$$B = \\mu_0 \\frac{N}{l} I \\Rightarrow I = \\frac{B l}{\\mu_0 N} = \\frac{10^{-4} \\cdot 0{,}4}{4\\pi \\cdot 10^{-7} \\cdot 2000} \\approx 0{,}0159\\text{ A} \\approx 16\\text{ mA}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q07",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Nhiệt độ thấp nhất có thể có trong không gian vũ trụ là $-270{,}3^\\circ\\text{C}$. Hãy tính vận tốc căn quân phương trung bình của các phân tử hydro ($\\text{H}_2$) ở nhiệt độ này (khối lượng mol của $\\text{H}_2$ là $2{,}02\\text{ g/mol}$).",
+        "options": [
+          "A. $1826{,}45\\text{ m/s}$",
+          "B. $577\\text{ m/s}$",
+          "C. $182{,}54\\text{ m/s}$",
+          "D. $10\\text{ m/s}$"
+        ],
+        "answer": "C",
+        "solution": "Nhiệt độ tuyệt đối: $T = -270{,}3 + 273 = 2{,}7\\text{ K}$.\nVận tốc căn quân phương ($M = 2{,}02 \\cdot 10^{-3}\\text{ kg/mol}$):\n$$v_{\\text{rms}} = \\sqrt{\\frac{3 R T}{M}} = \\sqrt{\\frac{3 \\cdot 8{,}31 \\cdot 2{,}7}{2{,}02 \\cdot 10^{-3}}} \\approx 182{,}54\\text{ m/s}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VLK23_Q08",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một mẫu khí lý tưởng có $2{,}5\\text{ mol}$ giãn nở thuận nghịch và đẳng nhiệt ở $360\\text{ K}$ cho đến khi thể tích tăng gấp đôi. Độ tăng entropy của khí bằng bao nhiêu?",
+        "options": [
+          "A. $\\Delta S = 0\\text{ J/K}$",
+          "B. $\\Delta S = 14{,}4\\text{ J/K}$",
+          "C. $\\Delta S = -14{,}4\\text{ J/K}$",
+          "D. Đáp án khác"
+        ],
+        "answer": "B",
+        "solution": "Độ biến thiên entropy trong quá trình giãn đẳng nhiệt:\n$$\\Delta S = n R \\ln\\left(\\frac{V_2}{V_1}\\right) = 2{,}5 \\cdot 8{,}31 \\cdot \\ln 2 \\approx 14{,}4\\text{ J/K}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VLK23_Q09",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Tính độ biến thiên entropy của $4{,}0\\text{ g}$ khí hydro khi được đun nóng từ $30^\\circ\\text{C}$ lên $87^\\circ\\text{C}$ trong điều kiện đẳng áp.",
+        "options": [
+          "A. $9{,}03\\text{ J/K}$",
+          "B. $11{,}03\\text{ J/K}$",
+          "C. $10{,}03\\text{ J/K}$",
+          "D. $12{,}03\\text{ J/K}$"
+        ],
+        "answer": "C",
+        "solution": "Khí hydro ($\\text{H}_2$, $M = 2\\text{ g/mol}$) là khí lưỡng nguyên tử nên $n = \\frac{4{,}0}{2} = 2\\text{ mol}$ và $C_p = \\frac{7}{2}R$.\nNhiệt độ: $T_1 = 30 + 273 = 303\\text{ K}$, $T_2 = 87 + 273 = 360\\text{ K}$.\nĐộ biến thiên entropy đẳng áp:\n$$\\Delta S = n C_p \\ln\\left(\\frac{T_2}{T_1}\\right) = 2 \\cdot \\frac{7}{2} \\cdot 8{,}31 \\cdot \\ln\\left(\\frac{360}{303}\\right) \\approx 10{,}03\\text{ J/K}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VLK23_Q10",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một quả cầu cách điện đặc có bán kính $R = 2{,}5\\text{ cm}$, mang tổng điện tích dương $Q = 4 \\times 10^{-10}\\text{ C}$, phân bố đều trong toàn bộ thể tích. Điện thế $V$ tại vị trí cách tâm $2\\text{ cm}$ bằng bao nhiêu?",
+        "options": [
+          "A. $339{,}84\\text{ V}$",
+          "B. $144\\text{ V}$",
+          "C. $169{,}92\\text{ V}$",
+          "D. Đáp án khác"
+        ],
+        "answer": "C",
+        "solution": "Điện thế tại điểm bên trong ($r = 2\\text{ cm} < R = 2{,}5\\text{ cm}$) quả cầu cách điện tích điện đều:\n$$V(r) = \\frac{k Q}{2 R}\\left(3 - \\frac{r^2}{R^2}\\right) = \\frac{9 \\cdot 10^9 \\cdot 4 \\cdot 10^{-10}}{2 \\cdot 0{,}025}\\left(3 - \\frac{2^2}{2{,}5^2}\\right) = 72 \\cdot (3 - 0{,}64) = 169{,}92\\text{ V}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VLK23_Q11",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Hai mặt phẳng tích điện không dẫn điện, vô hạn, song song với nhau. Mặt bên trái có mật độ điện tích mặt đều $\\sigma$, mặt bên phải có mật độ điện tích mặt đều $-\\sigma$. Cường độ điện trường tại các điểm nằm giữa hai mặt phẳng là:",
+        "options": [
+          "A. $0$",
+          "B. $2\\sigma / \\varepsilon_0$",
+          "C. $\\sigma / \\varepsilon_0$",
+          "D. Giá trị khác"
+        ],
+        "answer": "C",
+        "solution": "Giữa hai mặt phẳng tích điện trái dấu $+\\sigma$ và $-\\sigma$, hai vectơ điện trường cùng hướng từ $+\\sigma$ sang $-\\sigma$, nên:\n$$E = \\frac{\\sigma}{2\\varepsilon_0} + \\frac{\\sigma}{2\\varepsilon_0} = \\frac{\\sigma}{\\varepsilon_0}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VLK23_Q12",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Hiệu điện thế giữa tâm và bề mặt của một quả cầu kim loại mang điện bằng:",
+        "options": [
+          "A. $0$",
+          "B. $q / \\varepsilon_0$",
+          "C. $q / 4\\varepsilon_0$",
+          "D. $q / 6\\varepsilon_0$"
+        ],
+        "answer": "A",
+        "solution": "Quả cầu kim loại ở trạng thái cân bằng tĩnh điện là một **khối đẳng thế** ($E_{\\text{trong}} = 0$), mọi điểm bên trong và trên bề mặt đều có cùng điện thế, nên hiệu điện thế giữa tâm và bề mặt bằng $0$.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VLK23_Q13",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một vật dẫn cô lập có hình dạng bất kỳ mang điện tích tổng $+10 \\times 10^{-6}\\text{ C}$. Bên trong vật dẫn có một khoang rỗng, trong đó đặt một điện tích điểm $q = +3 \\times 10^{-6}\\text{ C}$. Điện tích trên mặt ngoài của vật dẫn bằng bao nhiêu?",
+        "options": [
+          "A. $-3 \\times 10^{-6}\\text{ C}$",
+          "B. $+10 \\times 10^{-6}\\text{ C}$",
+          "C. $+3 \\times 10^{-6}\\text{ C}$",
+          "D. $+13 \\times 10^{-6}\\text{ C}$"
+        ],
+        "answer": "D",
+        "solution": "Điện tích $q = +3 \\times 10^{-6}\\text{ C}$ trong khoang rỗng gây ra điện tích hưởng ứng $q_{\\text{trong}} = -3 \\times 10^{-6}\\text{ C}$ ở mặt trong khoang rỗng.\nDo bảo toàn điện tích trên vật dẫn ($q_{\\text{trong}} + q_{\\text{ngoài}} = +10 \\times 10^{-6}\\text{ C}$):\n$$q_{\\text{ngoài}} = +10 \\times 10^{-6} - (-3 \\times 10^{-6}) = +13 \\times 10^{-6}\\text{ C}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q14",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một thanh dài $12{,}0\\text{ cm}$ được tích điện đều, có tổng điện tích $33{,}0\\,\\mu\\text{C}$. Hãy xác định độ lớn và chiều của cường độ điện trường trên trục của thanh tại điểm cách tâm thanh $36{,}0\\text{ cm}$.",
+        "options": [
+          "A. $1{,}59 \\times 10^6\\text{ N/C}$, hướng về phía thanh",
+          "B. $1{,}59 \\times 10^6\\text{ N/C}$, hướng ra xa thanh",
+          "C. $2{,}36 \\times 10^6\\text{ N/C}$, hướng về phía thanh",
+          "D. $2{,}36 \\times 10^6\\text{ N/C}$, hướng ra xa thanh"
+        ],
+        "answer": "D",
+        "solution": "Điểm xét cách tâm thanh $d = 36{,}0\\text{ cm}$, nên khoảng cách tới hai đầu thanh là:\n$$b = d - \\frac{L}{2} = 36 - 6 = 30\\text{ cm} = 0{,}30\\text{ m}, \\qquad b + L = 36 + 6 = 42\\text{ cm} = 0{,}42\\text{ m}$$\nĐộ lớn cường độ điện trường:\n$$E = \\frac{k |Q|}{b(b + L)} = \\frac{9 \\cdot 10^9 \\cdot 33 \\cdot 10^{-6}}{0{,}30 \\cdot 0{,}42} \\approx 2{,}36 \\times 10^6\\text{ N/C}$$\nVì thanh tích điện dương ($Q > 0$), $\\vec{E}$ **hướng ra xa thanh**.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q15",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một dây dẫn thẳng dài mang dòng điện $I = 2\\text{ A}$. Ở giữa dây có một đoạn uốn cong góc vuông. Đoạn uốn tạo thành một cung tròn bán kính $r = 2\\text{ cm}$ như hình vẽ. Xác định độ lớn cảm ứng từ tại điểm $P$, là tâm của cung tròn.",
+        "svg": "<svg viewBox='0 0 220 140' xmlns='http://www.w3.org/2000/svg' style='max-width:220px;background:#fff;border-radius:8px;border:1px solid #d5c7a9'><line x1='20' y1='28' x2='105' y2='28' stroke='#1E3528' stroke-width='2'/><path d='M 105,28 A 50,50 0 0,1 155,78' fill='none' stroke='#1E3528' stroke-width='2'/><line x1='155' y1='78' x2='155' y2='128' stroke='#8C2323' stroke-width='2'/><polygon points='155,128 151,119 159,119' fill='#8C2323'/><line x1='105' y1='28' x2='105' y2='78' stroke='#5C6352' stroke-width='1.3' stroke-dasharray='4 3'/><line x1='105' y1='78' x2='155' y2='78' stroke='#5C6352' stroke-width='1.3' stroke-dasharray='4 3'/><line x1='105' y1='78' x2='140' y2='43' stroke='#5C6352' stroke-width='1.3'/><polygon points='140,43 132,46 137,51' fill='#5C6352'/><circle cx='105' cy='78' r='3' fill='#1E3528'/><g font-family='serif' font-size='13' font-style='italic' font-weight='bold' fill='#1E3528'><text x='90' y='83'>P</text><text x='110' y='52'>r</text><text x='164' y='118' fill='#8C2323'>I</text></g></svg>",
+        "options": [
+          "A. $B = 10^{-5}\\text{ T}$",
+          "B. $B = 2{,}42 \\times 10^{-5}\\text{ T}$",
+          "C. $B = 3{,}57 \\times 10^{-5}\\text{ T}$",
+          "D. $B = 4{,}11 \\times 10^{-5}\\text{ T}$"
+        ],
+        "answer": "C",
+        "solution": "Dây gồm 3 phần đều gây cảm ứng từ **hướng vào mặt phẳng** tại $P$:\n1. Đoạn thẳng bán vô hạn phía trên (cách $P$ một đoạn $r$): $B_1 = \\frac{\\mu_0 I}{4\\pi r}$.\n2. Cung $1/4$ đường tròn bán kính $r$: $B_2 = \\frac{1}{4} \\cdot \\frac{\\mu_0 I}{2r} = \\frac{\\mu_0 I}{8r}$.\n3. Đoạn thẳng bán vô hạn bên phải (cách $P$ một đoạn $r$): $B_3 = \\frac{\\mu_0 I}{4\\pi r}$.\n\nTổng cảm ứng từ tại $P$ ($r = 0{,}02\\text{ m}$, $I = 2\\text{ A}$):\n$$B = \\frac{\\mu_0 I}{2\\pi r} + \\frac{\\mu_0 I}{8r} = \\frac{2 \\cdot 10^{-7} \\cdot 2}{0{,}02} + \\frac{4\\pi \\cdot 10^{-7} \\cdot 2}{8 \\cdot 0{,}02} = 2 \\cdot 10^{-5} + 1{,}57 \\cdot 10^{-5} = 3{,}57 \\times 10^{-5}\\text{ T}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VLK23_Q16",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một điện tích dương được đặt lên một quả cầu dẫn điện. Phát biểu nào sau đây là **đúng**?",
+        "options": [
+          "A. Điện trường bên trong quả cầu bằng $0$.",
+          "B. Điện thế của quả cầu là không đổi.",
+          "C. Điện tích phân bố đều trên bề mặt quả cầu.",
+          "D. Tất cả các phát biểu trên đều đúng."
+        ],
+        "answer": "D",
+        "solution": "Quả cầu dẫn điện ở trạng thái cân bằng tĩnh điện thỏa mãn cả 3 tính chất: $E_{\\text{trong}} = 0$, điện thế không đổi (đẳng thế), và điện tích phân bố đều trên bề mặt ngoài.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q17",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một hệ nhiệt động trải qua một quá trình trong đó nội năng giảm $500\\text{ J}$. Trong cùng khoảng thời gian đó, $220\\text{ J}$ công được thực hiện lên hệ. Hãy xác định nhiệt lượng mà hệ truyền ra môi trường.",
+        "options": [
+          "A. $720\\text{ J}$",
+          "B. $280\\text{ J}$",
+          "C. $220\\text{ J}$",
+          "D. $500\\text{ J}$"
+        ],
+        "answer": "A",
+        "solution": "Ta có $\\Delta U = -500\\text{ J}$ và công hệ thực hiện là $A = -220\\text{ J}$ (do công được thực hiện lên hệ).\nTheo Nguyên lý I:\n$$Q = \\Delta U + A = -500 + (-220) = -720\\text{ J}$$\nDấu âm cho biết hệ **truyền ra môi trường $720\\text{ J}$** nhiệt lượng.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VLK23_Q18",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Hình vẽ cho thấy tiết diện của hai dây dẫn thẳng dài, trong đó dòng điện $I_1$ đi ra khỏi mặt phẳng hình vẽ. Tổng từ trường do hai dòng điện gây ra bằng $0$ tại điểm $M$. Phát biểu nào sau đây là **đúng**?",
+        "svg": "<svg viewBox='0 0 260 65' xmlns='http://www.w3.org/2000/svg' style='max-width:250px;background:#fff;border-radius:8px;border:1px solid #d5c7a9'><line x1='35' y1='40' x2='225' y2='40' stroke='#5C6352' stroke-width='1.5'/><circle cx='70' cy='40' r='3.5' fill='#1E3528'/><circle cx='142' cy='40' r='8' fill='#fff' stroke='#1E3528' stroke-width='1.8'/><circle cx='142' cy='40' r='2.5' fill='#1E3528'/><circle cx='192' cy='40' r='8' fill='#fff' stroke='#1E3528' stroke-width='1.8'/><g font-family='serif' font-size='13' font-style='italic' font-weight='bold' fill='#1E3528'><text x='64' y='24'>M</text><text x='136' y='24'>I₁</text><text x='186' y='24'>I₂</text></g></svg>",
+        "options": [
+          "A. $I_2$ đi vào mặt phẳng và $I_2 < I_1$.",
+          "B. $I_2$ đi ra khỏi mặt phẳng và $I_2 < I_1$.",
+          "C. $I_2$ đi vào mặt phẳng và $I_2 > I_1$.",
+          "D. $I_2$ đi ra khỏi mặt phẳng và $I_2 > I_1$."
+        ],
+        "answer": "C",
+        "solution": "Để tổng từ trường tại $M$ (nằm bên ngoài đoạn nối hai dây) bằng $0$, $\\vec{B}_1$ và $\\vec{B}_2$ phải ngược chiều nhau $\\Rightarrow I_2$ phải ngược chiều với $I_1$, tức **$I_2$ đi vào mặt phẳng**.\nNgoài ra, vì $M$ gần $I_1$ hơn ($r_1 < r_2$), điều kiện cân bằng $B_1 = B_2 \\Rightarrow \\frac{I_1}{r_1} = \\frac{I_2}{r_2} \\Rightarrow I_2 > I_1$.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VLK23_Q19",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một hạt mang điện chuyển động theo quỹ đạo tròn như hình vẽ. Từ trường do hạt gây ra tại tâm quỹ đạo hướng vào mặt phẳng hình vẽ. Phát biểu nào sau đây là **đúng**?",
+        "svg": "<svg viewBox='0 0 150 135' xmlns='http://www.w3.org/2000/svg' style='max-width:150px;background:#fff;border-radius:8px;border:1px solid #d5c7a9'><circle cx='75' cy='72' r='42' fill='none' stroke='#1E3528' stroke-width='2'/><polygon points='45,42 54,37 51,47' fill='#1E3528'/><text x='70' y='22' font-family='serif' font-size='14' font-style='italic' font-weight='bold' fill='#1E3528'>v⃗</text></svg>",
+        "options": [
+          "A. Hạt phải mang điện tích dương.",
+          "B. Hạt phải mang điện tích âm.",
+          "C. Hạt có thể mang điện tích dương hoặc âm.",
+          "D. Hạt không mang điện tích."
+        ],
+        "answer": "B",
+        "solution": "Theo quy tắc nắm tay phải, để từ trường tại tâm hướng **vào** mặt phẳng hình vẽ thì chiều dòng điện tròn tương đương phải chạy **cùng chiều kim đồng hồ**.\nTrên hình, hạt chuyển động **ngược chiều kim đồng hồ**. Để chiều dòng điện ngược với chiều chuyển động của hạt, hạt phải mang **điện tích âm**.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VLK23_Q20",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một hạt mang điện chuyển động trong từ trường. Phát biểu nào sau đây là **đúng**?",
+        "options": [
+          "A. Động năng của hạt thay đổi.",
+          "B. Vận tốc của hạt thay đổi.",
+          "C. Lực từ sinh công lên hạt.",
+          "D. Không có phát biểu nào đúng."
+        ],
+        "answer": "B",
+        "solution": "Lực Lorentz $\\vec{F} = q(\\vec{v} \\times \\vec{B})$ luôn vuông góc với vectơ vận tốc $\\vec{v}$, nên **không sinh công** và không làm đổi độ lớn tốc độ (động năng không đổi). Tuy nhiên, nếu $\\vec{v}$ không song song $\\vec{B}$, lực từ làm thay đổi **hướng** của $\\vec{v}$, tức là **vectơ vận tốc của hạt thay đổi**.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VLK23_Q21",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một dây dẫn thẳng mang dòng điện $I$ được chia thành hai cung bán nguyệt giống nhau bán kính $R$ như hình vẽ. Cảm ứng từ tại tâm $O$ của các cung là:",
+        "svg": "<svg viewBox='0 0 240 120' xmlns='http://www.w3.org/2000/svg' style='max-width:230px;background:#fff;border-radius:8px;border:1px solid #d5c7a9'><line x1='20' y1='60' x2='75' y2='60' stroke='#1E3528' stroke-width='2'/><polygon points='52,60 44,56 44,64' fill='#1E3528'/><circle cx='120' cy='60' r='45' fill='none' stroke='#1E3528' stroke-width='2'/><line x1='165' y1='60' x2='220' y2='60' stroke='#1E3528' stroke-width='2'/><polygon points='198,60 190,56 190,64' fill='#1E3528'/><line x1='120' y1='60' x2='151' y2='28' stroke='#1E3528' stroke-width='1.5'/><polygon points='151,28 143,31 148,36' fill='#1E3528'/><circle cx='120' cy='60' r='2.8' fill='#1E3528'/><g font-family='serif' font-size='13' font-style='italic' font-weight='bold' fill='#1E3528'><text x='42' y='50'>I</text><text x='190' y='50'>I</text><text x='115' y='34'>R</text><text x='115' y='78'>O</text></g></svg>",
+        "options": [
+          "A. $B = \\dfrac{\\mu_0 I}{R}$, hướng vào mặt phẳng hình vẽ",
+          "B. $B = \\dfrac{\\mu_0 I}{2R}$, hướng ra khỏi mặt phẳng hình vẽ",
+          "C. $B = \\dfrac{2\\mu_0 I}{R}$, hướng vào mặt phẳng hình vẽ",
+          "D. $0$"
+        ],
+        "answer": "D",
+        "solution": "Hai nhánh bán nguyệt đối xứng có điện trở bằng nhau nên mỗi nhánh mang dòng điện $I/2$.\n- Nhánh trên chạy cùng chiều kim đồng hồ $\\Rightarrow \\vec{B}_1$ hướng vào mặt phẳng.\n- Nhánh dưới chạy ngược chiều kim đồng hồ $\\Rightarrow \\vec{B}_2$ hướng ra khỏi mặt phẳng.\nDo $B_1 = B_2$, cảm ứng từ tổng hợp tại tâm $O$ bằng $0$.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q22",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Phát biểu nào sau đây là **sai**?",
+        "options": [
+          "A. Hai vật ở trạng thái cân bằng nhiệt với nhau thì có cùng nhiệt độ.",
+          "B. Sự nở vì nhiệt của vật là hệ quả của việc khoảng cách trung bình giữa các nguyên tử hoặc phân tử cấu tạo nên vật tăng lên khi được cung cấp nhiệt.",
+          "C. Nguồn sinh ra điện trường là các điện tích từ.",
+          "D. Nguồn sinh ra điện trường là các điện tích điện."
+        ],
+        "answer": "C",
+        "solution": "Trong tự nhiên không tồn tại \"điện tích từ\" (đơn cực từ). Nguồn sinh ra điện trường tĩnh là các điện tích điện (nên **C sai**).\n**Chốt đáp án sai: C.**"
+      },
+      {
+        "id": "VLK23_Q23",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một tủ lạnh hoạt động theo chu trình Carnot, làm lạnh căn phòng xuống nhiệt độ $20^\\circ\\text{C}$ và thải nhiệt ra môi trường ở nhiệt độ $40^\\circ\\text{C}$. Hãy tính hệ số làm lạnh của máy.",
+        "options": [
+          "A. $14{,}65$",
+          "B. $15{,}56$",
+          "C. $14{,}45$",
+          "D. $15{,}54$"
+        ],
+        "answer": "A",
+        "solution": "Đổi nhiệt độ tuyệt đối: $T_2 = 20 + 273 = 293\\text{ K}$, $T_1 = 40 + 273 = 313\\text{ K}$.\nHệ số làm lạnh Carnot:\n$$\\varepsilon = \\frac{T_2}{T_1 - T_2} = \\frac{293}{313 - 293} = \\frac{293}{20} = 14{,}65$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VLK23_Q24",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Cảm ứng từ bên ngoài một ống dây lý tưởng có $1000$ vòng dây trên một đơn vị chiều dài, mang dòng điện $5\\text{ A}$ là:",
+        "options": [
+          "A. $0{,}5\\text{ T}$",
+          "B. $5000\\text{ T}$",
+          "C. $0{,}0063\\text{ T}$",
+          "D. $0$"
+        ],
+        "answer": "D",
+        "solution": "Đối với ống dây solenoid lý tưởng (dài vô hạn), từ trường chỉ tập trung bên trong lòng ống, còn **bên ngoài ống dây cảm ứng từ bằng $0$**.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_Q25",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Giả sử $2\\text{ mol}$ khí lý tưởng trải qua một quá trình giãn nở đẳng nhiệt thuận nghịch từ thể tích $V_1$ đến thể tích $V_2 = 3V_1$ ở nhiệt độ $27^\\circ\\text{C}$. Hãy tìm độ biến thiên nội năng của hệ.",
+        "options": [
+          "A. $493\\text{ J}$",
+          "B. $+493\\text{ J}$",
+          "C. $5478\\text{ J}$",
+          "D. $0\\text{ J}$"
+        ],
+        "answer": "D",
+        "solution": "Nội năng của khí lý tưởng chỉ phụ thuộc vào nhiệt độ ($U = n C_V T$). Vì quá trình là **đẳng nhiệt** ($\\Delta T = 0$), nên $\\Delta U = 0\\text{ J}$.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VLK23_TL01",
+        "type": "tu_luan",
+        "question": "**Bài 1 (Tự luận — L.O.1, L.O.2):** Một quả cầu dẫn điện bán kính $R$ mang điện tích $Q$ phân bố đều trên bề mặt.\na) Dùng định luật Gauss, hãy xác định điện trường bên trong và bên ngoài quả cầu.\nb) Tính điện thế bên trong quả cầu.\nc) Tính năng lượng điện thế toàn phần của quả cầu.",
+        "solution": "**a) Xác định điện trường $\\vec{E}$ bằng Định luật Gauss:**\nChọn mặt Gauss là mặt cầu đồng tâm bán kính $r$:\n- **Bên trong quả cầu ($r < R$):** Điện tích chỉ nằm trên bề mặt $r = R$, nên $q_{\\text{trong}} = 0 \\Rightarrow \\Phi_E = E \\cdot 4\\pi r^2 = 0 \\Rightarrow \\mathbf{E = 0}$.\n- **Bên ngoài quả cầu ($r \\ge R$):** Mặt Gauss bao bọc toàn bộ điện tích $Q$:\n$$E \\cdot 4\\pi r^2 = \\frac{Q}{\\varepsilon_0} \\Rightarrow E = \\frac{Q}{4\\pi\\varepsilon_0 r^2} = \\frac{k Q}{r^2}$$\n(Vectơ $\\vec{E}$ hướng xuyên tâm: ra ngoài nếu $Q > 0$, vào tâm nếu $Q < 0$).\n\n**b) Tính điện thế bên trong quả cầu (chọn $V_\\infty = 0$):**\nVì bên trong $E = 0$, điện thế tại mọi điểm bên trong bằng điện thế trên bề mặt:\n$$V(r \\le R) = -\\int_\\infty^R E(r)\\,dr = \\int_R^\\infty \\frac{kQ}{r^2}\\,dr = \\frac{kQ}{R} = \\frac{Q}{4\\pi\\varepsilon_0 R}$$\n\n**c) Năng lượng điện thế toàn phần của quả cầu:**\n$$W = \\frac{1}{2} Q V = \\frac{k Q^2}{2 R} = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$$"
+      },
+      {
+        "id": "VLK23_TL02",
+        "type": "tu_luan",
+        "question": "**Bài 2 (Tự luận — L.O.1, L.O.2):** Trộn $1{,}0\\text{ kg}$ nước ở $0{,}0^\\circ\\text{C}$ với $1{,}0\\text{ kg}$ nước ở $100{,}0^\\circ\\text{C}$. Nhiệt dung riêng của nước: $c = 4{,}185\\text{ kJ/(kg}\\cdot\\text{K)}$. Hãy tính:\na) Nhiệt độ cân bằng cuối cùng của hệ.\nb) Độ biến thiên entropy của hệ.",
+        "solution": "**a) Nhiệt độ cân bằng cuối cùng:**\nVì hai khối nước có khối lượng bằng nhau ($m_1 = m_2 = 1{,}0\\text{ kg}$) và cùng nhiệt dung riêng $c$:\n$$m_1 c (t - t_1) = m_2 c (t_2 - t) \\Rightarrow t = \\frac{t_1 + t_2}{2} = \\frac{0 + 100}{2} = 50{,}0^\\circ\\text{C} = 323\\text{ K}$$\n\n**b) Độ biến thiên entropy của hệ ($T_1 = 273\\text{ K}$, $T_2 = 373\\text{ K}$, $T = 323\\text{ K}$):**\n- Khối nước lạnh: $\\Delta S_1 = m c \\ln\\left(\\frac{T}{T_1}\\right) = 1{,}0 \\cdot 4185 \\cdot \\ln\\left(\\frac{323}{273}\\right) \\approx +703{,}9\\text{ J/K}$.\n- Khối nước nóng: $\\Delta S_2 = m c \\ln\\left(\\frac{T}{T_2}\\right) = 1{,}0 \\cdot 4185 \\cdot \\ln\\left(\\frac{323}{373}\\right) \\approx -602{,}4\\text{ J/K}$.\n- Tổng độ biến thiên entropy của hệ:\n$$\\Delta S = \\Delta S_1 + \\Delta S_2 = 4185 \\ln\\left(\\frac{323^2}{273 \\cdot 373}\\right) \\approx +101{,}5\\text{ J/K}$$"
+      },
+      {
+        "id": "VLK23_TL03",
+        "type": "tu_luan",
+        "question": "**Bài 3 (Tự luận — L.O.1, L.O.2):** Một máy gia tốc cyclotron được thiết kế để gia tốc proton có khối lượng $m_p = 1{,}67 \\times 10^{-27}\\text{ kg}$ đến động năng $10\\text{ MeV}$, có bán kính $2{,}4\\text{ m}$. Hãy xác định độ lớn của từ trường đều $B$ cần thiết.",
+        "solution": "Đổi động năng cực đại sang Jun:\n$$K = 10\\text{ MeV} = 10 \\cdot 10^6 \\cdot 1{,}6 \\cdot 10^{-19} = 1{,}6 \\cdot 10^{-12}\\text{ J}$$\nTừ công thức bán kính quỹ đạo cực đại $R = \\frac{m_p v}{e B} = \\frac{\\sqrt{2 m_p K}}{e B}$, suy ra độ lớn từ trường $B$:\n$$B = \\frac{\\sqrt{2 m_p K}}{e R} = \\frac{\\sqrt{2 \\cdot 1{,}67 \\cdot 10^{-27} \\cdot 1{,}6 \\cdot 10^{-12}}}{1{,}6 \\cdot 10^{-19} \\cdot 2{,}4}$$\n$$B = \\frac{7{,}31 \\cdot 10^{-20}}{3{,}84 \\cdot 10^{-19}} \\approx 0{,}19\\text{ T}$$"
+      }
+    ]
+  }
+]

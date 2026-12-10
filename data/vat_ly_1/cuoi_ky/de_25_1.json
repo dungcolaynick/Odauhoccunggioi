@@ -1,0 +1,530 @@
+[
+  {
+    "exam_id": "VL1_HK251",
+    "exam_title": "Đề cuối kỳ Vật lý 1 HK251 (Đề phục dựng 01)",
+    "duration": 90,
+    "questions": [
+      {
+        "id": "VL251_Q01",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Số phân tử khí lý tưởng chứa trong $1\\text{ cm}^3$ ở áp suất $1{,}013 \\cdot 10^5\\text{ Pa}$ và nhiệt độ $273\\text{ K}$ là:",
+        "options": [
+          "A. $2{,}69 \\cdot 10^{25}$",
+          "B. $6{,}02 \\cdot 10^{23}$",
+          "C. $2{,}69 \\cdot 10^{19}$",
+          "D. $2{,}69 \\cdot 10^{16}$"
+        ],
+        "answer": "C",
+        "solution": "**Áp dụng công thức mật độ phân tử khí lý tưởng:**\n$$p = n_0 k_B T \\Rightarrow n_0 = \\frac{p}{k_B T}$$\nThay số ($k_B = 1{,}38 \\cdot 10^{-23}\\text{ J/K}$):\n$$n_0 = \\frac{1{,}013 \\cdot 10^5}{1{,}38 \\cdot 10^{-23} \\cdot 273} \\approx 2{,}689 \\cdot 10^{25}\\text{ phân tử/m}^3$$\nĐổi sang $1\\text{ cm}^3 = 10^{-6}\\text{ m}^3$:\n$$N = n_0 \\cdot V = 2{,}689 \\cdot 10^{25} \\cdot 10^{-6} \\approx 2{,}69 \\cdot 10^{19}\\text{ phân tử}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q02",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Ở cùng một nhiệt độ, tỉ số vận tốc căn quân phương của phân tử hydro ($\\text{H}_2$, $2\\text{ g/mol}$) và phân tử oxy ($\\text{O}_2$, $32\\text{ g/mol}$) là:",
+        "options": [
+          "A. $16$",
+          "B. $4$",
+          "C. $1/4$",
+          "D. $2$"
+        ],
+        "answer": "B",
+        "solution": "**Công thức vận tốc căn quân phương:**\n$$v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$$\nỞ cùng nhiệt độ $T$, vận tốc căn quân phương tỉ lệ nghịch với $\\sqrt{M}$:\n$$\\frac{v_{\\text{H}_2}}{v_{\\text{O}_2}} = \\sqrt{\\frac{M_{\\text{O}_2}}{M_{\\text{H}_2}}} = \\sqrt{\\frac{32}{2}} = \\sqrt{16} = 4$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q03",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Cần cung cấp bao nhiêu nhiệt lượng để $2\\text{ mol}$ khí lý tưởng đơn nguyên tử tăng nhiệt độ thêm $50\\text{ K}$ trong quá trình đẳng áp?",
+        "options": [
+          "A. $1246{,}5\\text{ J}$",
+          "B. $831\\text{ J}$",
+          "C. $2908{,}5\\text{ J}$",
+          "D. $2077{,}5\\text{ J}$"
+        ],
+        "answer": "D",
+        "solution": "Khí lý tưởng **đơn nguyên tử** có bậc tự do $i = 3$, nên nhiệt dung mol đẳng áp là:\n$$C_p = \\frac{i + 2}{2}R = \\frac{5}{2}R$$\nNhiệt lượng cần cung cấp trong quá trình đẳng áp:\n$$Q = n C_p \\Delta T = 2 \\cdot \\frac{5}{2} \\cdot 8{,}31 \\cdot 50 = 2077{,}5\\text{ J}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q04",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Khi khí lý tưởng giãn nở đoạn nhiệt, phát biểu nào sau đây là **đúng**?",
+        "options": [
+          "A. Công khí sinh ra bằng độ giảm nội năng của khí.",
+          "B. Nhiệt độ của khí tăng.",
+          "C. Áp suất của khí không đổi.",
+          "D. Khí nhận nhiệt lượng từ môi trường."
+        ],
+        "answer": "A",
+        "solution": "Trong quá trình đoạn nhiệt, khí không trao đổi nhiệt với môi trường ($Q = 0$). Theo Nguyên lý I Nhiệt động lực học:\n$$Q = \\Delta U + A = 0 \\Rightarrow A = -\\Delta U$$\nKhi khí giãn nở ($A > 0$), nội năng giảm ($\\Delta U < 0$), nhiệt độ và áp suất đều giảm. Công khí sinh ra bằng đúng độ giảm nội năng của khí.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q05",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một khối khí lý tưởng thực hiện chu trình $A \\to B \\to C \\to A$ trên giản đồ $p-V$ như hình. Công mà khí thực hiện trong cả chu trình là:",
+        "svg": "<svg viewBox='0 0 260 220' xmlns='http://www.w3.org/2000/svg' style='max-width:250px;background:#fff;border-radius:8px;border:1px solid #d5c7a9'><line x1='45' y1='175' x2='230' y2='175' stroke='#1E3528' stroke-width='1.8'/><polygon points='230,175 222,171 222,179' fill='#1E3528'/><line x1='45' y1='175' x2='45' y2='28' stroke='#1E3528' stroke-width='1.8'/><polygon points='45,28 41,36 49,36' fill='#1E3528'/><line x1='95' y1='135' x2='95' y2='175' stroke='#5C6352' stroke-width='1.2' stroke-dasharray='4 3'/><line x1='190' y1='135' x2='190' y2='175' stroke='#5C6352' stroke-width='1.2' stroke-dasharray='4 3'/><line x1='45' y1='65' x2='95' y2='65' stroke='#5C6352' stroke-width='1.2' stroke-dasharray='4 3'/><line x1='45' y1='135' x2='95' y2='135' stroke='#5C6352' stroke-width='1.2' stroke-dasharray='4 3'/><polygon points='95,135 190,135 95,65' fill='none' stroke='#8C2323' stroke-width='2.2' stroke-linejoin='round'/><polygon points='148,135 138,130 138,140' fill='#8C2323'/><polygon points='136,95 147,98 142,106' fill='#8C2323'/><polygon points='95,106 90,96 100,96' fill='#8C2323'/><g font-family='serif' font-size='13' font-weight='bold' fill='#1E3528'><text x='18' y='22'>p (10⁵ Pa)</text><text x='234' y='180'>V (lít)</text><text x='26' y='70'>3</text><text x='26' y='140'>1</text><text x='91' y='193'>2</text><text x='186' y='193'>6</text><text x='80' y='148' font-style='italic'>A</text><text x='195' y='148' font-style='italic'>B</text><text x='80' y='60' font-style='italic'>C</text></g></svg>",
+        "options": [
+          "A. $400\\text{ J}$",
+          "B. $-400\\text{ J}$",
+          "C. $800\\text{ J}$",
+          "D. $-800\\text{ J}$"
+        ],
+        "answer": "B",
+        "solution": "Trên giản đồ $p-V$, chu trình $A \\to B \\to C \\to A$ chạy **ngược chiều kim đồng hồ**, nên công khí thực hiện là **âm** ($A < 0$).\nĐộ lớn công bằng diện tích tam giác $ABC$:\n$$|A| = \\frac{1}{2} \\cdot \\Delta V \\cdot \\Delta p = \\frac{1}{2} \\cdot (6 - 2)\\cdot 10^{-3} \\cdot (3 - 1)\\cdot 10^5 = 400\\text{ J}$$\nVậy $A = -400\\text{ J}$.\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q06",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một động cơ nhiệt thực có hiệu suất $25\\%$, hoạt động giữa nguồn nóng $500\\text{ K}$ và nguồn lạnh $300\\text{ K}$. Hiệu suất của động cơ này bằng bao nhiêu phần trăm hiệu suất cực đại có thể đạt được giữa hai nguồn nhiệt đó?",
+        "options": [
+          "A. $62{,}5\\%$",
+          "B. $40\\%$",
+          "C. $25\\%$",
+          "D. $160\\%$"
+        ],
+        "answer": "A",
+        "solution": "Hiệu suất cực đại (theo chu trình Carnot) giữa hai nguồn $500\\text{ K}$ và $300\\text{ K}$:\n$$\\eta_{\\max} = 1 - \\frac{T_2}{T_1} = 1 - \\frac{300}{500} = 0{,}4 = 40\\%$$\nTỉ lệ phần trăm so với hiệu suất cực đại:\n$$\\frac{\\eta}{\\eta_{\\max}} = \\frac{25\\%}{40\\%} = 62{,}5\\%$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q07",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một máy bơm nhiệt lý tưởng (chu trình Carnot ngược) dùng để sưởi ấm căn phòng ở $27^\\circ\\text{C}$ khi ngoài trời là $7^\\circ\\text{C}$. Với mỗi $1\\text{ kJ}$ công cung cấp cho máy, nhiệt lượng đưa vào phòng là:",
+        "options": [
+          "A. $14\\text{ kJ}$",
+          "B. $1{,}07\\text{ kJ}$",
+          "C. $15\\text{ kJ}$",
+          "D. $20\\text{ kJ}$"
+        ],
+        "answer": "C",
+        "solution": "Quy đổi nhiệt độ tuyệt đối:\n- Nguồn nóng (trong phòng): $T_1 = 27 + 273 = 300\\text{ K}$.\n- Nguồn lạnh (ngoài trời): $T_2 = 7 + 273 = 280\\text{ K}$.\n\nHệ số bơm nhiệt Carnot:\n$$\\text{COP} = \\frac{Q_1}{A} = \\frac{T_1}{T_1 - T_2} = \\frac{300}{300 - 280} = 15$$\nVới $A = 1\\text{ kJ}$, nhiệt lượng đưa vào phòng là $Q_1 = 15 \\cdot 1 = 15\\text{ kJ}$.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q08",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) $3\\text{ mol}$ khí lý tưởng giãn nở tự do vào chân không (bình cách nhiệt) để thể tích tăng gấp $3$ lần. Độ biến thiên entropy của khí là:",
+        "options": [
+          "A. $0$",
+          "B. $9{,}13\\text{ J/K}$",
+          "C. $-27{,}4\\text{ J/K}$",
+          "D. $27{,}4\\text{ J/K}$"
+        ],
+        "answer": "D",
+        "solution": "Vì entropy là **hàm trạng thái**, ta thay quá trình giãn nở tự do (không thuận nghịch, $T$ không đổi vì $Q = 0, A = 0 \\Rightarrow \\Delta U = 0$) bằng quá trình **giãn nở đẳng nhiệt thuận nghịch** có cùng trạng thái đầu và cuối ($V_2 = 3V_1$):\n$$\\Delta S = n R \\ln\\left(\\frac{V_2}{V_1}\\right) = 3 \\cdot 8{,}31 \\cdot \\ln 3 \\approx 27{,}39\\text{ J/K} \\approx 27{,}4\\text{ J/K}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q09",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Trộn $200\\text{ g}$ nước ở $80^\\circ\\text{C}$ với $300\\text{ g}$ nước ở $20^\\circ\\text{C}$ trong một bình cách nhiệt. Bỏ qua nhiệt dung của bình. Nhiệt độ cân bằng là:",
+        "options": [
+          "A. $50^\\circ\\text{C}$",
+          "B. $44^\\circ\\text{C}$",
+          "C. $56^\\circ\\text{C}$",
+          "D. $40^\\circ\\text{C}$"
+        ],
+        "answer": "B",
+        "solution": "Phương trình cân bằng nhiệt:\n$$m_1 c (t_1 - t) = m_2 c (t - t_2)$$\n$$\\Rightarrow 200(80 - t) = 300(t - 20) \\Rightarrow 160 - 2t = 3t - 60 \\Rightarrow 5t = 220 \\Rightarrow t = 44^\\circ\\text{C}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q10",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một mol khí lý tưởng lưỡng nguyên tử thực hiện chu trình Carnot giữa hai nguồn nhiệt $T_1 = 600\\text{ K}$ và $T_2 = 300\\text{ K}$. Trong quá trình giãn đẳng nhiệt, thể tích khí tăng từ $10\\text{ lít}$ đến $20\\text{ lít}$. Nhiệt lượng khí nhận từ nguồn nóng trong một chu trình là:",
+        "options": [
+          "A. $1728\\text{ J}$",
+          "B. $3456\\text{ J}$",
+          "C. $6912\\text{ J}$",
+          "D. $2304\\text{ J}$"
+        ],
+        "answer": "B",
+        "solution": "Trong quá trình giãn đẳng nhiệt ở nguồn nóng $T_1 = 600\\text{ K}$ ($\\Delta U = 0$):\n$$Q_1 = A_{12} = n R T_1 \\ln\\left(\\frac{V_2}{V_1}\\right) = 1 \\cdot 8{,}31 \\cdot 600 \\cdot \\ln\\left(\\frac{20}{10}\\right) = 4986 \\cdot \\ln 2 \\approx 3456\\text{ J}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q11",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Với chu trình Carnot ở câu trên ($T_1 = 600\\text{ K}$, $T_2 = 300\\text{ K}$, $Q_1 = 3456\\text{ J}$), công khí thực hiện trong một chu trình là:",
+        "options": [
+          "A. $1728\\text{ J}$",
+          "B. $3456\\text{ J}$",
+          "C. $864\\text{ J}$",
+          "D. $0$"
+        ],
+        "answer": "A",
+        "solution": "Hiệu suất chu trình Carnot:\n$$\\eta = 1 - \\frac{T_2}{T_1} = 1 - \\frac{300}{600} = 0{,}5$$\nCông khí thực hiện trong một chu trình:\n$$A = \\eta Q_1 = 0{,}5 \\cdot 3456 = 1728\\text{ J}$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q12",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Với chu trình Carnot ở câu trên ($T_1 = 600\\text{ K}$, $T_2 = 300\\text{ K}$, giãn đẳng nhiệt $10\\text{ lít} \\to 20\\text{ lít}$, $\\gamma = 1{,}4$), thể tích của khí ở cuối quá trình giãn đoạn nhiệt là:",
+        "options": [
+          "A. $40\\text{ lít}$",
+          "B. $56{,}6\\text{ lít}$",
+          "C. $80\\text{ lít}$",
+          "D. $113{,}1\\text{ lít}$"
+        ],
+        "answer": "D",
+        "solution": "Sau quá trình giãn đẳng nhiệt ở $T_1 = 600\\text{ K}$, thể tích là $V_B = 20\\text{ lít}$.\nTừ $B$ sang $C$ là quá trình giãn đoạn nhiệt từ $T_1 = 600\\text{ K}$ xuống $T_2 = 300\\text{ K}$. Áp dụng $T V^{\\gamma - 1} = \\text{const}$:\n$$T_1 V_B^{\\gamma - 1} = T_2 V_C^{\\gamma - 1} \\Rightarrow V_C = V_B \\left(\\frac{T_1}{T_2}\\right)^{\\frac{1}{\\gamma - 1}} = 20 \\cdot \\left(\\frac{600}{300}\\right)^{\\frac{1}{1{,}4 - 1}} = 20 \\cdot 2^{2{,}5} \\approx 113{,}1\\text{ lít}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q13",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Trộn $1\\text{ kg}$ nước ở $0^\\circ\\text{C}$ với $1\\text{ kg}$ nước ở $100^\\circ\\text{C}$ trong bình cách nhiệt. Nhiệt dung riêng của nước là $4185\\text{ J/(kg}\\cdot\\text{K)}$. Độ biến thiên entropy của hệ là:",
+        "options": [
+          "A. $0$",
+          "B. $-101\\text{ J/K}$",
+          "C. $101\\text{ J/K}$",
+          "D. $704\\text{ J/K}$"
+        ],
+        "answer": "C",
+        "solution": "Vì hai khối nước có khối lượng bằng nhau ($m = 1\\text{ kg}$), nhiệt độ cân bằng là:\n$$T_{\\text{cb}} = \\frac{273 + 373}{2} = 323\\text{ K } (50^\\circ\\text{C})$$\nĐộ biến thiên entropy của cả hệ:\n$$\\Delta S = m c \\ln\\left(\\frac{T_{\\text{cb}}}{T_1}\\right) + m c \\ln\\left(\\frac{T_{\\text{cb}}}{T_2}\\right) = 1 \\cdot 4185 \\cdot \\ln\\left(\\frac{323^2}{273 \\cdot 373}\\right) \\approx 101{,}5\\text{ J/K} \\approx 101\\text{ J/K}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q14",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Phát biểu nào sau đây là **sai**?",
+        "options": [
+          "A. Khi nhiệt độ tăng, vận tốc có xác suất lớn nhất của các phân tử khí giảm.",
+          "B. Ở cùng nhiệt độ, phân tử khí có khối lượng mol nhỏ hơn có vận tốc căn quân phương lớn hơn.",
+          "C. Động năng tịnh tiến trung bình của phân tử khí lý tưởng chỉ phụ thuộc nhiệt độ.",
+          "D. Ở nhiệt độ không đổi, áp suất khí lý tưởng tỉ lệ thuận với mật độ phân tử."
+        ],
+        "answer": "A",
+        "solution": "Vận tốc có xác suất lớn nhất của phân tử khí là:\n$$v_p = \\sqrt{\\frac{2RT}{M}}$$\nKhi nhiệt độ $T$ tăng thì $v_p$ **tăng** (không phải giảm). Do đó **A sai**.\nCác phát biểu B ($v_{\\text{rms}} = \\sqrt{3RT/M}$), C ($\\bar{W}_d = \\frac{3}{2}k_B T$) và D ($p = n_0 k_B T$) đều đúng.\n**Chốt đáp án sai: A.**"
+      },
+      {
+        "id": "VL251_Q15",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Hai quả cầu kim loại nhỏ giống nhau mang điện tích $q_1 = +6\\,\\mu\\text{C}$ và $q_2 = -2\\,\\mu\\text{C}$. Cho chúng tiếp xúc nhau rồi tách ra, đặt cách nhau $10\\text{ cm}$ trong không khí. Lực tương tác giữa chúng là:",
+        "options": [
+          "A. $3{,}6\\text{ N}$, lực đẩy",
+          "B. $10{,}8\\text{ N}$, lực hút",
+          "C. $3{,}6\\text{ N}$, lực hút",
+          "D. $14{,}4\\text{ N}$, lực đẩy"
+        ],
+        "answer": "A",
+        "solution": "Khi hai quả cầu giống nhau tiếp xúc, điện tích phân chia đều:\n$$q_1' = q_2' = \\frac{q_1 + q_2}{2} = \\frac{6 + (-2)}{2} = +2\\,\\mu\\text{C}$$\nVì hai điện tích sau tiếp xúc **cùng dấu dương**, chúng **đẩy nhau**. Độ lớn lực Coulomb:\n$$F = \\frac{k |q_1' q_2'|}{r^2} = \\frac{9 \\cdot 10^9 \\cdot (2 \\cdot 10^{-6})^2}{0{,}1^2} = 3{,}6\\text{ N}$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q16",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một sợi dây mảnh được uốn thành nửa đường tròn bán kính $R = 10\\text{ cm}$, tích điện đều với tổng điện tích $Q = 3{,}14\\text{ nC}$. Cường độ điện trường tại tâm nửa đường tròn là:",
+        "options": [
+          "A. $900\\text{ V/m}$",
+          "B. $2826\\text{ V/m}$",
+          "C. $1800\\text{ V/m}$",
+          "D. $0$"
+        ],
+        "answer": "C",
+        "solution": "Công thức cường độ điện trường tại tâm của một cung tròn góc mở $\\alpha$ tích điện đều:\n$$E = \\frac{2 k |Q| \\sin(\\alpha/2)}{\\alpha R^2}$$\nVới nửa đường tròn, $\\alpha = \\pi \\Rightarrow \\sin(\\pi/2) = 1$, thay $Q = 3{,}14 \\cdot 10^{-9}\\text{ C} \\approx \\pi \\cdot 10^{-9}\\text{ C}$:\n$$E = \\frac{2 k Q}{\\pi R^2} = \\frac{2 \\cdot 9 \\cdot 10^9 \\cdot 3{,}14 \\cdot 10^{-9}}{3{,}14 \\cdot 0{,}1^2} = 1800\\text{ V/m}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q17",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Công của lực điện khi di chuyển điện tích $q = 5\\,\\mu\\text{C}$ giữa hai điểm cùng nằm trên một mặt đẳng thế có điện thế $200\\text{ V}$ là:",
+        "options": [
+          "A. $10^{-3}\\text{ J}$",
+          "B. $0$",
+          "C. $-10^{-3}\\text{ J}$",
+          "D. $4 \\cdot 10^{-5}\\text{ J}$"
+        ],
+        "answer": "B",
+        "solution": "Hai điểm cùng nằm trên một mặt đẳng thế có điện thế bằng nhau ($V_1 = V_2 = 200\\text{ V}$). Do đó công của lực điện:\n$$A = q(V_1 - V_2) = 0$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q18",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Trong một điện trường đều $\\vec{E}$ hướng theo chiều dương trục $Ox$, có độ lớn $500\\text{ V/m}$. Hiệu điện thế $V_A - V_B$ giữa hai điểm $A(0; 0)$ và $B(0{,}2; 0{,}3)$ (tọa độ tính bằng $\\text{m}$) là:",
+        "options": [
+          "A. $-100\\text{ V}$",
+          "B. $150\\text{ V}$",
+          "C. $180\\text{ V}$",
+          "D. $100\\text{ V}$"
+        ],
+        "answer": "D",
+        "solution": "Ta có $\\vec{E} = (500; 0)\\text{ V/m}$ và $\\vec{AB} = (0{,}2; 0{,}3)\\text{ m}$.\nHiệu điện thế:\n$$V_A - V_B = \\vec{E} \\cdot \\vec{AB} = 500 \\cdot 0{,}2 + 0 \\cdot 0{,}3 = 100\\text{ V}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q19",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một quả cầu cách điện bán kính $R$ tích điện đều trong toàn bộ thể tích. Tỉ số cường độ điện trường tại điểm cách tâm $R/2$ và tại điểm cách tâm $2R$ là:",
+        "options": [
+          "A. $1/2$",
+          "B. $4$",
+          "C. $2$",
+          "D. $1$"
+        ],
+        "answer": "C",
+        "solution": "Với quả cầu cách điện đặc tích điện đều tổng điện tích $Q$:\n- Tại điểm **bên trong** ($r_1 = R/2 < R$):\n$$E_1 = \\frac{k |Q| r_1}{R^3} = \\frac{k |Q| (R/2)}{R^3} = \\frac{k|Q|}{2R^2}$$\n- Tại điểm **bên ngoài** ($r_2 = 2R > R$):\n$$E_2 = \\frac{k |Q|}{r_2^2} = \\frac{k|Q|}{(2R)^2} = \\frac{k|Q|}{4R^2}$$\nSuy ra tỉ số:\n$$\\frac{E_1}{E_2} = \\frac{1/2}{1/4} = 2$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q20",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một electron được tăng tốc từ trạng thái nghỉ qua hiệu điện thế $500\\text{ V}$. Vận tốc cuối của electron là:",
+        "options": [
+          "A. $1{,}33 \\cdot 10^7\\text{ m/s}$",
+          "B. $1{,}76 \\cdot 10^{14}\\text{ m/s}$",
+          "C. $3{,}1 \\cdot 10^5\\text{ m/s}$",
+          "D. $9{,}4 \\cdot 10^6\\text{ m/s}$"
+        ],
+        "answer": "A",
+        "solution": "Áp dụng định lý động năng:\n$$\\frac{1}{2} m_e v^2 = |e| U \\Rightarrow v = \\sqrt{\\frac{2 |e| U}{m_e}}$$\nThay số:\n$$v = \\sqrt{\\frac{2 \\cdot 1{,}6 \\cdot 10^{-19} \\cdot 500}{9{,}1 \\cdot 10^{-31}}} \\approx 1{,}326 \\cdot 10^7\\text{ m/s} \\approx 1{,}33 \\cdot 10^7\\text{ m/s}$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q21",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Hai quả cầu kim loại bán kính $R_1 = 1\\text{ cm}$ và $R_2 = 3\\text{ cm}$ đặt rất xa nhau, được nối với nhau bằng một dây dẫn mảnh. Tổng điện tích của hệ là $8\\text{ nC}$. Điện tích trên quả cầu nhỏ là:",
+        "options": [
+          "A. $4\\text{ nC}$",
+          "B. $6\\text{ nC}$",
+          "C. $2\\text{ nC}$",
+          "D. $2{,}67\\text{ nC}$"
+        ],
+        "answer": "C",
+        "solution": "Khi nối dây dẫn ở xa nhau, hai quả cầu có cùng điện thế:\n$$V_1 = V_2 \\Rightarrow \\frac{k q_1}{R_1} = \\frac{k q_2}{R_2} \\Rightarrow \\frac{q_1}{q_2} = \\frac{R_1}{R_2} = \\frac{1}{3}$$\nKết hợp $q_1 + q_2 = 8\\text{ nC}$:\n$$q_1 = 8 \\cdot \\frac{1}{1 + 3} = 2\\text{ nC}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q22",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Phát biểu nào sau đây về đường sức điện trường tĩnh là **đúng**?",
+        "options": [
+          "A. Đường sức điện là những đường cong kín.",
+          "B. Điện tích dương luôn chuyển động dọc theo đường sức điện.",
+          "C. Đường sức điện song song với mặt đẳng thế.",
+          "D. Các đường sức điện không cắt nhau."
+        ],
+        "answer": "D",
+        "solution": "Tính chất đường sức điện trường tĩnh:\n- **D đúng:** Tại mỗi điểm chỉ có một vectơ $\\vec{E}$ xác định nên các đường sức điện không bao giờ cắt nhau.\n- **A sai:** Đường sức tĩnh điện là đường **hở** (xuất phát từ điện tích dương, kết thúc ở điện tích âm hoặc vô cực).\n- **B sai:** Đường sức chỉ tiếp tuyến với vectơ gia tốc (lực điện), hạt chỉ đi dọc đường sức khi đường sức thẳng và vận tốc ban đầu bằng 0 hoặc dọc theo đường sức.\n- **C sai:** Đường sức luôn **vuông góc** với mặt đẳng thế.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q23",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một thanh mảnh dài $L = 20\\text{ cm}$ tích điện đều với tổng điện tích $Q = +4\\text{ nC}$. Điểm $P$ nằm trên đường thẳng chứa thanh, cách đầu gần của thanh $b = 10\\text{ cm}$. Cường độ điện trường tại $P$ là:",
+        "options": [
+          "A. $3600\\text{ V/m}$",
+          "B. $1200\\text{ V/m}$",
+          "C. $900\\text{ V/m}$",
+          "D. $400\\text{ V/m}$"
+        ],
+        "answer": "B",
+        "solution": "Cường độ điện trường tại điểm nằm trên trục của thanh thẳng tích điện đều, cách hai đầu lần lượt $b$ và $b + L$:\n$$E = \\frac{k |Q|}{b(b + L)} = \\frac{9 \\cdot 10^9 \\cdot 4 \\cdot 10^{-9}}{0{,}1 \\cdot (0{,}1 + 0{,}2)} = \\frac{36}{0{,}03} = 1200\\text{ V/m}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q24",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Với thanh tích điện ở câu trên ($L = 20\\text{ cm}$, $Q = +4\\text{ nC}$, $b = 10\\text{ cm}$), điện thế tại $P$ (chọn $V_\\infty = 0$) là:",
+        "options": [
+          "A. $120\\text{ V}$",
+          "B. $360\\text{ V}$",
+          "C. $198\\text{ V}$",
+          "D. $240\\text{ V}$"
+        ],
+        "answer": "C",
+        "solution": "Tích phân điện thế trên trục thanh:\n$$V_P = \\int_b^{b+L} \\frac{k \\lambda\\,dx}{x} = \\frac{k Q}{L} \\ln\\left(\\frac{b + L}{b}\\right)$$\nThay số:\n$$V_P = \\frac{9 \\cdot 10^9 \\cdot 4 \\cdot 10^{-9}}{0{,}2} \\ln\\left(\\frac{0{,}3}{0{,}1}\\right) = 180 \\ln 3 \\approx 197{,}75\\text{ V} \\approx 198\\text{ V}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q25",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một quả cầu cách điện bán kính $5\\text{ cm}$ tích điện đều trong toàn bộ thể tích với tổng điện tích $+5\\text{ nC}$. Cường độ điện trường tại điểm cách tâm $2{,}5\\text{ cm}$ là:",
+        "options": [
+          "A. $18000\\text{ V/m}$",
+          "B. $72000\\text{ V/m}$",
+          "C. $0$",
+          "D. $9000\\text{ V/m}$"
+        ],
+        "answer": "D",
+        "solution": "Điểm xét có $r = 2{,}5\\text{ cm} < R = 5\\text{ cm}$ (bên trong quả cầu cách điện tích điện đều):\n$$E = \\frac{k |Q| r}{R^3} = \\frac{9 \\cdot 10^9 \\cdot 5 \\cdot 10^{-9} \\cdot 0{,}025}{0{,}05^3} = \\frac{45 \\cdot 0{,}025}{0{,}000125} = 9000\\text{ V/m}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q26",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Hai mặt phẳng song song rộng vô hạn tích điện đều với mật độ điện mặt $+\\sigma$ và $-\\sigma$, $\\sigma = 8{,}85 \\cdot 10^{-9}\\text{ C/m}^2$. Cường độ điện trường ở vùng giữa hai mặt phẳng và ở vùng bên ngoài lần lượt là:",
+        "options": [
+          "A. $1000\\text{ V/m}$ và $0$",
+          "B. $500\\text{ V/m}$ và $500\\text{ V/m}$",
+          "C. $0$ và $1000\\text{ V/m}$",
+          "D. $2000\\text{ V/m}$ và $0$"
+        ],
+        "answer": "A",
+        "solution": "Với hai mặt phẳng song song tích điện trái dấu $+\\sigma$ và $-\\sigma$:\n- **Ở giữa hai mặt phẳng:** Hai vectơ điện trường cùng chiều, cộng lại:\n$$E_{\\text{giữa}} = \\frac{\\sigma}{2\\varepsilon_0} + \\frac{\\sigma}{2\\varepsilon_0} = \\frac{\\sigma}{\\varepsilon_0} = \\frac{8{,}85 \\cdot 10^{-9}}{8{,}85 \\cdot 10^{-12}} = 1000\\text{ V/m}$$\n- **Ở vùng bên ngoài:** Hai vectơ điện trường ngược chiều, bằng độ lớn nên triệt tiêu: $E_{\\text{ngoài}} = 0$.\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q27",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một electron di chuyển từ điểm có điện thế $100\\text{ V}$ đến điểm có điện thế $-200\\text{ V}$. Công của lực điện trường tác dụng lên electron là:",
+        "options": [
+          "A. $4{,}8 \\cdot 10^{-17}\\text{ J}$",
+          "B. $-4{,}8 \\cdot 10^{-17}\\text{ J}$",
+          "C. $-1{,}6 \\cdot 10^{-17}\\text{ J}$",
+          "D. $3{,}2 \\cdot 10^{-17}\\text{ J}$"
+        ],
+        "answer": "B",
+        "solution": "Công của lực điện trường:\n$$A = q (V_1 - V_2) = (-1{,}6 \\cdot 10^{-19}) \\cdot [100 - (-200)] = (-1{,}6 \\cdot 10^{-19}) \\cdot 300 = -4{,}8 \\cdot 10^{-17}\\text{ J}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q28",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Hai dây dẫn thẳng dài song song cách nhau $20\\text{ cm}$ mang hai dòng điện ngược chiều cùng cường độ $10\\text{ A}$. Cảm ứng từ tại trung điểm đoạn nối hai dây là:",
+        "options": [
+          "A. $2 \\cdot 10^{-5}\\text{ T}$",
+          "B. $4 \\cdot 10^{-5}\\text{ T}$",
+          "C. $0$",
+          "D. $10^{-5}\\text{ T}$"
+        ],
+        "answer": "B",
+        "solution": "Vì hai dòng điện **ngược chiều**, theo quy tắc nắm tay phải, tại trung điểm ($r_1 = r_2 = 10\\text{ cm} = 0{,}1\\text{ m}$), hai vectơ cảm ứng từ $\\vec{B}_1$ và $\\vec{B}_2$ **cùng chiều** nhau:\n$$B = B_1 + B_2 = 2 \\cdot \\frac{\\mu_0 I}{2\\pi r} = 2 \\cdot \\frac{2 \\cdot 10^{-7} \\cdot 10}{0{,}1} = 4 \\cdot 10^{-5}\\text{ T}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q29",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một khung dây hình vuông cạnh $10\\text{ cm}$ mang dòng điện $5\\text{ A}$. Cảm ứng từ tại tâm khung dây là:",
+        "options": [
+          "A. $5{,}66 \\cdot 10^{-5}\\text{ T}$",
+          "B. $4 \\cdot 10^{-5}\\text{ T}$",
+          "C. $2{,}83 \\cdot 10^{-5}\\text{ T}$",
+          "D. $8 \\cdot 10^{-5}\\text{ T}$"
+        ],
+        "answer": "A",
+        "solution": "Cảm ứng từ tại tâm khung dây hình vuông cạnh $a$ gồm 4 cạnh có $\\vec{B}$ cùng chiều:\n$$B = 4 \\cdot \\frac{\\mu_0 I}{4\\pi (a/2)}(\\cos 45^\\circ - \\cos 135^\\circ) = \\frac{2\\sqrt{2}\\,\\mu_0 I}{\\pi a}$$\nThay số ($a = 0{,}1\\text{ m}$, $I = 5\\text{ A}$):\n$$B = \\frac{2\\sqrt{2} \\cdot 4\\pi \\cdot 10^{-7} \\cdot 5}{\\pi \\cdot 0{,}1} = 4\\sqrt{2} \\cdot 10^{-5} \\approx 5{,}66 \\cdot 10^{-5}\\text{ T}$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q30",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một dây dẫn uốn thành một vòng tròn, có dòng điện $I$ chạy qua thì cảm ứng từ tại tâm là $B_0$. Nếu dùng chính dây đó uốn thành cuộn dây tròn gồm $2$ vòng sát nhau, với cùng dòng điện $I$, thì cảm ứng từ tại tâm là:",
+        "options": [
+          "A. $2B_0$",
+          "B. $B_0$",
+          "C. $B_0 / 2$",
+          "D. $4B_0$"
+        ],
+        "answer": "D",
+        "solution": "Chiều dài dây không đổi nên khi uốn thành $N = 2$ vòng tròn, bán kính mỗi vòng giảm $2$ lần ($R' = R/2$).\nCảm ứng từ tại tâm cuộn dây:\n$$B = N \\frac{\\mu_0 I}{2R'} = 2 \\cdot \\frac{\\mu_0 I}{2(R/2)} = 4 \\cdot \\frac{\\mu_0 I}{2R} = 4B_0$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q31",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một hạt $\\alpha$ ($m_\\alpha = 4m_p$, $q_\\alpha = 2e$) và một proton có cùng động năng, bay vào cùng một từ trường đều theo phương vuông góc với đường sức từ. Tỉ số bán kính quỹ đạo $R_\\alpha / R_p$ là:",
+        "options": [
+          "A. $2$",
+          "B. $1/2$",
+          "C. $1$",
+          "D. $\\sqrt{2}$"
+        ],
+        "answer": "C",
+        "solution": "Bán kính quỹ đạo tròn trong từ trường đều:\n$$R = \\frac{mv}{|q|B} = \\frac{\\sqrt{2mK}}{|q|B}$$\nVì hai hạt có cùng động năng $K$ và cùng từ trường $B$:\n$$\\frac{R_\\alpha}{R_p} = \\frac{\\sqrt{m_\\alpha}}{q_\\alpha} \\cdot \\frac{q_p}{\\sqrt{m_p}} = \\frac{\\sqrt{4}}{2} = 1$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q32",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một hạt mang điện bay vào từ trường đều với vận tốc hợp với đường sức từ một góc $60^\\circ$. Bỏ qua trọng lực, quỹ đạo của hạt là:",
+        "options": [
+          "A. đường tròn",
+          "B. đường thẳng",
+          "C. đường xoắn ốc",
+          "D. đường parabol"
+        ],
+        "answer": "C",
+        "solution": "Khi vận tốc hợp với $\\vec{B}$ một góc $\\alpha = 60^\\circ$ ($0^\\circ < \\alpha < 90^\\circ$):\n- Thành phần vận tốc vuông góc $\\vec{B}$ làm hạt quay tròn đều.\n- Thành phần vận tốc song song $\\vec{B}$ giúp hạt tiến thẳng đều dọc đường sức.\nKết hợp hai chuyển động tạo thành **đường xoắn ốc**.\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q33",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một khung dây phẳng kín có dòng điện đặt trong từ trường đều. Phát biểu nào sau đây là **đúng**?",
+        "options": [
+          "A. Tổng lực từ tác dụng lên khung bằng $0$, nhưng moment lực từ có thể khác $0$.",
+          "B. Tổng lực từ và moment lực từ tác dụng lên khung luôn bằng $0$.",
+          "C. Tổng lực từ tác dụng lên khung luôn khác $0$.",
+          "D. Moment lực từ cực đại khi pháp tuyến của khung song song với đường sức từ."
+        ],
+        "answer": "A",
+        "solution": "Trong từ trường đều, tổng hợp lực từ tác dụng lên một mạch kín bất kỳ luôn bằng $\\vec{0}$ ($\\vec{F} = I(\\oint d\\vec{l}) \\times \\vec{B} = \\vec{0}$).\nTuy nhiên, ngẫu lực từ vẫn có thể làm khung quay với moment $\\vec{M} = \\vec{p}_m \\times \\vec{B}$ ($M = N I S B \\sin\\theta$), đạt cực đại khi pháp tuyến vuông góc $\\vec{B}$ ($\\theta = 90^\\circ$).\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q34",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Trong một bộ lọc vận tốc, điện trường đều $E = 10^4\\text{ V/m}$ và từ trường đều $B = 0{,}02\\text{ T}$ vuông góc với nhau và cùng vuông góc với vận tốc hạt. Hạt mang điện đi thẳng qua bộ lọc khi có vận tốc:",
+        "options": [
+          "A. $200\\text{ m/s}$",
+          "B. $5 \\cdot 10^5\\text{ m/s}$",
+          "C. $2 \\cdot 10^6\\text{ m/s}$",
+          "D. $5 \\cdot 10^3\\text{ m/s}$"
+        ],
+        "answer": "B",
+        "solution": "Để hạt đi thẳng, lực điện và lực từ cân bằng nhau ($qE = qvB$):\n$$v = \\frac{E}{B} = \\frac{10^4}{0{,}02} = 5 \\cdot 10^5\\text{ m/s}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q35",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một ống dây dài $40\\text{ cm}$ có dòng điện $2\\text{ A}$ chạy qua, cảm ứng từ trong lòng ống dây là $6{,}28 \\cdot 10^{-3}\\text{ T}$. Số vòng dây của ống là:",
+        "options": [
+          "A. $500$",
+          "B. $2000$",
+          "C. $100$",
+          "D. $1000$"
+        ],
+        "answer": "D",
+        "solution": "Cảm ứng từ trong lòng ống dây thẳng dài:\n$$B = \\mu_0 \\frac{N}{l} I \\Rightarrow N = \\frac{B l}{\\mu_0 I} = \\frac{6{,}28 \\cdot 10^{-3} \\cdot 0{,}4}{4\\pi \\cdot 10^{-7} \\cdot 2} = 1000\\text{ vòng}$$\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q36",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một cáp đồng trục dài gồm lõi trụ đặc bán kính $a = 1\\text{ cm}$ mang dòng điện $I = 5\\text{ A}$ phân bố đều trên tiết diện, và vỏ trụ mỏng đồng trục bán kính $b = 3\\text{ cm}$ mang dòng điện $I$ ngược chiều. Cảm ứng từ tại điểm cách trục $0{,}5\\text{ cm}$ là:",
+        "options": [
+          "A. $10^{-4}\\text{ T}$",
+          "B. $2{,}5 \\cdot 10^{-5}\\text{ T}$",
+          "C. $5 \\cdot 10^{-5}\\text{ T}$",
+          "D. $0$"
+        ],
+        "answer": "C",
+        "solution": "Điểm xét có $r = 0{,}5\\text{ cm} < a = 1\\text{ cm}$ (nằm bên trong lõi trụ đặc). Áp dụng định lý Ampère cho đường tròn bán kính $r$:\n$$B \\cdot 2\\pi r = \\mu_0 I \\frac{\\pi r^2}{\\pi a^2} \\Rightarrow B = \\frac{\\mu_0 I r}{2\\pi a^2}$$\nThay số:\n$$B = \\frac{4\\pi \\cdot 10^{-7} \\cdot 5 \\cdot 0{,}005}{2\\pi \\cdot (0{,}01)^2} = 5 \\cdot 10^{-5}\\text{ T}$$\n**Chốt đáp án: C.**"
+      },
+      {
+        "id": "VL251_Q37",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Với cáp đồng trục ở câu trên ($a = 1\\text{ cm}$, $b = 3\\text{ cm}$, hai dòng $I = 5\\text{ A}$ ngược chiều), cảm ứng từ tại điểm cách trục $5\\text{ cm}$ là:",
+        "options": [
+          "A. $2 \\cdot 10^{-5}\\text{ T}$",
+          "B. $10^{-5}\\text{ T}$",
+          "C. $3{,}33 \\cdot 10^{-5}\\text{ T}$",
+          "D. $0$"
+        ],
+        "answer": "D",
+        "solution": "Tại $r = 5\\text{ cm} > b = 3\\text{ cm}$ (bên ngoài cả vỏ cáp), vòng Ampère bán kính $r$ bao trọn cả hai dòng điện ngược chiều có cùng độ lớn $I$. Tổng dòng điện xuyên qua vòng Ampère là $I_{\\text{tổng}} = I - I = 0$, do đó $B = 0$.\n**Chốt đáp án: D.**"
+      },
+      {
+        "id": "VL251_Q38",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Với cáp đồng trục ở câu trên ($a = 1\\text{ cm}$, $b = 3\\text{ cm}$, lõi mang dòng $I = 5\\text{ A}$), từ thông qua một mặt chữ nhật dài $1\\text{ m}$ nằm trong mặt phẳng chứa trục, giới hạn giữa $r = a$ và $r = b$ là:",
+        "options": [
+          "A. $1{,}10 \\cdot 10^{-6}\\text{ Wb}$",
+          "B. $2{,}2 \\cdot 10^{-6}\\text{ Wb}$",
+          "C. $5{,}5 \\cdot 10^{-7}\\text{ Wb}$",
+          "D. $0$"
+        ],
+        "answer": "A",
+        "solution": "Trong khoảng $a < r < b$, chỉ có dòng lõi $I$ nằm trong vòng Ampère nên $B(r) = \\frac{\\mu_0 I}{2\\pi r}$ vuông góc với mặt phẳng chứa trục.\nTừ thông qua dải rộng $dr$, dài $L = 1\\text{ m}$:\n$$\\Phi = \\int_a^b B(r)\\,L\\,dr = \\frac{\\mu_0 I L}{2\\pi} \\ln\\left(\\frac{b}{a}\\right) = 2 \\cdot 10^{-7} \\cdot 5 \\cdot 1 \\cdot \\ln 3 \\approx 1{,}10 \\cdot 10^{-6}\\text{ Wb}$$\n**Chốt đáp án: A.**"
+      },
+      {
+        "id": "VL251_Q39",
+        "type": "trac_nghiem",
+        "question": "(L.O.1) Một electron chuyển động với vận tốc $2 \\cdot 10^6\\text{ m/s}$ theo phương vuông góc với từ trường đều $B = 0{,}05\\text{ T}$. Độ lớn lực Lorentz tác dụng lên electron là:",
+        "options": [
+          "A. $3{,}2 \\cdot 10^{-14}\\text{ N}$",
+          "B. $1{,}6 \\cdot 10^{-14}\\text{ N}$",
+          "C. $1{,}6 \\cdot 10^{-15}\\text{ N}$",
+          "D. $0$"
+        ],
+        "answer": "B",
+        "solution": "Độ lớn lực Lorentz (với $\\alpha = 90^\\circ$):\n$$f = |e| v B \\sin 90^\\circ = 1{,}6 \\cdot 10^{-19} \\cdot 2 \\cdot 10^6 \\cdot 0{,}05 = 1{,}6 \\cdot 10^{-14}\\text{ N}$$\n**Chốt đáp án: B.**"
+      },
+      {
+        "id": "VL251_Q40",
+        "type": "trac_nghiem",
+        "question": "(L.O.2) Một vòng dây tròn bán kính $5\\text{ cm}$ mang dòng điện $2\\text{ A}$ đặt trong từ trường đều $B = 0{,}4\\text{ T}$. Moment lực từ cực đại tác dụng lên vòng dây là:",
+        "options": [
+          "A. $3{,}14 \\cdot 10^{-3}\\text{ N}\\cdot\\text{m}$",
+          "B. $0$",
+          "C. $1{,}26 \\cdot 10^{-2}\\text{ N}\\cdot\\text{m}$",
+          "D. $6{,}28 \\cdot 10^{-3}\\text{ N}\\cdot\\text{m}$"
+        ],
+        "answer": "D",
+        "solution": "Moment lực từ cực đại tác dụng lên vòng dây tròn ($N = 1$):\n$$M_{\\max} = I S B = I (\\pi R^2) B = 2 \\cdot \\pi \\cdot (0{,}05)^2 \\cdot 0{,}4 \\approx 6{,}28 \\cdot 10^{-3}\\text{ N}\\cdot\\text{m}$$\n**Chốt đáp án: D.**"
+      }
+    ]
+  }
+]
